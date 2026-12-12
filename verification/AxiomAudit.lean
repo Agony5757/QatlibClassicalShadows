@@ -24,6 +24,7 @@ import all QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment
 import all QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
 import all QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity
 import all QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence
+import all QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage
 import all QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix
 import all QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol
 import all QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
@@ -32,7 +33,9 @@ import all QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance
 import all QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction
 import all QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity
+import all QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError
 import all QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap
+import all QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds
 import all QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal
 import all QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram
 import all QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases
