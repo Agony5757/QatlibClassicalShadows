@@ -130,7 +130,7 @@
       "statement": "A terminal XOR error contributes a sign determined by its binary dot product with each support word. If all such dot products vanish modulo two the phases are preserved. For the GHZ score, even parity preserves the equatorial term with the computational sample held fixed."
     }
   ],
-  "summary": "An all-to-all CZ schedule and local Pauli rows realize both equatorial measurements and their Eqs. (3)–(4) matrix parametrizations. Exact projector counts, first/second/third moments, POVM completeness, joint channel inversion, Appendix F frame-operator informational completeness (with explicit inverse and real transpose-even span), Appendix B Lemma 3 third-moment bounds (constants 14/13 and refined complex paired variance 15 alongside real 10), §IV Eqs. (14)–(15) sample-mean MSE/Chebyshev and n-independent state energy, Appendix E.3 Lemmas 4–5 and Theorem 2(ii)–(iii) pure-state 2-design average variances and large-n limits (1/2, 1, 136, 68), single-copy constant-diagonal reduction, simultaneous confidence, and readout-flip parity formulas for GHZ, W and general support-orthogonal targets (including a verified conjugation erratum in Eq. (21)) are proved.",
+  "summary": "Both all-to-all CZ scheduling (depth ≤ n, ≤ choose(n,2) gates) and a unified odd/even-n 2n-depth linear nearest-neighbour (LNN) CNOT network (n(n − 1) ≤ n² adjacent CNOTs, depth 2n + 2 with exact wire reversal REV) with Appendix C O(n²) prefix-parity compilation (n(n + 1)/2 phase slots, ≤ 3n² updates) and O(n) classical XOR-and-reversal postprocessing realize both equatorial measurements and their Eqs. (3)–(4) matrix parametrizations. Exact projector counts, first/second/third moments, POVM completeness, joint channel inversion, Appendix F frame-operator informational completeness (with explicit inverse and real transpose-even span), Appendix B Lemma 3 third-moment bounds (constants 14/13 and refined complex paired variance 15 alongside real 10), §IV Eqs. (14)–(15) sample-mean MSE/Chebyshev and n-independent state energy, Appendix E.3 Lemmas 4–5 and Theorem 2(ii)–(iii) pure-state 2-design average variances and large-n limits (1/2, 1, 136, 68), single-copy constant-diagonal reduction, simultaneous confidence, readout-flip parity formulas for GHZ, W and general support-orthogonal targets (including a verified conjugation erratum in Eq. (21)), and the §V Fig. 5(a) two-storey CZ state-injection Pauli-to-dephasing transformation (4/5 η for two-qubit depolarizing noise) with weight-preserving Z-error commutation are proved.",
   "relations": [],
   "supplemental_results": [
     {
@@ -596,6 +596,292 @@
       "note": "The Fourier coefficient of a uniform fourth root survives exactly at multiples of four."
     },
     {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.NNCnotGate.adjacent",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G: every elementary CNOT gate in the LNN circuit acts strictly on adjacent wires (|ctrl − targ| = 1)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.activeSlot_card",
+      "claims": [
+        "c003",
+        "c010",
+        "c011"
+      ],
+      "note": "Appendix G: the active spacetime slots are in bijection with GapPair n and have exact cardinality n(n + 1)/2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.activeSlot_labels_lt",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G: at every active spacetime slot (t, k) the two adjacent gap labels satisfy a < b."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapLabel_rev",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G Eq. (G4): the inverse gap label at t = n + 1 is exact wire-gap reversal."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPerm_eq_gapPos",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G: after t ≤ n + 1 half-steps the odd-even gap permutation equals the closed-form bouncing trajectory gapPos."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPerm_rev",
+      "claims": [
+        "c003",
+        "c011"
+      ],
+      "note": "Appendix G Eq. (G4): after n + 1 odd-even half-steps the prefix-gap order is exactly reversed (a ↦ n − a) for every odd or even n."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPosVal_lt",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G: piecewise-linear bouncing trajectory values remain within Fin (n + 1)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPos_succ",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G: one odd-even gap-transposition step advances the bouncing trajectory by one time unit for arbitrary odd or even n."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPos_zero",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G: at step t = 0 every prefix-gap label sits at its initial position."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapSwapVal_lt",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G: odd-even gap-transposition indices stay within Fin (n + 1)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapSwap_involutive",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G: each odd-even gap transposition layer is an involution on prefix-gap labels."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepMatrix_eq",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G: each 2-layer LNN half-step matrix acts as the permutation matrix of halfStepParity."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepParity_dot_adj",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G: the ZMod 2 inner-product adjoint of the terminal CNOT half-step gives the exact classical XOR postprocessing map."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepParity_involutive",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G: each 2-layer LNN CNOT half-step is an involution on computational bitstrings."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStep_gate_count",
+      "claims": [
+        "c003",
+        "c011"
+      ],
+      "note": "Appendix G Fig. 6: each 2-layer LNN half-step uses exactly n − 1 nearest-neighbor CNOT gates."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStep_layer_action",
+      "claims": [
+        "c003",
+        "c011"
+      ],
+      "note": "Appendix G Eqs. (G1)–(G3): composing rightHalfLayer and leftHalfLayer implements the exact half-step parity update on every wire."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.layerMatrix_eq",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G: the unitary matrix of a nearest-neighbor CNOT layer acts as the permutation matrix of applyLayer."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.leftHalfLayer_disjoint",
+      "claims": [
+        "c003",
+        "c011"
+      ],
+      "note": "Appendix G Fig. 6: all left-directed nearest-neighbor CNOTs in a half-step act on pairwise disjoint wires (depth 1)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_all_disjoint",
+      "claims": [
+        "c003",
+        "c010",
+        "c011"
+      ],
+      "note": "Theorem 3 & Appendix G: every one of the 2n layers in lnnCnotLayers consists strictly of wire-disjoint adjacent CNOT gates."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_depth",
+      "claims": [
+        "c003",
+        "c010",
+        "c011"
+      ],
+      "note": "Theorem 3 & Appendix G: exact nearest-neighbor two-qubit CNOT circuit depth equals 2n for arbitrary odd or even n."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_gate_count",
+      "claims": [
+        "c003",
+        "c010",
+        "c011"
+      ],
+      "note": "Theorem 3 & Appendix G: total nearest-neighbor CNOT gate count equals n(n − 1) ≤ n²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPhaseUnitary_apply",
+      "claims": [
+        "c003",
+        "c011"
+      ],
+      "note": "Appendix G Eq. (G5): the 2n-depth LNN CNOT + single-qubit phase circuit maps |x⟩ to conj(complexPhase s x) |lnnWireState n x⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess_bijective",
+      "claims": [
+        "c003",
+        "c011"
+      ],
+      "note": "Appendix G: the O(n) classical XOR-and-reversal postprocessing map is a bijection on n-bit readout strings."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess_left_inv",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G: the O(n) classical XOR-and-reversal postprocessing map has an explicit left inverse."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess_right_inv",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G: the O(n) classical XOR-and-reversal postprocessing map has an explicit right inverse."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnReadoutCircuit_eq_complexCircuit",
+      "claims": [
+        "c001",
+        "c003",
+        "c011"
+      ],
+      "note": "Theorem 3 & Appendix G: every matrix row q of the 2n-depth LNN readout circuit equals row lnnPostprocess(q) of the ideal all-to-all complexCircuit."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnReadout_born_prob",
+      "claims": [
+        "c003",
+        "c011"
+      ],
+      "note": "Theorem 3 & Appendix G: conditional Born probabilities of the 2n-depth LNN circuit match ideal equatorial probabilities after O(n) postprocessing."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnRevUnitary_apply",
+      "claims": [
+        "c003",
+        "c011"
+      ],
+      "note": "Appendix G Eq. (G4): adding one final 2-layer half-step (depth 2n + 2) realizes the exact reversed phase-CZ unitary Ũ = REV · D_s."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_at_meetSlot",
+      "claims": [
+        "c003",
+        "c011"
+      ],
+      "note": "Appendix G: at slot meetSlot(p), the LNN wire carries the exact contiguous interval parity x̄_u ⊕ x̄_v for every pair p."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_eq_gapXor",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G Eqs. (G1)–(G3): after t half-steps wire i holds the exact XOR of its two adjacent permuted prefix-gap parities."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_n_eq",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G Eq. (G5): omitting the final CNOT half-step leaves wire state halfStepParity(rev x), removable via classical postprocessing."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_rev",
+      "claims": [
+        "c003",
+        "c011"
+      ],
+      "note": "Appendix G Eq. (G4): after n + 1 half-steps the LNN CNOT network realizes exact bit-reversal REV(x)_i = x_{n-1-i} for arbitrary odd or even n."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnn_esPovm_born_law",
+      "claims": [
+        "c001",
+        "c003",
+        "c011"
+      ],
+      "note": "Theorem 3 & Appendix G (ESPOVM): uniform seed sampling, the 2n-depth LNN circuit, and O(n) classical postprocessing realize the exact ESPOVM Born law for every density matrix ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnn_resPovm_born_law",
+      "claims": [
+        "c001",
+        "c003",
+        "c011"
+      ],
+      "note": "Theorem 3 & Appendix G (RESPOVM): with low bits zero, the same 2n-depth LNN circuit and classical postprocessing realize the exact physical RESPOVM Born law for every density matrix ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.meetSlot_spec",
+      "claims": [
+        "c011"
+      ],
+      "note": "Appendix G: every ordered gap pair (u < v) meets at an explicit unique active spacetime slot (t, k) with 0 ≤ t ≤ n."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.rightHalfLayer_disjoint",
+      "claims": [
+        "c003",
+        "c011"
+      ],
+      "note": "Appendix G Fig. 6: all right-directed nearest-neighbor CNOTs in a half-step act on pairwise disjoint wires (depth 1)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.theorem3_lnn_resource_ledger",
+      "claims": [
+        "c003",
+        "c010",
+        "c011"
+      ],
+      "note": "Theorem 3 & Appendix C/G combined LNN resource ledger: 2n disjoint NN CNOT layers, n(n − 1) ≤ n² NN CNOT gates, n(n + 1)/2 phase slots, and ≤ 3n² classical compilation updates."
+    },
+    {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_channel_inverse",
       "claims": [
         "c001"
@@ -834,6 +1120,177 @@
         "c007"
       ],
       "note": "The six-index configuration from Eq. (18) cannot have a nonempty odd support satisfying every linear and quadratic parity test."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ2_prefixParity",
+      "claims": [
+        "c010"
+      ],
+      "note": "Appendix C Eq. (C2): Boolean prefix parity matches the ZMod 2 cumulative prefix sum."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ2_xor",
+      "claims": [
+        "c010"
+      ],
+      "note": "Appendix C Eq. (C2): Boolean XOR corresponds to addition in ZMod 2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bit_from_prefixParity",
+      "claims": [
+        "c010"
+      ],
+      "note": "Appendix C Eq. (C3): each computational bit recovers as the adjacent prefix-parity difference x_i = x̄_i ⊕ x̄_{i+1}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compileComplexSeed_phase",
+      "claims": [
+        "c003",
+        "c010",
+        "c011"
+      ],
+      "note": "Appendix C Eq. (C1): compiling any complex equatorial seed into the n(n+1)/2 gap-pair ZMod 4 table reproduces the exact conjugate equatorial phase."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compileRealSeed_phase",
+      "claims": [
+        "c003",
+        "c010",
+        "c011"
+      ],
+      "note": "Appendix C Eq. (C1): compiling any real equatorial seed into the gap-pair ZMod 4 table reproduces the exact real equatorial sign."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compile_updates_le",
+      "claims": [
+        "c003",
+        "c010"
+      ],
+      "note": "Appendix C classical compilation ledger: total ZMod 4 slot updates are at most n + 6 choose(n, 2)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compile_updates_quadratic",
+      "claims": [
+        "c003",
+        "c010"
+      ],
+      "note": "Appendix C classical compilation complexity: compiling any n-qubit equatorial setting requires at most 3n² = O(n²) slot updates."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.cz_mod4_identity",
+      "claims": [
+        "c003",
+        "c010"
+      ],
+      "note": "Appendix C Eq. (C4): binary CZ phase identity (-1)^(u v) = i^(u + v - (u ⊕ v)) in ZMod 4."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.cz_prefix_expansion",
+      "claims": [
+        "c003",
+        "c010"
+      ],
+      "note": "Appendix C Eq. (C6): every long-range CZ phase (-1)^((a⊕b)(c⊕d)) expands exactly into six ZMod 4 prefix-parity terms."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.edgeSlotWeight_phase",
+      "claims": [
+        "c003",
+        "c010"
+      ],
+      "note": "Appendix C Eq. (C6): summing edgeSlotWeight over gap pairs reproduces the exact CZ sign on edge (i < j)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.edgeSlotWeight_support_le_six",
+      "claims": [
+        "c003",
+        "c010"
+      ],
+      "note": "Appendix C Eq. (C6): each long-range CZ edge updates at most 6 interval-parity phase slots."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.gapPair_card",
+      "claims": [
+        "c003",
+        "c010",
+        "c011"
+      ],
+      "note": "Appendix C/G: there are choose(n + 1, 2) ordered gap pairs (u < v) indexing contiguous interval-parity phase slots."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.gapPair_card_eq_mul_div",
+      "claims": [
+        "c003",
+        "c010",
+        "c011"
+      ],
+      "note": "Appendix C/G: the number of precomputed interval-parity phase slots equals n(n + 1)/2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow_add",
+      "claims": [
+        "c010"
+      ],
+      "note": "Appendix C: ZMod 4 phase exponents add multiplicatively, i^(u+v) = i^u · i^v."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow_sum",
+      "claims": [
+        "c010"
+      ],
+      "note": "Appendix C Eq. (C1): finite sums of ZMod 4 slot phases exponentiate to products of phase factors."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow_zero",
+      "claims": [
+        "c010"
+      ],
+      "note": "Appendix C: i⁰ = 1 in the ZMod 4 phase representation."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.intervalParity_eq_sum",
+      "claims": [
+        "c010",
+        "c011"
+      ],
+      "note": "Appendix C/G: every gap-pair XOR x̄_u ⊕ x̄_v equals the contiguous interval XOR ⨁_{u ≤ j < v} x_j."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.localPhase_eq_iPow",
+      "claims": [
+        "c010"
+      ],
+      "note": "Appendix C Eq. (C1): each local single-qubit equatorial phase equals i^(localPhaseExp · z)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.prefixParity_succ",
+      "claims": [
+        "c010"
+      ],
+      "note": "Appendix C Eq. (C2): prefix parity satisfies x̄_{i+1} = x̄_i ⊕ x_i."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.prefixParity_zero",
+      "claims": [
+        "c010"
+      ],
+      "note": "Appendix C Eq. (C2): the empty prefix parity x̄₀ is identically false."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.xor3_mod4_identity",
+      "claims": [
+        "c003",
+        "c010"
+      ],
+      "note": "Appendix C Eq. (C5): three-bit XOR identity in ZMod 4 for expanding prefix-difference products."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.xor4_mod4_identity",
+      "claims": [
+        "c003",
+        "c010"
+      ],
+      "note": "Appendix C Eq. (C6): four-bit XOR linearization identity in ZMod 4."
     },
     {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.circuit_confidence",
@@ -1700,6 +2157,107 @@
       "note": "The scheduled complex readout with diagonal label updates has the ESPOVM Born distribution for every positive semidefinite trace-one input."
     },
     {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.ancillaState_apply",
+      "claims": [
+        "c004"
+      ],
+      "note": "§V Fig. 5(a): explicit amplitude of the noisy ancilla resource state (P₁ ⊗ P₂) CZ |++⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.depolarizing2_induced_dephasing",
+      "claims": [
+        "c004"
+      ],
+      "note": "§V Fig. 5(a): two-qubit depolarizing noise of rate η on the ancilla CZ reduces strictly to main-board pure dephasing rate (4/5) η (with (4/15) η per nontrivial Z pattern)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasingProb_nonneg",
+      "claims": [
+        "c004"
+      ],
+      "note": "§V Fig. 5(a): induced pure-dephasing probabilities on the main board are nonnegative."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasingProb_sum_one",
+      "claims": [
+        "c004"
+      ],
+      "note": "§V Fig. 5(a): induced pure-dephasing probabilities sum to 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasing_error_le",
+      "claims": [
+        "c004"
+      ],
+      "note": "§V Fig. 5(a): main-board dephasing error rate never exceeds the ancilla CZ Pauli error rate."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel_eq_dephasing",
+      "claims": [
+        "c004"
+      ],
+      "note": "§V Fig. 5(a): a fixed two-qubit Pauli error on the ancilla CZ deterministically becomes pure dephasing Z^(e₂⊕f₁) ⊗ Z^(e₁⊕f₂) after ideal main-board CZ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel_ideal",
+      "claims": [
+        "c004"
+      ],
+      "note": "§V Fig. 5(a): with no ancilla CZ error, the two-storey gadget executes the exact ideal main-board CZ unitary channel."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel_stabilizer_noiseless",
+      "claims": [
+        "c004"
+      ],
+      "note": "§V Fig. 5(a): stabilizer errors (I⊗I, X⊗Z, Z⊗X, Y⊗Y) on the ancilla CZ cancel completely and yield noiseless main-board CZ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionKraus_eq_dephasing",
+      "claims": [
+        "c004"
+      ],
+      "note": "§V Fig. 5(a): for every ancilla two-qubit Pauli error (e₁,f₁,e₂,f₂) and readout (s₁,s₂), the induced main-board Kraus operator equals (1/2)(±1)(Z^(e₂⊕f₁) ⊗ Z^(e₁⊕f₂)) CZ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionKraus_trace_preserving",
+      "claims": [
+        "c004"
+      ],
+      "note": "§V Fig. 5(a): the four outcome Kraus operators of the two-storey CZ state-injection gadget satisfy ∑_s K_s† K_s = I."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.noisyInjectionChannel_eq_dephasing",
+      "claims": [
+        "c004"
+      ],
+      "note": "§V Fig. 5(a): any stochastic two-qubit Pauli noise channel on the ancilla CZ transforms into an exact pure dephasing channel after ideal main-board CZ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zError_comm_diagonal",
+      "claims": [
+        "c004",
+        "c012"
+      ],
+      "note": "§V: multi-qubit pure Z dephasing errors commute with every diagonal CZ and phase layer without weight growth."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zError_readout_prob",
+      "claims": [
+        "c004",
+        "c012"
+      ],
+      "note": "§V: a pre-readout Z^e dephasing error shifts conditional equatorial Born probabilities from p to flipped p e without error-weight amplification."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zError_through_complexCircuit",
+      "claims": [
+        "c004",
+        "c012"
+      ],
+      "note": "§V: any pure Z dephasing error Z^e in the diagonal equatorial section exits the Hadamard readout layer as an exact same-weight terminal bit-flip error e."
+    },
+    {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.conjugate_phase_score",
       "claims": [
         "c004",
@@ -1964,7 +2522,7 @@
     "math": {
       "rank": "B",
       "target": "Derive unbiased physical paired measurement scores, their moments and the fixed-state and averaged variance bounds for real and complex equatorial measurements.",
-      "boundary": "Exact Eqs. (3)–(4) matrix parametrizations and projector counts, first/second/third projector moments (Appendix A Lemma 2, Lemma 1 Eqs. (18)–(20)), POVM completeness, joint channel inversion and expectation identities (Eqs. (6)–(11), (A11)–(A15)), Appendix F frame-operator informational completeness (Lemmas 6–7 & Proposition 4, with explicit inverse and real transpose-even span), both scheduled readout laws, Appendix B Lemma 3 third-moment bounds (C₁–C₅ constants 1, 7, 6, 3, 7; inclusion-exclusion Eqs. (B7)–(B8); second-moment bounds 14/13; refined complex paired variance 15 and real 10), sample-mean MSE/Chebyshev Eqs. (14)–(15), state centered energy ≤ 1, Appendix E.3 Lemmas 4–5 and Theorem 2(ii)–(iii) exact finite-dimensional pure-state 2-design averages (with concrete 1-qubit complex/real instances) and n → ∞ limits (1/2, 1, 136, 68), single-copy constant-diagonal estimators/confidence, terminal bit-flip parity invariance, GHZ Eq. (22), W-state Eq. (23) and the Eq. (21) conjugation boundary are proved. Pure-state averaging uses finite 2-design moment axioms rather than continuous Haar integration (concrete instances proved for n = 1); nearest-neighbor CNOT compilation (Theorem 3, Appendix G), classical compilation cost accounting (Appendix C), and separate CZ state-injection noise thresholds remain open.",
+      "boundary": "Exact Eqs. (3)–(4) matrix parametrizations and projector counts, first/second/third projector moments (Appendix A Lemma 2, Lemma 1 Eqs. (18)–(20)), POVM completeness, joint channel inversion and expectation identities (Eqs. (6)–(11), (A11)–(A15)), Appendix F frame-operator informational completeness (Lemmas 6–7 & Proposition 4, with explicit inverse and real transpose-even span), both scheduled all-to-all and 2n-depth LNN readout laws (Theorems 1 & 3, Appendix C Eqs. (C1)–(C6), Appendix G Eqs. (G1)–(G5) for arbitrary odd or even n), Appendix B Lemma 3 third-moment bounds (C₁–C₅ constants 1, 7, 6, 3, 7; inclusion-exclusion Eqs. (B7)–(B8); second-moment bounds 14/13; refined complex paired variance 15 and real 10), sample-mean MSE/Chebyshev Eqs. (14)–(15), state centered energy ≤ 1, Appendix E.3 Lemmas 4–5 and Theorem 2(ii)–(iii) exact finite-dimensional pure-state 2-design averages (with concrete 1-qubit complex/real instances) and n → ∞ limits (1/2, 1, 136, 68), single-copy constant-diagonal estimators/confidence, terminal bit-flip parity invariance, GHZ Eq. (22), W-state Eq. (23), the Eq. (21) conjugation boundary, and the §V Fig. 5(a) two-storey CZ state-injection Pauli-to-dephasing noise transformation (4/5 η for depolarizing noise) with weight-preserving multi-qubit Z commutation are proved. Remaining boundaries: pure-state averaging uses finite 2-design moment axioms rather than continuous Haar integration (concrete instances proved for n = 1); two-storey injection assumes ideal neighboring cross-floor gates as stated in §V, and Monte Carlo simulation curves (Figs. 3, 5(b)–(c)) are outside formal theorem scope.",
       "covered_by": [
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.complex_row_schedule",
@@ -2172,6 +2730,131 @@
           "note": "Appendix F / §III real boundary: the complex span of RESPOVM and computational-basis effects is precisely the transpose-symmetric subspace Aᵀ = A."
         },
         {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.activeSlot_card",
+          "coverage": "full",
+          "note": "Appendix G: the active spacetime slots are in bijection with GapPair n and have exact cardinality n(n + 1)/2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapLabel_rev",
+          "coverage": "full",
+          "note": "Appendix G Eq. (G4): the inverse gap label at t = n + 1 is exact wire-gap reversal."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPerm_eq_gapPos",
+          "coverage": "full",
+          "note": "Appendix G: after t ≤ n + 1 half-steps the odd-even gap permutation equals the closed-form bouncing trajectory gapPos."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPerm_rev",
+          "coverage": "full",
+          "note": "Appendix G Eq. (G4): after n + 1 odd-even half-steps the prefix-gap order is exactly reversed (a ↦ n − a) for every odd or even n."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepParity_dot_adj",
+          "coverage": "full",
+          "note": "Appendix G: the ZMod 2 inner-product adjoint of the terminal CNOT half-step gives the exact classical XOR postprocessing map."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepParity_involutive",
+          "coverage": "full",
+          "note": "Appendix G: each 2-layer LNN CNOT half-step is an involution on computational bitstrings."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStep_gate_count",
+          "coverage": "full",
+          "note": "Appendix G Fig. 6: each 2-layer LNN half-step uses exactly n − 1 nearest-neighbor CNOT gates."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStep_layer_action",
+          "coverage": "full",
+          "note": "Appendix G Eqs. (G1)–(G3): composing rightHalfLayer and leftHalfLayer implements the exact half-step parity update on every wire."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_depth",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G: exact nearest-neighbor two-qubit CNOT circuit depth equals 2n for arbitrary odd or even n."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_gate_count",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G: total nearest-neighbor CNOT gate count equals n(n − 1) ≤ n²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPhaseUnitary_apply",
+          "coverage": "full",
+          "note": "Appendix G Eq. (G5): the 2n-depth LNN CNOT + single-qubit phase circuit maps |x⟩ to conj(complexPhase s x) |lnnWireState n x⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess_bijective",
+          "coverage": "full",
+          "note": "Appendix G: the O(n) classical XOR-and-reversal postprocessing map is a bijection on n-bit readout strings."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess_left_inv",
+          "coverage": "full",
+          "note": "Appendix G: the O(n) classical XOR-and-reversal postprocessing map has an explicit left inverse."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess_right_inv",
+          "coverage": "full",
+          "note": "Appendix G: the O(n) classical XOR-and-reversal postprocessing map has an explicit right inverse."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnReadoutCircuit_eq_complexCircuit",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G: every matrix row q of the 2n-depth LNN readout circuit equals row lnnPostprocess(q) of the ideal all-to-all complexCircuit."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnReadout_born_prob",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G: conditional Born probabilities of the 2n-depth LNN circuit match ideal equatorial probabilities after O(n) postprocessing."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnRevUnitary_apply",
+          "coverage": "full",
+          "note": "Appendix G Eq. (G4): adding one final 2-layer half-step (depth 2n + 2) realizes the exact reversed phase-CZ unitary Ũ = REV · D_s."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_at_meetSlot",
+          "coverage": "full",
+          "note": "Appendix G: at slot meetSlot(p), the LNN wire carries the exact contiguous interval parity x̄_u ⊕ x̄_v for every pair p."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_eq_gapXor",
+          "coverage": "full",
+          "note": "Appendix G Eqs. (G1)–(G3): after t half-steps wire i holds the exact XOR of its two adjacent permuted prefix-gap parities."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_n_eq",
+          "coverage": "full",
+          "note": "Appendix G Eq. (G5): omitting the final CNOT half-step leaves wire state halfStepParity(rev x), removable via classical postprocessing."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_rev",
+          "coverage": "full",
+          "note": "Appendix G Eq. (G4): after n + 1 half-steps the LNN CNOT network realizes exact bit-reversal REV(x)_i = x_{n-1-i} for arbitrary odd or even n."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnn_esPovm_born_law",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G (ESPOVM): uniform seed sampling, the 2n-depth LNN circuit, and O(n) classical postprocessing realize the exact ESPOVM Born law for every density matrix ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnn_resPovm_born_law",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G (RESPOVM): with low bits zero, the same 2n-depth LNN circuit and classical postprocessing realize the exact physical RESPOVM Born law for every density matrix ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.meetSlot_spec",
+          "coverage": "full",
+          "note": "Appendix G: every ordered gap pair (u < v) meets at an explicit unique active spacetime slot (t, k) with 0 ≤ t ≤ n."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.theorem3_lnn_resource_ledger",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix C/G combined LNN resource ledger: 2n disjoint NN CNOT layers, n(n − 1) ≤ n² NN CNOT gates, n(n + 1)/2 phase slots, and ≤ 3n² classical compilation updates."
+        },
+        {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_channel_inverse",
           "coverage": "full",
           "note": "Eqs. (10)–(11) & (A15): the joint complex equatorial and computational measurement channels invert exactly on every operator ρ."
@@ -2290,6 +2973,76 @@
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_score_variance",
           "coverage": "restricted",
           "note": "Independence removes the centered cross term for Eq. (13)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bit_from_prefixParity",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C3): each computational bit recovers as the adjacent prefix-parity difference x_i = x̄_i ⊕ x̄_{i+1}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compileComplexSeed_phase",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C1): compiling any complex equatorial seed into the n(n+1)/2 gap-pair ZMod 4 table reproduces the exact conjugate equatorial phase."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compileRealSeed_phase",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C1): compiling any real equatorial seed into the gap-pair ZMod 4 table reproduces the exact real equatorial sign."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compile_updates_le",
+          "coverage": "full",
+          "note": "Appendix C classical compilation ledger: total ZMod 4 slot updates are at most n + 6 choose(n, 2)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compile_updates_quadratic",
+          "coverage": "full",
+          "note": "Appendix C classical compilation complexity: compiling any n-qubit equatorial setting requires at most 3n² = O(n²) slot updates."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.cz_mod4_identity",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C4): binary CZ phase identity (-1)^(u v) = i^(u + v - (u ⊕ v)) in ZMod 4."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.cz_prefix_expansion",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C6): every long-range CZ phase (-1)^((a⊕b)(c⊕d)) expands exactly into six ZMod 4 prefix-parity terms."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.edgeSlotWeight_phase",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C6): summing edgeSlotWeight over gap pairs reproduces the exact CZ sign on edge (i < j)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.edgeSlotWeight_support_le_six",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C6): each long-range CZ edge updates at most 6 interval-parity phase slots."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.gapPair_card",
+          "coverage": "full",
+          "note": "Appendix C/G: there are choose(n + 1, 2) ordered gap pairs (u < v) indexing contiguous interval-parity phase slots."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.gapPair_card_eq_mul_div",
+          "coverage": "full",
+          "note": "Appendix C/G: the number of precomputed interval-parity phase slots equals n(n + 1)/2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.intervalParity_eq_sum",
+          "coverage": "full",
+          "note": "Appendix C/G: every gap-pair XOR x̄_u ⊕ x̄_v equals the contiguous interval XOR ⨁_{u ≤ j < v} x_j."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.xor3_mod4_identity",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C5): three-bit XOR identity in ZMod 4 for expanding prefix-difference products."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.xor4_mod4_identity",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C6): four-bit XOR linearization identity in ZMod 4."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.circuit_confidence",
@@ -2637,6 +3390,76 @@
           "note": "The scheduled complex readout with diagonal label updates has the ESPOVM Born distribution for every positive semidefinite trace-one input."
         },
         {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.ancillaState_apply",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): explicit amplitude of the noisy ancilla resource state (P₁ ⊗ P₂) CZ |++⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.depolarizing2_induced_dephasing",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): two-qubit depolarizing noise of rate η on the ancilla CZ reduces strictly to main-board pure dephasing rate (4/5) η (with (4/15) η per nontrivial Z pattern)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasingProb_nonneg",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): induced pure-dephasing probabilities on the main board are nonnegative."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasingProb_sum_one",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): induced pure-dephasing probabilities sum to 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasing_error_le",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): main-board dephasing error rate never exceeds the ancilla CZ Pauli error rate."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel_eq_dephasing",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): a fixed two-qubit Pauli error on the ancilla CZ deterministically becomes pure dephasing Z^(e₂⊕f₁) ⊗ Z^(e₁⊕f₂) after ideal main-board CZ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel_ideal",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): with no ancilla CZ error, the two-storey gadget executes the exact ideal main-board CZ unitary channel."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel_stabilizer_noiseless",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): stabilizer errors (I⊗I, X⊗Z, Z⊗X, Y⊗Y) on the ancilla CZ cancel completely and yield noiseless main-board CZ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionKraus_eq_dephasing",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): for every ancilla two-qubit Pauli error (e₁,f₁,e₂,f₂) and readout (s₁,s₂), the induced main-board Kraus operator equals (1/2)(±1)(Z^(e₂⊕f₁) ⊗ Z^(e₁⊕f₂)) CZ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionKraus_trace_preserving",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): the four outcome Kraus operators of the two-storey CZ state-injection gadget satisfy ∑_s K_s† K_s = I."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.noisyInjectionChannel_eq_dephasing",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): any stochastic two-qubit Pauli noise channel on the ancilla CZ transforms into an exact pure dephasing channel after ideal main-board CZ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zError_comm_diagonal",
+          "coverage": "full",
+          "note": "§V: multi-qubit pure Z dephasing errors commute with every diagonal CZ and phase layer without weight growth."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zError_readout_prob",
+          "coverage": "full",
+          "note": "§V: a pre-readout Z^e dephasing error shifts conditional equatorial Born probabilities from p to flipped p e without error-weight amplification."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zError_through_complexCircuit",
+          "coverage": "full",
+          "note": "§V: any pure Z dephasing error Z^e in the diagonal equatorial section exits the Hadamard readout layer as an exact same-weight terminal bit-flip error e."
+        },
+        {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.conjugate_phase_score",
           "coverage": "full",
           "note": "Eq. (21) equivalent form: unconjugated target amplitudes c_j pair with the conjugated equatorial phase i^(-x_j^T A x_j)."
@@ -2791,7 +3614,7 @@
     "asymptotic": {
       "rank": "B",
       "target": "Sampling-complexity theorem for (R)ESPOVM shadow tomography: O(max_j tr(O_j'^2) log(2M/delta) / epsilon^2) copies for simultaneous additive-accuracy estimation, with pure-state averaged constants and n-independent complexity for rank-one state observables (Theorem 2, Lemma 1, Appendices B and E).",
-      "boundary": "Both paired estimators have explicit rounded logarithmic and inverse-square copy bounds at refined constants 15 (ESPOVM) and 10 (RESPOVM), sample-mean MSE/Chebyshev bounds Eqs. (14)–(15), and n-independent centered Frobenius energy ≤ 1 for all quantum-state observables (Theorem 2(i)). Appendix B Lemma 3 third-moment bounds (14/13, 15) and Appendix E.3 Lemmas 4–5 / Theorem 2(ii)–(iii) exact finite-dimensional pure-state 2-design average variances, ratios, strict finite ordering, and large-n limits (1/2, 1; constants 136, 68, 2, 1) are proved. At most n all-to-all CZ rounds and binomial(n,2) CZ gates suffice. Pure-state averages use finite 2-design moment axioms rather than continuous Haar integration; nearest-neighbor 2n-depth / n²-CNOT compilation and Appendix C classical compilation costs remain open.",
+      "boundary": "Both paired estimators have explicit rounded logarithmic and inverse-square copy bounds at refined constants 15 (ESPOVM) and 10 (RESPOVM), sample-mean MSE/Chebyshev bounds Eqs. (14)–(15), and n-independent centered Frobenius energy ≤ 1 for all quantum-state observables (Theorem 2(i)). Appendix B Lemma 3 third-moment bounds (14/13, 15) and Appendix E.3 Lemmas 4–5 / Theorem 2(ii)–(iii) exact finite-dimensional pure-state 2-design average variances, ratios, strict finite ordering, and large-n limits (1/2, 1; constants 136, 68, 2, 1) are proved. Circuit/compilation scaling is proved for both architectures: at most n all-to-all CZ rounds and binomial(n,2) CZ gates, and unified odd/even-n LNN depth 2n, n(n − 1) ≤ n² NN CNOT gates, n(n + 1)/2 phase slots, and ≤ n + 6 choose(n,2) ≤ 3n² = O(n²) classical compilation updates (Theorem 3, Appendices C & G). Remaining boundary: pure-state averages use finite 2-design moment axioms rather than continuous Haar integration.",
       "covered_by": [
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.cz_gate_bound",
@@ -2819,6 +3642,26 @@
           "note": "Theorem 2(i) instantiated at the actual maximum centered trace square, with simultaneous confidence and the full rounded two-copy budget, including zero energy."
         },
         {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStep_gate_count",
+          "coverage": "full",
+          "note": "Appendix G Fig. 6: each 2-layer LNN half-step uses exactly n − 1 nearest-neighbor CNOT gates."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_depth",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G: exact nearest-neighbor two-qubit CNOT circuit depth equals 2n for arbitrary odd or even n."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_gate_count",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G: total nearest-neighbor CNOT gate count equals n(n − 1) ≤ n²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.theorem3_lnn_resource_ledger",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix C/G combined LNN resource ledger: 2n disjoint NN CNOT layers, n(n − 1) ≤ n² NN CNOT gates, n(n + 1)/2 phase slots, and ≤ 3n² classical compilation updates."
+        },
+        {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget.paired_budget_le",
           "coverage": "restricted",
           "note": "For M ≥ 1 and 0 < δ ≤ 1 the rounded two-copy budget is at most 12 log₄(2M/δ) (1 + 16v/ε²), including the one-pair minimum."
@@ -2832,6 +3675,26 @@
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence",
           "coverage": "restricted",
           "note": "Pairs form independent records. Every observable is evaluated on the same records and the per-score certificates control the simultaneous failure event."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compile_updates_le",
+          "coverage": "full",
+          "note": "Appendix C classical compilation ledger: total ZMod 4 slot updates are at most n + 6 choose(n, 2)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compile_updates_quadratic",
+          "coverage": "full",
+          "note": "Appendix C classical compilation complexity: compiling any n-qubit equatorial setting requires at most 3n² = O(n²) slot updates."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.edgeSlotWeight_support_le_six",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C6): each long-range CZ edge updates at most 6 interval-parity phase slots."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.gapPair_card_eq_mul_div",
+          "coverage": "full",
+          "note": "Appendix C/G: the number of precomputed interval-parity phase slots equals n(n + 1)/2."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.circuit_confidence",
@@ -3061,9 +3924,9 @@
       ]
     },
     "circuit": {
-      "rank": "C",
+      "rank": "B",
       "target": "Circuit realization of (R)ESPOVM measurements: an n-depth long-range CZ word using exactly the sampled CZ edges, and a 2n-depth nearest-neighbour CNOT schedule whose classical output parities and wire reversal recover the final effects (Theorems 1 and 3, Appendix G).",
-      "boundary": "The sampled CZ edges form disjoint rounds whose products, followed by signed Pauli rows, give the real and complex recorded-label Born laws. Constant-diagonal observables omit the computational circuit column, and terminal bit-flip parity invariance on the folded equatorial readout is proved for support-orthogonal targets including GHZ and W. Nearest-neighbor CNOT replacement, parity postprocessing and the two-storey CZ state-injection circuit remain open.",
+      "boundary": "Both equatorial circuit realizations are proved end-to-end: (i) all-to-all modular CZ scheduling (depth ≤ n, ≤ binomial(n,2) CZ gates) with programmed local Pauli readout reproducing both ESPOVM and RESPOVM Born laws (Theorem 1, Algorithm 1); and (ii) unified odd/even-n 2n-depth linear nearest-neighbour (LNN) wire-disjoint CNOT network (n(n − 1) ≤ n² gates, depth 2n + 2 with exact wire reversal REV) coupled to the Appendix C n(n + 1)/2 prefix-parity phase table and O(n) classical XOR-and-reversal postprocessing, proved entrywise equal to the ideal equatorial circuit and reproducing exact ESPOVM and RESPOVM Born laws (Theorem 3, Appendices C & G). Constant-diagonal observables omit the computational column, terminal bit-flip parity invariance holds for support-orthogonal targets including GHZ and W, and the §V Fig. 5(a) two-storey CZ state-injection gadget maps arbitrary ancilla Pauli noise deterministically to pure Z dephasing (4/5 η for depolarizing noise) that commutes weight-preservingly to terminal readout flips. Remaining boundary: two-storey state injection assumes ideal neighboring cross-floor CNOTs and classical feedforward as stated in §V Fig. 5(a), and numerical Monte Carlo noise plots (Figs. 3, 5(b)–(c)) are outside theorem scope.",
       "covered_by": [
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.complex_row_schedule",
@@ -3129,6 +3992,166 @@
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_readout_diagonal",
           "coverage": "restricted",
           "note": "Eq. (A20): the conditional Born probability equals the real part of the actual diagonal of UρU† on the terminal word."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.NNCnotGate.adjacent",
+          "coverage": "full",
+          "note": "Appendix G: every elementary CNOT gate in the LNN circuit acts strictly on adjacent wires (|ctrl − targ| = 1)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.activeSlot_card",
+          "coverage": "full",
+          "note": "Appendix G: the active spacetime slots are in bijection with GapPair n and have exact cardinality n(n + 1)/2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPerm_rev",
+          "coverage": "full",
+          "note": "Appendix G Eq. (G4): after n + 1 odd-even half-steps the prefix-gap order is exactly reversed (a ↦ n − a) for every odd or even n."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepMatrix_eq",
+          "coverage": "full",
+          "note": "Appendix G: each 2-layer LNN half-step matrix acts as the permutation matrix of halfStepParity."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepParity_dot_adj",
+          "coverage": "full",
+          "note": "Appendix G: the ZMod 2 inner-product adjoint of the terminal CNOT half-step gives the exact classical XOR postprocessing map."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStep_gate_count",
+          "coverage": "full",
+          "note": "Appendix G Fig. 6: each 2-layer LNN half-step uses exactly n − 1 nearest-neighbor CNOT gates."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStep_layer_action",
+          "coverage": "full",
+          "note": "Appendix G Eqs. (G1)–(G3): composing rightHalfLayer and leftHalfLayer implements the exact half-step parity update on every wire."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.layerMatrix_eq",
+          "coverage": "full",
+          "note": "Appendix G: the unitary matrix of a nearest-neighbor CNOT layer acts as the permutation matrix of applyLayer."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.leftHalfLayer_disjoint",
+          "coverage": "full",
+          "note": "Appendix G Fig. 6: all left-directed nearest-neighbor CNOTs in a half-step act on pairwise disjoint wires (depth 1)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_all_disjoint",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G: every one of the 2n layers in lnnCnotLayers consists strictly of wire-disjoint adjacent CNOT gates."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_depth",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G: exact nearest-neighbor two-qubit CNOT circuit depth equals 2n for arbitrary odd or even n."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_gate_count",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G: total nearest-neighbor CNOT gate count equals n(n − 1) ≤ n²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPhaseUnitary_apply",
+          "coverage": "full",
+          "note": "Appendix G Eq. (G5): the 2n-depth LNN CNOT + single-qubit phase circuit maps |x⟩ to conj(complexPhase s x) |lnnWireState n x⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess_bijective",
+          "coverage": "full",
+          "note": "Appendix G: the O(n) classical XOR-and-reversal postprocessing map is a bijection on n-bit readout strings."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnReadoutCircuit_eq_complexCircuit",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G: every matrix row q of the 2n-depth LNN readout circuit equals row lnnPostprocess(q) of the ideal all-to-all complexCircuit."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnReadout_born_prob",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G: conditional Born probabilities of the 2n-depth LNN circuit match ideal equatorial probabilities after O(n) postprocessing."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnRevUnitary_apply",
+          "coverage": "full",
+          "note": "Appendix G Eq. (G4): adding one final 2-layer half-step (depth 2n + 2) realizes the exact reversed phase-CZ unitary Ũ = REV · D_s."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_at_meetSlot",
+          "coverage": "full",
+          "note": "Appendix G: at slot meetSlot(p), the LNN wire carries the exact contiguous interval parity x̄_u ⊕ x̄_v for every pair p."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_eq_gapXor",
+          "coverage": "full",
+          "note": "Appendix G Eqs. (G1)–(G3): after t half-steps wire i holds the exact XOR of its two adjacent permuted prefix-gap parities."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_n_eq",
+          "coverage": "full",
+          "note": "Appendix G Eq. (G5): omitting the final CNOT half-step leaves wire state halfStepParity(rev x), removable via classical postprocessing."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_rev",
+          "coverage": "full",
+          "note": "Appendix G Eq. (G4): after n + 1 half-steps the LNN CNOT network realizes exact bit-reversal REV(x)_i = x_{n-1-i} for arbitrary odd or even n."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnn_esPovm_born_law",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G (ESPOVM): uniform seed sampling, the 2n-depth LNN circuit, and O(n) classical postprocessing realize the exact ESPOVM Born law for every density matrix ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnn_resPovm_born_law",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G (RESPOVM): with low bits zero, the same 2n-depth LNN circuit and classical postprocessing realize the exact physical RESPOVM Born law for every density matrix ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.rightHalfLayer_disjoint",
+          "coverage": "full",
+          "note": "Appendix G Fig. 6: all right-directed nearest-neighbor CNOTs in a half-step act on pairwise disjoint wires (depth 1)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.theorem3_lnn_resource_ledger",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix C/G combined LNN resource ledger: 2n disjoint NN CNOT layers, n(n − 1) ≤ n² NN CNOT gates, n(n + 1)/2 phase slots, and ≤ 3n² classical compilation updates."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compileComplexSeed_phase",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C1): compiling any complex equatorial seed into the n(n+1)/2 gap-pair ZMod 4 table reproduces the exact conjugate equatorial phase."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compileRealSeed_phase",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C1): compiling any real equatorial seed into the gap-pair ZMod 4 table reproduces the exact real equatorial sign."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.cz_prefix_expansion",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C6): every long-range CZ phase (-1)^((a⊕b)(c⊕d)) expands exactly into six ZMod 4 prefix-parity terms."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.edgeSlotWeight_phase",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C6): summing edgeSlotWeight over gap pairs reproduces the exact CZ sign on edge (i < j)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.gapPair_card",
+          "coverage": "full",
+          "note": "Appendix C/G: there are choose(n + 1, 2) ordered gap pairs (u < v) indexing contiguous interval-parity phase slots."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.gapPair_card_eq_mul_div",
+          "coverage": "full",
+          "note": "Appendix C/G: the number of precomputed interval-parity phase slots equals n(n + 1)/2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.intervalParity_eq_sum",
+          "coverage": "full",
+          "note": "Appendix C/G: every gap-pair XOR x̄_u ⊕ x̄_v equals the contiguous interval XOR ⨁_{u ≤ j < v} x_j."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flip_amplitude",
@@ -3206,6 +4229,56 @@
           "note": "The scheduled complex readout with diagonal label updates has the ESPOVM Born distribution for every positive semidefinite trace-one input."
         },
         {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.depolarizing2_induced_dephasing",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): two-qubit depolarizing noise of rate η on the ancilla CZ reduces strictly to main-board pure dephasing rate (4/5) η (with (4/15) η per nontrivial Z pattern)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel_eq_dephasing",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): a fixed two-qubit Pauli error on the ancilla CZ deterministically becomes pure dephasing Z^(e₂⊕f₁) ⊗ Z^(e₁⊕f₂) after ideal main-board CZ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel_ideal",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): with no ancilla CZ error, the two-storey gadget executes the exact ideal main-board CZ unitary channel."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel_stabilizer_noiseless",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): stabilizer errors (I⊗I, X⊗Z, Z⊗X, Y⊗Y) on the ancilla CZ cancel completely and yield noiseless main-board CZ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionKraus_eq_dephasing",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): for every ancilla two-qubit Pauli error (e₁,f₁,e₂,f₂) and readout (s₁,s₂), the induced main-board Kraus operator equals (1/2)(±1)(Z^(e₂⊕f₁) ⊗ Z^(e₁⊕f₂)) CZ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionKraus_trace_preserving",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): the four outcome Kraus operators of the two-storey CZ state-injection gadget satisfy ∑_s K_s† K_s = I."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.noisyInjectionChannel_eq_dephasing",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): any stochastic two-qubit Pauli noise channel on the ancilla CZ transforms into an exact pure dephasing channel after ideal main-board CZ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zError_comm_diagonal",
+          "coverage": "full",
+          "note": "§V: multi-qubit pure Z dephasing errors commute with every diagonal CZ and phase layer without weight growth."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zError_readout_prob",
+          "coverage": "full",
+          "note": "§V: a pre-readout Z^e dephasing error shifts conditional equatorial Born probabilities from p to flipped p e without error-weight amplification."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zError_through_complexCircuit",
+          "coverage": "full",
+          "note": "§V: any pure Z dephasing error Z^e in the diagonal equatorial section exits the Hadamard readout layer as an exact same-weight terminal bit-flip error e."
+        },
+        {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.target_score_flip",
           "coverage": "restricted",
           "note": "Eq. (21): any terminal bit-flip error orthogonal modulo two to every support word of v preserves the full complex paired fidelity score."
@@ -3223,9 +4296,9 @@
       ]
     },
     "resource": {
-      "rank": "C",
+      "rank": "B",
       "target": "Resource ledger of the scheme: O(n^2) long-range CZ gates at depth n, n^2 nearest-neighbour CNOT gates at depth 2n, separate equatorial and computational records, and paired-copy accounting in the estimator (Theorems 1-3, Algorithm 1, Appendix C).",
-      "boundary": "The all-to-all CZ depth is at most n with one gate per sampled edge and one local factor per wire. General paired trials use two copies with refined ESPOVM variance factor 15 and RESPOVM factor 10, explicit rounded logarithmic/inverse-square median-of-means budgets, sample-mean MSE/Chebyshev copy bounds, n-independent state-observable energy ≤ 1, and pure-state average MSE / Theorem 2(ii)–(iii) copy constants (136, 68, 2, 1), while constant-diagonal observables (including uniform-amplitude graph states) omit the computational acquisition and halve the physical copy count. Nearest-neighbor CNOT resource ledgers (n² gates, depth 2n), Appendix C classical compilation costs, and state-injection ancillary gate ledgers remain open.",
+      "boundary": "Full quantum and classical resource ledgers are proved: all-to-all CZ depth ≤ n with ≤ binomial(n,2) gates (Theorem 1); unified odd/even-n LNN depth 2n disjoint adjacent CNOT layers, n(n − 1) ≤ n² NN CNOT gates, n(n + 1)/2 precomputed phase-table slots, and ≤ n + 6 choose(n,2) ≤ 3n² classical compilation updates (Theorem 3, Appendices C & G). Sample-complexity ledgers cover refined paired variance bounds 15 (ESPOVM) and 10 (RESPOVM), explicit rounded logarithmic/inverse-square median-of-means budgets, sample-mean MSE/Chebyshev copy bounds, n-independent state-observable energy ≤ 1, pure-state average MSE / Theorem 2(ii)–(iii) copy constants (136, 68, 2, 1), single-copy halved copy budgets for constant-diagonal observables, and the 4/5 depolarizing-to-dephasing error reduction under two-storey CZ state injection. Remaining boundaries: pure-state averages use finite 2-design axioms rather than continuous Haar integration, and full multi-layer hardware ancillary gate-count / noisy cross-floor CNOT threshold plots (Figs. 5(b)–(c)) remain outside theorem scope.",
       "covered_by": [
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.cz_gate_bound",
@@ -3253,6 +4326,46 @@
           "note": "Theorem 2(i) instantiated at the actual maximum centered trace square, with simultaneous confidence and the full rounded two-copy budget, including zero energy."
         },
         {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.activeSlot_card",
+          "coverage": "full",
+          "note": "Appendix G: the active spacetime slots are in bijection with GapPair n and have exact cardinality n(n + 1)/2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStep_gate_count",
+          "coverage": "full",
+          "note": "Appendix G Fig. 6: each 2-layer LNN half-step uses exactly n − 1 nearest-neighbor CNOT gates."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.leftHalfLayer_disjoint",
+          "coverage": "full",
+          "note": "Appendix G Fig. 6: all left-directed nearest-neighbor CNOTs in a half-step act on pairwise disjoint wires (depth 1)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_all_disjoint",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G: every one of the 2n layers in lnnCnotLayers consists strictly of wire-disjoint adjacent CNOT gates."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_depth",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G: exact nearest-neighbor two-qubit CNOT circuit depth equals 2n for arbitrary odd or even n."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_gate_count",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix G: total nearest-neighbor CNOT gate count equals n(n − 1) ≤ n²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.rightHalfLayer_disjoint",
+          "coverage": "full",
+          "note": "Appendix G Fig. 6: all right-directed nearest-neighbor CNOTs in a half-step act on pairwise disjoint wires (depth 1)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.theorem3_lnn_resource_ledger",
+          "coverage": "full",
+          "note": "Theorem 3 & Appendix C/G combined LNN resource ledger: 2n disjoint NN CNOT layers, n(n − 1) ≤ n² NN CNOT gates, n(n + 1)/2 phase slots, and ≤ 3n² classical compilation updates."
+        },
+        {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget.paired_budget_le",
           "coverage": "restricted",
           "note": "For M ≥ 1 and 0 < δ ≤ 1 the rounded two-copy budget is at most 12 log₄(2M/δ) (1 + 16v/ε²), including the one-pair minimum."
@@ -3271,6 +4384,41 @@
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence",
           "coverage": "restricted",
           "note": "Pairs form independent records. Every observable is evaluated on the same records and the per-score certificates control the simultaneous failure event."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compileComplexSeed_phase",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C1): compiling any complex equatorial seed into the n(n+1)/2 gap-pair ZMod 4 table reproduces the exact conjugate equatorial phase."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compileRealSeed_phase",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C1): compiling any real equatorial seed into the gap-pair ZMod 4 table reproduces the exact real equatorial sign."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compile_updates_le",
+          "coverage": "full",
+          "note": "Appendix C classical compilation ledger: total ZMod 4 slot updates are at most n + 6 choose(n, 2)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compile_updates_quadratic",
+          "coverage": "full",
+          "note": "Appendix C classical compilation complexity: compiling any n-qubit equatorial setting requires at most 3n² = O(n²) slot updates."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.edgeSlotWeight_support_le_six",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C6): each long-range CZ edge updates at most 6 interval-parity phase slots."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.gapPair_card",
+          "coverage": "full",
+          "note": "Appendix C/G: there are choose(n + 1, 2) ordered gap pairs (u < v) indexing contiguous interval-parity phase slots."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.gapPair_card_eq_mul_div",
+          "coverage": "full",
+          "note": "Appendix C/G: the number of precomputed interval-parity phase slots equals n(n + 1)/2."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.circuit_confidence",
@@ -3343,6 +4491,21 @@
           "note": "The number of occupied CZ rounds is at most n in the all-to-all model. Local measurements are separate from this two-wire depth."
         },
         {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.depolarizing2_induced_dephasing",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): two-qubit depolarizing noise of rate η on the ancilla CZ reduces strictly to main-board pure dephasing rate (4/5) η (with (4/15) η per nontrivial Z pattern)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasing_error_le",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): main-board dephasing error rate never exceeds the ancilla CZ Pauli error rate."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel_stabilizer_noiseless",
+          "coverage": "full",
+          "note": "§V Fig. 5(a): stabilizer errors (I⊗I, X⊗Z, Z⊗X, Y⊗Y) on the ancilla CZ cancel completely and yield noiseless main-board CZ."
+        },
+        {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.complex_confidence_15",
           "coverage": "full",
           "note": "Theorem 2(i): simultaneous median-of-means confidence on shared two-copy ESPOVM records using the refined variance factor 15."
@@ -3397,6 +4560,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "c117571fc28fe0c31992ddf5c66902fbf0c84bc4"
+    "library_commit": "1868884a481672addc2945058ebe7bf79fc40d36"
   }
 }

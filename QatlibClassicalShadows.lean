@@ -14,12 +14,14 @@ public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment
 public import QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness
 public import QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots
+public import QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit
 public import QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments
 public import QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization
 public import QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity
+public import QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage
 public import QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix
@@ -32,6 +34,7 @@ public import QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction
 public import QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment
 public import QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout
+public import QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise
 public import QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract
