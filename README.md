@@ -5,7 +5,7 @@ An independent Lean 4 repository for the first C03 batch of the Qatlib 10,000-pa
 | Paper | Scope |
 | --- | --- |
 | MinCliffMUB24 | Uniform Born law and exact centered moments from complete MUB projectors, including the mixed-state moment and the aligned fidelity variance. |
-| EquatStabSh25 | Real equatorial circuit readout and simultaneous confidence for real symmetric observables using two independent copies per pair. Normalized third projector moments for the real and complex equatorial ensembles. |
+| EquatStabSh25 | Born label laws for the real and complex equatorial circuits and normalized third projector operators for both ensembles. Finite simultaneous confidence for real symmetric observables uses two independent copies per pair. |
 | BrickShad23 | The periodic two-copy operator contraction and full-support frame diagonal for independent finite gate draws satisfying the local identity/swap range condition, together with two-sided inverse-frame bounds. |
 
 The fixed editions, digests, source locators, and public baseline are recorded in [the batch manifest](workflow/batch.json).
