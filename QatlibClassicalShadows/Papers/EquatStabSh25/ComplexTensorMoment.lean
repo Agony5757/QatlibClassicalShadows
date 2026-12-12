@@ -197,7 +197,7 @@ private theorem phase_factors (s : (PhaseCoefficients I → Bool) × (I → Bool
     rw [← zpow_add₀ Complex.I_ne_zero, diag_diff_count, sub_eq_add_neg]
 
 /-- Entrywise third projector moment of the physical complex ensemble before normalization. -/
-private theorem complex_phase_entry (x y : Fin 3 → I → Bool) :
+theorem complex_phase_entry (x y : Fin 3 → I → Bool) :
     (∑ s : (PhaseCoefficients I → Bool) × (I → Bool),
       (∏ k, complexPhase s (x k)) * (∏ k, (starRingEnd ℂ) (complexPhase s (y k)))) /
           (Fintype.card ((PhaseCoefficients I → Bool) × (I → Bool)) : ℂ) =

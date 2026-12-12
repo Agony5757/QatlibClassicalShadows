@@ -57,7 +57,8 @@ private theorem entry_sq_le {ρ : Matrix J J ℝ} (hρ : ρ.PosSemidef) (i j : J
   nlinarith only [hd]
 
 omit [DecidableEq J] in
-private theorem density_frob_le {ρ : Matrix J J ℝ} (hρ : ρ.PosSemidef) (htrace : ρ.trace = 1) :
+/-- A real density matrix has squared Frobenius norm at most one. -/
+theorem density_frob_le {ρ : Matrix J J ℝ} (hρ : ρ.PosSemidef) (htrace : ρ.trace = 1) :
     frobSq ρ ≤ 1 := by
   calc
     frobSq ρ ≤ ∑ i, ∑ j, ρ i i * ρ j j :=
@@ -116,7 +117,8 @@ def equatLaw (ρ : Matrix (I → Bool) (I → Bool) ℝ) (hρ : ρ.PosSemidef) (
 def matrixScore (A : Matrix (I → Bool) (I → Bool) ℝ) : SignCube (PhaseTerm I) × (I → Bool) → ℝ :=
   pairedScore (fun seed => quad A (phaseBits seed) / 2) (fun i => A i i) (A.trace / 2)
 
-private theorem trace_split (ρ A : Matrix J J ℝ) (hA : ∀ i j, A j i = A i j) :
+/-- Split the trace pairing into its diagonal and off-diagonal parts. -/
+theorem trace_split (ρ A : Matrix J J ℝ) (hA : ∀ i j, A j i = A i j) :
     (ρ * A).trace = (∑ i, ρ i i * A i i) + ∑ i, ∑ j, if i = j then 0 else ρ i j * A i j := by
   have entry (i j : J) : ρ i j * A j i =
       (if i = j then ρ i j * A i j else 0) + (if i = j then 0 else ρ i j * A i j) := by
