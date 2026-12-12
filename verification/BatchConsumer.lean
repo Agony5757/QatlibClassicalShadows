@@ -2,6 +2,7 @@ module
 
 import QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 import QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
+import QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence
 import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
 import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout
 import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance
@@ -19,6 +20,7 @@ open Qatlib.Concepts.MonteCarloMean.FinDistBounds
 open Qatlib.Papers.ShadowTomog26.EnergyEstimate
 open QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 open QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
+open QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence
 open QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 open QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol
 open QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction
@@ -81,6 +83,18 @@ theorem one_qubit_readout_law (ρ : Matrix (Fin 1 → Bool) (Fin 1 → Bool) ℂ
       else 0) = law.prob (liftPhase target false) + law.prob (liftPhase target true) := by
   simp only [readout_prob_complex]
   exact readout_matches_equat (realPart ρ) (real_part_psd ρ hρ) (real_part_trace ρ ht) target
+
+/-- The two one-qubit acquisitions give simultaneous confidence for the designated singleton. -/
+theorem one_qubit_circuit_confidence
+    (ρ : Matrix (Fin 1 → Bool) (Fin 1 → Bool) ℂ) (hρ : ρ.PosSemidef) (htrace : ρ.trace = 1)
+    (A : Matrix (Fin 1 → Bool) (Fin 1 → Bool) ℝ) (hA : ∀ i j, A j i = A i j)
+    {ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ) :
+    let m := medianBlockSize (10 * (centered A * centered A).trace) ε
+    let r := medianHalfWidth (Fintype.card Unit) δ
+    let p := (physicalReadoutLaw ρ hρ htrace).independentPair
+      (diagLaw (realPart ρ) (real_part_psd ρ hρ) (real_part_trace ρ htrace))
+    medianFailure p (fun _ : Unit => matrixScore A) (fun _ => (ρ * complexify A).trace.re) r m ε ≤ δ :=
+  circuit_confidence ρ hρ htrace (fun _ : Unit => A) (fun _ => hA) hε hδ (fun _ => le_rfl)
 
 #check @paired_median_confidence
 #check @paired_variance_centered
