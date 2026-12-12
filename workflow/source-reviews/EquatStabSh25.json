@@ -1,11 +1,11 @@
 {
   "paper_id": "EquatStabSh25",
   "source_sha256": "2214a07ae4c77856f31d3294561a7f0d504b4800eff4e34b4df1e58f84515f04",
-  "library_commit": "324ddf8545bf3d81b79b18cec6aad4710335638d",
+  "library_commit": "de541a56905e1c785d1085d18cffe466591b20ff",
   "dimensions": {
     "math": {
       "target": "Derive unbiased physical paired measurement scores, their moments and the fixed-state and averaged variance bounds for real and complex equatorial measurements.",
-      "boundary": "Exact real and complex projector counts, normalized third moments and both scheduled readout laws are proved. The two-copy score bounds have factors 10 for real symmetric observables in RESPOVM and 19 for Hermitian observables in ESPOVM. Pure-state averages and sharper appendix constants remain open.",
+      "boundary": "Exact real and complex projector counts, normalized third moments, both scheduled readout laws, single-copy constant-diagonal estimators/confidence, terminal bit-flip parity invariance, GHZ Eq. (22), W-state Eq. (23) and the Eq. (21) conjugation boundary are proved. Two-copy (and single-copy constant-diagonal) variance bounds have factors 10 (RESPOVM) and 19 (ESPOVM). First/second moments, inverse-frame proofs, pure-state averages, sharper appendix constants and separate CZ state-injection noise thresholds remain open.",
       "claims": {
         "c001": {
           "core": true,
@@ -251,8 +251,93 @@
         },
         "c004": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_score_eq": {
+              "coverage": "restricted",
+              "note": "Eq. (12) reduces pointwise to the single-copy complex score whenever the observable has known constant computational diagonal."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_score_moments": {
+              "coverage": "restricted",
+              "note": "Omitting the second copy on a constant-diagonal Hermitian observable preserves exact unbiasedness and the complex variance bound 19 tr(O₀²)."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_copy_confidence": {
+              "coverage": "restricted",
+              "note": "Simultaneous median-of-means confidence using one complex equatorial copy per record for a finite family of constant-diagonal Hermitian observables."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_real_moments": {
+              "coverage": "restricted",
+              "note": "RESPOVM needs no computational copy on a constant-diagonal real symmetric observable, preserving expectation and the variance bound 10 tr(O₀²)."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_real_confidence": {
+              "coverage": "restricted",
+              "note": "Simultaneous median-of-means confidence using one real equatorial copy per record for a finite family of constant-diagonal real symmetric observables."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_copy_budget": {
+              "coverage": "restricted",
+              "note": "Each single-copy block uses half the physical copies of the two-copy paired acquisition budget."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.uniform_amplitude_diagonal": {
+              "coverage": "restricted",
+              "note": "Any complex pure state with uniform computational magnitudes (including graph/cluster states in Fig. 3) has a Hermitian projector of trace one and constant diagonal 2⁻ⁿ."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.real_uniform_amplitude_diagonal": {
+              "coverage": "restricted",
+              "note": "Any real pure state with uniform computational magnitudes (including CZ graph states) has a symmetric projector of trace one and constant diagonal 2⁻ⁿ."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flip_amplitude": {
+              "coverage": "full",
+              "note": "§V Eq. (21): a terminal XOR bit-flip error e multiplies the folded complex equatorial amplitude at word z by (-1)^|e·z|."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flip_real_phase": {
+              "coverage": "full",
+              "note": "§V Eq. (21): a terminal XOR bit-flip error e multiplies the folded real equatorial sign at word z by (-1)^|e·z|."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.support_overlap": {
+              "coverage": "full",
+              "note": "§V Eq. (21): a complex target supported on words with even binary overlap with e has unchanged equatorial inner product under flip e."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.support_real_score": {
+              "coverage": "full",
+              "note": "§V Eq. (21): the RESPOVM paired score is unchanged when every nonzero matrix entry has row and column words orthogonal modulo two to e."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghz_score": {
+              "coverage": "full",
+              "note": "Eq. (22): per-sample RESPOVM GHZ fidelity estimator expressed via the all-ones folded phase and computational outcome q."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghz_even_score": {
+              "coverage": "full",
+              "note": "Eq. (22): any even Hamming-weight terminal bit-flip error preserves the per-sample GHZ fidelity estimator with the second copy fixed."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.w_score": {
+              "coverage": "full",
+              "note": "Eq. (23): per-sample RESPOVM W-state fidelity estimator depends only on the folded linear signs and the fixed computational outcome q."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.w_flip_score": {
+              "coverage": "full",
+              "note": "Eq. (23): a terminal bit-flip error e multiplies each wire's linear sign in the W-state estimator by (-1)^(e_i) with q fixed."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.projector_score": {
+              "coverage": "full",
+              "note": "Eq. (21) projector definition: 2ⁿ ⟨ϕ_A^eq | ψ⟩⟨ψ | ϕ_A^eq⟩ pairs conjugated target amplitudes c_j* with the positive equatorial phase."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.conjugate_phase_score": {
+              "coverage": "full",
+              "note": "Eq. (21) equivalent form: unconjugated target amplitudes c_j pair with the conjugated equatorial phase i^(-x_j^T A x_j)."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.real_target_score": {
+              "coverage": "restricted",
+              "note": "Printed Eq. (21) with unconjugated amplitudes and positive phase agrees with the projector definition for real target amplitudes."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.real_setting_target_score": {
+              "coverage": "restricted",
+              "note": "Printed Eq. (21) with unconjugated amplitudes and positive phase also agrees for any complex target when the equatorial setting is real."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.target_score_flip": {
+              "coverage": "full",
+              "note": "Eq. (21): any terminal bit-flip error orthogonal modulo two to every support word of v preserves the full complex paired fidelity score."
+            }
+          }
         },
         "c005": {
           "core": false,
@@ -443,8 +528,77 @@
         },
         "c012": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flip_amplitude": {
+              "coverage": "full",
+              "note": "§V Eq. (21): a terminal XOR bit-flip error e multiplies the folded complex equatorial amplitude at word z by (-1)^|e·z|."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flip_real_phase": {
+              "coverage": "full",
+              "note": "§V Eq. (21): a terminal XOR bit-flip error e multiplies the folded real equatorial sign at word z by (-1)^|e·z|."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.support_overlap": {
+              "coverage": "full",
+              "note": "§V Eq. (21): a complex target supported on words with even binary overlap with e has unchanged equatorial inner product under flip e."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.support_real_score": {
+              "coverage": "full",
+              "note": "§V Eq. (21): the RESPOVM paired score is unchanged when every nonzero matrix entry has row and column words orthogonal modulo two to e."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghz_trace": {
+              "coverage": "restricted",
+              "note": "The n-qubit GHZ projector has trace one on any nonempty register."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghz_all_ones_phase": {
+              "coverage": "full",
+              "note": "Eq. (22): the all-ones folded real phase factors into the product of folded linear signs and upper-triangular CZ signs."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghz_score": {
+              "coverage": "full",
+              "note": "Eq. (22): per-sample RESPOVM GHZ fidelity estimator expressed via the all-ones folded phase and computational outcome q."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghz_even_score": {
+              "coverage": "full",
+              "note": "Eq. (22): any even Hamming-weight terminal bit-flip error preserves the per-sample GHZ fidelity estimator with the second copy fixed."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.w_trace": {
+              "coverage": "restricted",
+              "note": "The n-qubit W-state projector has trace one on any nonempty register."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.phase_oneHot": {
+              "coverage": "restricted",
+              "note": "Eq. (23): on weight-one basis words all CZ pair phases vanish, leaving only the folded linear wire sign."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.w_score": {
+              "coverage": "full",
+              "note": "Eq. (23): per-sample RESPOVM W-state fidelity estimator depends only on the folded linear signs and the fixed computational outcome q."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.w_flip_score": {
+              "coverage": "full",
+              "note": "Eq. (23): a terminal bit-flip error e multiplies each wire's linear sign in the W-state estimator by (-1)^(e_i) with q fixed."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.projector_score": {
+              "coverage": "full",
+              "note": "Eq. (21) projector definition: 2ⁿ ⟨ϕ_A^eq | ψ⟩⟨ψ | ϕ_A^eq⟩ pairs conjugated target amplitudes c_j* with the positive equatorial phase."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.conjugate_phase_score": {
+              "coverage": "full",
+              "note": "Eq. (21) equivalent form: unconjugated target amplitudes c_j pair with the conjugated equatorial phase i^(-x_j^T A x_j)."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.real_target_score": {
+              "coverage": "restricted",
+              "note": "Printed Eq. (21) with unconjugated amplitudes and positive phase agrees with the projector definition for real target amplitudes."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.real_setting_target_score": {
+              "coverage": "restricted",
+              "note": "Printed Eq. (21) with unconjugated amplitudes and positive phase also agrees for any complex target when the equatorial setting is real."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.target_score_flip": {
+              "coverage": "full",
+              "note": "Eq. (21): any terminal bit-flip error orthogonal modulo two to every support word of v preserves the full complex paired fidelity score."
+            }
+          }
         }
       }
     },
@@ -598,7 +752,7 @@
     },
     "circuit": {
       "target": "Circuit realization of (R)ESPOVM measurements: an n-depth long-range CZ word using exactly the sampled CZ edges, and a 2n-depth nearest-neighbour CNOT schedule whose classical output parities and wire reversal recover the final effects (Theorems 1 and 3, Appendix G).",
-      "boundary": "The sampled CZ edges form disjoint rounds whose products, followed by signed Pauli rows, give the real and complex recorded-label Born laws. The real scheme uses only signed X on the first copy. Nearest-neighbor CNOT replacement and parity postprocessing remain open.",
+      "boundary": "The sampled CZ edges form disjoint rounds whose products, followed by signed Pauli rows, give the real and complex recorded-label Born laws. Constant-diagonal observables omit the computational circuit column, and terminal bit-flip parity invariance on the folded equatorial readout is proved for support-orthogonal targets including GHZ and W. Nearest-neighbor CNOT replacement, parity postprocessing and the two-storey CZ state-injection circuit remain open.",
       "claims": {
         "c001": {
           "core": false,
@@ -738,8 +892,37 @@
         },
         "c004": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_copy_confidence": {
+              "coverage": "restricted",
+              "note": "Simultaneous median-of-means confidence using one complex equatorial copy per record for a finite family of constant-diagonal Hermitian observables."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_real_confidence": {
+              "coverage": "restricted",
+              "note": "Simultaneous median-of-means confidence using one real equatorial copy per record for a finite family of constant-diagonal real symmetric observables."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flip_amplitude": {
+              "coverage": "restricted",
+              "note": "§V Eq. (21): a terminal XOR bit-flip error e multiplies the folded complex equatorial amplitude at word z by (-1)^|e·z|."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flip_real_phase": {
+              "coverage": "restricted",
+              "note": "§V Eq. (21): a terminal XOR bit-flip error e multiplies the folded real equatorial sign at word z by (-1)^|e·z|."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghz_even_score": {
+              "coverage": "restricted",
+              "note": "Eq. (22): any even Hamming-weight terminal bit-flip error preserves the per-sample GHZ fidelity estimator with the second copy fixed."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.w_flip_score": {
+              "coverage": "restricted",
+              "note": "Eq. (23): a terminal bit-flip error e multiplies each wire's linear sign in the W-state estimator by (-1)^(e_i) with q fixed."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.target_score_flip": {
+              "coverage": "restricted",
+              "note": "Eq. (21): any terminal bit-flip error orthogonal modulo two to every support word of v preserves the full complex paired fidelity score."
+            }
+          }
         },
         "c010": {
           "core": false,
@@ -784,7 +967,7 @@
     },
     "resource": {
       "target": "Resource ledger of the scheme: O(n^2) long-range CZ gates at depth n, n^2 nearest-neighbour CNOT gates at depth 2n, separate equatorial and computational records, and paired-copy accounting in the estimator (Theorems 1-3, Algorithm 1, Appendix C).",
-      "boundary": "The all-to-all CZ depth is at most n, with one gate for each sampled edge. The row product uses one local factor per wire, and each paired trial uses two copies. Separate classical compilation costs and nearest-neighbor resources remain open.",
+      "boundary": "The all-to-all CZ depth is at most n with one gate per sampled edge and one local factor per wire. General paired trials use two copies, while constant-diagonal observables (including uniform-amplitude graph states) omit the computational acquisition and halve the physical copy count with explicit rounded logarithmic and inverse-square copy bounds. Classical compilation costs, nearest-neighbor resources and state-injection ancillary gate ledgers remain open.",
       "claims": {
         "c002": {
           "core": true,
@@ -844,8 +1027,37 @@
         },
         "c004": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_copy_budget": {
+              "coverage": "restricted",
+              "note": "Each single-copy block uses half the physical copies of the two-copy paired acquisition budget."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_copy_budget_le": {
+              "coverage": "restricted",
+              "note": "Rounded logarithmic single-copy budget bound 6 log₄(2M/δ) (1 + 16v/ε²) for constant-diagonal estimation."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_copy_budget_rate": {
+              "coverage": "restricted",
+              "note": "Inverse-square logarithmic single-copy rate 102 (v/ε²) log₄(2M/δ) in the ε² ≤ v regime."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_copy_confidence": {
+              "coverage": "restricted",
+              "note": "Simultaneous median-of-means confidence using one complex equatorial copy per record for a finite family of constant-diagonal Hermitian observables."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_real_confidence": {
+              "coverage": "restricted",
+              "note": "Simultaneous median-of-means confidence using one real equatorial copy per record for a finite family of constant-diagonal real symmetric observables."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.uniform_amplitude_diagonal": {
+              "coverage": "restricted",
+              "note": "Any complex pure state with uniform computational magnitudes (including graph/cluster states in Fig. 3) has a Hermitian projector of trace one and constant diagonal 2⁻ⁿ."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.real_uniform_amplitude_diagonal": {
+              "coverage": "restricted",
+              "note": "Any real pure state with uniform computational magnitudes (including CZ graph states) has a symmetric projector of trace one and constant diagonal 2⁻ⁿ."
+            }
+          }
         },
         "c008": {
           "core": false,
