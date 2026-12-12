@@ -25,3 +25,7 @@ qatlib-env run --offline --no-prepare -- lake --wfail build \
 qatlib-env run --offline --no-prepare -- lake --no-build lean verification/BatchConsumer.lean
 qatlib-env run --offline --no-prepare -- lake --no-build lean verification/AxiomAudit.lean
 ```
+
+## Repository workflow
+
+See the [roadmap](https://github.com/Agony5757/QatlibClassicalShadows/issues/1) and [verification ledger](https://github.com/Agony5757/QatlibClassicalShadows/issues/3) for the current short-term plan. The domain Paper records in [metadata/papers](metadata/papers/) report coverage derived from this library. Source editions and the earlier comparative review are in [workflow](workflow/).

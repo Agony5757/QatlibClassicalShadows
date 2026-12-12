@@ -1,0 +1,540 @@
+{
+  "QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodic_factor_eq": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PeriodicBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds",
+    "note": "The normalized roots give the two summands of the periodic frame factor.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem periodic_factor_eq : ∀ (k : ℕ),\n  QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodicFactor k =\n    ((5 + √41) / 50) ^ (k + 1) + ((5 - √41) / 50) ^ (k + 1)",
+    "statement_sha256": "a823862680cbb51a18c5ea258b34740518c25f5e627d7ddc7a6949a687538804"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodic_inverse_bounds": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PeriodicBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds",
+    "note": "Eqs. (74) and (75) for the fully supported periodic case with `2 * (k + 1)`\nqubits. The output also certifies that taking the reciprocal is valid.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem periodic_inverse_bounds : ∀ (k : ℕ),\n  0 < QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodicFactor k ∧\n    4 / 5 * 2 ^ (2 * (k + 1)) ≤ (QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodicFactor k)⁻¹ ∧\n      (QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodicFactor k)⁻¹ ≤ 6 / 5 * (21 / 10) ^ (2 * (k + 1))",
+    "statement_sha256": "21ad61936df92d8a81b81206c319d84a916b3b1762cdadcb32c5bdb495ded53c"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.factor_from_transfer": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PeriodicTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer",
+    "note": "Normalizing the trace of the transfer power gives the frame factor in Eq. (10).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem factor_from_transfer : ∀ (k : ℕ),\n  (QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer ^ (k + 1)).trace / 300 ^ (k + 1) =\n    QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodicFactor k",
+    "statement_sha256": "d1bbce6291ec459038e7023dbd10c251fd684b818cef91643529ab5afd0e0fe9"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer_entries": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PeriodicTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer",
+    "note": "The finite sums give the entries of the periodic transfer matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c008"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem transfer_entries : QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer = !![0, 24; 24, 60]",
+    "statement_sha256": "1410670a969bead6d8a27b2eee3c406841706f69e3706124eaff88e643253fc3"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer_trace": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PeriodicTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer",
+    "note": "The closed periodic contraction matches the scalar recurrence of Eqs. (31)–(38).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c008"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem transfer_trace : ∀ (k : ℕ),\n  (QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer ^ (k + 1)).trace =\n    Qatlib.Papers.BrickShad23.TraceRecurrence.periodicTrace k",
+    "statement_sha256": "d14c1f2e6e36218c532a7b3762d5fd0f4ce4baf0bc1474a27ae896c8e2de239a"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.diagonal_variance_le": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PairedConfidence.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence",
+    "note": "The computational-basis variance is at most the sum of squared diagonal entries.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem diagonal_variance_le : ∀ {B : Type} [inst : Fintype B] [DecidableEq B] (q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist B)\n  (diagonal : B → ℝ), q.variance diagonal ≤ ∑ b, diagonal b ^ 2",
+    "statement_sha256": "7d15285a3d65ed99480cf4792b58a48e24dd33a57a0a2c2a9113342877a7933b"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_copy_budget_eq_card": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PairedConfidence.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence",
+    "note": "The copy budget counts each block, pair index and acquisition in the pair.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem paired_copy_budget_eq_card : ∀ (observables : ℕ) (variance ε δ : ℝ),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.pairedCopyBudget observables variance ε δ =\n    Fintype.card\n      (Bool ×\n        Fin (2 * Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth observables δ + 1) ×\n          Fin (Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize variance ε))",
+    "statement_sha256": "d85f5779e2a0e5f90393791cf1724715ad57db51de815ea2fb7fe0fcac6fad80"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PairedConfidence.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence",
+    "note": "The statistical step of Theorem 2(i), for the product of the two measurement\nlaws. The per-observable unbiasedness and variance certificate justify one\nsimultaneous failure probability for the shared paired trials.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem paired_median_confidence : ∀ {A B Z : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A] [inst_3 : DecidableEq B]\n  [inst_4 : Fintype Z] [DecidableEq Z] [Nonempty Z] (eqLaw : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist A)\n  (compLaw : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist B) (eqScore : Z → A → ℝ) (compScore : Z → B → ℝ)\n  (correction μ : Z → ℝ) {v ε δ : ℝ},\n  0 < ε →\n    0 < δ →\n      (∀ (z : Z), eqLaw.expect (eqScore z) + compLaw.expect (compScore z) - correction z = μ z) →\n        (∀ (z : Z), eqLaw.variance (eqScore z) + compLaw.variance (compScore z) ≤ v) →\n          have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize v ε;\n          have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n          ∑ record with\n              ∃ z,\n                ε <\n                  |Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotMedian\n                        (QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.pairedScore (eqScore z)\n                          (compScore z) (correction z))\n                        r m record -\n                      μ z|,\n              (Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotLaw (eqLaw.independentPair compLaw) r m).prob\n                record ≤\n            δ",
+    "statement_sha256": "3f867973bb3e832e0e17ce6cc6c6358ce4505dbf45e09aa053393a43af4e8f3a"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_score_mean": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PairedConfidence.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence",
+    "note": "The trace correction shifts the sum of the two marginal score expectations.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem paired_score_mean : ∀ {A B : Type} [inst : Fintype A] [inst_1 : Fintype B] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist A)\n  (q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist B) (f : A → ℝ) (g : B → ℝ) (correction : ℝ),\n  (p.independentPair q).expect\n      (QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.pairedScore f g correction) =\n    p.expect f + q.expect g - correction",
+    "statement_sha256": "792c84a9102bcae54e8bbf49ca8d57346d7e6c8ce5e753d23ba16ff7a9307ff4"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_score_variance": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PairedConfidence.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence",
+    "note": "Eq. (13): independence removes the covariance of the equatorial and\ncomputational scores, so their variances add.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem paired_score_variance : ∀ {A B : Type} [inst : Fintype A] [inst_1 : Fintype B] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist A)\n  (q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist B) (f : A → ℝ) (g : B → ℝ) (correction : ℝ),\n  (p.independentPair q).variance\n      (QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.pairedScore f g correction) =\n    p.variance f + q.variance g",
+    "statement_sha256": "e7b07b418a4eda3791033a18be0835d69ca64645d54b2950ac3471243441f4d3"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_variance_centered": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PairedConfidence.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence",
+    "note": "Eq. (13) also holds with both marginal scores evaluated on the traceless part.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem paired_variance_centered : ∀ {A B : Type} [inst : Fintype A] [inst_1 : Fintype B] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist A)\n  (q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist B) (f : A → ℝ) (g : B → ℝ) (correction cEq cComp : ℝ),\n  (p.independentPair q).variance\n      (QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.pairedScore f g correction) =\n    (p.variance fun a => f a - cEq) + q.variance fun b => g b - cComp",
+    "statement_sha256": "c46335f6353439583503c32cb47b2331c18a3189bdef35116063859903c92e1f"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.variance_sub_const": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PairedConfidence.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence",
+    "note": "Subtracting the scalar trace contribution from a marginal score leaves its variance fixed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem variance_sub_const : ∀ {X : Type} [inst : Fintype X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (f : X → ℝ) (c : ℝ),\n  (p.variance fun x => f x - c) = p.variance f",
+    "statement_sha256": "eab1c69cc9ed7861d76d27fce64e2797661fb0e2b5890931e91740fe050d794a"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity.eight_le_card": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParity.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity",
+    "note": "A nonempty set whose constant, linear and quadratic binary tests all have even\ncounts has at least eight distinct words.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem eight_le_card : ∀ {I : Type} (S : Finset (I → Bool)),\n  S.Nonempty →\n    Even S.card →\n      (∀ (i : I), Even {z ∈ S | z i = true}.card) →\n        (∀ (i j : I), Even {z ∈ S | z i = true ∧ z j = true}.card) → 8 ≤ S.card",
+    "statement_sha256": "75966e6090e028ac76ea93a983b675fbe9f7e2f0d7e3baee5255e9258d04e927"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity.small_odd_support_empty": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParity.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity",
+    "note": "In a sixth-order phase average, quadratic parity leaves an empty odd support.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem small_odd_support_empty : ∀ {I : Type} (S : Finset (I → Bool)),\n  S.card ≤ 6 →\n    Even S.card →\n      (∀ (i : I), Even {z ∈ S | z i = true}.card) → (∀ (i j : I), Even {z ∈ S | z i = true ∧ z j = true}.card) → S = ∅",
+    "statement_sha256": "b3a3feb87926a573a92805e43e15f719a6d5cf8622361f0dd5ae239677dc3a8d"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phase_product_mean": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseLaw.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw",
+    "note": "Distinct nonempty word products of order at most six have zero mean over real phases.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem phase_product_mean : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (S : Finset (I → Bool)),\n  S.card ≤ 6 →\n    (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun seed =>\n        ∏ z ∈ S, QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign seed z) =\n      if S = ∅ then 1 else 0",
+    "statement_sha256": "b6b669a916c5b4e47620a0cce1f9994b01d13bda79ab9c050ba3710b36056caa"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phase_sixwise": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseLaw.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw",
+    "note": "Real equatorial phases with a common random sign are six-wise independent.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem phase_sixwise : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  Qatlib.Foundations.BooleanFourier.KwiseMoments.KWiseIndependent\n    QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits 6",
+    "statement_sha256": "b72039523bf74cad3acb5e7aefa51ac418e48d4f08e29ee3ccf04c4f0ffbc7b7"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.tuple_phase_mean": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseLaw.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw",
+    "note": "The real equatorial sign product in Eq. (18) has mean one exactly for even\nmultiplicities, before the uniform vector-amplitude normalization.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem tuple_phase_mean : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] {n : ℕ} (word : Fin n → I → Bool),\n  n ≤ 6 →\n    (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun seed =>\n        ∏ i, QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign seed (word i)) =\n      if QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.oddWords word = ∅ then 1 else 0",
+    "statement_sha256": "371bc81613070fe01eab03de5ab098f1d9f71a7cdea286277e573808416e3f4d"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.weighted_square_mean": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseLaw.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw",
+    "note": "The state-weighted square of a quadratic score has exactly its uniform cube mean.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem weighted_square_mean : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (state score : Qatlib.Foundations.BooleanFourier.CubeExpansion.SignCube (I → Bool) → ℝ),\n  Qatlib.Foundations.BooleanFourier.KwiseMoments.DegreeAtMost state 2 →\n    Qatlib.Foundations.BooleanFourier.KwiseMoments.DegreeAtMost score 2 →\n      (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun seed =>\n          state (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits seed) *\n            score (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits seed) ^ 2) =\n        Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x => state x * score x ^ 2",
+    "statement_sha256": "f294fe9e656d978bd60c0f4ce548066ed4bcfbfd1bf4ed7266bc5e1196400eca"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.born_second_moment": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseVariance.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance",
+    "note": "Born reweighting and the real score factor give one quarter of the cube mixed moment.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem born_second_moment : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (state score : Qatlib.Foundations.BooleanFourier.CubeExpansion.SignCube (I → Bool) → ℝ)\n  (hdeg : Qatlib.Foundations.BooleanFourier.KwiseMoments.DegreeAtMost state 2),\n  Qatlib.Foundations.BooleanFourier.KwiseMoments.DegreeAtMost score 2 →\n    ∀ (hpos : ∀ (x : Qatlib.Foundations.BooleanFourier.CubeExpansion.SignCube (I → Bool)), 0 ≤ state x)\n      (htrace : Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean state = 1),\n      ((QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.bornLaw state hdeg hpos htrace).expect fun seed =>\n          (score (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits seed) / 2) ^ 2) =\n        1 / 4 * Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x => state x * score x ^ 2",
+    "statement_sha256": "07082f45af4d6663a7cbd767a822948445e38cdaaafe9663b7db17e5b1704956"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.born_variance_le": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseVariance.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance",
+    "note": "The real equatorial contribution has variance at most nine times the energy\nwhen the state and centered score have the indicated uniform square energies.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem born_variance_le : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (state score : Qatlib.Foundations.BooleanFourier.CubeExpansion.SignCube (I → Bool) → ℝ)\n  (hdeg : Qatlib.Foundations.BooleanFourier.KwiseMoments.DegreeAtMost state 2),\n  Qatlib.Foundations.BooleanFourier.KwiseMoments.DegreeAtMost score 2 →\n    ∀ (hpos : ∀ (x : Qatlib.Foundations.BooleanFourier.CubeExpansion.SignCube (I → Bool)), 0 ≤ state x)\n      (htrace : Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean state = 1) (energy : ℝ),\n      (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x => state x ^ 2) ≤ 3 →\n        (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x => score x ^ 2) ≤ 2 * energy →\n          ((QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.bornLaw state hdeg hpos htrace).variance\n              fun seed => score (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits seed) / 2) ≤\n            9 * energy",
+    "statement_sha256": "ca80010662cfc3d591ae7ac5e8e5fd9249712d6bad4902dfe1608155210a12ad"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.paired_variance_le": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseVariance.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance",
+    "note": "Independent computational readout adds at most one shared energy unit to the\nreal equatorial variance bound.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem paired_variance_le : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] {B : Type} [inst_2 : Fintype B] [DecidableEq B]\n  (state score : Qatlib.Foundations.BooleanFourier.CubeExpansion.SignCube (I → Bool) → ℝ)\n  (hdeg : Qatlib.Foundations.BooleanFourier.KwiseMoments.DegreeAtMost state 2),\n  Qatlib.Foundations.BooleanFourier.KwiseMoments.DegreeAtMost score 2 →\n    ∀ (hpos : ∀ (x : Qatlib.Foundations.BooleanFourier.CubeExpansion.SignCube (I → Bool)), 0 ≤ state x)\n      (htrace : Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean state = 1)\n      (comp : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist B) (diagonal : B → ℝ) (correction energy : ℝ),\n      (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x => state x ^ 2) ≤ 3 →\n        (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x => score x ^ 2) ≤ 2 * energy →\n          ∑ b, diagonal b ^ 2 ≤ energy →\n            ((QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.bornLaw state hdeg hpos\n                        htrace).independentPair\n                    comp).variance\n                (QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.pairedScore\n                  (fun seed => score (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits seed) / 2)\n                  diagonal correction) ≤\n              10 * energy",
+    "statement_sha256": "b0299e36f738fafe3ff017dbf88b598d874c5bd15628d167e25c9020609ad698"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.aligned_fidelity_variance": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MatrixMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments",
+    "note": "The aligned fidelity experiment in Observation 1 has exact variance\n`d * (1 − 1/d)^2`, giving a witness of linear growth in the dimension.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem aligned_fidelity_variance : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d),\n  0 < d →\n    ∀ (target : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n      ((QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.atomLaw frame target).variance fun x =>\n          (↑d + 1) *\n            QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.centeredAtom frame target) x) =\n        ↑d * (1 - 1 / ↑d) ^ 2",
+    "statement_sha256": "a3319faa9c6b143d1f79ef4d83b0ceff9762c4e0cc729e53652082430cfa1f8b"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_score_mean": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MatrixMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments",
+    "note": "The centered-observable inverse-channel score is unbiased for the actual trace pairing.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c008"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem born_score_mean : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d),\n  0 < d →\n    (∀ (j : Fin (d + 1)) (k : Fin d), Matrix.conjTranspose (frame.atom j k) = frame.atom j k) →\n      ∀ (A state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n        Matrix.conjTranspose A = A →\n          Matrix.conjTranspose state = state →\n            Matrix.trace A = 0 →\n              ∀ (htrace : Matrix.trace state = 1)\n                (hborn :\n                  ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n                    0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x),\n                ((QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame state htrace hborn).expect\n                    fun x => (↑d + 1) * QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame A x) =\n                  (A * state).trace.re",
+    "statement_sha256": "e764bde5d12290ddd14b17ad43e4b64ddb20980ae91f7d2521686aa1f288ae1a"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_score_variance": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MatrixMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments",
+    "note": "Subtracting the squared mean from Eq. (C7) gives the uniform MUB centered variance.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem born_score_variance : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d),\n  0 < d →\n    (∀ (j : Fin (d + 1)) (k : Fin d), Matrix.conjTranspose (frame.atom j k) = frame.atom j k) →\n      ∀ (A state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n        Matrix.conjTranspose A = A →\n          Matrix.conjTranspose state = state →\n            Matrix.trace A = 0 →\n              ∀ (htrace : Matrix.trace state = 1)\n                (hborn :\n                  ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n                    0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x),\n                ((QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame state htrace hborn).variance\n                    fun x => (↑d + 1) * QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame A x) =\n                  (↑d + 1) *\n                      ∑ x,\n                        QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame A x ^ 2 *\n                          QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x -\n                    (A * state).trace.re ^ 2",
+    "statement_sha256": "012dc2aeb784ecf82425e6948f99bef2d378881238adc3d5cb54e6a6ac4eef1b"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_second_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MatrixMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments",
+    "note": "Theorem 1's uniform bound holds for the exact Born-law second moment of each state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem born_second_le : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d),\n  0 < d →\n    (∀ (j : Fin (d + 1)) (k : Fin d), Matrix.conjTranspose (frame.atom j k) = frame.atom j k) →\n      ∀ (A state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n        Matrix.conjTranspose A = A →\n          Matrix.trace A = 0 →\n            ∀ (htrace : Matrix.trace state = 1)\n              (hborn :\n                ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n                  0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x),\n              ((QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame state htrace hborn).expect\n                  fun x =>\n                  ((↑d + 1) * QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame A x) ^ 2) ≤\n                (↑d + 1) * (A * A).trace.re",
+    "statement_sha256": "243653dfd126c919c082c02b517f09169d147764c48a0c527fa102835bf51233"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.mixed_overlap": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MatrixMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments",
+    "note": "Every rank-one outcome of each MUB has Born weight `1 / d` in the mixed state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem mixed_overlap : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d)\n  (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.mixedState d) x =\n    1 / ↑d",
+    "statement_sha256": "a943187957aff549dfca75d07efadbc1272cbe2039bf5cf3a533731baa33b93c"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.mixed_second": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MatrixMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments",
+    "note": "Theorem 1's locally scrambled moment is the exact moment of the maximally mixed input.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem mixed_second : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d) (hd : 0 < d),\n  (∀ (j : Fin (d + 1)) (k : Fin d), Matrix.conjTranspose (frame.atom j k) = frame.atom j k) →\n    ∀ (A : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n      Matrix.conjTranspose A = A →\n        Matrix.trace A = 0 →\n          ((QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.mixedState d) ⋯ ⋯).expect\n              fun x => ((↑d + 1) * QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame A x) ^ 2) =\n            (↑d + 1) / ↑d * (A * A).trace.re",
+    "statement_sha256": "430a5b206ae02d5894f01e188d6100f7477cea47148f6b7b4a38e88c874c60af"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.mixed_trace": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MatrixMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments",
+    "note": "The scalar identity has trace one in positive dimension.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem mixed_trace : ∀ {d : ℕ}, 0 < d → Matrix.trace (QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.mixedState d) = 1",
+    "statement_sha256": "d72c5ac8a58b3c054656203ed77bd4d5a5e8580b2b0a2fa1c89ef7172f7690d1"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.square_overlap": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MatrixMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments",
+    "note": "Contracting the uniform reconstruction identity gives the MUB square-overlap sum.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem square_overlap : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d),\n  0 < d →\n    (∀ (j : Fin (d + 1)) (k : Fin d), Matrix.conjTranspose (frame.atom j k) = frame.atom j k) →\n      ∀ (A : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n        Matrix.conjTranspose A = A →\n          Matrix.trace A = 0 →\n            ∑ x, QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame A x ^ 2 = (A * A).trace.re",
+    "statement_sha256": "1528104e25135cebf279de0c244fc138af94d0d47ac6edf0bead124301354f48"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments.common_outcome_variance_lower": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/ShadowMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments",
+    "note": "Observation 1 and Eq. (C7): one common basis outcome with positive overlap\nand Born weight gives a lower bound for centered variance, with the exact\nmean-square subtraction.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem common_outcome_variance_lower : ∀ {X : Type} [inst : Fintype X] [DecidableEq X] (law : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (born overlap : X → ℝ) {d : ℝ},\n  0 < d →\n    (∀ (x : X), law.prob x = born x / (d + 1)) →\n      (∀ (x : X), 0 ≤ born x) →\n        ∀ (x : X),\n          (d + 1) * (overlap x ^ 2 * born x) - (law.expect fun y => (d + 1) * overlap y) ^ 2 ≤\n            law.variance fun y => (d + 1) * overlap y",
+    "statement_sha256": "42d7888ddab5f6d092fc7b7914263bfc1f54fe8bcb9ea7ae0ccb1ccb3c13c5df"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments.uniform_and_mixed_moments": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/ShadowMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments",
+    "note": "Theorem 1 at the finite-outcome boundary: the design contraction and the\nindividual Born bound give the worst second-moment bound, and constant mixed-state\nBorn weights give the locally scrambled value.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem uniform_and_mixed_moments : ∀ {X : Type} [inst : Fintype X] [DecidableEq X] (law mixed : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (born overlap : X → ℝ) {d imageSq : ℝ},\n  0 < d →\n    (∀ (x : X), law.prob x = born x / (d + 1)) →\n      (∀ (x : X), mixed.prob x = 1 / d / (d + 1)) →\n        (∀ (x : X), born x ≤ 1) →\n          ∑ x, overlap x ^ 2 = imageSq →\n            (law.expect fun x => ((d + 1) * overlap x) ^ 2) ≤ (d + 1) * imageSq ∧\n              (mixed.expect fun x => ((d + 1) * overlap x) ^ 2) = (d + 1) / d * imageSq",
+    "statement_sha256": "d7ca961fe242199ad2d04090285df14fbbadf7cc2e65ecca981673e84f8fb4fb"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments.uniform_second_moment": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/ShadowMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments",
+    "note": "The second moment of the centered-observable inverse-channel score, as in Eq. (C7).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem uniform_second_moment : ∀ {X : Type} [inst : Fintype X] [DecidableEq X] (law : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (born overlap : X → ℝ) {d : ℝ},\n  0 < d →\n    (∀ (x : X), law.prob x = born x / (d + 1)) →\n      (law.expect fun x => ((d + 1) * overlap x) ^ 2) = (d + 1) * ∑ x, overlap x ^ 2 * born x",
+    "statement_sha256": "99a2df38aaf584a95c21c22c5b7e56531628e74efec8aa9a0bd0643ec235cf11"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments.variance_at_least_linear": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/ShadowMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments",
+    "note": "A common overlap of at least `w` gives a linear variance lower bound\nonce the squared mean costs at most half of `d * w`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem variance_at_least_linear : ∀ {X : Type} [inst : Fintype X] [DecidableEq X] (law : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (born overlap : X → ℝ) {d w : ℝ},\n  0 < d →\n    0 < w →\n      (∀ (x : X), law.prob x = born x / (d + 1)) →\n        (∀ (x : X), 0 ≤ born x) →\n          ∀ (x : X),\n            w ≤ overlap x ^ 2 * born x →\n              (law.expect fun y => (d + 1) * overlap y) ^ 2 ≤ d * w / 2 →\n                d * w / 2 ≤ law.variance fun y => (d + 1) * overlap y",
+    "statement_sha256": "b6ef1ea044d6f4119d587ebcc9ffd6f447e65973cfab2ea8015c02fa9fae9eba"
+  }
+}

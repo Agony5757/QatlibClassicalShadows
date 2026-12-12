@@ -1,3 +1,4 @@
+# Adapted from Agony5757/QatlibQuantumInformation@4fe4181e7a87b2ca053a2eba203a9e305839514c (scripts/check.py), Apache-2.0.
 """Check this library's module inventory and compiled axiom closure."""
 
 import argparse

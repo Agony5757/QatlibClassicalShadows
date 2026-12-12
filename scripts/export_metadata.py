@@ -1,3 +1,4 @@
+# Adapted from Agony5757/QatlibQuantumInformation@4fe4181e7a87b2ca053a2eba203a9e305839514c (scripts/export_metadata.py), Apache-2.0.
 """Export the domain inventory through the pinned qatlib-metadata tools."""
 
 import argparse

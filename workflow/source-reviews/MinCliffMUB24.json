@@ -1,0 +1,160 @@
+{
+  "paper_id": "MinCliffMUB24",
+  "source_sha256": "63dca85a0b3fb082e39f8aca454f10e23c5dea2cb855cde5b3a05e6bfd22e623",
+  "library_commit": "4f7fa4fd845b0774ac59af290705a89e7cca1b77",
+  "dimensions": {
+    "math": {
+      "target": "Derive the minimal Clifford frame, uniform and biased estimators, and the paper's variance bounds from the specified measurement scheme.",
+      "boundary": "Uses the published span theorem to derive the square-overlap identity and to normalize the Born law from given Hermitian MUB projectors. The physical identification of the synthesized finite-field bases with these projectors remains open.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c002": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.aligned_fidelity_variance": {
+              "coverage": "restricted",
+              "note": "Choosing a measured projector for the input state and the fidelity observable gives exact variance d(1 − 1/d)^2 in Observation 1."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_score_mean": {
+              "coverage": "restricted",
+              "note": "The inverse-channel score has the actual trace mean for the normalized Born law."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_score_variance": {
+              "coverage": "restricted",
+              "note": "The second moment in Eq. (C7) gives centered variance after subtracting the square of the trace mean."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_second_le": {
+              "coverage": "restricted",
+              "note": "The uniform Born second moment satisfies the statewise upper bound of Eqs. (13)–(14)."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.mixed_second": {
+              "coverage": "restricted",
+              "note": "The maximally mixed state gives the exact locally scrambled value in Eq. (13)."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.square_overlap": {
+              "coverage": "restricted",
+              "note": "The complete projector identity proves the trace-square contraction in Eq. (14)."
+            }
+          }
+        },
+        "c004": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c005": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c006": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c007": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c008": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_score_mean": {
+              "coverage": "restricted",
+              "note": "The inverse-channel score has the actual trace mean for the normalized Born law."
+            }
+          }
+        },
+        "c009": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "The paper's asymptotic content is the scaling analysis of MCM shadow estimation: worst-case squared shadow norm at most (d+1)tr(O0^2) with a maximally mixed value (d+1)/d tr(O0^2) and centered score variance growing as Theta(d); the off-diagonal variance bound (d+1)/d times the squared entrywise l1 norm; the minimax biased-MCM variance (sum_U B_U)^2 bounded by D(O0)^2; and O(n^2) mask computation / O(n^3 L) classical preprocessing.",
+      "boundary": "Gives the exact aligned fidelity variance and the generic linear lower bound under the stated mean-square condition. The finite-field circuit realization of general source examples remains open.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.aligned_fidelity_variance": {
+              "coverage": "restricted",
+              "note": "Choosing a measured projector for the input state and the fidelity observable gives exact variance d(1 − 1/d)^2 in Observation 1."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments.variance_at_least_linear": {
+              "coverage": "restricted",
+              "note": "The squared mean is required to cost at most half of d times the overlap-weight product lower bound."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c011": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "circuit": {
+      "target": "Each non-Z setting has a Z-tableau [I,D_v] with Hankel D_v, and the ensemble is synthesized as an -S-CZ-H- circuit: S and CZ on the endpoints of active anti-diagonals, phases applied before the final parallel Hadamard layer, decomposing into 2n-1 fixed modules addressed by module index.",
+      "boundary": "The finite-field Hankel circuit and its physical cost are recorded in the pinned central implementation. This domain repository exports matrix-moment and variance results only.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c010": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "resource": {
+      "target": "Under the all-to-all gate model the MCM circuit uses 2n-1 fixed modules whose phase round is the module index modulo n, so gates sharing a wire land in distinct slots and the total depth is at most n+1 quantum rounds.",
+      "boundary": "The finite-field Hankel circuit and its physical cost are recorded in the pinned central implementation. This domain repository exports matrix-moment and variance results only.",
+      "claims": {
+        "c002": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c007": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c010": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c011": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    }
+  }
+}
