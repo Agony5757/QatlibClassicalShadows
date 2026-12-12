@@ -13,7 +13,7 @@ identity in Theorem 1 of [MinCliffMUB24]. A finite setting-outcome law supplies
 the exact first and second moments used in Eq. (C7).
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 set_option autoImplicit false
 

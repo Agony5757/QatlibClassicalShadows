@@ -54,6 +54,9 @@ public import QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments
+public import QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel
+public import QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
+public import QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.ThreeWireMasks
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout
