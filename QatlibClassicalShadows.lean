@@ -4,5 +4,6 @@ public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
 public import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
+public import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments

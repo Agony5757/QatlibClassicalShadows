@@ -3,6 +3,7 @@ module
 import QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 import QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
 import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
+import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance
 import QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 import QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
 import QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments
@@ -54,5 +55,6 @@ theorem two_wire_inverse_factor : (periodicFactor 0)⁻¹ = 5 := by
 #check @QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.aligned_fidelity_variance
 #check @QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.factor_from_transfer
 #check @QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.weighted_square_mean
+#check @QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.paired_variance_le
 
 end BatchConsumer

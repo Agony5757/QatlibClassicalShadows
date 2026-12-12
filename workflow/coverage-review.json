@@ -129,6 +129,16 @@
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.weighted_square_mean",
           "note": "The sixth-order identity transfers a state-weighted squared quadratic score to the independent sign cube.",
           "statement": "theorem weighted_square_mean (state score : SignCube (I → Bool) → ℝ)\n    (hstate : DegreeAtMost state 2) (hscore : DegreeAtMost score 2) :\n    uniformMean (fun seed => state (phaseBits seed) * score (phaseBits seed) ^ 2) =\n      uniformMean (fun x => state x * score x ^ 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.born_second_moment",
+          "note": "The normalized real equatorial Born law makes the squared score one quarter of the cube mixed moment.",
+          "statement": "theorem born_second_moment (state score : SignCube (I → Bool) → ℝ)\n    (hdeg : DegreeAtMost state 2) (hscore : DegreeAtMost score 2)\n    (hpos : ∀ x, 0 ≤ state x) (htrace : uniformMean state = 1) :\n    (bornLaw state hdeg hpos htrace).expect (fun seed => (score (phaseBits seed) / 2) ^ 2) =\n      (1 / 4 : ℝ) * uniformMean (fun x => state x * score x ^ 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.paired_variance_le",
+          "note": "Cauchy–Schwarz, the cube fourth-moment bound, and the diagonal contribution give the paired variance bound from the uniform square energies.",
+          "statement": "theorem paired_variance_le {B : Type} [Fintype B] [DecidableEq B]\n    (state score : SignCube (I → Bool) → ℝ)\n    (hdeg : DegreeAtMost state 2) (hscore : DegreeAtMost score 2)\n    (hpos : ∀ x, 0 ≤ state x) (htrace : uniformMean state = 1)\n    (comp : FinDist B) (diagonal : B → ℝ) (correction energy : ℝ)\n    (hstateSq : uniformMean (fun x => (state x) ^ 2) ≤ 3)\n    (hscoreSq : uniformMean (fun x => (score x) ^ 2) ≤ 2 * energy)\n    (hdiagSq : (∑ b, (diagonal b) ^ 2) ≤ energy) :\n    ((bornLaw state hdeg hpos htrace).independentPair comp).variance\n        (pairedScore (fun seed => score (phaseBits seed) / 2) diagonal correction) ≤\n      10 * energy"
         }
       ],
       "dimensions": {
@@ -136,7 +146,7 @@
           "published_rank": "C",
           "proposed_rank": "C",
           "source_location": "Eq. (13); Theorem 2(i)",
-          "reason": "Proves paired scalar moments and the real equatorial coefficient moment through order six. Identifying the circuit output laws, the complex moment, and the contracted Frobenius bound remains open."
+          "reason": "Proves real coefficient moments through order six and bounds the Born-weighted paired variance under square-energy bounds. Connecting those bounds to the Frobenius norm of physical observables, identifying the circuit output laws, and proving the complex moment remain open."
         },
         "asymptotic": {
           "published_rank": "D",
@@ -165,6 +175,10 @@
         {
           "path": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseLaw.lean",
           "sha256": "b03c9b499bccd479119ad437e2eb671f08171e21da2caa8d949066f367daf8f1"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseVariance.lean",
+          "sha256": "b4a3efef539b90820f002412361cf1d4c8ead899555653075865841e3ba82772"
         }
       ]
     },
