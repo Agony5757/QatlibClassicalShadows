@@ -481,32 +481,162 @@
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget.paired_budget_rate",
           "note": "For 0 < ε, ε² ≤ v and 0 < δ ≤ 1 the budget is bounded by 204(v/ε²) log₄(2M/δ). Use v equal to 19 or 10 times the maximum centered trace square for the complex or real scheme.",
           "statement": "theorem paired_budget_rate : ∀ {M : ℕ},\n  0 < M →\n    ∀ {v ε δ : ℝ},\n      0 < ε →\n        ε ^ 2 ≤ v →\n          0 < δ →\n            δ ≤ 1 →\n              ↑(QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.pairedCopyBudget M v ε δ) ≤\n                204 * (v / ε ^ 2) * Real.logb 4 (2 * ↑M / δ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.edge_mem_round",
+          "note": "A selected edge occurs exactly at the round given by its endpoint sum modulo n.",
+          "statement": "theorem edge_mem_round : ∀ {n : ℕ} (seed : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool)\n  (e : QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.Edge n) (r : Fin n),\n  e ∈ QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.roundEdges seed r ↔\n    seed (Sum.inr e) = false ∧\n      Qatlib.Papers.MinCliffMUB24.HankelRounds.phaseRound\n          (QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.edgeGate e) =\n        r"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.round_wire_disjoint",
+          "note": "For n positive, gates in each round form a matching by the modular phase-round conflict lemma.",
+          "statement": "theorem round_wire_disjoint : ∀ {n : ℕ} [NeZero n]\n  (seed : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool)\n  (r wire : Fin n) (e f : QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.Edge n),\n  e ∈ QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.roundEdges seed r →\n    f ∈ QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.roundEdges seed r →\n      Qatlib.Papers.MinCliffMUB24.HankelRounds.touches\n          (QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.edgeGate e) wire →\n        Qatlib.Papers.MinCliffMUB24.HankelRounds.touches\n            (QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.edgeGate f) wire →\n          e = f"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.cz_schedule_product",
+          "note": "The product over the scheduled gates is exactly the product of the sampled CZ phases.",
+          "statement": "theorem cz_schedule_product : ∀ {n : ℕ} (seed : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool)\n  (z : Fin n → Bool),\n  ∏ r,\n      ∏ e ∈ QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.roundEdges seed r,\n        QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.czSign e z =\n    ∏ e, if seed (Sum.inr e) = false then QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.czSign e z else 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.phase_from_cz_schedule",
+          "note": "The real phase factors into the selected CZ rounds and one signed linear phase on each wire.",
+          "statement": "theorem phase_from_cz_schedule : ∀ {n : ℕ} (seed : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool)\n  (z : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase seed true) z =\n    (∏ i, if z i = true then Qatlib.Foundations.BooleanFourier.CubeExpansion.boolSign (seed (Sum.inl i)) else 1) *\n      ∏ r,\n        ∏ e ∈ QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.roundEdges seed r,\n          QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.czSign e z"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.edge_card",
+          "note": "There are binomial(n,2) strictly ordered wire pairs.",
+          "statement": "theorem edge_card : ∀ (n : ℕ), Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.Edge n) = n.choose 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.round_gate_count",
+          "note": "The sum of the layer sizes counts the selected interaction bits exactly once.",
+          "statement": "theorem round_gate_count : ∀ {n : ℕ} (seed : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool),\n  ∑ r, (QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.roundEdges seed r).card =\n    {e | seed (Sum.inr e) = false}.card"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.cz_gate_bound",
+          "note": "At most binomial(n,2) two-wire controlled-Z gates are needed per equatorial acquisition.",
+          "statement": "theorem cz_gate_bound : ∀ {n : ℕ} (seed : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool),\n  ∑ r, (QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.roundEdges seed r).card ≤ n.choose 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.real_seed_count",
+          "note": "The sampled real coefficients encode n diagonal bits and binomial(n,2) edge bits.",
+          "statement": "theorem real_seed_count : ∀ (n : ℕ),\n  Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool) =\n    2 ^ (n + n.choose 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.complex_seed_count",
+          "note": "The complex labels contain two bits per diagonal and one bit per edge.",
+          "statement": "theorem complex_seed_count : ∀ (n : ℕ),\n  Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)) =\n    2 ^ (n + n.choose 2 + n)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.complex_schedule_phase",
+          "note": "The product of selected CZ signs and local phases gives the conjugate phase layer in Eq. (A18).",
+          "statement": "theorem complex_schedule_phase : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)) (z : Fin n → Bool),\n  (starRingEnd ℂ) (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s z) =\n    (∏ i, QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.localPhase (s.1 (Sum.inl i)) (s.2 i) (z i)) *\n      ↑(∏ r,\n          ∏ e ∈ QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.roundEdges s.1 r,\n            QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.czSign e z)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.scheduled_circuit",
+          "note": "After the selected CZ rounds and single-wire phases the normalized Walsh transform realizes the circuit of Eqs. (A19)–(A20).",
+          "statement": "theorem scheduled_circuit : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)),\n  ((Matrix.of fun p w =>\n        ↑((Qatlib.Foundations.BooleanFourier.CubeExpansion.character {i | p i = true} fun i => !w i) /\n            √↑(Fintype.card (Fin n → Bool)))) *\n      Matrix.diagonal fun z =>\n        (∏ i, QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.localPhase (s.1 (Sum.inl i)) (s.2 i) (z i)) *\n          ↑(∏ r,\n              ∏ e ∈ QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.roundEdges s.1 r,\n                QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.czSign e z)) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexCircuit s"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.local_pauli_readout",
+          "note": "The two programmed unnormalized local rows are left eigenvectors of signed X or Y with the terminal bit determining the eigenvalue.",
+          "statement": "theorem local_pauli_readout : ∀ (h l p : Bool),\n  Matrix.vecMul (QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.localRow h l p)\n      (QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.measuredPauli h l) =\n    (if p = true then -1 else 1) • QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.localRow h l p"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.complex_row_schedule",
+          "note": "The normalized circuit entry is the product of local Pauli rows and scheduled CZ phases divided by the square root of the dimension.",
+          "statement": "theorem complex_row_schedule : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)) (p z : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexCircuit s p z =\n    (∏ i, QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.localRow (s.1 (Sum.inl i)) (s.2 i) (p i) (z i)) *\n        ↑(∏ r,\n            ∏ e ∈ QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.roundEdges s.1 r,\n              QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.czSign e z) /\n      ↑√↑(Fintype.card (Fin n → Bool))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.complex_phase_injective",
+          "note": "One-bit and two-bit support words recover both diagonal bits and every selected pair coefficient.",
+          "statement": "theorem complex_phase_injective : ∀ {n : ℕ}, Function.Injective QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.real_row_x",
+          "note": "With zero low bit the programmed observable is signed X, so the real protocol omits Y measurements.",
+          "statement": "theorem real_row_x : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool)\n  (i : Fin n) (p : Bool),\n  Matrix.vecMul (QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.localRow (s (Sum.inl i)) false p)\n      (QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.measuredPauli (s (Sum.inl i)) false) =\n    (if p = true then -1 else 1) •\n      QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.localRow (s (Sum.inl i)) false p"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.real_setting_vector",
+          "note": "The low-bit-zero complex phase vector coincides with the real normalized vector.",
+          "statement": "theorem real_setting_vector : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool)\n  (w : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector\n      (QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.realSetting s) w =\n    ↑(QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) w)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.complex_projector_injective",
+          "note": "The fixed zero-word amplitude removes global phase ambiguity and makes the normalized complex projectors distinguish all sampled labels.",
+          "statement": "theorem complex_projector_injective : ∀ {n : ℕ},\n  Function.Injective fun s =>\n    Matrix.vecMulVec (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s)\n      (star (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.real_projector_injective",
+          "note": "The normalized real projectors distinguish all binary coefficient assignments.",
+          "statement": "theorem real_projector_injective : ∀ {n : ℕ},\n  Function.Injective fun s =>\n    Matrix.vecMulVec\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true))\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.complex_projector_count",
+          "note": "Eq. (3) has exactly 2^(2n + binomial(n,2)) distinct normalized projectors.",
+          "statement": "theorem complex_projector_count : ∀ (n : ℕ),\n  Nat.card\n      ↑(Set.range fun s =>\n          Matrix.vecMulVec (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s)\n            (star (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s))) =\n    2 ^ (n + n.choose 2 + n)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.real_projector_count",
+          "note": "Eq. (4) has exactly 2^(n + binomial(n,2)) distinct normalized projectors.",
+          "statement": "theorem real_projector_count : ∀ (n : ℕ),\n  Nat.card\n      ↑(Set.range fun s =>\n          Matrix.vecMulVec\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true))\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true))) =\n    2 ^ (n + n.choose 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.schedule_matrix_eq",
+          "note": "The selected interactions and local Pauli rows have the exact matrix of the ideal complex readout.",
+          "statement": "theorem schedule_matrix_eq : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)),\n  QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.scheduleMatrix s =\n    QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexCircuit s"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.real_scheduled_row",
+          "note": "Real settings give the original RESPOVM Walsh row of Algorithm 1.",
+          "statement": "theorem real_scheduled_row : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool)\n  (p z : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.scheduleMatrix\n      (QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.realSetting s) p z =\n    ↑(QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readoutAmp s p z)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.scheduled_born_law",
+          "note": "The scheduled complex readout with diagonal label updates has the ESPOVM Born distribution for every positive semidefinite trace-one input.",
+          "statement": "theorem scheduled_born_law : ∀ {n : ℕ} (ρ : Matrix (Fin n → Bool) (Fin n → Bool) ℂ) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n  (target : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)),\n  (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexLabelLaw ρ hρ ht).prob target =\n    ∑ p,\n      ∑ s,\n        if QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.foldComplex s p = target then\n          ((QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.scheduleMatrix s * ρ *\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.scheduleMatrix s).conjTranspose)\n                p p).re /\n            ↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)))\n        else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.real_scheduled_diagonal",
+          "note": "A complex input on the scheduled real circuit has the same outcome probabilities as the real-part reduction.",
+          "statement": "theorem real_scheduled_diagonal : ∀ {n : ℕ} (ρ : Matrix (Fin n → Bool) (Fin n → Bool) ℂ)\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool)\n  (p : Fin n → Bool),\n  ((QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.scheduleMatrix\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.realSetting s) *\n            ρ *\n          (QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.scheduleMatrix\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.realSetting s)).conjTranspose)\n        p p).re =\n    QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readoutProb\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart ρ) s p"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.real_scheduled_born",
+          "note": "Scheduled real circuit outcomes give the physical RESPOVM mass after forgetting the auxiliary sign.",
+          "statement": "theorem real_scheduled_born : ∀ {n : ℕ} (ρ : Matrix (Fin n → Bool) (Fin n → Bool) ℂ) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n  (target : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool),\n  have law :=\n    QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.equatLaw\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart ρ) ⋯ ⋯;\n  (∑ p,\n      ∑ s,\n        if QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s p = target then\n          ((QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.scheduleMatrix\n                      (QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.realSetting s) *\n                    ρ *\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.scheduleMatrix\n                      (QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.realSetting s)).conjTranspose)\n                p p).re /\n            ↑(Fintype.card\n                (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool))\n        else 0) =\n    law.prob (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase target false) +\n      law.prob (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase target true)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.occupied_depth_le",
+          "note": "The number of occupied CZ rounds is at most n in the all-to-all model. Local measurements are separate from this two-wire depth.",
+          "statement": "theorem occupied_depth_le : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool),\n  {r | (QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.roundEdges s r).Nonempty}.card ≤ n"
         }
       ],
       "dimensions": {
         "math": {
           "published_rank": "C",
           "proposed_rank": "C",
-          "source_location": "Eq. (13); Theorem 2(i); Algorithm 1 lines 5–31, real analogue of Appendix A (A17)–(A22). Lemma 1, Eqs. (18)–(20), Appendix E.1; complex ideal readout, Appendix A (A17)–(A22); Eqs. (12)–(13), (16)–(17) and Theorem 2(i)",
-          "reason": "Both ideal circuit label laws, normalized third projector operators and unbiased paired scores are proved. For arbitrary complex density matrices, the centered trace-square variance factors are 19 for Hermitian observables in ESPOVM and 10 for real symmetric observables in RESPOVM. Pure-state averages and the sharper appendix constants remain open."
+          "source_location": "Eq. (13); Theorem 2(i); Algorithm 1 lines 5–31, real analogue of Appendix A (A17)–(A22). Lemma 1, Eqs. (18)–(20), Appendix E.1; complex ideal readout, Appendix A (A17)–(A22); Eqs. (12)–(13), (16)–(17) and Theorem 2(i); Eqs. (3)–(4), Theorem 1 and Appendix A (A18)–(A22)",
+          "reason": "Exact real and complex projector counts, normalized third moments and both scheduled readout laws are proved. The two-copy score bounds have factors 10 for real symmetric observables in RESPOVM and 19 for Hermitian observables in ESPOVM. Pure-state averages and sharper appendix constants remain open."
         },
         "asymptotic": {
           "published_rank": "C",
           "proposed_rank": "C",
-          "source_location": "Theorem 2(i)–(iii); Eqs. (12)–(13), (16)–(17) and Theorem 2(i)",
-          "reason": "The finite shared-record confidence bounds imply an explicit inverse-square logarithmic copy bound when ε² ≤ v, with a rounded bound for every nonnegative variance budget v. Average-case asymptotics and nearest-neighbor costs remain open."
+          "source_location": "Theorem 2(i)–(iii); Eqs. (12)–(13), (16)–(17) and Theorem 2(i); Eqs. (3)–(4), Theorem 1 and Appendix A (A18)–(A22)",
+          "reason": "Both estimators have rounded logarithmic copy bounds and inverse-square rates in the stated accuracy regime. At most n all-to-all CZ rounds and binomial(n,2) CZ gates suffice. Average-state asymptotics and nearest-neighbor compilation remain open."
         },
         "circuit": {
           "published_rank": "C",
           "proposed_rank": "C",
-          "source_location": "Theorems 1 and 3; Appendix G; Algorithm 1 lines 5–31, real analogue of Appendix A (A17)–(A22); complex ideal readout, Appendix A (A17)–(A22)",
-          "reason": "Identifies the real and complex ideal circuit matrix rows, the diagonal Born probabilities, and the folded recorded labels. The source matrix-label bijection, a gate-list implementation, coupling schedules, depth, and nearest-neighbor processing remain open."
+          "source_location": "Theorems 1 and 3; Appendix G; Algorithm 1 lines 5–31, real analogue of Appendix A (A17)–(A22); complex ideal readout, Appendix A (A17)–(A22); Eqs. (3)–(4), Theorem 1 and Appendix A (A18)–(A22)",
+          "reason": "The sampled CZ edges form disjoint rounds whose products, followed by signed Pauli rows, give the real and complex recorded-label Born laws. The real scheme uses only signed X on the first copy. Nearest-neighbor CNOT replacement and parity postprocessing remain open."
         },
         "resource": {
           "published_rank": "C",
           "proposed_rank": "C",
-          "source_location": "Eq. (12); Theorem 2(i); Algorithm 1; Eqs. (12)–(13), (16)–(17) and Theorem 2(i)",
-          "reason": "Each independent trial uses two physical copies. The exact rounded count and the logarithmic bound cover both measurement schemes. The circuit gate and compilation ledgers remain open."
+          "source_location": "Eq. (12); Theorem 2(i); Algorithm 1; Eqs. (12)–(13), (16)–(17) and Theorem 2(i); Eqs. (3)–(4), Theorem 1 and Appendix A (A18)–(A22)",
+          "reason": "The all-to-all CZ depth is at most n, with one gate for each sampled edge. The row product uses one local factor per wire, and each paired trial uses two copies. Separate classical compilation costs and nearest-neighbor resources remain open."
         }
       },
       "additional_source_files": [
@@ -585,6 +715,14 @@
         {
           "path": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentContract.lean",
           "sha256": "093aa546cb25b55aa3c8348f18474b7d7f48b7f09138675c067a7e5ba55c334e"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/CZSchedule.lean",
+          "sha256": "c758adc110ab81c497516c5555a000ddee4102cd39e70b6e24088828432f2ec0"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/ScheduledReadout.lean",
+          "sha256": "e5c9227bd981fedceeffdf4ec607f6afe7b7bd3b1dd4faa79fc7dc0b700076a8"
         }
       ]
     },
@@ -903,27 +1041,27 @@
     }
   },
   "local_verification": {
-    "original_local_code_commit": "244a1301d003e92e81ea1ba8d7458e16bb2fc3cb",
-    "integrated_verification": "https://github.com/Agony5757/QatlibClassicalShadows/actions/runs/48929102802",
-    "commit": "244a1301d003e92e81ea1ba8d7458e16bb2fc3cb",
+    "original_local_code_commit": "324ddf8545bf3d81b79b18cec6aad4710335638d",
+    "integrated_verification": "https://github.com/Agony5757/QatlibClassicalShadows/actions/runs/48930063749",
+    "commit": "324ddf8545bf3d81b79b18cec6aad4710335638d",
     "toolchain": "leanprover/lean4:v4.35.0",
     "targeted_build": {
       "result": "passed",
-      "modules": 37
+      "modules": 39
     },
     "aggregate_import": {
       "file": "QatlibClassicalShadows.lean",
       "result": "passed"
     },
     "ordinary_consumer": {
-      "file": "verification/ComplexConsumer.lean",
+      "file": "verification/ScheduleConsumer.lean",
       "result": "passed"
     },
     "axiom_audit": {
       "command": "python3 -B scripts/check.py audit",
       "result": "passed",
-      "modules": 38,
-      "declarations": 755,
+      "modules": 40,
+      "declarations": 811,
       "allowed": [
         "propext",
         "Classical.choice",
@@ -936,13 +1074,13 @@
     },
     "domain_axiom_audit": {
       "result": "passed",
-      "modules": 38,
-      "declarations": 755
+      "modules": 40,
+      "declarations": 811
     },
     "metadata_v4": {
       "result": "passed",
-      "compiled_declarations": 152,
-      "compiled_registry_sha256": "38906db7d0a6e57421d74df9368ed20caf642cd55780d0dbaf497c98259f546d",
+      "compiled_declarations": 178,
+      "compiled_registry_sha256": "6d5216a1b10dbf9dbd4cfaa80be4e87c1241e07448a07f05390b63f73e63d048",
       "reader_files": 4,
       "work_identities": 3,
       "retained_paper_reviews": 2
@@ -952,10 +1090,10 @@
     "paper_id": "EquatStabSh25",
     "versioned_arxiv_id": "2311.14622v4",
     "source_sha256": "2214a07ae4c77856f31d3294561a7f0d504b4800eff4e34b4df1e58f84515f04",
-    "library_commit": "244a1301d003e92e81ea1ba8d7458e16bb2fc3cb",
-    "base_commit": "b4dcd6c10221787481a098de4abd05a1480bdebb",
-    "scope": "Algorithm 1, Eqs. (12)–(13), (16)–(19), Theorem 2(i) for the complex paired estimator and integer two-copy budgets.",
-    "finding": "Each unnormalized complex phase score is d times the normalized projector pairing. Uniform independent fourth roots match the third phase moment because every signed multiplicity is between −3 and 3. The symmetric block representation halves the Frobenius energy. The resulting paired variance factor is 36/2 + 1 = 19. The independent basis outcome supplies the diagonal overlap. The two-copy budget includes one pair per block even at zero energy. The logarithmic inverse-square rate uses ε² ≤ v and 0 < δ ≤ 1.",
-    "remaining": "The sharper appendix constants, averaged pure-state regimes, sample-mean MSE identities and gate-level compilation remain separate obligations."
+    "library_commit": "324ddf8545bf3d81b79b18cec6aad4710335638d",
+    "base_commit": "d846a00a24ca4502196ad1e854dc52ef08fcc8dc",
+    "scope": "Algorithm 1, Eqs. (3)–(4), Theorem 1 and Appendix A (A18)–(A22).",
+    "finding": "Endpoint sums modulo n give matchings containing each selected edge once. The four local phases are I, S†, Z and S, implementing X, Y, −X and −Y. Zero low bits give signed X. The row product has normalization 2^(-n/2). The zero word fixes the global phase and singletons and pairs recover all coefficient bits. The CZ depth excludes the local Pauli layer and the second computational acquisition.",
+    "remaining": "The nearest-neighbor replacement, classical parity and compilation costs, and average-state guarantees require further proofs."
   }
 }
