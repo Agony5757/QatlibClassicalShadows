@@ -439,38 +439,258 @@
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.aligned_fidelity_variance",
           "note": "Choosing a measured projector for the input state and the fidelity observable gives exact variance d(1 − 1/d)^2 in Observation 1.",
           "statement": "theorem aligned_fidelity_variance {d : ℕ} (frame : MubProjectors d) (hd : 0 < d)\n    (target : Outcome d) :\n    (atomLaw frame target).variance\n      (fun x => ((d : ℝ) + 1) * overlap frame (centeredAtom frame target) x) =\n        (d : ℝ) * (1 - 1 / (d : ℝ)) ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask_symmetric",
+          "note": "Eq. (8): commutativity of the triple product forces symmetric CZ entries.",
+          "statement": "theorem mask_symmetric : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] (b : Module.Basis (Fin n) (ZMod 2) K)\n  (k i j : Fin n) (v : K),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask b k v i j =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask b k v j i"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask_add",
+          "note": "Eqs. (10)–(11): adding two field labels XORs their masks entry by entry.",
+          "statement": "theorem mask_add : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] (b : Module.Basis (Fin n) (ZMod 2) K)\n  (k : Fin n) (u v : K),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask b k (u + v) =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask b k u +\n      QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask b k v"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.power_mask_entry",
+          "note": "Proposition 3: in a polynomial basis the entry is indexed by the sum of the endpoints.",
+          "statement": "theorem power_mask_entry : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] (b : Module.Basis (Fin n) (ZMod 2) K) (a : K),\n  (∀ (i : Fin n), b i = a ^ ↑i) →\n    ∀ (k i j : Fin n) (v : K),\n      QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask b k v i j = (b.coord k) (v * a ^ (↑i + ↑j))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.row_action",
+          "note": "Eq. (B4): the Z component of a Pauli is a coordinate of the product of its X word and setting.",
+          "statement": "theorem row_action : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] (b : Module.Basis (Fin n) (ZMod 2) K)\n  (k j : Fin n) (v : K) (x : Fin n → ZMod 2),\n  ∑ i, x i * QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask b k v i j =\n    (b.coord k) (v * b.equivFun.symm x * b j)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.label_injective",
+          "note": "Appendix B.3: distinct field settings disagree on the Z component of every nonzero X word.",
+          "statement": "theorem label_injective : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] (b : Module.Basis (Fin n) (ZMod 2) K)\n  (k : Fin n) (x : Fin n → ZMod 2),\n  x ≠ 0 →\n    Function.Injective fun v j => ∑ i, x i * QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask b k v i j"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.unique_setting",
+          "note": "Appendices B.3 and D.5: for each nonzero X word and specified Z word exactly one field setting realizes the pair.",
+          "statement": "theorem unique_setting : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n) (x z : Fin n → ZMod 2),\n  x ≠ 0 → ∃! v, (fun j => ∑ i, x i * QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask b k v i j) = z"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.ThreeWireMasks.constant_bits",
+          "note": "Eqs. (B16)–(B19): the polynomial reduction gives the seven required constant coefficients.",
+          "statement": "theorem constant_bits : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] (b : Module.Basis (Fin 3) (ZMod 2) K) (a : K),\n  (∀ (i : Fin 3), b i = a ^ ↑i) → a ^ 3 = a + 1 → ∀ (i : Fin 7), (b.coord 0) (a ^ ↑i) = ![1, 0, 0, 1, 0, 1, 1] i"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.ThreeWireMasks.three_masks",
+          "note": "Eq. (B19): all three generator matrices follow from a cubic power basis with the source recurrence.",
+          "statement": "theorem three_masks : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] (b : Module.Basis (Fin 3) (ZMod 2) K) (a : K),\n  (∀ (i : Fin 3), b i = a ^ ↑i) →\n    a ^ 3 = a + 1 →\n      ∀ (r : Fin 3),\n        QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask b 0 (a ^ ↑r) =\n          QatlibClassicalShadows.Papers.MinCliffMUB24.ThreeWireMasks.generators r"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField.cubic_degree",
+          "note": "Appendix B.5: the polynomial quotient has degree three, fixing the size of the basis.",
+          "statement": "theorem cubic_degree : QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField.cubic.natDegree = 3"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField.instFactIrreduciblePolynomialZModOfNatNatCubic",
+          "note": "Appendix B.5: supporting instance supplying the proved irreducibility of x³+x+1 to the quotient field.",
+          "statement": "theorem instFactIrreduciblePolynomialZModOfNatNatCubic : Fact (Irreducible QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField.cubic)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField.cubic_irreducible",
+          "note": "Appendix B.5: the stated cubic has no binary root and is irreducible.",
+          "statement": "theorem cubic_irreducible : Irreducible QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField.cubic"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField.cubic_masks",
+          "note": "Eq. (B19): the actual quotient field and its ordered power basis give the three source matrices.",
+          "statement": "theorem cubic_masks : ∀ (r : Fin 3),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask\n      QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField.cubicBasis 0\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField.alpha ^ ↑r) =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.ThreeWireMasks.generators r"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.phase_add",
+          "note": "Algorithm 1: polarization of the S/CZ phase gives the synthesized symmetric tableau row, including the diagonal carry.",
+          "statement": "theorem phase_add : ∀ {n : ℕ} (D : Matrix (Fin n) (Fin n) (ZMod 2)),\n  (∀ (i j : Fin n), D i j = D j i) →\n    ∀ (x y : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n      QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.phase D (x + y) =\n        QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.phase D x *\n            QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.phase D y *\n          QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.sign\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.dot\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.row D x) y)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.phase_unit",
+          "note": "Algorithm 1: the explicit S and CZ product has unit modulus on every computational word.",
+          "statement": "theorem phase_unit : ∀ {n : ℕ} (D : Matrix (Fin n) (Fin n) (ZMod 2)) (x : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  star (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.phase D x) *\n      QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.phase D x =\n    1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh_comm",
+          "note": "Algorithm 1: swapping the input and output words preserves the final real Hadamard sign.",
+          "statement": "theorem walsh_comm : ∀ {n : ℕ} (b x : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh b x =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh x b"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh_add",
+          "note": "Algorithm 1: translation of the computational register multiplies the Walsh signs.",
+          "statement": "theorem walsh_add : ∀ {n : ℕ} (b x y : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh b (x + y) =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh b x *\n      QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh b y"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh_star",
+          "note": "Algorithm 1: Walsh readout entries have real signs when conjugating the circuit row.",
+          "statement": "theorem walsh_star : ∀ {n : ℕ} (b x : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  star (QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh b x) =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh b x"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh_sq",
+          "note": "Algorithm 1: each unnormalized Hadamard entry squares to one.",
+          "statement": "theorem walsh_sq : ∀ {n : ℕ} (b x : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh b x *\n      QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh b x =\n    1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh_sum",
+          "note": "Appendix B: Fourier cancellation leaves only the zero displacement in the cross-setting Gram computation.",
+          "statement": "theorem walsh_sum : ∀ {n : ℕ} (b : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  ∑ x, QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh b x = if b = 0 then 2 ^ n else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.amplitude_unit",
+          "note": "Algorithm 1: each unnormalized circuit entry has unit modulus.",
+          "statement": "theorem amplitude_unit : ∀ {n : ℕ} (D : Matrix (Fin n) (Fin n) (ZMod 2))\n  (b x : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  star (QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.amplitude D b x) *\n      QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.amplitude D b x =\n    1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.amplitude_shift",
+          "note": "Appendix B: translating the physical circuit entry introduces the Walsh character of its tableau row.",
+          "statement": "theorem amplitude_shift : ∀ {n : ℕ} (D : Matrix (Fin n) (Fin n) (ZMod 2)),\n  (∀ (i j : Fin n), D i j = D j i) →\n    ∀ (b h x : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n      QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.amplitude D b (h + x) =\n        QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.amplitude D b h *\n            QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.amplitude D b x *\n          QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.row D h) x"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.effect_complete",
+          "note": "Theorem 1: the outcomes of each explicit S/CZ/H measurement resolve the identity.",
+          "statement": "theorem effect_complete : ∀ {n : ℕ} (D : Matrix (Fin n) (Fin n) (ZMod 2)),\n  ∑ b, QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.effect D b = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.effect_trace",
+          "note": "Theorem 1: each normalized circuit-row effect has trace one.",
+          "statement": "theorem effect_trace : ∀ {n : ℕ} (D : Matrix (Fin n) (Fin n) (ZMod 2)) (b : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.effect D b).trace = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.effect_hermitian",
+          "note": "Theorem 1: circuit outcome effects are self-adjoint complex matrices.",
+          "statement": "theorem effect_hermitian : ∀ {n : ℕ} (D : Matrix (Fin n) (Fin n) (ZMod 2)) (b : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.effect D b).conjTranspose =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.effect D b"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.same_gram",
+          "note": "Appendix B: the trace product of effects within the same symmetric tableau is the Kronecker delta.",
+          "statement": "theorem same_gram : ∀ {n : ℕ} (D : Matrix (Fin n) (Fin n) (ZMod 2)),\n  (∀ (i j : Fin n), D i j = D j i) →\n    ∀ (b c : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.effect D b *\n            QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.effect D c).trace =\n        if b = c then 1 else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.different_gram",
+          "note": "Appendix B: disjoint nonzero tableau rows imply trace overlap 1/d by direct circuit contraction.",
+          "statement": "theorem different_gram : ∀ {n : ℕ} (D E : Matrix (Fin n) (Fin n) (ZMod 2)),\n  (∀ (i j : Fin n), D i j = D j i) →\n    (∀ (i j : Fin n), E i j = E j i) →\n      (∀ (h : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n          h ≠ 0 →\n            QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.row D h ≠\n              QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.row E h) →\n        ∀ (b c : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.effect D b *\n                QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.effect E c).trace =\n            1 / QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.dim n"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit_entry",
+          "note": "Algorithm 1: the normalized tensor of single-wire Hadamards multiplies the diagonal product of S and CZ phases.",
+          "statement": "theorem circuit_entry : ∀ {n : ℕ} (D : Matrix (Fin n) (Fin n) (ZMod 2))\n  (b x : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit D b x =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.amplitude D b x / ↑√2 ^ n"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.relabel_output",
+          "note": "Algorithm 1: a residual diagonal Pauli sign XORs the recorded outcome without a wire permutation.",
+          "statement": "theorem relabel_output : ∀ {n : ℕ} (D : Matrix (Fin n) (Fin n) (ZMod 2))\n  (p b x : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit D b x *\n      QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh p x =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit D (b + p) x"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit_effect",
+          "note": "Eqs. (1), (8): conjugating the normalized output row against itself gives the matrix entries of the measured projector.",
+          "statement": "theorem circuit_effect : ∀ {n : ℕ} (D : Matrix (Fin n) (Fin n) (ZMod 2))\n  (b x y : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  star (QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit D b x) *\n      QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit D b y =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.effect D b x y"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.selected_gate",
+          "note": "Algorithm 1 and Eq. (11): the precomputed binary dot product for an anti-diagonal selects the corresponding physical gate.",
+          "statement": "theorem selected_gate : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] (b : Module.Basis (Fin n) (ZMod 2) K) (a : K),\n  (∀ (i : Fin n), b i = a ^ ↑i) →\n    ∀ (k : Fin n) (v : K) (g : Qatlib.Papers.MinCliffMUB24.HankelRounds.PhaseGate n),\n      QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.coefficient b a k (b.equivFun v)\n          ⟨Qatlib.Papers.MinCliffMUB24.HankelRounds.moduleIndex g, ⋯⟩ =\n        QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask b k v g.low g.high"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.table_cost",
+          "note": "Eq. (11): the direct per-label dot products have exactly n(2n−1) binary product slots after table precomputation.",
+          "statement": "theorem table_cost : ∀ (n : ℕ), Fintype.card (Fin (2 * n - 1) × Fin n) = (2 * n - 1) * n"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.schedule_bound",
+          "note": "Algorithm 1: on all-to-all wires two phase gates sharing a wire and a round coincide; every phase slot precedes the last H slot.",
+          "statement": "theorem schedule_bound : ∀ {n : ℕ} [NeZero n] (g h : Qatlib.Papers.MinCliffMUB24.HankelRounds.PhaseGate n) (wire : Fin n),\n  Qatlib.Papers.MinCliffMUB24.HankelRounds.phaseRound g = Qatlib.Papers.MinCliffMUB24.HankelRounds.phaseRound h →\n    Qatlib.Papers.MinCliffMUB24.HankelRounds.touches g wire →\n      Qatlib.Papers.MinCliffMUB24.HankelRounds.touches h wire →\n        g = h ∧ (Qatlib.Papers.MinCliffMUB24.HankelRounds.phaseRound g).castSucc < Fin.last n"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.field_hermitian",
+          "note": "Theorem 1: field-selected circuits and the separate Z basis supply Hermitian effects without assuming an abstract MUB.",
+          "statement": "theorem field_hermitian : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] (b : Module.Basis (Fin n) (ZMod 2) K)\n  (k : Fin n) (j : Fin (2 ^ n + 1)) (x : Fin (2 ^ n)),\n  Matrix.conjTranspose ((QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k).atom j x) =\n    (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k).atom j x"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments.field_gram",
+          "note": "Eqs. (7)–(8): in the complete field circuit family including Z, the measured effects have the Kronecker and 1/d overlaps.",
+          "statement": "theorem field_gram : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] (b : Module.Basis (Fin n) (ZMod 2) K)\n  (k : Fin n) (s t : Fin (2 ^ n + 1)) (x y : Fin (2 ^ n)),\n  ((QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k).atom s x *\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k).atom t y).trace =\n    if t = s then if y = x then 1 else 0 else 1 / 2 ^ n"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments.field_second_le",
+          "note": "Theorem 1: the uniform second moment for these physical measurement operators obeys the statewise trace-square bound.",
+          "statement": "theorem field_second_le : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] (b : Module.Basis (Fin n) (ZMod 2) K)\n  (k : Fin n) (A state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator (2 ^ n)),\n  Matrix.conjTranspose A = A →\n    Matrix.trace A = 0 →\n      ∀ (hT : Matrix.trace state = 1)\n        (hBorn :\n          ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome (2 ^ n)),\n            0 ≤\n              QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n                (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state x),\n        ((QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw\n                (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state hT hBorn).expect\n            fun x =>\n            ((2 ^ n + 1) *\n                QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) A x) ^\n              2) ≤\n          (2 ^ n + 1) * (A * A).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments.field_fidelity",
+          "note": "Observation 1: a measured target used as input has exact centered variance d(1−1/d)^2 in the actual finite-field frame.",
+          "statement": "theorem field_fidelity : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] (b : Module.Basis (Fin n) (ZMod 2) K)\n  (k : Fin n) (t : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome (2 ^ n)),\n  ((QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.atomLaw\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) t).variance\n      fun x =>\n      (2 ^ n + 1) *\n        QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.centeredAtom\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) t)\n          x) =\n    2 ^ n * (1 - 1 / 2 ^ n) ^ 2"
         }
       ],
       "dimensions": {
         "math": {
           "published_rank": "C+",
-          "proposed_rank": "C+",
-          "source_location": "Theorem 1; Appendix C Eq. (C7)",
-          "reason": "Uses the published span theorem to derive the square-overlap identity and to normalize the Born law from given Hermitian MUB projectors. The physical identification of the synthesized finite-field bases with these projectors remains open."
+          "proposed_rank": "C",
+          "source_location": "§IV Eqs. (8)–(11), Algorithm 1; Appendix B.3–5 and Eq. (B19); Theorem 1 and Observation 1",
+          "reason": "The finite-field circuit and separate Z measurement realize the normalized Hermitian MUB frame. A concrete three-wire quotient gives the published generators and exact aligned variance 49/8. No Pauli-twirl lower-bound proof for every candidate ensemble, arbitrary common-overlap lower bound, biased-channel variance, stabilizer-target or off-diagonal theorem is claimed here."
         },
         "asymptotic": {
           "published_rank": "D",
           "proposed_rank": "C",
-          "source_location": "Theorem 1 and Observation 1",
-          "reason": "Gives the exact aligned fidelity variance and the generic linear lower bound under the stated mean-square condition. The finite-field circuit realization of general source examples remains open."
+          "source_location": "§IV Eqs. (8)–(11), Algorithm 1; Appendix B.3–5 and Eq. (B19); Theorem 1 and Observation 1",
+          "reason": "The circuit construction gives exactly n(2n−1) binary product slots in Eq. (11) and realizes the aligned linear-variance witness. General biased Pauli-list preprocessing, the full asymptotic confidence statements, and machine-level runtime costs remain open."
         },
         "circuit": {
           "published_rank": "C+",
-          "proposed_rank": "C+",
-          "source_location": "§III; Appendix B",
-          "reason": "Existing Hankel schedule evidence remains applicable. No change to gate synthesis or its physical action."
+          "proposed_rank": "B",
+          "source_location": "§IV Eqs. (8)–(11), Algorithm 1; Appendix B.3–5 and Eq. (B19); Theorem 1 and Observation 1",
+          "reason": "In a supplied binary field basis the finite-field rows yield actual Hermitian effects via the S/CZ phases and normalized tensor Hadamard, with the independent Z setting. The polynomial basis gives the Hankel address, the cubic quotient tests the physical three-wire case, and the standard all-to-all phase schedule precedes H. A residual binary Pauli sign explicitly XORs the recorded Walsh outcome. Extracting signed tableaus from general Clifford gate lists and routing on restricted hardware remain outside this model."
         },
         "resource": {
           "published_rank": "C",
           "proposed_rank": "C",
-          "source_location": "§III; Appendix B",
-          "reason": "The existing round count is unchanged. The added variance bounds do not establish a new end-to-end copy or gate budget."
+          "source_location": "§IV Eqs. (8)–(11), Algorithm 1; Appendix B.3–5 and Eq. (B19); Theorem 1 and Observation 1",
+          "reason": "After the coefficient table is available, each of 2n−1 Hankel bits takes one length-n dot product. The gate schedule has n phase slots and one H slot on all-to-all hardware. The non-Z setting is indexed by an n-bit word, independently of the extra Z setting. A compiled classical sampler, precomputation overhead, and biased Pauli-list or stabilizer preprocessing costs remain open."
         }
       },
       "additional_source_files": [
         {
           "path": "QatlibClassicalShadows/Papers/MinCliffMUB24/MatrixMoments.lean",
           "sha256": "f16e9100fd0c2225ecc14fa77eff741cff505eeea1803ba58bf1796009b851da"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/MinCliffMUB24/FieldTableau.lean",
+          "sha256": "d8f556da59fad64e9da2a1f785d5b54e1d9a088d7d6cadd08f4eda6574b0bd46"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/MinCliffMUB24/ThreeWireMasks.lean",
+          "sha256": "72360dcad353ca1729c7606da9685fee1c605c2b4913f78b1eed7c4c6d1b5310"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/MinCliffMUB24/CubicField.lean",
+          "sha256": "2fdbb16664da8df98b460c222eb06625e0d74a673998e41ef280d54fdb0d5461"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/MinCliffMUB24/CliffordPhases.lean",
+          "sha256": "4d2debdef9c24ad21947cc90219b9cb706c121eb4eb92c02a70090ea30f97a26"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/MinCliffMUB24/WalshReadout.lean",
+          "sha256": "3634185e1998ef5edd936ff2e4cabf998d6ccac55171dbab23040fded0c323da"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/MinCliffMUB24/CircuitGram.lean",
+          "sha256": "00eeb6f64b5f5a65250e8b3858371d29661e113be4fc333e191c166c2c619462"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/MinCliffMUB24/GateMatrix.lean",
+          "sha256": "a3e69b45539533a7b626ab2c331b14b163b53875c2bdce55c570467e0bdb0b39"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/MinCliffMUB24/MaskSchedule.lean",
+          "sha256": "7f193b675e2cbdd4dcf8564a0bf25b3a649e94868241f38ba35ad76ba0a0834a"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/MinCliffMUB24/FieldMeasurement.lean",
+          "sha256": "e4068f161cc7c95042fca199d3268313e8f220628ca07ec019e331e9933faff3"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/MinCliffMUB24/FieldMoments.lean",
+          "sha256": "4e34aad7eeb5ce43c3fd70be2a50f1cc7bd65209c04f280d0e8351015fd7d4a3"
         }
       ]
     }

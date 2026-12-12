@@ -1,25 +1,59 @@
 {
   "paper_id": "MinCliffMUB24",
   "source_sha256": "63dca85a0b3fb082e39f8aca454f10e23c5dea2cb855cde5b3a05e6bfd22e623",
-  "library_commit": "4f7fa4fd845b0774ac59af290705a89e7cca1b77",
+  "library_commit": "c34641c73a63f2cf93e3919630caa546d0c6be0d",
   "dimensions": {
     "math": {
       "target": "Derive the minimal Clifford frame, uniform and biased estimators, and the paper's variance bounds from the specified measurement scheme.",
-      "boundary": "Uses the published span theorem to derive the square-overlap identity and to normalize the Born law from given Hermitian MUB projectors. The physical identification of the synthesized finite-field bases with these projectors remains open.",
+      "boundary": "The finite-field circuit and separate Z measurement realize the normalized Hermitian MUB frame. A concrete three-wire quotient gives the published generators and exact aligned variance 49/8. No Pauli-twirl lower-bound proof for every candidate ensemble, arbitrary common-overlap lower bound, biased-channel variance, stabilizer-target or off-diagonal theorem is claimed here.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.unique_setting": {
+              "coverage": "restricted",
+              "note": "Appendices B.3 and D.5: for each nonzero X word and specified Z word exactly one field setting realizes the pair."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments.field_gram": {
+              "coverage": "restricted",
+              "note": "Eqs. (7)–(8): in the complete field circuit family including Z, the measured effects have the Kronecker and 1/d overlaps."
+            }
+          }
         },
         "c002": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.power_mask_entry": {
+              "coverage": "restricted",
+              "note": "Proposition 3: in a polynomial basis the entry is indexed by the sum of the endpoints."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.selected_gate": {
+              "coverage": "restricted",
+              "note": "Algorithm 1 and Eq. (11): the precomputed binary dot product for an anti-diagonal selects the corresponding physical gate."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.phase_add": {
+              "coverage": "restricted",
+              "note": "Algorithm 1: polarization of the S/CZ phase gives the synthesized symmetric tableau row, including the diagonal carry."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit_entry": {
+              "coverage": "restricted",
+              "note": "Algorithm 1: the normalized tensor of single-wire Hadamards multiplies the diagonal product of S and CZ phases."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.relabel_output": {
+              "coverage": "restricted",
+              "note": "Algorithm 1: a residual diagonal Pauli sign XORs the recorded outcome without a wire permutation."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments.field_gram": {
+              "coverage": "restricted",
+              "note": "Eqs. (7)–(8): in the complete field circuit family including Z, the measured effects have the Kronecker and 1/d overlaps."
+            }
+          }
         },
         "c003": {
           "core": true,
-          "extent": "restricted",
+          "extent": "substantial",
           "evidence": {
             "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.aligned_fidelity_variance": {
               "coverage": "restricted",
@@ -44,6 +78,18 @@
             "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.square_overlap": {
               "coverage": "restricted",
               "note": "The complete projector identity proves the trace-square contraction in Eq. (14)."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments.field_second_le": {
+              "coverage": "restricted",
+              "note": "Theorem 1: the uniform second moment for these physical measurement operators obeys the statewise trace-square bound."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments.field_fidelity": {
+              "coverage": "restricted",
+              "note": "Observation 1: a measured target used as input has exact centered variance d(1−1/d)^2 in the actual finite-field frame."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.field_hermitian": {
+              "coverage": "restricted",
+              "note": "Theorem 1: field-selected circuits and the separate Z basis supply Hermitian effects without assuming an abstract MUB."
             }
           }
         },
@@ -64,29 +110,63 @@
         },
         "c007": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.unique_setting": {
+              "coverage": "restricted",
+              "note": "Appendices B.3 and D.5: for each nonzero X word and specified Z word exactly one field setting realizes the pair."
+            }
+          }
         },
         "c008": {
           "core": false,
-          "extent": "restricted",
+          "extent": "substantial",
           "evidence": {
             "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_score_mean": {
               "coverage": "restricted",
               "note": "The inverse-channel score has the actual trace mean for the normalized Born law."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit_effect": {
+              "coverage": "restricted",
+              "note": "Eqs. (1), (8): conjugating the normalized output row against itself gives the matrix entries of the measured projector."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.effect_complete": {
+              "coverage": "restricted",
+              "note": "Theorem 1: the outcomes of each explicit S/CZ/H measurement resolve the identity."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments.field_gram": {
+              "coverage": "restricted",
+              "note": "Eqs. (7)–(8): in the complete field circuit family including Z, the measured effects have the Kronecker and 1/d overlaps."
             }
           }
         },
         "c009": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField.cubic_masks": {
+              "coverage": "restricted",
+              "note": "Eq. (B19): the actual quotient field and its ordered power basis give the three source matrices."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.ThreeWireMasks.constant_bits": {
+              "coverage": "restricted",
+              "note": "Eqs. (B16)–(B19): the polynomial reduction gives the seven required constant coefficients."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask_add": {
+              "coverage": "restricted",
+              "note": "Eqs. (10)–(11): adding two field labels XORs their masks entry by entry."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.selected_gate": {
+              "coverage": "restricted",
+              "note": "Algorithm 1 and Eq. (11): the precomputed binary dot product for an anti-diagonal selects the corresponding physical gate."
+            }
+          }
         }
       }
     },
     "asymptotic": {
       "target": "The paper's asymptotic content is the scaling analysis of MCM shadow estimation: worst-case squared shadow norm at most (d+1)tr(O0^2) with a maximally mixed value (d+1)/d tr(O0^2) and centered score variance growing as Theta(d); the off-diagonal variance bound (d+1)/d times the squared entrywise l1 norm; the minimax biased-MCM variance (sum_U B_U)^2 bounded by D(O0)^2; and O(n^2) mask computation / O(n^3 L) classical preprocessing.",
-      "boundary": "Gives the exact aligned fidelity variance and the generic linear lower bound under the stated mean-square condition. The finite-field circuit realization of general source examples remains open.",
+      "boundary": "The circuit construction gives exactly n(2n−1) binary product slots in Eq. (11) and realizes the aligned linear-variance witness. General biased Pauli-list preprocessing, the full asymptotic confidence statements, and machine-level runtime costs remain open.",
       "claims": {
         "c003": {
           "core": true,
@@ -99,6 +179,10 @@
             "QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments.variance_at_least_linear": {
               "coverage": "restricted",
               "note": "The squared mean is required to cost at most half of d times the overlap-weight product lower bound."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments.field_fidelity": {
+              "coverage": "restricted",
+              "note": "Observation 1: a measured target used as input has exact centered variance d(1−1/d)^2 in the actual finite-field frame."
             }
           }
         },
@@ -109,35 +193,87 @@
         },
         "c011": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.table_cost": {
+              "coverage": "restricted",
+              "note": "Eq. (11): the direct per-label dot products have exactly n(2n−1) binary product slots after table precomputation."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.selected_gate": {
+              "coverage": "restricted",
+              "note": "Algorithm 1 and Eq. (11): the precomputed binary dot product for an anti-diagonal selects the corresponding physical gate."
+            }
+          }
         }
       }
     },
     "circuit": {
       "target": "Each non-Z setting has a Z-tableau [I,D_v] with Hankel D_v, and the ensemble is synthesized as an -S-CZ-H- circuit: S and CZ on the endpoints of active anti-diagonals, phases applied before the final parallel Hadamard layer, decomposing into 2n-1 fixed modules addressed by module index.",
-      "boundary": "The finite-field Hankel circuit and its physical cost are recorded in the pinned central implementation. This domain repository exports matrix-moment and variance results only.",
+      "boundary": "In a supplied binary field basis the finite-field rows yield actual Hermitian effects via the S/CZ phases and normalized tensor Hadamard, with the independent Z setting. The polynomial basis gives the Hankel address, the cubic quotient tests the physical three-wire case, and the standard all-to-all phase schedule precedes H. A residual binary Pauli sign explicitly XORs the recorded Walsh outcome. Extracting signed tableaus from general Clifford gate lists and routing on restricted hardware remain outside this model.",
       "claims": {
         "c002": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.power_mask_entry": {
+              "coverage": "restricted",
+              "note": "Proposition 3: in a polynomial basis the entry is indexed by the sum of the endpoints."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.phase_add": {
+              "coverage": "restricted",
+              "note": "Algorithm 1: polarization of the S/CZ phase gives the synthesized symmetric tableau row, including the diagonal carry."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit_entry": {
+              "coverage": "restricted",
+              "note": "Algorithm 1: the normalized tensor of single-wire Hadamards multiplies the diagonal product of S and CZ phases."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.relabel_output": {
+              "coverage": "restricted",
+              "note": "Algorithm 1: a residual diagonal Pauli sign XORs the recorded outcome without a wire permutation."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments.field_gram": {
+              "coverage": "restricted",
+              "note": "Eqs. (7)–(8): in the complete field circuit family including Z, the measured effects have the Kronecker and 1/d overlaps."
+            }
+          }
         },
         "c010": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.selected_gate": {
+              "coverage": "restricted",
+              "note": "Algorithm 1 and Eq. (11): the precomputed binary dot product for an anti-diagonal selects the corresponding physical gate."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.schedule_bound": {
+              "coverage": "restricted",
+              "note": "Algorithm 1: on all-to-all wires two phase gates sharing a wire and a round coincide; every phase slot precedes the last H slot."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit_entry": {
+              "coverage": "restricted",
+              "note": "Algorithm 1: the normalized tensor of single-wire Hadamards multiplies the diagonal product of S and CZ phases."
+            }
+          }
         }
       }
     },
     "resource": {
       "target": "Under the all-to-all gate model the MCM circuit uses 2n-1 fixed modules whose phase round is the module index modulo n, so gates sharing a wire land in distinct slots and the total depth is at most n+1 quantum rounds.",
-      "boundary": "The finite-field Hankel circuit and its physical cost are recorded in the pinned central implementation. This domain repository exports matrix-moment and variance results only.",
+      "boundary": "After the coefficient table is available, each of 2n−1 Hankel bits takes one length-n dot product. The gate schedule has n phase slots and one H slot on all-to-all hardware. The non-Z setting is indexed by an n-bit word, independently of the extra Z setting. A compiled classical sampler, precomputation overhead, and biased Pauli-list or stabilizer preprocessing costs remain open.",
       "claims": {
         "c002": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.schedule_bound": {
+              "coverage": "restricted",
+              "note": "Algorithm 1: on all-to-all wires two phase gates sharing a wire and a round coincide; every phase slot precedes the last H slot."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.table_cost": {
+              "coverage": "restricted",
+              "note": "Eq. (11): the direct per-label dot products have exactly n(2n−1) binary product slots after table precomputation."
+            }
+          }
         },
         "c007": {
           "core": true,
@@ -146,13 +282,31 @@
         },
         "c010": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.schedule_bound": {
+              "coverage": "restricted",
+              "note": "Algorithm 1: on all-to-all wires two phase gates sharing a wire and a round coincide; every phase slot precedes the last H slot."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.selected_gate": {
+              "coverage": "restricted",
+              "note": "Algorithm 1 and Eq. (11): the precomputed binary dot product for an anti-diagonal selects the corresponding physical gate."
+            }
+          }
         },
         "c011": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.table_cost": {
+              "coverage": "restricted",
+              "note": "Eq. (11): the direct per-label dot products have exactly n(2n−1) binary product slots after table precomputation."
+            },
+            "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.selected_gate": {
+              "coverage": "restricted",
+              "note": "Algorithm 1 and Eq. (11): the precomputed binary dot product for an anti-diagonal selects the corresponding physical gate."
+            }
+          }
         }
       }
     }
