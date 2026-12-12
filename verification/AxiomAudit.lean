@@ -2,8 +2,12 @@ module
 
 import Lean
 import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
+import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
 import all QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
+import all QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity
+import all QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
 import all QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
+import all QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments
 
 open Lean in
 #eval show CoreM Unit from do

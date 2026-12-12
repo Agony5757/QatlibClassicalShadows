@@ -26,6 +26,21 @@
           "fqn": "QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodic_inverse_bounds",
           "note": "Proves the two Appendix D scalar bounds and positivity at all positive brick counts. The inverse factor precedes mean subtraction.",
           "statement": "theorem periodic_inverse_bounds (k : ℕ) :\n    0 < periodicFactor k ∧\n      (4 / 5 : ℝ) * 2 ^ (2 * (k + 1)) ≤ (periodicFactor k)⁻¹ ∧\n      (periodicFactor k)⁻¹ ≤ (6 / 5 : ℝ) * (21 / 10) ^ (2 * (k + 1))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer_entries",
+          "note": "Eq. (15) local two-copy swap traces give the four matrix entries.",
+          "statement": "theorem transfer_entries : transfer = !![0, 24; 24, 60]"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer_trace",
+          "note": "The periodic matrix trace of each power matches the scalar recurrence of Eqs. (31)–(38).",
+          "statement": "theorem transfer_trace (k : ℕ) : (transfer ^ (k + 1)).trace = periodicTrace k"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.factor_from_transfer",
+          "note": "The normalization of the transfer trace agrees with Eq. (10).",
+          "statement": "theorem factor_from_transfer (k : ℕ) :\n    (transfer ^ (k + 1)).trace / (300 : ℝ) ^ (k + 1) = periodicFactor k"
         }
       ],
       "dimensions": {
@@ -33,7 +48,7 @@
           "published_rank": "C",
           "proposed_rank": "C",
           "source_location": "Eq. (10); §3.1, Eq. (38)",
-          "reason": "Extends the scalar trace proof to positive normalized frame factors. The physical contraction and endpoint connection remain open."
+          "reason": "Derives the two-state transfer entries from the local swap traces and proves its trace recurrence and positivity. The equality between the physical circuit frame and the two-copy periodic contraction remains open."
         },
         "asymptotic": {
           "published_rank": "D",
@@ -53,7 +68,13 @@
           "source_location": "Proposition 2; §4",
           "reason": "An inverse-frame bound alone does not give the actual fresh-copy guarantee or resource ledger."
         }
-      }
+      },
+      "additional_source_files": [
+        {
+          "path": "QatlibClassicalShadows/Papers/BrickShad23/PeriodicTransfer.lean",
+          "sha256": "fc0d6cf4beae5832df1f23e547727523ba6060745ebc833c6b93773589260ce7"
+        }
+      ]
     },
     "EquatStabSh25": {
       "source": {
@@ -62,7 +83,7 @@
         "sha256": "2214a07ae4c77856f31d3294561a7f0d504b4800eff4e34b4df1e58f84515f04"
       },
       "source_file": "QatlibClassicalShadows/Papers/EquatStabSh25/PairedConfidence.lean",
-      "source_file_sha256": "6d37962c24df943a28370acf415dffbb6954a01bf282c16a396db4db01818f4a",
+      "source_file_sha256": "e3bbded238aafed1b4df5528a9944b5a97a16c62bd0455891429f04cde2be4eb",
       "candidate_bindings": [
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_score_mean",
@@ -83,6 +104,31 @@
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence",
           "note": "Pairs form independent records. Every observable is evaluated on the same records and the per-score certificates control the simultaneous failure event.",
           "statement": "theorem paired_median_confidence {A B Z : Type} [Fintype A] [Fintype B]\n    [DecidableEq A] [DecidableEq B] [Fintype Z] [DecidableEq Z] [Nonempty Z]\n    (eqLaw : FinDist A) (compLaw : FinDist B) (eqScore : Z → A → ℝ) (compScore : Z → B → ℝ)\n    (correction μ : Z → ℝ) {v ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ)\n    (hmean : ∀ z, eqLaw.expect (eqScore z) + compLaw.expect (compScore z) - correction z = μ z)\n    (hvariance : ∀ z, eqLaw.variance (eqScore z) + compLaw.variance (compScore z) ≤ v) :\n    let m := medianBlockSize v ε\n    let r := medianHalfWidth (Fintype.card Z) δ\n    (∑ record ∈ Finset.univ.filter (fun record =>\n        ∃ z, ε < |sharedShotMedian (pairedScore (eqScore z) (compScore z) (correction z))\n          r m record - μ z|), (sharedShotLaw (eqLaw.independentPair compLaw) r m).prob record) ≤ δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_variance_centered",
+          "note": "The second equality of Eq. (13) is invariant under subtracting the scalar trace contributions from both marginal scores.",
+          "statement": "theorem paired_variance_centered (p : FinDist A) (q : FinDist B)\n    (f : A → ℝ) (g : B → ℝ) (correction cEq cComp : ℝ) :\n    (p.independentPair q).variance (pairedScore f g correction) =\n      p.variance (fun a => f a - cEq) + q.variance (fun b => g b - cComp)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.diagonal_variance_le",
+          "note": "The computational acquisition contributes at most the squared diagonal sum.",
+          "statement": "theorem diagonal_variance_le [DecidableEq B] (q : FinDist B) (diagonal : B → ℝ) :\n    q.variance diagonal ≤ ∑ b, (diagonal b)^2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity.small_odd_support_empty",
+          "note": "The six-index configuration from Eq. (18) cannot have a nonempty odd support satisfying every linear and quadratic parity test.",
+          "statement": "theorem small_odd_support_empty {I : Type} (S : Finset (I → Bool)) (hsize : S.card ≤ 6)\n    (hS : Even S.card) (hbit : ∀ i, Even (S.filter fun z => z i = true).card)\n    (hpair : ∀ i j, Even (S.filter fun z => z i = true ∧ z j = true).card) : S = ∅"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.tuple_phase_mean",
+          "note": "The real equatorial phase moment of up to six factors is the indicator of even multiplicities. An independent common sign represents the same projector.",
+          "statement": "theorem tuple_phase_mean {n : ℕ} (word : Fin n → I → Bool) (hn : n ≤ 6) :\n    uniformMean (fun seed => ∏ i, phaseSign seed (word i)) =\n      if oddWords word = ∅ then 1 else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.weighted_square_mean",
+          "note": "The sixth-order identity transfers a state-weighted squared quadratic score to the independent sign cube.",
+          "statement": "theorem weighted_square_mean (state score : SignCube (I → Bool) → ℝ)\n    (hstate : DegreeAtMost state 2) (hscore : DegreeAtMost score 2) :\n    uniformMean (fun seed => state (phaseBits seed) * score (phaseBits seed) ^ 2) =\n      uniformMean (fun x => state x * score x ^ 2)"
         }
       ],
       "dimensions": {
@@ -90,7 +136,7 @@
           "published_rank": "C",
           "proposed_rank": "C",
           "source_location": "Eq. (13); Theorem 2(i)",
-          "reason": "The paired mean and variance are proved for independent finite laws. The equatorial frame and physical Born-law argument remain open."
+          "reason": "Proves paired scalar moments and the real equatorial coefficient moment through order six. Identifying the circuit output laws, the complex moment, and the contracted Frobenius bound remains open."
         },
         "asymptotic": {
           "published_rank": "D",
@@ -110,7 +156,17 @@
           "source_location": "Eq. (12); Theorem 2(i); Algorithm 1",
           "reason": "Counts the two physical copies of each independent trial under the supplied certificate. Gate counts and the quantum moment cost remain open."
         }
-      }
+      },
+      "additional_source_files": [
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParity.lean",
+          "sha256": "cd11be638eaaf5d5e47956b9f48958cfce8fa835b866404b80fb5578891a908b"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseLaw.lean",
+          "sha256": "b03c9b499bccd479119ad437e2eb671f08171e21da2caa8d949066f367daf8f1"
+        }
+      ]
     },
     "MinCliffMUB24": {
       "source": {
@@ -140,6 +196,36 @@
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments.variance_at_least_linear",
           "note": "The squared mean is required to cost at most half of d times the overlap-weight product lower bound.",
           "statement": "theorem variance_at_least_linear {X : Type} [Fintype X] [DecidableEq X]\n    (law : FinDist X) (born overlap : X → ℝ) {d w : ℝ} (hd : 0 < d) (hw : 0 < w)\n    (prob : ∀ x, law.prob x = born x / (d + 1)) (born_nonneg : ∀ x, 0 ≤ born x)\n    (x : X) (common : w ≤ (overlap x) ^ 2 * born x)\n    (meanSq : (law.expect (fun y => (d + 1) * overlap y)) ^ 2 ≤ d * w / 2) :\n    d * w / 2 ≤ law.variance (fun y => (d + 1) * overlap y)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.square_overlap",
+          "note": "The complete projector identity proves the trace-square contraction in Eq. (14).",
+          "statement": "theorem square_overlap {d : ℕ} (frame : MubProjectors d) (hd : 0 < d)\n    (effects : ∀ j k, (frame.atom j k)ᴴ = frame.atom j k)\n    (A : Operator d) (hA : Aᴴ = A) (traceless : A.trace = 0) :\n    (∑ x : Outcome d, (overlap frame A x) ^ 2) = (A * A).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_score_mean",
+          "note": "The inverse-channel score has the actual trace mean for the normalized Born law.",
+          "statement": "theorem born_score_mean {d : ℕ} (frame : MubProjectors d) (hd : 0 < d)\n    (effects : ∀ j k, (frame.atom j k)ᴴ = frame.atom j k)\n    (A state : Operator d) (hA : Aᴴ = A) (hstate : stateᴴ = state) (traceless : A.trace = 0)\n    (htrace : state.trace = 1) (hborn : ∀ x, 0 ≤ overlap frame state x) :\n    (bornLaw frame state htrace hborn).expect (fun x => ((d : ℝ) + 1) * overlap frame A x) =\n      (A * state).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_score_variance",
+          "note": "The second moment in Eq. (C7) gives centered variance after subtracting the square of the trace mean.",
+          "statement": "theorem born_score_variance {d : ℕ} (frame : MubProjectors d) (hd : 0 < d)\n    (effects : ∀ j k, (frame.atom j k)ᴴ = frame.atom j k)\n    (A state : Operator d) (hA : Aᴴ = A) (hstate : stateᴴ = state) (traceless : A.trace = 0)\n    (htrace : state.trace = 1) (hborn : ∀ x, 0 ≤ overlap frame state x) :\n    (bornLaw frame state htrace hborn).variance (fun x => ((d : ℝ) + 1) * overlap frame A x) =\n      ((d : ℝ) + 1) * ∑ x, (overlap frame A x) ^ 2 * overlap frame state x -\n        ((A * state).trace.re) ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_second_le",
+          "note": "The uniform Born second moment satisfies the statewise upper bound of Eqs. (13)–(14).",
+          "statement": "theorem born_second_le {d : ℕ} (frame : MubProjectors d) (hd : 0 < d)\n    (effects : ∀ j k, (frame.atom j k)ᴴ = frame.atom j k)\n    (A state : Operator d) (hA : Aᴴ = A) (traceless : A.trace = 0)\n    (htrace : state.trace = 1) (hborn : ∀ x, 0 ≤ overlap frame state x) :\n    (bornLaw frame state htrace hborn).expect (fun x => (((d : ℝ) + 1) * overlap frame A x) ^ 2) ≤\n      ((d : ℝ) + 1) * (A * A).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.mixed_second",
+          "note": "The maximally mixed state gives the exact locally scrambled value in Eq. (13).",
+          "statement": "theorem mixed_second {d : ℕ} (frame : MubProjectors d) (hd : 0 < d)\n    (effects : ∀ j k, (frame.atom j k)ᴴ = frame.atom j k)\n    (A : Operator d) (hA : Aᴴ = A) (traceless : A.trace = 0) :\n    (bornLaw frame (mixedState d) (mixed_trace hd)\n      (fun x => by rw [mixed_overlap]; positivity)).expect\n        (fun x => (((d : ℝ) + 1) * overlap frame A x) ^ 2) =\n      ((d : ℝ) + 1) / (d : ℝ) * (A * A).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.aligned_fidelity_variance",
+          "note": "Choosing a measured projector for the input state and the fidelity observable gives exact variance d(1 − 1/d)^2 in Observation 1.",
+          "statement": "theorem aligned_fidelity_variance {d : ℕ} (frame : MubProjectors d) (hd : 0 < d)\n    (target : Outcome d) :\n    (atomLaw frame target).variance\n      (fun x => ((d : ℝ) + 1) * overlap frame (centeredAtom frame target) x) =\n        (d : ℝ) * (1 - 1 / (d : ℝ)) ^ 2"
         }
       ],
       "dimensions": {
@@ -147,13 +233,13 @@
           "published_rank": "C+",
           "proposed_rank": "C+",
           "source_location": "Theorem 1; Appendix C Eq. (C7)",
-          "reason": "Adds finite normalized shadow moments to the existing Pauli-setting proof. The actual finite-field MUB realization and projective design contraction remain open."
+          "reason": "Uses the published span theorem to derive the square-overlap identity and to normalize the Born law from given Hermitian MUB projectors. The physical identification of the synthesized finite-field bases with these projectors remains open."
         },
         "asymptotic": {
           "published_rank": "D",
           "proposed_rank": "C",
           "source_location": "Theorem 1 and Observation 1",
-          "reason": "Provides a linear centered-variance lower bound under a quantified common overlap and bounded mean-square condition. General physical families, off-diagonal and biased-MCM bounds remain open."
+          "reason": "Gives the exact aligned fidelity variance and the generic linear lower bound under the stated mean-square condition. The finite-field circuit realization of general source examples remains open."
         },
         "circuit": {
           "published_rank": "C+",
@@ -167,7 +253,13 @@
           "source_location": "§III; Appendix B",
           "reason": "The existing round count is unchanged. The added variance bounds do not establish a new end-to-end copy or gate budget."
         }
-      }
+      },
+      "additional_source_files": [
+        {
+          "path": "QatlibClassicalShadows/Papers/MinCliffMUB24/MatrixMoments.lean",
+          "sha256": "f16e9100fd0c2225ecc14fa77eff741cff505eeea1803ba58bf1796009b851da"
+        }
+      ]
     }
   }
 }

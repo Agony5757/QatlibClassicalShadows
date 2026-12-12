@@ -107,6 +107,34 @@ theorem paired_score_variance (p : FinDist A) (q : FinDist B)
   change p.variance f + q.variance g + 2 * (0 * 0) = _
   simp only [mul_zero, add_zero]
 
+/-- Subtracting the scalar trace contribution from a marginal score leaves its variance fixed. -/
+theorem variance_sub_const {X : Type} [Fintype X] (p : FinDist X) (f : X → ℝ) (c : ℝ) :
+    p.variance (fun x => f x - c) = p.variance f := by
+  have hmean : p.expect (fun x => f x - c) = p.expect f - c := by
+    simp only [FinDist.expect, mul_sub, Finset.sum_sub_distrib]
+    rw [← Finset.sum_mul, p.sum_one, one_mul]
+  unfold FinDist.variance
+  rw [hmean]
+  have centered (x : X) : f x - c - (p.expect f - c) = f x - p.expect f := by ring
+  simp only [centered]
+
+/-- Eq. (13) also holds with both marginal scores evaluated on the traceless part. -/
+theorem paired_variance_centered (p : FinDist A) (q : FinDist B)
+    (f : A → ℝ) (g : B → ℝ) (correction cEq cComp : ℝ) :
+    (p.independentPair q).variance (pairedScore f g correction) =
+      p.variance (fun a => f a - cEq) + q.variance (fun b => g b - cComp) := by
+  rw [paired_score_variance, variance_sub_const, variance_sub_const]
+
+/-- The computational-basis variance is at most the sum of squared diagonal entries. -/
+theorem diagonal_variance_le [DecidableEq B] (q : FinDist B) (diagonal : B → ℝ) :
+    q.variance diagonal ≤ ∑ b, (diagonal b)^2 := by
+  rw [FinDist.variance_eq_expect_sq_sub]
+  refine (sub_le_self _ (sq_nonneg _)).trans (Finset.sum_le_sum fun b _ => ?_)
+  have hb : q.prob b ≤ 1 := by
+    rw [← q.sum_one]
+    exact Finset.single_le_sum (fun i _ => q.nonneg i) (Finset.mem_univ b)
+  exact mul_le_of_le_one_left (sq_nonneg _) hb
+
 end
 
 /-- Each paired trial uses two fresh copies, one per acquisition. -/

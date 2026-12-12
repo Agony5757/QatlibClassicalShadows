@@ -2,7 +2,10 @@ module
 
 import QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 import QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
+import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
 import QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
+import QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
+import QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments
 import Mathlib.Tactic.NormNum
 
 set_option autoImplicit false
@@ -45,5 +48,11 @@ theorem two_wire_inverse_factor : (periodicFactor 0)⁻¹ = 5 := by
     Qatlib.Papers.BrickShad23.TraceRecurrence.periodicAux]
 
 #check @paired_median_confidence
+#check @paired_variance_centered
+#check @QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_score_variance
+#check @QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.mixed_second
+#check @QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.aligned_fidelity_variance
+#check @QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.factor_from_transfer
+#check @QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.weighted_square_mean
 
 end BatchConsumer
