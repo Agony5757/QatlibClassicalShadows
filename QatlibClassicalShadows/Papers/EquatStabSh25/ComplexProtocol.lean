@@ -1,5 +1,6 @@
 module
 
+public import QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad
 import Mathlib.Tactic.Linarith
@@ -28,6 +29,7 @@ open QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract
 open QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix
 open QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol
 open QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction
+open QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget
 open QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
 open QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance
 
@@ -161,5 +163,34 @@ theorem complex_confidence {Z : Type} [Fintype Z] [DecidableEq Z] [Nonempty Z]
     hε hδ (fun z => complex_score_mean ρ (obs z) hρ ht (hsym z))
     (fun z => (complex_variance_le ρ (obs z) hρ ht (hsym z)).trans
       (mul_le_mul_of_nonneg_left (henergy z) (by norm_num)))
+
+variable {Z : Type} [Fintype Z] [Nonempty Z]
+
+/-- Theorem 2(i)'s maximum over the finite family of centered trace squares. -/
+def maxEnergy (obs : Z → Matrix (I → Bool) (I → Bool) ℂ) : ℝ :=
+  Finset.univ.sup' Finset.univ_nonempty fun z =>
+    (complexCenter (obs z) * complexCenter (obs z)).trace.re
+
+/-- The exact maximum energy bounds both the complex failure probability and the
+rounded total number of physical copies, even for a scalar observable family. -/
+theorem complex_copy_bound [DecidableEq Z] (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef)
+    (ht : ρ.trace = 1) (obs : Z → Matrix (I → Bool) (I → Bool) ℂ)
+    (ha : ∀ z, (obs z).IsHermitian) {ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ) (hd : δ ≤ 1) :
+    let v := 19 * maxEnergy obs
+    let m := medianBlockSize v ε
+    let r := medianHalfWidth (Fintype.card Z) δ
+    medianFailure (complexPair ρ hρ ht) (fun z => complexScore (obs z))
+      (fun z => (ρ * obs z).trace.re) r m ε ≤ δ ∧
+    (pairedCopyBudget (Fintype.card Z) v ε δ : ℝ) ≤
+      12 * Real.logb 4 (2 * (Fintype.card Z : ℝ) / δ) * (1 + 16 * v / ε ^ 2) := by
+  have hmax (z : Z) : (complexCenter (obs z) * complexCenter (obs z)).trace.re ≤ maxEnergy obs :=
+    Finset.le_sup' (fun k => (complexCenter (obs k) * complexCenter (obs k)).trace.re) (mem_univ z)
+  have he : 0 ≤ maxEnergy obs := by
+    obtain ⟨z⟩ := ‹Nonempty Z›
+    refine le_trans ?_ (hmax z)
+    rw [← block_trace_pair, ← frob_eq_trace_sq _ (block_symm _ (center_hermitian _ (ha z)))]
+    exact mul_nonneg (by norm_num) (sum_nonneg fun _ _ => sum_nonneg fun _ _ => sq_nonneg _)
+  exact ⟨complex_confidence ρ hρ ht obs ha hε hδ hmax, paired_budget_le Fintype.card_pos
+    (mul_nonneg (by norm_num) he) hδ hd⟩
 
 end QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol
