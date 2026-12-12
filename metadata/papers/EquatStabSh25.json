@@ -1,0 +1,338 @@
+{
+  "id": "EquatStabSh25",
+  "cite_key": "EquatStabSh25",
+  "title": "Resource-efficient shadow tomography using equatorial stabilizer measurements",
+  "authors": [
+    "Guedong Park",
+    "Yong Siah Teo",
+    "Hyunseok Jeong"
+  ],
+  "year": "2025",
+  "doi": "10.1103/9pbp-jzr9",
+  "arxiv_id": "2311.14622",
+  "source": {
+    "kind": "paper",
+    "sha256": "2214a07ae4c77856f31d3294561a7f0d504b4800eff4e34b4df1e58f84515f04",
+    "url": "https://arxiv.org/pdf/2311.14622v4",
+    "version": "v4"
+  },
+  "claims": [
+    {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "id": "c001",
+      "locator": "PDF pp.2–5, §II–III, Equations (6)–(13), Algorithm 1 and Figure 1; Appendix A and Proposition 4",
+      "statement": "A complex or real equatorial stabilizer POVM together with a separate computational measurement gives an unbiased paired score. Its physical acquisition uses sampled binary CZ edges and programmed local Pauli measurements, and updates the sampled diagonal label using the actual terminal bits. The real scheme reconstructs the transpose-even part."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "id": "c002",
+      "locator": "PDF pp.5–7, §IV, Theorem 2 and Lemma 1; Appendices B, E–F",
+      "statement": "On a fixed input state, paired equatorial and computational records yield simultaneous additive-accuracy estimates at confidence 1−δ with copies proportional to the maximum centered Frobenius norm squared times ε⁻² log(2M/δ). Explicit third moments support the variance analysis and pure-state average constants."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic",
+        "circuit",
+        "resource"
+      ],
+      "id": "c003",
+      "locator": "PDF pp.5 and 7–9, Theorems 1 and 3, Figures 1 and 4; Appendix C/G",
+      "statement": "The equatorial word uses exactly the selected CZ edges and its all-to-all interaction depth is at most n. A nearest-neighbour replacement implements the same final measurement after a classical parity and reversal map, with the stated depth and compilation ledger under the source cost convention."
+    },
+    {
+      "aspects": [
+        "math",
+        "circuit",
+        "resource"
+      ],
+      "id": "c004",
+      "locator": "PDF pp.7–10, §IV–VI, Eqs.(21)–(23), Figures 3–5",
+      "statement": "A computational estimator column is unnecessary when the observable has known uniform computational diagonal. The equatorial term is invariant under terminal flips annihilating the target support phases and hence under even flip parity for GHZ. The source's separate injection construction assumes the stated CZ noise and separately calibrated ancillary gates."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c005",
+      "locator": "Physical PDF p. 2, §II, Eqs. (3)–(4)",
+      "statement": "Label complex equatorial states by off-diagonal bits and diagonal residues modulo four, and real equatorial states by upper-triangular bits. The displayed phase amplitudes have magnitude one over the square root of the register dimension. Count the displayed label families."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c006",
+      "locator": "Physical PDF pp. 11–14, Appendix A, Lemma 2, Eqs. (A1)–(A12)",
+      "statement": "The flat diagonal distribution and uniform diagonal reparametrization give first moment I/d for both ensembles. The second moments have the stated identity, swaps and coincident-coordinate contributions."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "id": "c007",
+      "locator": "Physical PDF pp. 14–15 and 18–23, Appendices B and E, Lemmas 3–5",
+      "statement": "The higher moment entries and index-equality classes give the fixed-state variance bounds and the indicated pure-state averaged regimes. Keep the real restriction on the measured observable and the conditions on dimension in the asymptotic limits."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "id": "c008",
+      "locator": "Physical PDF pp. 5–7 and 18–19, Theorem 2, Lemma 1, Appendix E.1",
+      "statement": "The paired records give block means and a median of means, with an error bound in the centered Frobenius norm and simultaneous confidence over the designated finite observable family. Copies include both physical measurements in a pair."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c009",
+      "locator": "Physical PDF pp. 23–24, Appendix F, Lemmas 6–7 and Proposition 4",
+      "statement": "The equatorial and computational effects jointly have an invertible frame on the stated complex or real operator space. The real scheme covers the real transpose-even part of the input operator."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic",
+        "circuit",
+        "resource"
+      ],
+      "id": "c010",
+      "locator": "Physical PDF pp. 7–8 and 16–17, Theorem 3 and Appendix C",
+      "statement": "The schedule accounts for sampled long-range CZ interactions, local Pauli gates, and classical sampling and compilation. Keep the depth and total gate counts distinct and use the stated all-to-all coupling convention."
+    },
+    {
+      "aspects": [
+        "math",
+        "circuit",
+        "resource"
+      ],
+      "id": "c011",
+      "locator": "Physical PDF pp. 24–25, Appendix G and Fig. 6",
+      "statement": "A nearest-neighbor CNOT schedule transports the binary phases. Classical output parities and wire reversal recover the final effects under the source decomposition and cost model."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c012",
+      "locator": "Physical PDF p. 9, §V, Eqs. (21)–(23)",
+      "statement": "A terminal XOR error contributes a sign determined by its binary dot product with each support word. If all such dot products vanish modulo two the phases are preserved. For the GHZ score, even parity preserves the equatorial term with the computational sample held fixed."
+    }
+  ],
+  "summary": "The source studies equatorial stabilizer tomography. This implementation proves paired-score moments, six-wise real phase identities, a finite-confidence bound and paired variance under explicit energy hypotheses.",
+  "relations": [],
+  "supplemental_results": [],
+  "errata": [],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.diagonal_variance_le",
+      "claims": [
+        "c002"
+      ],
+      "note": "The computational acquisition contributes at most the squared diagonal sum."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_copy_budget_eq_card",
+      "claims": [
+        "c008"
+      ],
+      "note": "Each pair index has two separate physical acquisitions."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence",
+      "claims": [
+        "c002",
+        "c008"
+      ],
+      "note": "Pairs form independent records. Every observable is evaluated on the same records and the per-score certificates control the simultaneous failure event."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_score_mean",
+      "claims": [
+        "c001"
+      ],
+      "note": "The constant trace correction shifts the exact sum of marginal means."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_score_variance",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Independence removes the centered cross term for Eq. (13)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_variance_centered",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "The second equality of Eq. (13) is invariant under subtracting the scalar trace contributions from both marginal scores."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.variance_sub_const",
+      "claims": [
+        "c001"
+      ],
+      "note": "Subtracting the scalar trace contribution from a marginal score leaves its variance fixed."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity.eight_le_card",
+      "claims": [
+        "c007"
+      ],
+      "note": "A nonempty set whose constant, linear and quadratic binary tests all have even counts has at least eight distinct words."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity.small_odd_support_empty",
+      "claims": [
+        "c007"
+      ],
+      "note": "The six-index configuration from Eq. (18) cannot have a nonempty odd support satisfying every linear and quadratic parity test."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phase_product_mean",
+      "claims": [
+        "c007"
+      ],
+      "note": "Distinct nonempty word products of order at most six have zero mean over real phases."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phase_sixwise",
+      "claims": [
+        "c007"
+      ],
+      "note": "Real equatorial phases with a common random sign are six-wise independent."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.tuple_phase_mean",
+      "claims": [
+        "c007"
+      ],
+      "note": "The real equatorial phase moment of up to six factors is the indicator of even multiplicities. An independent common sign represents the same projector."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.weighted_square_mean",
+      "claims": [
+        "c007"
+      ],
+      "note": "The sixth-order identity transfers a state-weighted squared quadratic score to the independent sign cube."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.born_second_moment",
+      "claims": [
+        "c007"
+      ],
+      "note": "The normalized real equatorial Born law makes the squared score one quarter of the cube mixed moment."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.born_variance_le",
+      "claims": [
+        "c002",
+        "c007"
+      ],
+      "note": "The real equatorial contribution has variance at most nine times the energy when the state and centered score have the indicated uniform square energies."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.paired_variance_le",
+      "claims": [
+        "c002",
+        "c007"
+      ],
+      "note": "Cauchy–Schwarz, the cube fourth-moment bound, and the diagonal contribution give the paired variance bound from the uniform square energies."
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "C",
+      "target": "Derive unbiased physical paired measurement scores, their moments and the fixed-state and averaged variance bounds for real and complex equatorial measurements.",
+      "boundary": "Proves real coefficient moments through order six and bounds the Born-weighted paired variance under square-energy bounds. Connecting those bounds to the Frobenius norm of physical observables, identifying the circuit output laws, and proving the complex moment remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence",
+          "coverage": "restricted",
+          "note": "Pairs form independent records. Every observable is evaluated on the same records and the per-score certificates control the simultaneous failure event."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_score_mean",
+          "coverage": "restricted",
+          "note": "The constant trace correction shifts the exact sum of marginal means."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_score_variance",
+          "coverage": "restricted",
+          "note": "Independence removes the centered cross term for Eq. (13)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.tuple_phase_mean",
+          "coverage": "restricted",
+          "note": "The real equatorial phase moment of up to six factors is the indicator of even multiplicities. An independent common sign represents the same projector."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.weighted_square_mean",
+          "coverage": "restricted",
+          "note": "The sixth-order identity transfers a state-weighted squared quadratic score to the independent sign cube."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.paired_variance_le",
+          "coverage": "restricted",
+          "note": "Cauchy–Schwarz, the cube fourth-moment bound, and the diagonal contribution give the paired variance bound from the uniform square energies."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "C",
+      "target": "Sampling-complexity theorem for (R)ESPOVM shadow tomography: O(max_j tr(O_j'^2) log(2M/delta) / epsilon^2) copies for simultaneous additive-accuracy estimation, with pure-state averaged constants and n-independent complexity for rank-one state observables (Theorem 2, Lemma 1, Appendices B and E).",
+      "boundary": "A finite integer median budget links confidence to the variance certificate. Frobenius and average-case constants still require the state and observable moments.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence",
+          "coverage": "restricted",
+          "note": "Pairs form independent records. Every observable is evaluated on the same records and the per-score certificates control the simultaneous failure event."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.paired_variance_le",
+          "coverage": "restricted",
+          "note": "Cauchy–Schwarz, the cube fourth-moment bound, and the diagonal contribution give the paired variance bound from the uniform square energies."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "D",
+      "target": "Circuit realization of (R)ESPOVM measurements: an n-depth long-range CZ word using exactly the sampled CZ edges, and a 2n-depth nearest-neighbour CNOT schedule whose classical output parities and wire reversal recover the final effects (Theorems 1 and 3, Appendix G).",
+      "boundary": "The new estimator results do not model the CZ or nearest-neighbor CNOT schedules."
+    },
+    "resource": {
+      "rank": "C",
+      "target": "Resource ledger of the scheme: O(n^2) long-range CZ gates at depth n, n^2 nearest-neighbour CNOT gates at depth 2n, separate equatorial and computational records, and paired-copy accounting in the estimator (Theorems 1-3, Algorithm 1, Appendix C).",
+      "boundary": "Counts the two physical copies of each independent trial under the supplied certificate. Gate counts and the quantum moment cost remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_copy_budget_eq_card",
+          "coverage": "restricted",
+          "note": "Each pair index has two separate physical acquisitions."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence",
+          "coverage": "restricted",
+          "note": "Pairs form independent records. Every observable is evaluated on the same records and the per-score certificates control the simultaneous failure event."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "4f7fa4fd845b0774ac59af290705a89e7cca1b77"
+  }
+}

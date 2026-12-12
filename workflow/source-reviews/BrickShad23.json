@@ -1,0 +1,156 @@
+{
+  "paper_id": "BrickShad23",
+  "source_sha256": "160f1c95a811bea7c7c2b55c348a6e048f981616e3e66edf577e1e40857c5b2f",
+  "library_commit": "4f7fa4fd845b0774ac59af290705a89e7cca1b77",
+  "dimensions": {
+    "math": {
+      "target": "Pauli-diagonal frame operator of one brickwork round: periodic and open scalar trace recurrences, their base data, the balance relation t2 = t1 + (5/2)t3, and the radical closed forms of Theorem 1.",
+      "boundary": "Derives the two-state transfer entries from the local swap traces and proves its trace recurrence and positivity. The equality between the physical circuit frame and the two-copy periodic contraction remains open.",
+      "claims": {
+        "c001": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodic_factor_eq": {
+              "coverage": "restricted",
+              "note": "Normalizes the previously proved periodic trace, keeping the alternating sign in the negative root."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.factor_from_transfer": {
+              "coverage": "restricted",
+              "note": "The normalization of the transfer trace agrees with Eq. (10)."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer_entries": {
+              "coverage": "restricted",
+              "note": "Eq. (15) local two-copy swap traces give the four matrix entries."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer_trace": {
+              "coverage": "restricted",
+              "note": "The periodic matrix trace of each power matches the scalar recurrence of Eqs. (31)–(38)."
+            }
+          }
+        },
+        "c004": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c006": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c007": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c008": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodic_factor_eq": {
+              "coverage": "restricted",
+              "note": "Normalizes the previously proved periodic trace, keeping the alternating sign in the negative root."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.factor_from_transfer": {
+              "coverage": "restricted",
+              "note": "The normalization of the transfer trace agrees with Eq. (10)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer_entries": {
+              "coverage": "restricted",
+              "note": "Eq. (15) local two-copy swap traces give the four matrix entries."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer_trace": {
+              "coverage": "restricted",
+              "note": "The periodic matrix trace of each power matches the scalar recurrence of Eqs. (31)–(38)."
+            }
+          }
+        },
+        "c009": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c010": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c011": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c012": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodic_inverse_bounds": {
+              "coverage": "restricted",
+              "note": "Proves the two Appendix D scalar bounds and positivity at all positive brick counts. The inverse factor precedes mean subtraction."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Sample-complexity comparison between brickwork and local-Clifford shadows, including the 2.1^n versus 3^n scaling, the threshold |suppLC(v)| >= 0.68(n+1), and criterion Eq. (40).",
+      "boundary": "The exponential bounds hold for full periodic brick support. General support and open boundary thresholds remain open.",
+      "claims": {
+        "c012": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodic_inverse_bounds": {
+              "coverage": "restricted",
+              "note": "Proves the two Appendix D scalar bounds and positivity at all positive brick counts. The inverse factor precedes mean subtraction."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "One round of a brickwork circuit with two shifted two-local layers, open or periodic boundary conditions, and replacement of Haar randomness by a unitary two-design.",
+      "boundary": "No new circuit-law, random-unitary or design proof.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c007": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "resource": {
+      "target": "Sample complexity for Pauli estimation via the frame-operator variance bound and the resulting fresh-copy guarantee.",
+      "boundary": "An inverse-frame bound alone does not give the actual fresh-copy guarantee or resource ledger.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c012": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    }
+  }
+}

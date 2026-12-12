@@ -1,0 +1,72 @@
+# Adapted from Agony5757/QatlibQuantumInformation@4fe4181e7a87b2ca053a2eba203a9e305839514c (.github/workflows/verify.yml), Apache-2.0.
+name: Verify domain library
+on:
+  push:
+    branches: [main, 'work/**']
+    paths:
+      - '**.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'metadata/**'
+      - 'scripts/**'
+      - 'workflow/**'
+      - '.github/workflows/verify.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      LEAN_NUM_THREADS: "1"
+      LAKE_JOBS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare Python
+        run: |
+          python3 -m venv "$RUNNER_TEMP/shadows-meta"
+          "$RUNNER_TEMP/shadows-meta/bin/python" -m pip -q install --no-cache-dir 'jsonschema>=4.18,<5'
+      - run: python3 -B scripts/check.py lint
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: python3 -B scripts/check.py cache
+      - run: lake build
+      - run: python3 -B scripts/check.py audit
+      - name: Check ordinary consumers
+        run: find verification -name '*.lean' -print0 | xargs -0 -r -P 2 -n 1 lake --no-build lean
+      - name: Read pinned Metadata code
+        uses: actions/checkout@v7
+        with:
+          repository: quantum-atlas-ai/qatlib-metadata
+          ref: 0072e04454e57e14cbed7e3cdf62c8eeb9e83b5f
+          path: .lake/reference-metadata
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            python/
+            metadata/schemas/v4/
+            metadata/papers.json
+            metadata/papers/
+      - name: Rebuild and compare Metadata and work identities
+        run: |
+          "$RUNNER_TEMP/shadows-meta/bin/python" -B scripts/export_metadata.py --reference .lake/reference-metadata
+          "$RUNNER_TEMP/shadows-meta/bin/python" -B scripts/check_work_identities.py --reference .lake/reference-metadata
+          git diff --exit-code -- metadata
+          test -z "$(git ls-files --others --exclude-standard metadata)"
