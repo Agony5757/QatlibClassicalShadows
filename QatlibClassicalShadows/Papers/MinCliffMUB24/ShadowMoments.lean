@@ -27,7 +27,7 @@ set_option autoImplicit false
 
 open Qatlib.Concepts.MonteCarloMean.FinDistBounds
 
-namespace QatlibQuantumShadowsC03Batch01.Papers.MinCliffMUB24.ShadowMoments
+namespace QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 
 /-- The second moment of the centered-observable inverse-channel score, as in Eq. (C7). -/
 theorem uniform_second_moment {X : Type} [Fintype X] [DecidableEq X]
@@ -90,4 +90,4 @@ theorem variance_at_least_linear {X : Type} [Fintype X] [DecidableEq X]
   have scale := mul_le_mul_of_nonneg_left common (show 0 ≤ d + 1 by positivity)
   linarith only [bound, scale, meanSq, hw]
 
-end QatlibQuantumShadowsC03Batch01.Papers.MinCliffMUB24.ShadowMoments
+end QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments

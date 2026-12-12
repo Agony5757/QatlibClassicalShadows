@@ -1,9 +1,9 @@
 module
 
 import Lean
-import all QatlibQuantumShadowsC03Batch01.Papers.BrickShad23.PeriodicBounds
-import all QatlibQuantumShadowsC03Batch01.Papers.EquatStabSh25.PairedConfidence
-import all QatlibQuantumShadowsC03Batch01.Papers.MinCliffMUB24.ShadowMoments
+import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
+import all QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
+import all QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 
 open Lean in
 #eval show CoreM Unit from do
@@ -12,7 +12,7 @@ open Lean in
   let mut declarations := 0
   let mut modules := 0
   for modName in env.header.moduleNames, data in env.header.moduleData do
-    unless (`QatlibQuantumShadowsC03Batch01).isPrefixOf modName do continue
+    unless (`QatlibClassicalShadows).isPrefixOf modName do continue
     modules := modules + 1
     for decl in data.constNames do
       declarations := declarations + 1

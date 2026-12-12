@@ -1,16 +1,16 @@
 module
 
-import QatlibQuantumShadowsC03Batch01.Papers.MinCliffMUB24.ShadowMoments
-import QatlibQuantumShadowsC03Batch01.Papers.EquatStabSh25.PairedConfidence
-import QatlibQuantumShadowsC03Batch01.Papers.BrickShad23.PeriodicBounds
+import QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
+import QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
+import QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 import Mathlib.Tactic.NormNum
 
 set_option autoImplicit false
 
 open Qatlib.Concepts.MonteCarloMean.FinDistBounds
-open QatlibQuantumShadowsC03Batch01.Papers.MinCliffMUB24.ShadowMoments
-open QatlibQuantumShadowsC03Batch01.Papers.EquatStabSh25.PairedConfidence
-open QatlibQuantumShadowsC03Batch01.Papers.BrickShad23.PeriodicBounds
+open QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
+open QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
+open QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 
 namespace BatchConsumer
 

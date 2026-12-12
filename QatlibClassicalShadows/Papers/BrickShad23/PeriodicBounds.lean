@@ -27,7 +27,7 @@ set_option autoImplicit false
 
 open Qatlib.Papers.BrickShad23.TraceRecurrence
 
-namespace QatlibQuantumShadowsC03Batch01.Papers.BrickShad23.PeriodicBounds
+namespace QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 
 /-- Eq. (10), obtained by normalizing the periodic trace in Eq. (38) at
 `2 * (k + 1)` qubits. -/
@@ -101,4 +101,4 @@ theorem periodic_inverse_bounds (k : ℕ) :
         rw [pow_mul, mul_inv, ← inv_pow, ← inv_pow]
         norm_num
 
-end QatlibQuantumShadowsC03Batch01.Papers.BrickShad23.PeriodicBounds
+end QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds

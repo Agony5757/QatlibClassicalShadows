@@ -1,4 +1,4 @@
-# Classical shadows · C03 batch 01
+# Qatlib Classical Shadows
 
 An independent Lean 4 repository for the first C03 batch of the Qatlib 10,000-paper plan. It pins the published Qatlib library at `5d52b36c` and uses the existing finite-distribution and brickwork recurrence results through ordinary imports.
 
@@ -14,7 +14,7 @@ The fixed editions, digests, source locators, and public baseline are recorded i
 
 ```sh
 qatlib-env prepare
-qatlib-env run -- lake --wfail build QatlibQuantumShadowsC03Batch01
+qatlib-env run -- lake --wfail build QatlibClassicalShadows
 qatlib-env run --no-prepare -- lake --no-build lean verification/BatchConsumer.lean
 qatlib-env run --no-prepare -- lake --no-build lean verification/AxiomAudit.lean
 ```

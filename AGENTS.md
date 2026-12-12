@@ -1,4 +1,4 @@
-# C03 第一批领域仓
+# Qatlib Classical Shadows
 
 本仓是万篇计划的个人批次仓，范围以 `workflow/batch.json` 为准。后续批次各有独立仓库。公开 Qatlib 和正式 Metadata 作为固定的只读输入。
 

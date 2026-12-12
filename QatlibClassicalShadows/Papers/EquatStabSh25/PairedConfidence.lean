@@ -26,7 +26,7 @@ open scoped Classical
 open Qatlib.Concepts.MonteCarloMean.FinDistBounds
 open Qatlib.Papers.ShadowTomog26.EnergyEstimate
 
-namespace QatlibQuantumShadowsC03Batch01.Papers.EquatStabSh25.PairedConfidence
+namespace QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
 
 /-- The two terms of Eq. (12) with the scheme's trace correction. -/
 def pairedScore {A B : Type} (equatorial : A → ℝ) (computational : B → ℝ) (correction : ℝ)
@@ -139,4 +139,4 @@ theorem paired_median_confidence {A B Z : Type} [Fintype A] [Fintype B]
     (fun z => (paired_score_mean eqLaw compLaw _ _ _).trans (hmean z))
     (fun z => (paired_score_variance eqLaw compLaw _ _ _).le.trans (hvariance z))
 
-end QatlibQuantumShadowsC03Batch01.Papers.EquatStabSh25.PairedConfidence
+end QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
