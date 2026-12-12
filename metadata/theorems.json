@@ -240,6 +240,102 @@
     "statement": "theorem diag_diff_even : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ket bra : Fin 3 → I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.oddWords (Fin.append ket bra) = ∅ →\n    ∀ (i : I), Even (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.diagDiff ket bra i)",
     "statement_sha256": "fbc669140efb982f0b14b616c895850ecfb511223b091e908f225005c8727fa7"
   },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_circuit_row": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout",
+    "note": "Conjugating a circuit row gives the measurement ket at that computational output.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_circuit_row : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I) (p w : I → Bool),\n  (starRingEnd ℂ) (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexCircuit s p w) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexReadoutKet s p w",
+    "statement_sha256": "24abdf9a9cd69407828fd0d5a3d3cb06481a1e0e9882f7ca94d1da917dc7d525"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_fold_born_mass": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout",
+    "note": "Uniform settings followed by the terminal basis measurement have the stated ESPOVM label mass.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_fold_born_mass : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℂ)\n  (target : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I),\n  (∑ p,\n      ∑ s,\n        if QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.foldComplex s p = target then\n          QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexReadoutProb ρ s p /\n            ↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I))\n        else 0) =\n    ↑(Fintype.card (I → Bool)) *\n        (star (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector target) ⬝ᵥ\n            ρ.mulVec (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector target)).re /\n      ↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I))",
+    "statement_sha256": "5018052e2a02fb87aeb24d27abcdbec859dd43f12fc7aba6f96e6cbd778b35ae"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_law_from_circuit": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout",
+    "note": "The normalized recorded-label law is the sum of exactly those circuit outcomes\nwhose folded coefficients equal the requested label.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_law_from_circuit : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1) (target : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I),\n  (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexLabelLaw ρ hρ ht).prob target =\n    ∑ p,\n      ∑ s,\n        if QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.foldComplex s p = target then\n          (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexReadoutLaw ρ hρ ht s).prob p /\n            ↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I))\n        else 0",
+    "statement_sha256": "31718022f467672c02197387bf32e8f548966e5586492cf92451c709d0b6e2c6"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_readout_diagonal": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout",
+    "note": "The complex conditional law reads the diagonal of the evolved state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_readout_diagonal : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℂ)\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I) (p : I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexReadoutProb ρ s p =\n    ((QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexCircuit s * ρ *\n          (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexCircuit s).conjTranspose)\n        p p).re",
+    "statement_sha256": "583fa9c667323f2f0b225825ddd5666b75a541883406e8e72d96aaa9b583bcfd"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_readout_fold": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout",
+    "note": "The circuit ket has the phase amplitudes of the recorded complex coefficient label.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_readout_fold : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I) (p w : I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexReadoutKet s p w =\n    QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector\n      (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.foldComplex s p) w",
+    "statement_sha256": "2c4e250cb28086b5a76f1a018ca76ea3f00d9dc6fc37f6636c28e1d7dc14710d"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_readout_sum": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout",
+    "note": "For each fixed setting the sum of all complex readout weights is the real input trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_readout_sum : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℂ)\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I),\n  ∑ p, QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexReadoutProb ρ s p = ρ.trace.re",
+    "statement_sha256": "8f6c5a10b43271e5f23b1b6ef6926cf7c06bd0c2ee9b35ab4f37e37aed03259e"
+  },
   "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_phase_unit": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexTensorMoment.lean",
     "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment",
@@ -272,6 +368,40 @@
     ],
     "statement": "theorem complex_tensor_entry : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (x y : Fin 3 → I → Bool),\n  (∑ s,\n        (∏ k, QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s (x k)) *\n          ∏ k,\n            (starRingEnd ℂ)\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s (y k))) /\n      ↑(Fintype.card\n          ((QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) × (I → Bool))) =\n    if\n        QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.wordCount x =\n          QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.wordCount y then\n      (↑(Fintype.card (I → Bool)) ^ 3)⁻¹\n    else 0",
     "statement_sha256": "2069fa9a9955b771a37306ebf2ba2dc3deb2b572d069876e069d12240762aec9"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.complex_operator_moment": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/OperatorMoment.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment",
+    "note": "The complex ensemble's average third tensor projector, expressed as a matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_operator_moment : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  (↑(Fintype.card\n            ((QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) ×\n              (I → Bool))))⁻¹ •\n      ∑ s,\n        Matrix.vecMulVec\n          (QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.cubeVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s))\n          (star\n            (QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.cubeVector\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s))) =\n    Matrix.of fun x y =>\n      if\n          QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.wordCount x =\n            QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.wordCount y then\n        (↑(Fintype.card (I → Bool)) ^ 3)⁻¹\n      else 0",
+    "statement_sha256": "740ceb99ad890c9b407f4597548e3c4d9426713fb18c88979bf00712a1d40c91"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.real_operator_moment": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/OperatorMoment.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment",
+    "note": "The real ensemble's average third tensor projector, expressed as a matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem real_operator_moment : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  (↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool)))⁻¹ •\n      ∑ s,\n        Matrix.vecMulVec\n          (QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.cubeVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true)))\n          (QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.cubeVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true))) =\n    Matrix.of fun x y =>\n      if QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.oddWords (Fin.append x y) = ∅ then\n        (↑(Fintype.card (I → Bool)) ^ 3)⁻¹\n      else 0",
+    "statement_sha256": "3973c75f422e344138084b59537ef16ed3884591d91f6f1ce0a934bff71dd0ca"
   },
   "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.diagonal_variance_le": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PairedConfidence.lean",

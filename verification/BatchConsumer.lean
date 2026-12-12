@@ -134,6 +134,15 @@ theorem one_qubit_complex_label_readout
   rw [complex_law_from_circuit]
   simp only [complexReadoutLaw, complex_readout_diagonal]
 
+/-- The real operator moment gives the normalized diagonal on a single qubit. -/
+theorem one_qubit_real_operator_diagonal (x : TripleWord (Fin 1)) :
+    ((Fintype.card (PhaseCoefficients (Fin 1) → Bool) : ℝ)⁻¹ •
+        (∑ s : PhaseCoefficients (Fin 1) → Bool,
+          vecMulVec (cubeVector (realPhaseVector (liftPhase s true)))
+            (cubeVector (realPhaseVector (liftPhase s true))))) x x =
+      ((Fintype.card (Fin 1 → Bool) : ℝ) ^ 3)⁻¹ := by
+  rw [real_operator_moment, Matrix.of_apply, ite_eq_left ((complex_support_iff x x).mpr rfl).1]
+
 /-- A single-qubit third tensor projector retains the normalized diagonal entry. -/
 theorem one_qubit_complex_operator_diagonal (x : TripleWord (Fin 1)) :
     ((Fintype.card (ComplexSeed (Fin 1)) : ℂ)⁻¹ •

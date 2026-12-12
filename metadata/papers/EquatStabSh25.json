@@ -130,7 +130,7 @@
       "statement": "A terminal XOR error contributes a sign determined by its binary dot product with each support word. If all such dot products vanish modulo two the phases are preserved. For the GHZ score, even parity preserves the equatorial term with the computational sample held fixed."
     }
   ],
-  "summary": "The source studies equatorial stabilizer tomography. This implementation proves the real and complex third projector moments and establishes real equatorial circuit readout and paired-observable confidence.",
+  "summary": "This implementation proves the real and complex ideal equatorial circuit readout laws and the third projector operator moments, and establishes paired-observable confidence for real symmetric observables measured with the real circuit.",
   "relations": [],
   "supplemental_results": [],
   "errata": [],
@@ -150,6 +150,48 @@
       "note": "The real parity test implies that each signed complex diagonal frequency is even."
     },
     {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_circuit_row",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eqs. (A17)–(A19): the Hadamard layer after the conjugate phase layer has the conjugate folded ket as a normalized matrix row."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_fold_born_mass",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (A22): the distribution of the folded coefficient label is its normalized complex equatorial Born mass."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_law_from_circuit",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (A22): uniform coefficient sampling and conditional circuit measurement produce the full complex label law for any complex positive semidefinite trace-one input."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_readout_diagonal",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (A20): the conditional Born probability equals the real part of the actual diagonal of UρU† on the terminal word."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_readout_fold",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (A20): terminal bits change the high linear bits of the sampled phase coefficients, leaving low linear and pair coefficients fixed."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_readout_sum",
+      "claims": [
+        "c001"
+      ],
+      "note": "The real Born probabilities sum to the real part of the input trace at every fixed setting."
+    },
+    {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_phase_unit",
       "claims": [
         "c005"
@@ -163,6 +205,22 @@
         "c007"
       ],
       "note": "Eq. (19): the uniform complex ensemble's third normalized projector moment is d⁻³ for matching ket and bra multisets and zero otherwise."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.complex_operator_moment",
+      "claims": [
+        "c002",
+        "c007"
+      ],
+      "note": "Eq. (19): the uniform normalized complex rank-one projector on three copies has the stated operator moment in the product basis."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.real_operator_moment",
+      "claims": [
+        "c002",
+        "c007"
+      ],
+      "note": "Eq. (18): the uniform normalized real rank-one projector on three copies has the stated operator moment in the product basis."
     },
     {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.diagonal_variance_le",
@@ -552,7 +610,7 @@
     "math": {
       "rank": "C",
       "target": "Derive unbiased physical paired measurement scores, their moments and the fixed-state and averaged variance bounds for real and complex equatorial measurements.",
-      "boundary": "Proves the normalized real and complex third projector moments in Lemma 1. The real branch also has a circuit readout law, unbiased paired scores, and finite simultaneous confidence controlled by the centered squared Frobenius norm. Complex circuit readout, complex score variance, and average-state constants remain open.",
+      "boundary": "Proves the normalized real and complex third projector operators, both ideal phase and Hadamard circuit readout laws, and the real unbiased paired score and finite simultaneous confidence for real symmetric observables. The complex estimator guarantee and the pure-state averaged variance constants remain open.",
       "covered_by": [
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.complex_support_iff",
@@ -560,9 +618,49 @@
           "note": "Eq. (20) and Appendix E.1: even total multiplicities and the modulo-four diagonal tests force matching ket and bra multiplicities."
         },
         {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_circuit_row",
+          "coverage": "restricted",
+          "note": "Eqs. (A17)–(A19): the Hadamard layer after the conjugate phase layer has the conjugate folded ket as a normalized matrix row."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_fold_born_mass",
+          "coverage": "restricted",
+          "note": "Eq. (A22): the distribution of the folded coefficient label is its normalized complex equatorial Born mass."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_law_from_circuit",
+          "coverage": "restricted",
+          "note": "Eq. (A22): uniform coefficient sampling and conditional circuit measurement produce the full complex label law for any complex positive semidefinite trace-one input."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_readout_diagonal",
+          "coverage": "restricted",
+          "note": "Eq. (A20): the conditional Born probability equals the real part of the actual diagonal of UρU† on the terminal word."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_readout_fold",
+          "coverage": "restricted",
+          "note": "Eq. (A20): terminal bits change the high linear bits of the sampled phase coefficients, leaving low linear and pair coefficients fixed."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_readout_sum",
+          "coverage": "restricted",
+          "note": "The real Born probabilities sum to the real part of the input trace at every fixed setting."
+        },
+        {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_tensor_entry",
           "coverage": "restricted",
           "note": "Eq. (19): the uniform complex ensemble's third normalized projector moment is d⁻³ for matching ket and bra multisets and zero otherwise."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.complex_operator_moment",
+          "coverage": "restricted",
+          "note": "Eq. (19): the uniform normalized complex rank-one projector on three copies has the stated operator moment in the product basis."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.real_operator_moment",
+          "coverage": "restricted",
+          "note": "Eq. (18): the uniform normalized real rank-one projector on three copies has the stated operator moment in the product basis."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence",
@@ -696,8 +794,23 @@
     "circuit": {
       "rank": "C",
       "target": "Circuit realization of (R)ESPOVM measurements: an n-depth long-range CZ word using exactly the sampled CZ edges, and a 2n-depth nearest-neighbour CNOT schedule whose classical output parities and wire reversal recover the final effects (Theorems 1 and 3, Appendix G).",
-      "boundary": "The real branch's diagonal-phase and Hadamard matrix elements give the probabilities of the recorded labels, with the terminal bits applied. Complex ESPOVM, gate-list synthesis, coupling schedules, depth, and nearest-neighbor processing remain open.",
+      "boundary": "Identifies the real and complex ideal circuit matrix rows, the diagonal Born probabilities, and the folded recorded labels. The source matrix-label bijection, a gate-list implementation, coupling schedules, depth, and nearest-neighbor processing remain open.",
       "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_circuit_row",
+          "coverage": "restricted",
+          "note": "Eqs. (A17)–(A19): the Hadamard layer after the conjugate phase layer has the conjugate folded ket as a normalized matrix row."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_law_from_circuit",
+          "coverage": "restricted",
+          "note": "Eq. (A22): uniform coefficient sampling and conditional circuit measurement produce the full complex label law for any complex positive semidefinite trace-one input."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_readout_diagonal",
+          "coverage": "restricted",
+          "note": "Eq. (A20): the conditional Born probability equals the real part of the actual diagonal of UρU† on the terminal word."
+        },
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.fold_born_mass",
           "coverage": "restricted",
@@ -750,6 +863,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "5a7c650981cb475484bbcec20029c667a50016fb"
+    "library_commit": "848ae365ff5566ba08543392824734f712df1530"
   }
 }

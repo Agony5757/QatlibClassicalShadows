@@ -306,14 +306,54 @@
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_tensor_entry",
           "note": "Eq. (19): the uniform complex ensemble's third normalized projector moment is d⁻³ for matching ket and bra multisets and zero otherwise.",
           "statement": "theorem complex_tensor_entry (x y : Fin 3 → I → Bool) :\n    (∑ s : (PhaseCoefficients I → Bool) × (I → Bool),\n      (∏ k, complexPhaseVector s (x k)) * (∏ k, (starRingEnd ℂ) (complexPhaseVector s (y k)))) /\n          (Fintype.card ((PhaseCoefficients I → Bool) × (I → Bool)) : ℂ) =\n      if wordCount x = wordCount y then ((Fintype.card (I → Bool) : ℂ) ^ 3)⁻¹ else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_readout_fold",
+          "note": "Eq. (A20): terminal bits change the high linear bits of the sampled phase coefficients, leaving low linear and pair coefficients fixed.",
+          "statement": "theorem complex_readout_fold (s : ComplexSeed I) (p w : I → Bool) :\n    complexReadoutKet s p w = complexPhaseVector (foldComplex s p) w"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_fold_born_mass",
+          "note": "Eq. (A22): the distribution of the folded coefficient label is its normalized complex equatorial Born mass.",
+          "statement": "theorem complex_fold_born_mass (ρ : Matrix (I → Bool) (I → Bool) ℂ) (target : ComplexSeed I) :\n    (∑ p : I → Bool, ∑ s : ComplexSeed I,\n      if foldComplex s p = target then\n        complexReadoutProb ρ s p / (Fintype.card (ComplexSeed I) : ℝ) else 0) =\n      (Fintype.card (I → Bool) : ℝ) *\n        (star (complexPhaseVector target) ⬝ᵥ (ρ *ᵥ complexPhaseVector target)).re /\n          (Fintype.card (ComplexSeed I) : ℝ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_readout_sum",
+          "note": "The real Born probabilities sum to the real part of the input trace at every fixed setting.",
+          "statement": "theorem complex_readout_sum (ρ : Matrix (I → Bool) (I → Bool) ℂ) (s : ComplexSeed I) :\n    (∑ p, complexReadoutProb ρ s p) = ρ.trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_circuit_row",
+          "note": "Eqs. (A17)–(A19): the Hadamard layer after the conjugate phase layer has the conjugate folded ket as a normalized matrix row.",
+          "statement": "theorem complex_circuit_row (s : ComplexSeed I) (p w : I → Bool) :\n    (starRingEnd ℂ) (complexCircuit s p w) = complexReadoutKet s p w"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_readout_diagonal",
+          "note": "Eq. (A20): the conditional Born probability equals the real part of the actual diagonal of UρU† on the terminal word.",
+          "statement": "theorem complex_readout_diagonal (ρ : Matrix (I → Bool) (I → Bool) ℂ)\n    (s : ComplexSeed I) (p : I → Bool) :\n    complexReadoutProb ρ s p = ((complexCircuit s * ρ * (complexCircuit s)ᴴ) p p).re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_law_from_circuit",
+          "note": "Eq. (A22): uniform coefficient sampling and conditional circuit measurement produce the full complex label law for any complex positive semidefinite trace-one input.",
+          "statement": "theorem complex_law_from_circuit (ρ : Matrix (I → Bool) (I → Bool) ℂ)\n    (hρ : ρ.PosSemidef) (ht : ρ.trace = 1) (target : ComplexSeed I) :\n    (complexLabelLaw ρ hρ ht).prob target =\n      ∑ p : I → Bool, ∑ s : ComplexSeed I,\n        if foldComplex s p = target then\n          (complexReadoutLaw ρ hρ ht s).prob p / (Fintype.card (ComplexSeed I) : ℝ) else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.real_operator_moment",
+          "note": "Eq. (18): the uniform normalized real rank-one projector on three copies has the stated operator moment in the product basis.",
+          "statement": "theorem real_operator_moment :\n    (Fintype.card (PhaseCoefficients I → Bool) : ℝ)⁻¹ •\n        (∑ s : PhaseCoefficients I → Bool,\n          vecMulVec (cubeVector (realPhaseVector (liftPhase s true)))\n            (cubeVector (realPhaseVector (liftPhase s true)))) =\n      Matrix.of (fun x y : TripleWord I =>\n        if oddWords (Fin.append x y) = ∅ then ((Fintype.card (I → Bool) : ℝ) ^ 3)⁻¹ else 0)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.complex_operator_moment",
+          "note": "Eq. (19): the uniform normalized complex rank-one projector on three copies has the stated operator moment in the product basis.",
+          "statement": "theorem complex_operator_moment :\n    (Fintype.card ((PhaseCoefficients I → Bool) × (I → Bool)) : ℂ)⁻¹ •\n        (∑ s : (PhaseCoefficients I → Bool) × (I → Bool),\n          vecMulVec (cubeVector (complexPhaseVector s)) (star (cubeVector (complexPhaseVector s)))) =\n      Matrix.of (fun x y : TripleWord I =>\n        if wordCount x = wordCount y then ((Fintype.card (I → Bool) : ℂ) ^ 3)⁻¹ else 0)"
         }
       ],
       "dimensions": {
         "math": {
           "published_rank": "C",
           "proposed_rank": "C",
-          "source_location": "Eq. (13); Theorem 2(i); Algorithm 1 lines 5–31, real analogue of Appendix A (A17)–(A22). Lemma 1, Eqs. (18)–(20), Appendix E.1",
-          "reason": "Proves the normalized real and complex third projector moments in Lemma 1. The real branch also has a circuit readout law, unbiased paired scores, and finite simultaneous confidence controlled by the centered squared Frobenius norm. Complex circuit readout, complex score variance, and average-state constants remain open."
+          "source_location": "Eq. (13); Theorem 2(i); Algorithm 1 lines 5–31, real analogue of Appendix A (A17)–(A22). Lemma 1, Eqs. (18)–(20), Appendix E.1; complex ideal readout, Appendix A (A17)–(A22)",
+          "reason": "Proves the normalized real and complex third projector operators, both ideal phase and Hadamard circuit readout laws, and the real unbiased paired score and finite simultaneous confidence for real symmetric observables. The complex estimator guarantee and the pure-state averaged variance constants remain open."
         },
         "asymptotic": {
           "published_rank": "D",
@@ -324,8 +364,8 @@
         "circuit": {
           "published_rank": "D",
           "proposed_rank": "C",
-          "source_location": "Theorems 1 and 3; Appendix G; Algorithm 1 lines 5–31, real analogue of Appendix A (A17)–(A22)",
-          "reason": "The real branch's diagonal-phase and Hadamard matrix elements give the probabilities of the recorded labels, with the terminal bits applied. Complex ESPOVM, gate-list synthesis, coupling schedules, depth, and nearest-neighbor processing remain open."
+          "source_location": "Theorems 1 and 3; Appendix G; Algorithm 1 lines 5–31, real analogue of Appendix A (A17)–(A22); complex ideal readout, Appendix A (A17)–(A22)",
+          "reason": "Identifies the real and complex ideal circuit matrix rows, the diagonal Born probabilities, and the folded recorded labels. The source matrix-label bijection, a gate-list implementation, coupling schedules, depth, and nearest-neighbor processing remain open."
         },
         "resource": {
           "published_rank": "D",
@@ -378,6 +418,14 @@
         {
           "path": "QatlibClassicalShadows/Papers/EquatStabSh25/RealTensorMoment.lean",
           "sha256": "a0946300f89a96ae13266a887a0996e4679f8c4112b72cfcb008bce73bb8f838"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexReadout.lean",
+          "sha256": "8a30fbc2f5d2232bd416794b8f2f80420fecf044bd52da96e0f576c12a7dc8ce"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/OperatorMoment.lean",
+          "sha256": "ef6d3c0f7bc4d69f9e38ec7febf8a8f17a6c4906a66ee502d6212fa9ea645399"
         }
       ]
     },
@@ -476,13 +524,13 @@
     }
   },
   "local_verification": {
-    "original_local_code_commit": "01b5a35e0e7f6ca156db5c506e4ca1a8daf60f8b",
-    "integrated_verification": "https://github.com/Agony5757/QatlibClassicalShadows/actions/runs/48924807860",
-    "commit": "5a7c650981cb475484bbcec20029c667a50016fb",
+    "original_local_code_commit": "848ae365ff5566ba08543392824734f712df1530",
+    "integrated_verification": "https://github.com/Agony5757/QatlibClassicalShadows/actions/runs/48926722830",
+    "commit": "848ae365ff5566ba08543392824734f712df1530",
     "toolchain": "leanprover/lean4:v4.35.0",
     "targeted_build": {
       "result": "passed",
-      "modules": 19
+      "modules": 21
     },
     "aggregate_import": {
       "file": "QatlibClassicalShadows.lean",
@@ -495,8 +543,8 @@
     "axiom_audit": {
       "command": "python3 -B scripts/check.py audit",
       "result": "passed",
-      "modules": 20,
-      "declarations": 481,
+      "modules": 22,
+      "declarations": 524,
       "allowed": [
         "propext",
         "Classical.choice",
@@ -509,13 +557,13 @@
     },
     "domain_axiom_audit": {
       "result": "passed",
-      "modules": 20,
-      "declarations": 481
+      "modules": 22,
+      "declarations": 524
     },
     "metadata_v4": {
       "result": "passed",
-      "compiled_declarations": 81,
-      "compiled_registry_sha256": "a7fd9e94f1ab5dd16ffd76c18075077c95fb0fb0bf1a9a8d67360a91274c89bd",
+      "compiled_declarations": 89,
+      "compiled_registry_sha256": "1640a8260b77e37405f7884eda10ca01898984a6f9fa1b9b398bec374195ff57",
       "reader_files": 4,
       "work_identities": 3,
       "retained_paper_reviews": 2
@@ -525,10 +573,10 @@
     "paper_id": "EquatStabSh25",
     "versioned_arxiv_id": "2311.14622v4",
     "source_sha256": "2214a07ae4c77856f31d3294561a7f0d504b4800eff4e34b4df1e58f84515f04",
-    "library_commit": "5a7c650981cb475484bbcec20029c667a50016fb",
-    "base_commit": "62852218a3563c52b0593d7f689e8bd0bfb0157d",
-    "scope": "Lemma 1, Eqs. (18)–(20), and Appendix E.1 (E1)–(E10).",
-    "finding": "Even total multiplicities give the real support. For the complex formula the modulo-four diagonal tests force equal ket and bra multiplicities. The Eq. (20) wording agrees when the other two positions are counted after deleting one occurrence on each side. The coefficient encoding and d⁻³ factor match the fixed source.",
-    "remaining": "Lean proves the entrywise multiplicity formulation. The source matrix-label bijection, assembled tensor operator identity, complex circuit readout and Appendix E.2 variance bounds have separate obligations."
+    "library_commit": "848ae365ff5566ba08543392824734f712df1530",
+    "base_commit": "4e29c9496e6d5a0f7155c91e0aae74f5bad2ad4c",
+    "scope": "Algorithm 1, Appendix A (A17)–(A22), and Lemma 1, Eqs. (18)–(20) in the fixed edition.",
+    "finding": "Adding twice each terminal bit toggles exactly the corresponding high linear bit. The conjugate row of the phase layer followed by Hadamards gives the measurement ket. In (A20) the preceding density-matrix expression uses the input ρ. The uniform setting weight in (A22) precedes measurement. Products of three normalized amplitudes give the real and complex projector operators in the product basis.",
+    "remaining": "The source matrix-label bijection, gate-list synthesis and depth, complex paired-score variance and confidence, and Appendix E.2 average-state constants remain open."
   }
 }
