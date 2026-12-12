@@ -109,7 +109,7 @@ theorem phase_unit (D : Matrix (Fin n) (Fin n) (ZMod 2)) (x : Word n) :
     · rw [sGate, ite_eq_left h]
       simp
     · rw [sGate, ite_eq_right h]
-      change Complex.conj Complex.I * Complex.I = 1
+      rw [Complex.star_def]
       simp
   have hc (b : ZMod 2) : star (sign b) * sign b = 1 := by
     by_cases h : b = 0 <;> simp [sign, h]

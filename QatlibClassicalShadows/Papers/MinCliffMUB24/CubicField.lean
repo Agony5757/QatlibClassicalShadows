@@ -39,7 +39,8 @@ theorem cubic_irreducible : Irreducible cubic := by
   · simp [cubic_degree]
   · intro x
     have bits : ∀ z : ZMod 2, z=0 ∨ z=1 := by decide
-    rcases bits x with rfl | rfl <;> simp [IsRoot, cubic] <;> decide
+    rcases bits x with rfl | rfl <;> simp [IsRoot, cubic]
+    decide
 
 instance : Fact (Irreducible cubic) := ⟨cubic_irreducible⟩
 
@@ -58,7 +59,7 @@ private theorem cubic_powers (i : Fin 3) : cubicBasis i = alpha^(i:ℕ) := by
   rfl
 
 private theorem cubic_relation : alpha^3 = alpha + 1 := by
-  letI : CharP BinaryCubic 2 := charP_of_injective_algebraMap (algebraMap (ZMod 2) BinaryCubic).injective 2
+  let _ : CharP BinaryCubic 2 := charP_of_injective_algebraMap (algebraMap (ZMod 2) BinaryCubic).injective 2
   have h : aeval alpha cubic = 0 := by rw [alpha, AdjoinRoot.aeval_eq, AdjoinRoot.mk_self]
   have hr : alpha^3 + (alpha+1) = 0 := by simpa [cubic] using h
   calc
