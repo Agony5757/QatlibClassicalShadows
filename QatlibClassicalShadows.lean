@@ -12,7 +12,10 @@ public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment
+public import QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness
 public import QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots
+public import QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments
+public import QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization
 public import QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence

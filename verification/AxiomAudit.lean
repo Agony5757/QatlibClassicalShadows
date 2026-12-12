@@ -17,6 +17,9 @@ import all QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment
+import all QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness
+import all QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments
+import all QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization
 import all QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment
 import all QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
 import all QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity

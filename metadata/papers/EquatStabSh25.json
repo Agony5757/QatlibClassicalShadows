@@ -130,7 +130,7 @@
       "statement": "A terminal XOR error contributes a sign determined by its binary dot product with each support word. If all such dot products vanish modulo two the phases are preserved. For the GHZ score, even parity preserves the equatorial term with the computational sample held fixed."
     }
   ],
-  "summary": "An all-to-all CZ schedule and local Pauli rows give both equatorial measurements. Exact projector counts, third moments, unbiased two-copy scores, single-copy constant-diagonal reduction, simultaneous confidence, and readout-flip parity formulas for GHZ, W and general support-orthogonal targets (including a verified conjugation erratum in Eq. (21)) are proved.",
+  "summary": "An all-to-all CZ schedule and local Pauli rows realize both equatorial measurements and their Eqs. (3)–(4) matrix parametrizations. Exact projector counts, first/second/third moments, POVM completeness, joint channel inversion, Appendix F frame-operator informational completeness (with explicit inverse and real transpose-even span), unbiased two-copy scores, single-copy constant-diagonal reduction, simultaneous confidence, and readout-flip parity formulas for GHZ, W and general support-orthogonal targets (including a verified conjugation erratum in Eq. (21)) are proved.",
   "relations": [],
   "supplemental_results": [
     {
@@ -474,6 +474,100 @@
       "note": "Eq. (19): the uniform complex ensemble's third normalized projector moment is d⁻³ for matching ket and bra multisets and zero otherwise."
     },
     {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.comp_frame_op_eq",
+      "claims": [
+        "c009"
+      ],
+      "note": "The computational-basis frame operator equals ∑_x |xx⟩⟨xx|."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.esEffect_trace",
+      "claims": [
+        "c009"
+      ],
+      "note": "Each normalized ESPOVM effect has trace weight 2ⁿ / |S_n^eq|."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.es_frame_null_eigenvector",
+      "claims": [
+        "c009"
+      ],
+      "note": "Appendix F Eq. (F6): for every nonempty register (n ≥ 1), |0ⁿ,0ⁿ⟩ - |1ⁿ,1ⁿ⟩ is a nonzero null vector of the ESPOVM frame operator."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.es_frame_op_eq",
+      "claims": [
+        "c009"
+      ],
+      "note": "Appendix F Eqs. (F4)–(F5): the ESPOVM frame operator equals (I + ∑_{x ≠ y} |xx⟩⟨yy|) / 2ⁿ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.es_not_ic",
+      "claims": [
+        "c001",
+        "c009"
+      ],
+      "note": "Appendix F Proposition 4 (negative part): ESPOVM alone has a singular frame operator and is not informationally complete for n ≥ 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frame_invertible_iff_spans",
+      "claims": [
+        "c009"
+      ],
+      "note": "Appendix F Lemmas 6–7: for strictly positive weights, the frame operator is invertible iff the effects span Matrix J J ℂ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frame_op_quad",
+      "claims": [
+        "c009"
+      ],
+      "note": "Appendix F Lemma 7 Eq. (F2): quadratic form ⟨v|F|v⟩ = ∑_a w_a⁻¹ |⟨⟨E_a|v⟩⟩|² of a weighted POVM frame operator."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.joint_frame_is_ic",
+      "claims": [
+        "c001",
+        "c009"
+      ],
+      "note": "Appendix F Proposition 4 (positive part): ESPOVM together with the computational basis has an invertible frame operator and is informationally complete."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.joint_frame_mul_inv",
+      "claims": [
+        "c009"
+      ],
+      "note": "Explicit closed-form left and right matrix inverse jointFrameInv of the joint ESPOVM + computational frame operator."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.joint_frame_op_eq",
+      "claims": [
+        "c009"
+      ],
+      "note": "Appendix F Eq. (F8): the joint ESPOVM + computational frame operator equals 2⁻ⁿ I + 2⁻ⁿ ∑|xx⟩⟨yy| + (1 - 2⁻ⁿ) ∑|xx⟩⟨xx|."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.joint_frame_pos_def",
+      "claims": [
+        "c009"
+      ],
+      "note": "Appendix F Eq. (F8): the joint ESPOVM + computational frame operator is strictly positive definite on all nonzero vectors."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.ker_frame_eq_ker_vec_adj",
+      "claims": [
+        "c009"
+      ],
+      "note": "Appendix F Lemma 7: for strictly positive weights, F v = 0 iff every vectorized POVM effect is orthogonal to v."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.real_joint_spans_transpose_even",
+      "claims": [
+        "c001",
+        "c009"
+      ],
+      "note": "Appendix F / §III real boundary: the complex span of RESPOVM and computational-basis effects is precisely the transpose-symmetric subspace Aᵀ = A."
+    },
+    {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.independent_triple_entry",
       "claims": [
         "c007"
@@ -500,6 +594,148 @@
         "c007"
       ],
       "note": "The Fourier coefficient of a uniform fourth root survives exactly at multiples of four."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_channel_inverse",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eqs. (10)–(11) & (A15): the joint complex equatorial and computational measurement channels invert exactly on every operator ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_channel_inverse_trace_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (11): for every trace-one operator ρ, 2ⁿ M₁(ρ) + M₂(ρ) - I = ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_expectation_identity",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eqs. (6) & (A11): exact complex equatorial and computational expectation identity reproducing tr(ρO) for all operators ρ, O."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_first_moment",
+      "claims": [
+        "c001",
+        "c006"
+      ],
+      "note": "Appendix A Lemma 2(i) Eq. (A1): the uniform complex equatorial first projector moment equals I / 2ⁿ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_povm_sum_one",
+      "claims": [
+        "c001",
+        "c006"
+      ],
+      "note": "ESPOVM completeness: the normalized complex equatorial effects (2ⁿ / |S_n^eq|) |ϕ_A^eq⟩⟨ϕ_A^eq| sum to the identity operator."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_second_moment",
+      "claims": [
+        "c001",
+        "c006"
+      ],
+      "note": "Appendix A Lemma 2(ii) Eq. (A2): the uniform complex equatorial second moment equals (I + SWAP - ∑|xx⟩⟨xx|) / 4ⁿ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_channel_hermitian_real_part",
+      "claims": [
+        "c001",
+        "c009"
+      ],
+      "note": "On any Hermitian operator ρ, the inverted real equatorial and computational channels reconstruct the entrywise real part Re(ρ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_channel_inverse_symm",
+      "claims": [
+        "c001",
+        "c009"
+      ],
+      "note": "On any transpose-symmetric operator ρᵀ = ρ, the inverted real equatorial and computational channels give exact reconstruction."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_channel_transpose_even",
+      "claims": [
+        "c001",
+        "c009"
+      ],
+      "note": "Eqs. (10)–(11) & Appendix A: the inverted real equatorial and computational channels reconstruct the exact transpose-even part (ρ + ρᵀ)/2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_expectation_identity",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eqs. (7) & (A14): exact RESPOVM and computational expectation identity reproducing tr(ρO) for every transpose-symmetric observable O."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_first_moment",
+      "claims": [
+        "c001",
+        "c006"
+      ],
+      "note": "Appendix A Lemma 2(i) Eq. (A1): the uniform real equatorial first projector moment equals I / 2ⁿ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_povm_sum_one",
+      "claims": [
+        "c001",
+        "c006"
+      ],
+      "note": "RESPOVM completeness: the normalized real equatorial effects (2ⁿ / |S_n^eq,R|) |ϕ_A^eq,R⟩⟨ϕ_A^eq,R| sum to the identity operator."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_second_moment",
+      "claims": [
+        "c001",
+        "c006"
+      ],
+      "note": "Appendix A Lemma 2(iii) Eq. (A3): the uniform real equatorial second moment equals (I + SWAP + ∑|xx⟩⟨yy| - 2∑|xx⟩⟨xx|) / 4ⁿ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.complex_matrix_cardinality",
+      "claims": [
+        "c005"
+      ],
+      "note": "Eq. (3): the symmetric ZMod 4 matrix family with binary off-diagonal entries has exact cardinality 2^(2n + choose(n,2))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.complex_phase_eq_matrix",
+      "claims": [
+        "c005"
+      ],
+      "note": "Eq. (3): the unnormalized complex equatorial phase equals i^(xᵀ A x) for the bijectively corresponding symmetric ZMod 4 matrix A."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.complex_phase_vector_eq_matrix",
+      "claims": [
+        "c005"
+      ],
+      "note": "Eq. (3): the normalized complex equatorial state vector equals i^(xᵀ A x) / √(2ⁿ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.real_matrix_cardinality",
+      "claims": [
+        "c005"
+      ],
+      "note": "Eq. (4): the upper-triangular binary matrix family has exact cardinality 2^(n + choose(n,2))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.real_phase_eq_matrix",
+      "claims": [
+        "c005"
+      ],
+      "note": "Eq. (4): the real equatorial sign equals (-1)^(xᵀ A x) for the bijectively corresponding upper-triangular ZMod 2 matrix A."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.real_phase_vector_eq_matrix",
+      "claims": [
+        "c005"
+      ],
+      "note": "Eq. (4): the normalized real equatorial state vector equals (-1)^(xᵀ A x) / √(2ⁿ)."
     },
     {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.complex_operator_moment",
@@ -1254,7 +1490,7 @@
     "math": {
       "rank": "C",
       "target": "Derive unbiased physical paired measurement scores, their moments and the fixed-state and averaged variance bounds for real and complex equatorial measurements.",
-      "boundary": "Exact real and complex projector counts, normalized third moments, both scheduled readout laws, single-copy constant-diagonal estimators/confidence, terminal bit-flip parity invariance, GHZ Eq. (22), W-state Eq. (23) and the Eq. (21) conjugation boundary are proved. Two-copy (and single-copy constant-diagonal) variance bounds have factors 10 (RESPOVM) and 19 (ESPOVM). First/second moments, inverse-frame proofs, pure-state averages, sharper appendix constants and separate CZ state-injection noise thresholds remain open.",
+      "boundary": "Exact Eqs. (3)–(4) matrix parametrizations and projector counts, first/second/third projector moments (Appendix A Lemma 2, Eqs. (18)–(20)), POVM completeness, joint channel inversion and expectation identities (Eqs. (6)–(11), (A11)–(A15)), frame-operator informational completeness (Appendix F Lemmas 6–7 & Proposition 4, with explicit inverse and real transpose-even span), both scheduled readout laws, single-copy constant-diagonal estimators/confidence, terminal bit-flip parity invariance, GHZ Eq. (22), W-state Eq. (23) and the Eq. (21) conjugation boundary are proved. Two-copy (and single-copy constant-diagonal) variance bounds currently have factors 10 (RESPOVM) and 19 (ESPOVM). Sharper Appendix B Lemma 3 constants (14/13, 15/14), sample-mean Eqs. (14)–(15), pure-state averages (Lemma 4, Theorem 2(ii)–(iii)) and separate CZ state-injection noise thresholds remain open.",
       "covered_by": [
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.complex_row_schedule",
@@ -1395,6 +1631,166 @@
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_tensor_entry",
           "coverage": "restricted",
           "note": "Eq. (19): the uniform complex ensemble's third normalized projector moment is d⁻³ for matching ket and bra multisets and zero otherwise."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.comp_frame_op_eq",
+          "coverage": "full",
+          "note": "The computational-basis frame operator equals ∑_x |xx⟩⟨xx|."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.esEffect_trace",
+          "coverage": "full",
+          "note": "Each normalized ESPOVM effect has trace weight 2ⁿ / |S_n^eq|."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.es_frame_null_eigenvector",
+          "coverage": "full",
+          "note": "Appendix F Eq. (F6): for every nonempty register (n ≥ 1), |0ⁿ,0ⁿ⟩ - |1ⁿ,1ⁿ⟩ is a nonzero null vector of the ESPOVM frame operator."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.es_frame_op_eq",
+          "coverage": "full",
+          "note": "Appendix F Eqs. (F4)–(F5): the ESPOVM frame operator equals (I + ∑_{x ≠ y} |xx⟩⟨yy|) / 2ⁿ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.es_not_ic",
+          "coverage": "full",
+          "note": "Appendix F Proposition 4 (negative part): ESPOVM alone has a singular frame operator and is not informationally complete for n ≥ 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frame_invertible_iff_spans",
+          "coverage": "full",
+          "note": "Appendix F Lemmas 6–7: for strictly positive weights, the frame operator is invertible iff the effects span Matrix J J ℂ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frame_op_quad",
+          "coverage": "full",
+          "note": "Appendix F Lemma 7 Eq. (F2): quadratic form ⟨v|F|v⟩ = ∑_a w_a⁻¹ |⟨⟨E_a|v⟩⟩|² of a weighted POVM frame operator."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.joint_frame_is_ic",
+          "coverage": "full",
+          "note": "Appendix F Proposition 4 (positive part): ESPOVM together with the computational basis has an invertible frame operator and is informationally complete."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.joint_frame_mul_inv",
+          "coverage": "full",
+          "note": "Explicit closed-form left and right matrix inverse jointFrameInv of the joint ESPOVM + computational frame operator."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.joint_frame_op_eq",
+          "coverage": "full",
+          "note": "Appendix F Eq. (F8): the joint ESPOVM + computational frame operator equals 2⁻ⁿ I + 2⁻ⁿ ∑|xx⟩⟨yy| + (1 - 2⁻ⁿ) ∑|xx⟩⟨xx|."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.joint_frame_pos_def",
+          "coverage": "full",
+          "note": "Appendix F Eq. (F8): the joint ESPOVM + computational frame operator is strictly positive definite on all nonzero vectors."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.ker_frame_eq_ker_vec_adj",
+          "coverage": "full",
+          "note": "Appendix F Lemma 7: for strictly positive weights, F v = 0 iff every vectorized POVM effect is orthogonal to v."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.real_joint_spans_transpose_even",
+          "coverage": "full",
+          "note": "Appendix F / §III real boundary: the complex span of RESPOVM and computational-basis effects is precisely the transpose-symmetric subspace Aᵀ = A."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_channel_inverse",
+          "coverage": "full",
+          "note": "Eqs. (10)–(11) & (A15): the joint complex equatorial and computational measurement channels invert exactly on every operator ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_channel_inverse_trace_one",
+          "coverage": "full",
+          "note": "Eq. (11): for every trace-one operator ρ, 2ⁿ M₁(ρ) + M₂(ρ) - I = ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_expectation_identity",
+          "coverage": "full",
+          "note": "Eqs. (6) & (A11): exact complex equatorial and computational expectation identity reproducing tr(ρO) for all operators ρ, O."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_first_moment",
+          "coverage": "full",
+          "note": "Appendix A Lemma 2(i) Eq. (A1): the uniform complex equatorial first projector moment equals I / 2ⁿ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_povm_sum_one",
+          "coverage": "full",
+          "note": "ESPOVM completeness: the normalized complex equatorial effects (2ⁿ / |S_n^eq|) |ϕ_A^eq⟩⟨ϕ_A^eq| sum to the identity operator."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_second_moment",
+          "coverage": "full",
+          "note": "Appendix A Lemma 2(ii) Eq. (A2): the uniform complex equatorial second moment equals (I + SWAP - ∑|xx⟩⟨xx|) / 4ⁿ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_channel_hermitian_real_part",
+          "coverage": "full",
+          "note": "On any Hermitian operator ρ, the inverted real equatorial and computational channels reconstruct the entrywise real part Re(ρ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_channel_inverse_symm",
+          "coverage": "full",
+          "note": "On any transpose-symmetric operator ρᵀ = ρ, the inverted real equatorial and computational channels give exact reconstruction."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_channel_transpose_even",
+          "coverage": "full",
+          "note": "Eqs. (10)–(11) & Appendix A: the inverted real equatorial and computational channels reconstruct the exact transpose-even part (ρ + ρᵀ)/2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_expectation_identity",
+          "coverage": "full",
+          "note": "Eqs. (7) & (A14): exact RESPOVM and computational expectation identity reproducing tr(ρO) for every transpose-symmetric observable O."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_first_moment",
+          "coverage": "full",
+          "note": "Appendix A Lemma 2(i) Eq. (A1): the uniform real equatorial first projector moment equals I / 2ⁿ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_povm_sum_one",
+          "coverage": "full",
+          "note": "RESPOVM completeness: the normalized real equatorial effects (2ⁿ / |S_n^eq,R|) |ϕ_A^eq,R⟩⟨ϕ_A^eq,R| sum to the identity operator."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_second_moment",
+          "coverage": "full",
+          "note": "Appendix A Lemma 2(iii) Eq. (A3): the uniform real equatorial second moment equals (I + SWAP + ∑|xx⟩⟨yy| - 2∑|xx⟩⟨xx|) / 4ⁿ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.complex_matrix_cardinality",
+          "coverage": "full",
+          "note": "Eq. (3): the symmetric ZMod 4 matrix family with binary off-diagonal entries has exact cardinality 2^(2n + choose(n,2))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.complex_phase_eq_matrix",
+          "coverage": "full",
+          "note": "Eq. (3): the unnormalized complex equatorial phase equals i^(xᵀ A x) for the bijectively corresponding symmetric ZMod 4 matrix A."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.complex_phase_vector_eq_matrix",
+          "coverage": "full",
+          "note": "Eq. (3): the normalized complex equatorial state vector equals i^(xᵀ A x) / √(2ⁿ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.real_matrix_cardinality",
+          "coverage": "full",
+          "note": "Eq. (4): the upper-triangular binary matrix family has exact cardinality 2^(n + choose(n,2))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.real_phase_eq_matrix",
+          "coverage": "full",
+          "note": "Eq. (4): the real equatorial sign equals (-1)^(xᵀ A x) for the bijectively corresponding upper-triangular ZMod 2 matrix A."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.real_phase_vector_eq_matrix",
+          "coverage": "full",
+          "note": "Eq. (4): the normalized real equatorial state vector equals (-1)^(xᵀ A x) / √(2ⁿ)."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.complex_operator_moment",
@@ -2032,6 +2428,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "de541a56905e1c785d1085d18cffe466591b20ff"
+    "library_commit": "cfc749118e9dfe2293b2608367be88c06e676103"
   }
 }
