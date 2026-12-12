@@ -1,5 +1,6 @@
 module
 
+public import QatlibClassicalShadows.Papers.BrickShad23.ComparisonThresholds
 public import QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame
 public import QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame
 public import QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl
@@ -8,6 +9,8 @@ public import QatlibClassicalShadows.Papers.BrickShad23.PauliFrame
 public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
 public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
+public import QatlibClassicalShadows.Papers.BrickShad23.ThreeDesignVariance
+public import QatlibClassicalShadows.Papers.BrickShad23.VarianceAndCopies
 public import QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport

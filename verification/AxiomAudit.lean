@@ -1,6 +1,7 @@
 module
 
 import Lean
+import all QatlibClassicalShadows.Papers.BrickShad23.ComparisonThresholds
 import all QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame
 import all QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame
 import all QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl
@@ -9,6 +10,8 @@ import all QatlibClassicalShadows.Papers.BrickShad23.PauliFrame
 import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
 import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
+import all QatlibClassicalShadows.Papers.BrickShad23.ThreeDesignVariance
+import all QatlibClassicalShadows.Papers.BrickShad23.VarianceAndCopies
 import all QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad
