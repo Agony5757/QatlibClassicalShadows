@@ -130,11 +130,46 @@
       "statement": "A terminal XOR error contributes a sign determined by its binary dot product with each support word. If all such dot products vanish modulo two the phases are preserved. For the GHZ score, even parity preserves the equatorial term with the computational sample held fixed."
     }
   ],
-  "summary": "This implementation proves the real and complex ideal equatorial circuit readout laws and the third projector operator moments, and establishes paired-observable confidence for real symmetric observables measured with the real circuit.",
+  "summary": "Real and complex equatorial readout laws and third projector moments yield unbiased two-copy scores, centered variance bounds and simultaneous finite confidence, with explicit rounded copy counts.",
   "relations": [],
   "supplemental_results": [],
   "errata": [],
   "theorem_bindings": [
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad.mixed_quad_blocks",
+      "claims": [
+        "c007"
+      ],
+      "note": "The three Hermitian forms have identical uniform mixed moments on the physical phase ensemble and the auxiliary sign cube."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad.normalized_quad",
+      "claims": [
+        "c001"
+      ],
+      "note": "The phase quadratic is exactly the dimension-scaled normalized ESPOVM score of Eq. (12)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad.pair_quad",
+      "claims": [
+        "c001"
+      ],
+      "note": "Identity contraction of the third moment yields the two-form identity used for unbiasedness."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad.phase_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "The unnormalized phase vector returns the Hilbert-space dimension on identity."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad.square_quad",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eqs. (16)–(17) reduce the Born-weighted squared Hermitian score to the sign-cube moment."
+    },
     {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.complex_support_iff",
       "claims": [
@@ -148,6 +183,39 @@
         "c007"
       ],
       "note": "The real parity test implies that each signed complex diagonal frequency is even."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_confidence",
+      "claims": [
+        "c002",
+        "c008"
+      ],
+      "note": "Theorem 2(i) gives simultaneous confidence on shared two-copy records for an arbitrary finite nonempty Hermitian family, using a common upper bound on the centered trace squares."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_copy_bound",
+      "claims": [
+        "c002",
+        "c008"
+      ],
+      "note": "Theorem 2(i) instantiated at the actual maximum centered trace square, with simultaneous confidence and the full rounded two-copy budget, including zero energy."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_score_mean",
+      "claims": [
+        "c001",
+        "c008"
+      ],
+      "note": "Eq. (12) is unbiased under the complex circuit label law and an independent computational draw on the same density matrix."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_variance_le",
+      "claims": [
+        "c002",
+        "c007",
+        "c008"
+      ],
+      "note": "For every density matrix and Hermitian observable the complex paired variance is at most 19 times the centered trace square. The constant follows from the real block bound and the independent diagonal term."
     },
     {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_circuit_row",
@@ -192,6 +260,62 @@
       "note": "The real Born probabilities sum to the real part of the input trace at every fixed setting."
     },
     {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.block_pair_mean",
+      "claims": [
+        "c001"
+      ],
+      "note": "The sign-cube pairing gives the trace product plus the target pairing minus the diagonal overlap."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.block_quadratic",
+      "claims": [
+        "c007"
+      ],
+      "note": "Identifies the real block quadratic with half of the real part of the complex form."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.block_symm",
+      "claims": [
+        "c007"
+      ],
+      "note": "Hermitian observables yield symmetric real blocks."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.block_trace_pair",
+      "claims": [
+        "c007"
+      ],
+      "note": "Twice the block trace pairing equals the real part of the complex trace pairing."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.real_block_frob",
+      "claims": [
+        "c007"
+      ],
+      "note": "The block normalization halves the squared Frobenius norm."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.real_block_psd",
+      "claims": [
+        "c007"
+      ],
+      "note": "Positive semidefiniteness passes from the complex state to its normalized real block."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.real_block_trace",
+      "claims": [
+        "c007"
+      ],
+      "note": "The normalized real block preserves the real part of the trace."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_phase_entry",
+      "claims": [
+        "c007"
+      ],
+      "note": "The unnormalized third phase moment in Eq. (19) is the equal-multiset indicator."
+    },
+    {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_phase_unit",
       "claims": [
         "c005"
@@ -205,6 +329,34 @@
         "c007"
       ],
       "note": "Eq. (19): the uniform complex ensemble's third normalized projector moment is d⁻³ for matching ket and bra multisets and zero otherwise."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.independent_triple_entry",
+      "claims": [
+        "c007"
+      ],
+      "note": "Third moments of independent fourth roots have the same word-count support as Eq. (19)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.root_block_quadratic",
+      "claims": [
+        "c007"
+      ],
+      "note": "The coupled root quadratic equals the sign quadratic in the half-scaled real block."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.root_index_value",
+      "claims": [
+        "c007"
+      ],
+      "note": "A bijection from two fair signs realizes each fourth root via a common complex rotation and scaling."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.uniform_root_zpow",
+      "claims": [
+        "c007"
+      ],
+      "note": "The Fourier coefficient of a uniform fourth root survives exactly at multiples of four."
     },
     {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.complex_operator_moment",
@@ -221,6 +373,22 @@
         "c007"
       ],
       "note": "Eq. (18): the uniform normalized real rank-one projector on three copies has the stated operator moment in the product basis."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget.paired_budget_le",
+      "claims": [
+        "c002",
+        "c008"
+      ],
+      "note": "For M ≥ 1 and 0 < δ ≤ 1 the rounded two-copy budget is at most 12 log₄(2M/δ) (1 + 16v/ε²), including the one-pair minimum."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget.paired_budget_rate",
+      "claims": [
+        "c002",
+        "c008"
+      ],
+      "note": "For 0 < ε, ε² ≤ v and 0 < δ ≤ 1 the budget is bounded by 204(v/ε²) log₄(2M/δ). Use v equal to 19 or 10 times the maximum centered trace square for the complex or real scheme."
     },
     {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.diagonal_variance_le",
@@ -362,6 +530,13 @@
       "note": "Bounds the uniform squared quadratic by trace and Frobenius energies."
     },
     {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.density_frob_le",
+      "claims": [
+        "c007"
+      ],
+      "note": "The real density matrix has squared Frobenius norm at most one, including the normalized real block of a complex density matrix."
+    },
+    {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_median_confidence",
       "claims": [
         "c002",
@@ -390,6 +565,13 @@
         "c007"
       ],
       "note": "The real paired variance bound specialized to traceless observables."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.trace_split",
+      "claims": [
+        "c001"
+      ],
+      "note": "Separates the diagonal overlap needed for the independent computational correction."
     },
     {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phase_product_mean",
@@ -534,6 +716,13 @@
       "note": "Cauchy–Schwarz, the cube fourth-moment bound, and the diagonal contribution give the paired variance bound from the uniform square energies."
     },
     {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.weighted_cube_bound",
+      "claims": [
+        "c007"
+      ],
+      "note": "A shared degree-two fourth-moment argument bounds the weighted square by 36 times the supplied sign-cube energy."
+    },
+    {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complex_state_confidence",
       "claims": [
         "c002",
@@ -604,18 +793,60 @@
         "c007"
       ],
       "note": "Eq. (18): the physical uniform real ensemble's third normalized projector moment is d⁻³ for even word multiplicities and zero otherwise."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.contract_three",
+      "claims": [
+        "c007"
+      ],
+      "note": "Expands the mixed moment of three quadratic forms against the three-copy projector, as in Eqs. (16)–(17)."
     }
   ],
   "coverage_claims": {
     "math": {
       "rank": "C",
       "target": "Derive unbiased physical paired measurement scores, their moments and the fixed-state and averaged variance bounds for real and complex equatorial measurements.",
-      "boundary": "Proves the normalized real and complex third projector operators, both ideal phase and Hadamard circuit readout laws, and the real unbiased paired score and finite simultaneous confidence for real symmetric observables. The complex estimator guarantee and the pure-state averaged variance constants remain open.",
+      "boundary": "Both ideal circuit label laws, normalized third projector operators and unbiased paired scores are proved. For arbitrary complex density matrices, the centered trace-square variance factors are 19 for Hermitian observables in ESPOVM and 10 for real symmetric observables in RESPOVM. Pure-state averages and the sharper appendix constants remain open.",
       "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad.mixed_quad_blocks",
+          "coverage": "restricted",
+          "note": "The three Hermitian forms have identical uniform mixed moments on the physical phase ensemble and the auxiliary sign cube."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad.normalized_quad",
+          "coverage": "restricted",
+          "note": "The phase quadratic is exactly the dimension-scaled normalized ESPOVM score of Eq. (12)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad.square_quad",
+          "coverage": "restricted",
+          "note": "Eqs. (16)–(17) reduce the Born-weighted squared Hermitian score to the sign-cube moment."
+        },
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.complex_support_iff",
           "coverage": "restricted",
           "note": "Eq. (20) and Appendix E.1: even total multiplicities and the modulo-four diagonal tests force matching ket and bra multiplicities."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_confidence",
+          "coverage": "restricted",
+          "note": "Theorem 2(i) gives simultaneous confidence on shared two-copy records for an arbitrary finite nonempty Hermitian family, using a common upper bound on the centered trace squares."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_copy_bound",
+          "coverage": "restricted",
+          "note": "Theorem 2(i) instantiated at the actual maximum centered trace square, with simultaneous confidence and the full rounded two-copy budget, including zero energy."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_score_mean",
+          "coverage": "restricted",
+          "note": "Eq. (12) is unbiased under the complex circuit label law and an independent computational draw on the same density matrix."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_variance_le",
+          "coverage": "restricted",
+          "note": "For every density matrix and Hermitian observable the complex paired variance is at most 19 times the centered trace square. The constant follows from the real block bound and the independent diagonal term."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_circuit_row",
@@ -757,8 +988,28 @@
     "asymptotic": {
       "rank": "C",
       "target": "Sampling-complexity theorem for (R)ESPOVM shadow tomography: O(max_j tr(O_j'^2) log(2M/delta) / epsilon^2) copies for simultaneous additive-accuracy estimation, with pure-state averaged constants and n-independent complexity for rank-one state observables (Theorem 2, Lemma 1, Appendices B and E).",
-      "boundary": "For the real protocol the explicit integer median budget and Frobenius variance bound give simultaneous confidence at a finite two-copy-per-pair budget. The complex scheme and average-case constants remain open.",
+      "boundary": "The finite shared-record confidence bounds imply an explicit inverse-square logarithmic copy bound when ε² ≤ v, with a rounded bound for every nonnegative variance budget v. Average-case asymptotics and nearest-neighbor costs remain open.",
       "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_confidence",
+          "coverage": "restricted",
+          "note": "Theorem 2(i) gives simultaneous confidence on shared two-copy records for an arbitrary finite nonempty Hermitian family, using a common upper bound on the centered trace squares."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_copy_bound",
+          "coverage": "restricted",
+          "note": "Theorem 2(i) instantiated at the actual maximum centered trace square, with simultaneous confidence and the full rounded two-copy budget, including zero energy."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget.paired_budget_le",
+          "coverage": "restricted",
+          "note": "For M ≥ 1 and 0 < δ ≤ 1 the rounded two-copy budget is at most 12 log₄(2M/δ) (1 + 16v/ε²), including the one-pair minimum."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget.paired_budget_rate",
+          "coverage": "restricted",
+          "note": "For 0 < ε, ε² ≤ v and 0 < δ ≤ 1 the budget is bounded by 204(v/ε²) log₄(2M/δ). Use v equal to 19 or 10 times the maximum centered trace square for the complex or real scheme."
+        },
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence",
           "coverage": "restricted",
@@ -836,8 +1087,28 @@
     "resource": {
       "rank": "C",
       "target": "Resource ledger of the scheme: O(n^2) long-range CZ gates at depth n, n^2 nearest-neighbour CNOT gates at depth 2n, separate equatorial and computational records, and paired-copy accounting in the estimator (Theorems 1-3, Algorithm 1, Appendix C).",
-      "boundary": "Counts the real scheme's two acquisitions per independent pair in the explicit confidence budget. Circuit gate costs remain open.",
+      "boundary": "Each independent trial uses two physical copies. The exact rounded count and the logarithmic bound cover both measurement schemes. The circuit gate and compilation ledgers remain open.",
       "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_confidence",
+          "coverage": "restricted",
+          "note": "Theorem 2(i) gives simultaneous confidence on shared two-copy records for an arbitrary finite nonempty Hermitian family, using a common upper bound on the centered trace squares."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_copy_bound",
+          "coverage": "restricted",
+          "note": "Theorem 2(i) instantiated at the actual maximum centered trace square, with simultaneous confidence and the full rounded two-copy budget, including zero energy."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget.paired_budget_le",
+          "coverage": "restricted",
+          "note": "For M ≥ 1 and 0 < δ ≤ 1 the rounded two-copy budget is at most 12 log₄(2M/δ) (1 + 16v/ε²), including the one-pair minimum."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget.paired_budget_rate",
+          "coverage": "restricted",
+          "note": "For 0 < ε, ε² ≤ v and 0 < δ ≤ 1 the budget is bounded by 204(v/ε²) log₄(2M/δ). Use v equal to 19 or 10 times the maximum centered trace square for the complex or real scheme."
+        },
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_copy_budget_eq_card",
           "coverage": "restricted",
@@ -863,6 +1134,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "848ae365ff5566ba08543392824734f712df1530"
+    "library_commit": "244a1301d003e92e81ea1ba8d7458e16bb2fc3cb"
   }
 }
