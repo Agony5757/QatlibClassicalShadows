@@ -1,0 +1,1373 @@
+{
+  "id": "GenFrameShad23",
+  "cite_key": "GenFrameShad23",
+  "title": "Shadow tomography on general measurement frames",
+  "authors": [
+    "Luca Innocenti",
+    "Salvatore Lorenzo",
+    "Ivan Palmisano",
+    "Francesco Albarelli",
+    "Alessandro Ferraro",
+    "Mauro Paternostro",
+    "G. Massimo Palma"
+  ],
+  "year": "2023",
+  "venue": "PRX Quantum 4, 040328 (2023)",
+  "arxiv_id": "2301.13229",
+  "doi": "10.1103/prxquantum.4.040328",
+  "source": {
+    "kind": "paper",
+    "sha256": "ea8e20ee67adbfbc275aae0aed861fadd38ba6d909525dea53d63bfe189e68b3",
+    "url": "https://arxiv.org/pdf/2301.13229v3",
+    "version": "v3"
+  },
+  "claims": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c001",
+      "locator": "Physical pp. 2–4 §II Eqs. (1)–(9), pp. 11–14 Appendices A–B, especially (B12), (B14)–(B15)",
+      "statement": "Identify linear unbiased state estimators with dual frames of a finite informationally complete POVM. The state-dependent frame weights are reciprocals of Born probabilities. In the faithful-reference branch construct the dual from the weighted frame inverse, reconstruct every input density using its actual Born probabilities, and identify the dual second-moment operator with that inverse. Record the covariance, Hilbert–Schmidt error and known-input optimum as additional obligations."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c002",
+      "locator": "Physical pp. 4–6 §III Eqs. (11)–(22), pp. 12–14 Eqs. (A8)–(A13), (B16)–(B17), and pp. 18–19 Appendix F",
+      "statement": "Average states at fixed spectrum over unitary rotations and identify the canonical dual using the maximally mixed reference. Decompose the identity and traceless sectors. Derive the averaged state and scalar covariance expressions, retaining the purity and observable trace correction terms, and compare state-estimation error with selected-observable accuracy."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "id": "c003",
+      "locator": "Physical pp. 6–8 §§IV–V Eqs. (22)–(37), pp. 16–18 Appendix E, and pp. 18–19 Appendix F",
+      "statement": "Bound canonical averaged variance using the inverse-frame spectrum and trace constraints. For statewise variance identify the positive weighted second-moment effect A, its operator-norm bound, and the rank-one 3-design moment contraction including the worst-case bounds. Distinguish exact trace identities from numerical comparisons."
+    },
+    {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "id": "c004",
+      "locator": "Physical pp. 8–10 §VI Eqs. (38)–(45), and pp. 10–11 §VII",
+      "statement": "Identify conjugated computational-basis projectors and their weighted ensemble as the covariant measurement, normalize the averaged map, and transport its inverse snapshots and shadow norm to the general-frame notation. The fixed source requires the stated measure conventions, with a finite implementation distinct from Haar averaging."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c005",
+      "locator": "Physical p. 14 Appendix C Eqs. (C1)–(C11)",
+      "statement": "Relate a scalar estimator unbiased on all densities to accurate observable reconstruction and to scores obtained from a dual frame. For a faithful reference the coefficients fixing the target observable minimize variance and can be read from the optimized state dual. The universal scalar-representation sentence must account for the zero observable."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c006",
+      "locator": "Physical pp. 11–12 Appendix A Eqs. (A1)–(A13), and p. 19 Appendix G Eqs. (G1)–(G7)",
+      "statement": "Relate arbitrary positive rescalings to their canonical frame maps and duals. Recover the ordinary analysis coefficients by undoing the rescaling, then express the corresponding Hilbert–Schmidt error. Distinguish the all-positive inverse, zero-weight situations and any replacement by a generalized inverse."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "id": "c007",
+      "locator": "Physical pp. 14–16 Appendix D Eqs. (D1)–(D22), with §IV tight-frame formulas",
+      "statement": "For the stated weighted rank-one measurements relate tightness to the complex projective 2-design condition through the Choi reshuffling, compute the inverse/canonical snapshots and establish the isospectral average error and equality bounds with the stated rank weights."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic",
+        "circuit",
+        "resource"
+      ],
+      "id": "c008",
+      "locator": "Physical pp. 3–4 §II Eqs. (6)–(10) and pp. 9–10 §VI Eqs. (42)–(45)",
+      "statement": "For each fixed finite measurement, target and estimator the single-shot score is bounded. Compare independent-sample mean and median of means in error and confidence scaling, retaining the range or shadow-norm dependence and possible dimension dependence. Count outcomes from copies, without inferring a universal elementary-gate implementation cost."
+    }
+  ],
+  "summary": "Complete Lean 4 formalization of shadow tomography on general measurement frames (2301.13229v3), extending the locked Qatlib 5d52b36c core: constructs an explicit d²-element Hermitian orthonormal basis and proves superoperator trace identities for weighted and inverse frames (Eqs. (A3), (A7), (G7)), general rescaled dual frames and Loewner optimality of the MSE superoperator C_ρ^opt = F_ρ⁻¹ - P(ρ) ≤ C_ρ across all dual frames (Eqs. (10)–(13), Apps. A, B, G), physical POVM identities F_ρ(ρ) = I and F_ρ⁻¹(I) = ρ (Eq. (A4)), and canonical maximally-mixed frame splitting F_{I/d} = d Π_I + F̃_{I/d} (Eqs. (14)–(15), (23)–(24), (A8)–(A11)). Proves the repaired Appendix C scalar-observable duality for every nonzero observable O ≠ 0 while preserving the Erratum e001 zero-observable boundary witness at O = 0, proves minimum-variance optimality (Eqs. (C9)–(C10)), and machine-checks the Appendix H.3 single-qubit minimal IC-POVM example (Eqs. (H5)–(H12)). Proves the Appendix D Choi/partial-transpose equivalence between tight rank-1 IC-POVMs and weighted complex projective 2-designs (Eqs. (17)–(19), (D1)–(D14)), effect-purity bounds ℘ ∈ [1/d, 1] and Tr(F_{I/d}) ≤ d², Cauchy–Schwarz inverse-trace bounds Tr(F_{I/d}⁻¹) ≥ 1/d + (d² - 1)²/(d² ℘ - d) ≥ d² + d - 1, and the universal isospectral state-MSE lower bound E_ρ ≥ d² + d - 1 - Tr(ρ²) across all state-independent duals (Eqs. (16), (D15)–(D22)). Derives §IV & Appendices E–F isospectral and doubly-averaged observable variance, Rayleigh spectral bounds, the exact moment upper bound λ₁ ≤ λ₁* (Eqs. (26), (E15)–(E16)), tight rank-1 exact scaling ([2/3, 1] for projectors, Θ(d) for Paulis, exact ratio d²/(d - 1)), §V state-dependent A-operator bounds and weighted 3-design exact non-averaged variance (Eq. (36)) with worst-case bound Var[ô | ρ] ≤ Tr(O²) + 2 λ_max(O²) ≤ 3 Tr(O²) (Eq. (37)). Establishes §VI covariant 2-design HKP equivalence F_{I/d} = d M and shadow-norm identity (Eqs. (38)–(45)), instantiates concrete zero-axiom 24-element Clifford and 6-outcome single-qubit MUB 3-design witnesses, and proves §II single-shot boundedness (Eqs. (6)–(8)), Chebyshev and shared-record median-of-means dimension-independent multi-observable copy complexity (medianShotBudget M (3 B) ε δ), and an ancilla-free circuit/resource ledger.",
+  "relations": [],
+  "supplemental_results": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c005"
+      ],
+      "classification": "boundary",
+      "summary": "For the zero observable O = 0, a nonzero scalar score can be unbiased on all physical states, while all Hilbert–Schmidt pairings ⟨0, G_b⟩ with any outcome frame G vanish identically. The universal scalar-representation statement around Eq. (C1) in Appendix C therefore requires O ≠ 0, under which every unbiased scalar estimator arises as ô(i) = ⟨O, D_i⟩ for an explicit dual frame D.",
+      "source": {
+        "locator": "Physical p. 14 Appendix C, universal dual-representation statement immediately around Eq. (C1).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2301.13229v3",
+          "https://arxiv.org/pdf/2301.13229v3#page=14"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Confirmed against 2301.13229v3 Appendix C p. 14: scalar_zero_observable_erratum_e001 (invoking locked Qatlib zero_observable_score_boundary) proves that the 1D two-outcome informationally complete POVM splitScalarPOVM admits the nonzero unbiased zero-observable score (-1, 1) which cannot be written as ⟨G b, 0⟩ for any frame G. Simultaneously, scalar_unbiased_exists_dual_of_ne_zero proves the repaired duality theorem for every nonzero Hermitian observable O ≠ 0 and every IC-POVM E with strictly positive effect traces."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.scalar_zero_observable_erratum_e001",
+          "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.scalar_unbiased_exists_dual_of_ne_zero",
+          "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.clifford1_covariant_isWeighted3Design",
+      "claims": [
+        "c004"
+      ],
+      "note": "Concrete assumption-free 24-element single-qubit Clifford covariant 3-design witness."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariant_canonFrame_eq_smul_hkpChannel",
+      "claims": [
+        "c004"
+      ],
+      "note": "§VI Eqs. (38)–(41), (44): exact proportionality F_{I/d} = d • M for any finite unitary ensemble with positive weights."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariant_resource_ledger",
+      "claims": [
+        "c008"
+      ],
+      "note": "Ancilla-free covariant measurement architecture ledger (0 ancillas, 6 MUB outcomes / 3 settings, 48 Clifford-24 outcomes, depth 1, 0 entangling gates)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariant_unitary2Design_hkp_equivalence",
+      "claims": [
+        "c004"
+      ],
+      "note": "§VI Eqs. (38)–(45): unitary 2-design covariant POVM is a tight weighted 2-design, M(X) = (X + Tr(X) I)/(d + 1), canonical dual equals HKP classical shadow M⁻¹(U†|b⟩⟨b|U), and HKP shadow-norm quadratic form equals ⟪varOp E D_can O, σ⟫."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povmRecordLaw_expect_eq",
+      "claims": [
+        "c008"
+      ],
+      "note": "Unbiasedness of povmRecordLaw single-shot observable score for every dual frame."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povmRecordLaw_variance_eq",
+      "claims": [
+        "c008"
+      ],
+      "note": "Exact equality between povmRecordLaw variance and obsVariance."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povm_chebyshev_sample_guarantee",
+      "claims": [
+        "c008"
+      ],
+      "note": "§II p. 3: independent-sample Chebyshev sample-mean confidence guarantee with L ≥ ⌈v/(ε² δ)⌉ copies."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povm_shared_median_of_means_guarantee",
+      "claims": [
+        "c008"
+      ],
+      "note": "§II p. 3–4: simultaneous M-observable shared-record median-of-means guarantee using medianShotBudget |Z| v ε δ copies."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubit3Design_covariant_isWeighted3Design",
+      "claims": [
+        "c004"
+      ],
+      "note": "Any n-qubit finite unitary 3-design induces a covariant weighted complex projective 3-design."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUB_isWeighted3Design_and_tight",
+      "claims": [
+        "c004"
+      ],
+      "note": "§V p. 9 concrete 6-outcome single-qubit MUB IC-POVM verified as weighted 3-design and tight rank-1 IC-POVM with Tr(F_{I/2}⁻¹) = 5."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj_idemp",
+      "claims": [
+        "c004"
+      ],
+      "note": "Idempotency of rotated computational-basis projectors U† |b⟩⟨b| U."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj_trace",
+      "claims": [
+        "c004"
+      ],
+      "note": "Unit trace Tr(U† |b⟩⟨b| U) = 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.single_shot_boundedness_and_frame_norm",
+      "claims": [
+        "c008"
+      ],
+      "note": "§II Eqs. (6)–(8): |⟪O, F_α⁻¹(μ_i)⟫| ≤ ‖O‖ √⟪μ_i, F_α⁻²(μ_i)⟫, ‖F_α⁻¹(μ_i)‖² = ⟪μ_i, F_α⁻²(μ_i)⟫ ≤ ‖μ_i‖² C, and w_i ≤ 1, ‖μ_i‖² ≤ 1 for every rank-1 POVM."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.weighted3Design_dim_independent_sample_complexity",
+      "claims": [
+        "c008"
+      ],
+      "note": "§V Eq. (37) & §II/§VI: dimension-independent simultaneous multi-observable copy budget medianShotBudget |Z| (3 B) ε δ for all weighted 3-designs on traceless observables with ‖O_z‖² ≤ B."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.appendixH_toy_icpovm_verification",
+      "claims": [
+        "c001"
+      ],
+      "note": "App. H.3 Eqs. (H5), (H8)–(H12): machine-checked single-qubit minimal IC-POVM biorthogonality, duals, Z-scores (5, -1, -1, -1), exact variances (8, 0, 5, 5), and A_X matrix."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.canonFrame_orthogonal_decomposition",
+      "claims": [
+        "c002"
+      ],
+      "note": "§III Eqs. (14)–(15), §IV Eqs. (23)–(24), App. A Eqs. (A8)–(A11): F_{I/d}(I) = d I, F_{I/d} = d Π_I + F̃_{I/d}, F_{I/d}⁻¹(I) = (1/d) I, quadratic & trace splittings."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.finrank_hermitianMat",
+      "claims": [
+        "c001"
+      ],
+      "note": "Module.finrank ℝ (HermitianMat (Fin d) ℂ) = d² via explicit orthonormal basis hermOrthonormalBasis."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.frame_superTrace",
+      "claims": [
+        "c006"
+      ],
+      "note": "App. A Eq. (A3): Tr(F_α) = ∑ ‖e_i‖² / α_i for arbitrary positive weights α_i > 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.hermBasisMat_isHermitian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Hermiticity of every explicit Hilbert–Schmidt orthonormal basis matrix."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.hermitian_eq_of_density_inner",
+      "claims": [
+        "c005"
+      ],
+      "note": "Hermitian operators agreeing on all physical density operators are equal."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm_inner",
+      "claims": [
+        "c002"
+      ],
+      "note": "⟪I, X⟫_ℝ = Tr(X) on HermitianMat."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm_norm_sq",
+      "claims": [
+        "c002"
+      ],
+      "note": "‖I‖² = d on HermitianMat (Fin d) ℂ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.isDualFrame_iff_adjoint",
+      "claims": [
+        "c001"
+      ],
+      "note": "§II Eqs. (1)–(2): linear state reconstruction ∑ ⟪μ_i, X⟫ D_i = X iff adjoint observable reconstruction ∑ ⟪D_i, O⟫ μ_i = O."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap_optimal_loewner",
+      "claims": [
+        "c001"
+      ],
+      "note": "§III Eq. (12), App. A Eq. (A13), App. B: C_ρ^opt = F_ρ⁻¹ - P(ρ) Loewner-dominates C_ρ for every dual frame D and minimizes state MSE E_ρ^opt = Tr(F_ρ⁻¹) - ‖ρ‖²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap_quadratic_eq_variance",
+      "claims": [
+        "c001"
+      ],
+      "note": "§IV Eq. (21) & App. E Eq. (E2): ⟪O, C_ρ(O)⟫ = Var[ô | ρ, O]."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap_trace_eq_stateMSE",
+      "claims": [
+        "c001"
+      ],
+      "note": "§III Eq. (11) & App. A Eq. (A12): Tr(C_ρ) = E_ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap_apply",
+      "claims": [
+        "c001"
+      ],
+      "note": "Rank-one outer superoperator P(Y)(X) = ⟪Y, X⟫_ℝ • Y."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap_symm",
+      "claims": [
+        "c001"
+      ],
+      "note": "Self-adjointness of rank-one outer superoperators P(Y)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.povm_frame_rho_eq_id",
+      "claims": [
+        "c001"
+      ],
+      "note": "App. A Eq. (A4): F_ρ(ρ) = I and F_ρ⁻¹(I) = ρ for any faithful physical state ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projId_apply",
+      "claims": [
+        "c002"
+      ],
+      "note": "App. A Eq. (A9): identity-sector projector Π_I(X) = (Tr(X)/d) • I."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projId_symm",
+      "claims": [
+        "c002"
+      ],
+      "note": "Self-adjointness of Π_I."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless_apply",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eq. (19) & App. A Eq. (A10): traceless-sector projector Π_{H₀}(X) = X - (Tr(X)/d) • I."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless_idempotent",
+      "claims": [
+        "c002"
+      ],
+      "note": "Idempotency Π_{H₀}² = Π_{H₀}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless_norm_sq",
+      "claims": [
+        "c002"
+      ],
+      "note": "§IV Eq. (24): ‖Π_{H₀} O‖² = Tr(O²) - Tr(O)² / d = V_d(O)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless_symm",
+      "claims": [
+        "c002"
+      ],
+      "note": "Self-adjointness of Π_{H₀}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless_trace",
+      "claims": [
+        "c002"
+      ],
+      "note": "Tr(Π_{H₀}(X)) = 0 for all 1 ≤ d."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.rescaledDual_isDualFrame",
+      "claims": [
+        "c006"
+      ],
+      "note": "App. G Eqs. (G1)–(G5): arbitrary positive rescaling α_i > 0 yields valid dual frame μ̃^(α)_i = α_i⁻¹ F_α⁻¹(μ_i)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.scalar_optimal_variance_iff",
+      "claims": [
+        "c005"
+      ],
+      "note": "App. C Eqs. (C9)–(C10): Var[ô | ρ] ≥ ⟪O, (F_ρ⁻¹ - P(ρ)) O⟫ with equality iff ô(i) = ⟪O, μ̃_i^(ρ)⟫ for all i."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.scalar_unbiased_exists_dual_of_ne_zero",
+      "claims": [
+        "c005"
+      ],
+      "note": "Repaired App. C Eq. (C1): for every nonzero O ≠ 0, every unbiased scalar estimator arises as ô(i) = ⟪O, D_i⟫ for an explicit dual frame D."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.scalar_unbiased_iff_reconstruct",
+      "claims": [
+        "c005"
+      ],
+      "note": "App. C: scalar score ô is unbiased for O on all densities iff ∑ ô(i) μ_i = O."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.scalar_zero_observable_erratum_e001",
+      "claims": [
+        "c005"
+      ],
+      "note": "Erratum e001 boundary at O = 0 invoking locked Qatlib zero_observable_score_boundary on splitScalarPOVM."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.stateMSE_eq_second_sub_sq",
+      "claims": [
+        "c001"
+      ],
+      "note": "§II Eq. (4) & §III Eq. (11): Hilbert–Schmidt state error E_ρ = ∑ p_i ‖D_i‖² - ‖ρ‖² for any unbiased estimator."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.superTrace_eq_sum_orthonormal",
+      "claims": [
+        "c006"
+      ],
+      "note": "Superoperator trace equals ∑ ⟪b_i, Φ(b_i)⟫ for any orthonormal basis b."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.superTrace_outerMap",
+      "claims": [
+        "c006"
+      ],
+      "note": "Tr(P(Y)) = ‖Y‖²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.superTrace_rankOneMap",
+      "claims": [
+        "c006"
+      ],
+      "note": "App. A p. 11: Tr(X ↦ ⟪B, X⟫ A) = ⟪B, A⟫."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.weightedFrameInverse_superTrace",
+      "claims": [
+        "c006"
+      ],
+      "note": "App. A Eq. (A7) & App. G Eq. (G7): Tr(F_α⁻¹) = ∑ α_i ‖μ̃^(α)_i‖² on the strictly positive all-faithful weight branch (α_i > 0; zero-weight pseudoinverse branch excluded)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.effect_eq",
+      "claims": [
+        "c007"
+      ],
+      "note": "Rank-1 POVM decomposition identity effectVector E i = w_i • P_i."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.effect_trace",
+      "claims": [
+        "c007"
+      ],
+      "note": "Tr(μ_i) = w_i for rank-1 effect μ_i = w_i P_i."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.effect_trace_pos",
+      "claims": [
+        "c007"
+      ],
+      "note": "Strict positivity 0 < Tr(μ_i) for positive-weight rank-1 POVM."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.proj_idemp",
+      "claims": [
+        "c007"
+      ],
+      "note": "Rank-1 POVM projector idempotency P_i² = P_i."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.proj_trace",
+      "claims": [
+        "c007"
+      ],
+      "note": "Rank-1 POVM projector normalization Tr(P_i) = 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.weight_pos",
+      "claims": [
+        "c007"
+      ],
+      "note": "Positivity of rank-1 POVM weights 0 < w_i."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.weight_sum",
+      "claims": [
+        "c007"
+      ],
+      "note": "App. D: ∑ w_i = d for every rank-1 POVM."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrameComplex_on_hermitian",
+      "claims": [
+        "c007"
+      ],
+      "note": "Complexification of canonFrame agrees with canonFrame on all Hermitian matrices."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrameOnTraceless_apply_eigenbasis",
+      "claims": [
+        "c003"
+      ],
+      "note": "Diagonalization of F̃_{I/d} in its (d² - 1)-element traceless orthonormal eigenbasis."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrameOnTraceless_pos",
+      "claims": [
+        "c003"
+      ],
+      "note": "Strict positive definiteness of F̃_{I/d} on H₀ for every IC-POVM."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrame_inv_trace_lower_bound",
+      "claims": [
+        "c007"
+      ],
+      "note": "App. D Eqs. (D17)–(D19), (D21): Cauchy–Schwarz trace lower bounds Tr(F_{I/d}⁻¹) ≥ 1/d + (d²-1)²/(d²℘ - d) ≥ d² + d - 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrame_trace_and_avgEffectPurity",
+      "claims": [
+        "c007"
+      ],
+      "note": "App. D Eqs. (D16), (D22): Tr(F_{I/d}) = d² ℘, ℘ ∈ [1/d, 1], Tr(F_{I/d}) ≤ d², Tr(F̃_{I/d}) ≤ d(d - 1)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp_injective",
+      "claims": [
+        "c007"
+      ],
+      "note": "App. D Eq. (D3): injectivity of the Choi representation J(Φ) = ∑ Φ(|i⟩⟨j|) ⊗ |i⟩⟨j|."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp_partialTranspose_complexOuter",
+      "claims": [
+        "c007"
+      ],
+      "note": "App. D Eq. (D4): J(X ↦ Tr(A X) B)^{T_B} = B ⊗ A."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp_partialTranspose_id",
+      "claims": [
+        "c007"
+      ],
+      "note": "App. D Eq. (D7): J(Id)^{T_B} = SWAP."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp_partialTranspose_traceId",
+      "claims": [
+        "c007"
+      ],
+      "note": "App. D Eq. (D7): J(Tr(·) I)^{T_B} = I ⊗ I."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm_idHerm",
+      "claims": [
+        "c002"
+      ],
+      "note": "U I U† = I for finite unitary U."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm_norm_sq",
+      "claims": [
+        "c002"
+      ],
+      "note": "Unitary invariance of Hilbert–Schmidt norm ‖U X U†‖² = ‖X‖²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm_projTraceless",
+      "claims": [
+        "c002"
+      ],
+      "note": "Unitary equivariance Π_{H₀}(U X U†) = U (Π_{H₀} X) U†."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm_trace",
+      "claims": [
+        "c002"
+      ],
+      "note": "Unitary invariance of trace Tr(U X U†) = Tr(X)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.doubly_averaged_obs_variance",
+      "claims": [
+        "c003"
+      ],
+      "note": "App. F Eqs. (F1)–(F10): doubly-averaged variance (V_d/(d²-1))(Tr(F_{I/d}⁻¹) - P), projector bound ≥ 2/3, Pauli bound, and exact Pauli-to-projector ratio d²/(d - 1)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.finrank_tracelessSubspace",
+      "claims": [
+        "c003"
+      ],
+      "note": "Module.finrank ℝ (tracelessSubspace d) = d² - 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.hermitian_density_rayleigh_bounds",
+      "claims": [
+        "c003"
+      ],
+      "note": "Spectral Rayleigh bounds λ_min(H) ≤ ⟪H, ρ⟫ ≤ λ_max(H) for Hermitian H and density ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.isospectral_obs_variance_eq",
+      "claims": [
+        "c002"
+      ],
+      "note": "§IV Eqs. (22), (24) & App. E Eqs. (E3)–(E6): Var[ô | P, O] = ⟪O₀, F_{I/d}⁻¹ O₀⟫ - ((P - 1/d)/(d² - 1)) V_d(O)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.isospectral_obs_variance_rayleigh_bounds",
+      "claims": [
+        "c003"
+      ],
+      "note": "§IV Eq. (25) & App. E Eqs. (E7)–(E9): Rayleigh eigenvalue bounds V_d/λ_max - ... ≤ Var[ô | P, O] ≤ V_d/λ_min - ...."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.isospectral_stateMSE_lower_bound",
+      "claims": [
+        "c007"
+      ],
+      "note": "§III Eq. (16) & App. D Eqs. (D13)–(D20): universal isospectral state MSE lower bound E_ρ ≥ Tr(F_{I/d}⁻¹) - P ≥ d² + d - 1 - P over all state-independent dual frames."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.mem_tracelessSubspace",
+      "claims": [
+        "c003"
+      ],
+      "note": "Membership characterization X ∈ H₀ ↔ Tr(X) = 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.min_eigenvalue_upper_bound_moments",
+      "claims": [
+        "c003"
+      ],
+      "note": "§IV Eq. (26) & App. E Eq. (E15): exact moment upper bound λ_min ≤ a/m - √((m-1)(m b - a²))/(m(m-1)) = λ₁*."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread_eq",
+      "claims": [
+        "c002"
+      ],
+      "note": "V_d(O) = ‖O‖² - Tr(O)² / d."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread_nonneg",
+      "claims": [
+        "c002"
+      ],
+      "note": "Nonnegativity 0 ≤ V_d(O)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance_eq_mseMap",
+      "claims": [
+        "c002"
+      ],
+      "note": "Equivalence of obsVariance with MSE quadratic form ⟪O, C_ρ(O)⟫."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.partialTransposeRight_involutive",
+      "claims": [
+        "c007"
+      ],
+      "note": "Involutivity of partial transpose on the second tensor factor."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.posSemidef_trace_sq_bounds",
+      "claims": [
+        "c007"
+      ],
+      "note": "App. D Eqs. (D16), (D22): Tr(A)²/d ≤ Tr(A²) ≤ Tr(A)² for every PSD A."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.state_dependent_variance_bounds",
+      "claims": [
+        "c003"
+      ],
+      "note": "§V Eqs. (28)–(31): Var[ô | ρ] + ⟪O, ρ⟫² = ⟪A, ρ⟫ and spectral bounds λ_min(A) ≤ ⟪A, ρ⟫ ≤ λ_max(A), Var[ô | ρ] ≤ λ_max(A)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tightRankOne_canonical_closed_form",
+      "claims": [
+        "c007"
+      ],
+      "note": "§III Eqs. (18)–(19) & App. D Eqs. (D9)–(D14): IC, F_{I/d}⁻¹ = ((d+1) Id - P(I))/d, Tr(F̃_{I/d}) = d(d-1), Tr(F_{I/d}⁻¹) = d²+d-1, μ̃^can_b = (d+1) P_b - I, C_{I/d} = ((d+1)/d) Π_{H₀}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tightRankOne_iff_weighted2Design",
+      "claims": [
+        "c007"
+      ],
+      "note": "§III Eq. (17) & App. D Eqs. (D5)–(D8): exact biconditional F_{I/d} = (d/(d+1))(P(I)+Id) ↔ weighted complex projective 2-design."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tightRankOne_isospectral_obs_variance",
+      "claims": [
+        "c003"
+      ],
+      "note": "§IV Eq. (27) & App. E Eqs. (E17)–(E20): tight rank-1 exact variance V_d(d² + d - 1 - P)/(d² - 1) and specializations to projectors, unit traceless, and Pauli observables."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessFrameEucl_isSymmetric",
+      "claims": [
+        "c003"
+      ],
+      "note": "Symmetry of F̃_{I/d} represented on EuclideanSpace ℝ (Fin (d² - 1))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.unitary2Design_forwardTwirl1",
+      "claims": [
+        "c002"
+      ],
+      "note": "First-order forward twirl E_U[U X U†] = (Tr(X)/d) • I for any finite unitary 2-design."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.unitary2Design_inner_sq_avg",
+      "claims": [
+        "c002"
+      ],
+      "note": "Master second-moment inner-product average E_U[⟪O, U X U†⟫²] over any finite unitary 2-design."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.unitary2Design_state_inner_sq_avg",
+      "claims": [
+        "c002"
+      ],
+      "note": "App. E Eq. (E4): β = E_U[⟪O, U ρ U†⟫²] = Tr(O)²/d² + ((P - 1/d)/(d² - 1)) V_d(O)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.varOp_posSemidef",
+      "claims": [
+        "c003"
+      ],
+      "note": "§V Eq. (29): positive semidefiniteness of A = ∑ ⟪O, D_b⟫² μ_b."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.weighted3Design_exact_variance",
+      "claims": [
+        "c003"
+      ],
+      "note": "§V Eqs. (32)–(36): exact non-averaged state- and observable-dependent variance for any weighted complex projective 3-design."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.weighted3Design_isWeighted2Design",
+      "claims": [
+        "c003"
+      ],
+      "note": "Partial trace reduction: every weighted complex projective 3-design is automatically a weighted 2-design."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.weighted3Design_worst_case_variance_bound",
+      "claims": [
+        "c003"
+      ],
+      "note": "§V Eq. (37): worst-case dimension-independent bound Var[ô | ρ] ≤ Tr(O²) + 2 λ_max(O²) ≤ 3 Tr(O²) for traceless O."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.worst_case_isospectral_variance_moment_bound",
+      "claims": [
+        "c003"
+      ],
+      "note": "§IV Eq. (26) & App. E Eq. (E16): existence of unit-spread worst-case traceless observable achieving Var/V_d ≥ 1/λ₁* - (P - 1/d)/(d² - 1)."
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Complete dual-frame theory of shadow tomography on general finite IC-POVMs (2301.13229v3 §§II–VI & Appendices A–H): d²-dimensional Hermitian Hilbert–Schmidt basis and superoperator trace identities (Eqs. (A3), (A7), (G7)), general rescaled frames/duals, MSE superoperator Loewner optimality C_ρ^opt = F_ρ⁻¹ - P(ρ) ≤ C_ρ (Eqs. (10)–(13), Apps. A, B, G), physical POVM identities F_ρ(ρ) = I / F_ρ⁻¹(I) = ρ and canonical identity/traceless splitting (Eqs. (14)–(15), (23)–(24), (A4), (A8)–(A11)), repaired Appendix C scalar-observable duality (O ≠ 0 + Erratum e001 boundary at O = 0) and minimum-variance characterization (Eqs. (C1)–(C11)), Appendix H.3 single-qubit minimal IC-POVM verification (Eqs. (H5)–(H12)), Appendix D Choi/partial-transpose equivalence between tight rank-1 IC-POVMs and weighted complex projective 2-designs, effect-purity bounds ℘ ∈ [1/d, 1] and universal isospectral state-MSE lower bound E_ρ ≥ d² + d - 1 - Tr(ρ²) (Eqs. (16)–(19), (D1)–(D22)), §§IV–V & Appendices E–F isospectral/doubly-averaged variance, Rayleigh bounds, exact moment bound λ₁ ≤ λ₁* (Eqs. (22)–(27), (E1)–(E20), (F1)–(F10)), state-dependent A-operator bounds and weighted 3-design exact non-averaged variance with 3 Tr(O²) bound (Eqs. (28)–(37)), and §VI covariant 2-design HKP channel equivalence F_{I/d} = d M and shadow norm (Eqs. (38)–(45)).",
+      "boundary": "All finite-dimensional algebraic, spectral, Choi/partial-transpose, 2-design, 3-design, Appendix C (with O ≠ 0 repair and O = 0 Erratum e001 witness), Appendix H.3, covariant HKP equivalence, and finite-data statistical theorems are formally proved in Lean 4 without axioms beyond propext/Classical.choice/Quot.sound, extending locked Qatlib 5d52b36c BornFrame/ZeroObservable. Remaining boundaries: continuous Haar measure integrals over U(d) are represented via finite unitary 2-/3-designs (which agree identically on all degree-2/3 polynomials in U, U†); the non-faithful singular branch (p_i = 0 requiring Moore–Penrose pseudoinverse) is left outside the strictly positive weight branch (0 < p_i / 0 < α_i); and numerical histogram/MUB-plot experiments in Figs. 1–4 and infinite-dimensional continuous-variable remarks in §VII are outside the finite-dimensional formalization.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.clifford1_covariant_isWeighted3Design",
+          "coverage": "full",
+          "note": "Concrete assumption-free 24-element single-qubit Clifford covariant 3-design witness."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariant_canonFrame_eq_smul_hkpChannel",
+          "coverage": "full",
+          "note": "§VI Eqs. (38)–(41), (44): exact proportionality F_{I/d} = d • M for any finite unitary ensemble with positive weights."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariant_unitary2Design_hkp_equivalence",
+          "coverage": "full",
+          "note": "§VI Eqs. (38)–(45): unitary 2-design covariant POVM is a tight weighted 2-design, M(X) = (X + Tr(X) I)/(d + 1), canonical dual equals HKP classical shadow M⁻¹(U†|b⟩⟨b|U), and HKP shadow-norm quadratic form equals ⟪varOp E D_can O, σ⟫."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povmRecordLaw_expect_eq",
+          "coverage": "full",
+          "note": "Unbiasedness of povmRecordLaw single-shot observable score for every dual frame."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povmRecordLaw_variance_eq",
+          "coverage": "full",
+          "note": "Exact equality between povmRecordLaw variance and obsVariance."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povm_chebyshev_sample_guarantee",
+          "coverage": "full",
+          "note": "§II p. 3: independent-sample Chebyshev sample-mean confidence guarantee with L ≥ ⌈v/(ε² δ)⌉ copies."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povm_shared_median_of_means_guarantee",
+          "coverage": "full",
+          "note": "§II p. 3–4: simultaneous M-observable shared-record median-of-means guarantee using medianShotBudget |Z| v ε δ copies."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubit3Design_covariant_isWeighted3Design",
+          "coverage": "full",
+          "note": "Any n-qubit finite unitary 3-design induces a covariant weighted complex projective 3-design."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUB_isWeighted3Design_and_tight",
+          "coverage": "full",
+          "note": "§V p. 9 concrete 6-outcome single-qubit MUB IC-POVM verified as weighted 3-design and tight rank-1 IC-POVM with Tr(F_{I/2}⁻¹) = 5."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj_idemp",
+          "coverage": "full",
+          "note": "Idempotency of rotated computational-basis projectors U† |b⟩⟨b| U."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj_trace",
+          "coverage": "full",
+          "note": "Unit trace Tr(U† |b⟩⟨b| U) = 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.single_shot_boundedness_and_frame_norm",
+          "coverage": "full",
+          "note": "§II Eqs. (6)–(8): |⟪O, F_α⁻¹(μ_i)⟫| ≤ ‖O‖ √⟪μ_i, F_α⁻²(μ_i)⟫, ‖F_α⁻¹(μ_i)‖² = ⟪μ_i, F_α⁻²(μ_i)⟫ ≤ ‖μ_i‖² C, and w_i ≤ 1, ‖μ_i‖² ≤ 1 for every rank-1 POVM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.weighted3Design_dim_independent_sample_complexity",
+          "coverage": "full",
+          "note": "§V Eq. (37) & §II/§VI: dimension-independent simultaneous multi-observable copy budget medianShotBudget |Z| (3 B) ε δ for all weighted 3-designs on traceless observables with ‖O_z‖² ≤ B."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.appendixH_toy_icpovm_verification",
+          "coverage": "full",
+          "note": "App. H.3 Eqs. (H5), (H8)–(H12): machine-checked single-qubit minimal IC-POVM biorthogonality, duals, Z-scores (5, -1, -1, -1), exact variances (8, 0, 5, 5), and A_X matrix."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.canonFrame_orthogonal_decomposition",
+          "coverage": "full",
+          "note": "§III Eqs. (14)–(15), §IV Eqs. (23)–(24), App. A Eqs. (A8)–(A11): F_{I/d}(I) = d I, F_{I/d} = d Π_I + F̃_{I/d}, F_{I/d}⁻¹(I) = (1/d) I, quadratic & trace splittings."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.finrank_hermitianMat",
+          "coverage": "full",
+          "note": "Module.finrank ℝ (HermitianMat (Fin d) ℂ) = d² via explicit orthonormal basis hermOrthonormalBasis."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.frame_superTrace",
+          "coverage": "full",
+          "note": "App. A Eq. (A3): Tr(F_α) = ∑ ‖e_i‖² / α_i for arbitrary positive weights α_i > 0."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.hermBasisMat_isHermitian",
+          "coverage": "full",
+          "note": "Hermiticity of every explicit Hilbert–Schmidt orthonormal basis matrix."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.hermitian_eq_of_density_inner",
+          "coverage": "full",
+          "note": "Hermitian operators agreeing on all physical density operators are equal."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm_inner",
+          "coverage": "full",
+          "note": "⟪I, X⟫_ℝ = Tr(X) on HermitianMat."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm_norm_sq",
+          "coverage": "full",
+          "note": "‖I‖² = d on HermitianMat (Fin d) ℂ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.isDualFrame_iff_adjoint",
+          "coverage": "full",
+          "note": "§II Eqs. (1)–(2): linear state reconstruction ∑ ⟪μ_i, X⟫ D_i = X iff adjoint observable reconstruction ∑ ⟪D_i, O⟫ μ_i = O."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap_optimal_loewner",
+          "coverage": "full",
+          "note": "§III Eq. (12), App. A Eq. (A13), App. B: C_ρ^opt = F_ρ⁻¹ - P(ρ) Loewner-dominates C_ρ for every dual frame D and minimizes state MSE E_ρ^opt = Tr(F_ρ⁻¹) - ‖ρ‖²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap_quadratic_eq_variance",
+          "coverage": "full",
+          "note": "§IV Eq. (21) & App. E Eq. (E2): ⟪O, C_ρ(O)⟫ = Var[ô | ρ, O]."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap_trace_eq_stateMSE",
+          "coverage": "full",
+          "note": "§III Eq. (11) & App. A Eq. (A12): Tr(C_ρ) = E_ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap_apply",
+          "coverage": "full",
+          "note": "Rank-one outer superoperator P(Y)(X) = ⟪Y, X⟫_ℝ • Y."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap_symm",
+          "coverage": "full",
+          "note": "Self-adjointness of rank-one outer superoperators P(Y)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.povm_frame_rho_eq_id",
+          "coverage": "full",
+          "note": "App. A Eq. (A4): F_ρ(ρ) = I and F_ρ⁻¹(I) = ρ for any faithful physical state ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projId_apply",
+          "coverage": "full",
+          "note": "App. A Eq. (A9): identity-sector projector Π_I(X) = (Tr(X)/d) • I."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projId_symm",
+          "coverage": "full",
+          "note": "Self-adjointness of Π_I."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless_apply",
+          "coverage": "full",
+          "note": "Eq. (19) & App. A Eq. (A10): traceless-sector projector Π_{H₀}(X) = X - (Tr(X)/d) • I."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless_idempotent",
+          "coverage": "full",
+          "note": "Idempotency Π_{H₀}² = Π_{H₀}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless_norm_sq",
+          "coverage": "full",
+          "note": "§IV Eq. (24): ‖Π_{H₀} O‖² = Tr(O²) - Tr(O)² / d = V_d(O)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless_symm",
+          "coverage": "full",
+          "note": "Self-adjointness of Π_{H₀}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless_trace",
+          "coverage": "full",
+          "note": "Tr(Π_{H₀}(X)) = 0 for all 1 ≤ d."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.rescaledDual_isDualFrame",
+          "coverage": "full",
+          "note": "App. G Eqs. (G1)–(G5): arbitrary positive rescaling α_i > 0 yields valid dual frame μ̃^(α)_i = α_i⁻¹ F_α⁻¹(μ_i)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.scalar_optimal_variance_iff",
+          "coverage": "full",
+          "note": "App. C Eqs. (C9)–(C10): Var[ô | ρ] ≥ ⟪O, (F_ρ⁻¹ - P(ρ)) O⟫ with equality iff ô(i) = ⟪O, μ̃_i^(ρ)⟫ for all i."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.scalar_unbiased_exists_dual_of_ne_zero",
+          "coverage": "full",
+          "note": "Repaired App. C Eq. (C1): for every nonzero O ≠ 0, every unbiased scalar estimator arises as ô(i) = ⟪O, D_i⟫ for an explicit dual frame D."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.scalar_unbiased_iff_reconstruct",
+          "coverage": "full",
+          "note": "App. C: scalar score ô is unbiased for O on all densities iff ∑ ô(i) μ_i = O."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.scalar_zero_observable_erratum_e001",
+          "coverage": "full",
+          "note": "Erratum e001 boundary at O = 0 invoking locked Qatlib zero_observable_score_boundary on splitScalarPOVM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.stateMSE_eq_second_sub_sq",
+          "coverage": "full",
+          "note": "§II Eq. (4) & §III Eq. (11): Hilbert–Schmidt state error E_ρ = ∑ p_i ‖D_i‖² - ‖ρ‖² for any unbiased estimator."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.superTrace_eq_sum_orthonormal",
+          "coverage": "full",
+          "note": "Superoperator trace equals ∑ ⟪b_i, Φ(b_i)⟫ for any orthonormal basis b."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.superTrace_outerMap",
+          "coverage": "full",
+          "note": "Tr(P(Y)) = ‖Y‖²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.superTrace_rankOneMap",
+          "coverage": "full",
+          "note": "App. A p. 11: Tr(X ↦ ⟪B, X⟫ A) = ⟪B, A⟫."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.weightedFrameInverse_superTrace",
+          "coverage": "restricted",
+          "note": "App. A Eq. (A7) & App. G Eq. (G7): Tr(F_α⁻¹) = ∑ α_i ‖μ̃^(α)_i‖² on the strictly positive all-faithful weight branch (α_i > 0; zero-weight pseudoinverse branch excluded)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.effect_eq",
+          "coverage": "partial_support",
+          "note": "Rank-1 POVM decomposition identity effectVector E i = w_i • P_i."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.effect_trace",
+          "coverage": "full",
+          "note": "Tr(μ_i) = w_i for rank-1 effect μ_i = w_i P_i."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.effect_trace_pos",
+          "coverage": "full",
+          "note": "Strict positivity 0 < Tr(μ_i) for positive-weight rank-1 POVM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.proj_idemp",
+          "coverage": "partial_support",
+          "note": "Rank-1 POVM projector idempotency P_i² = P_i."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.proj_trace",
+          "coverage": "partial_support",
+          "note": "Rank-1 POVM projector normalization Tr(P_i) = 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.weight_pos",
+          "coverage": "partial_support",
+          "note": "Positivity of rank-1 POVM weights 0 < w_i."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.weight_sum",
+          "coverage": "full",
+          "note": "App. D: ∑ w_i = d for every rank-1 POVM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrameComplex_on_hermitian",
+          "coverage": "full",
+          "note": "Complexification of canonFrame agrees with canonFrame on all Hermitian matrices."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrameOnTraceless_apply_eigenbasis",
+          "coverage": "full",
+          "note": "Diagonalization of F̃_{I/d} in its (d² - 1)-element traceless orthonormal eigenbasis."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrameOnTraceless_pos",
+          "coverage": "full",
+          "note": "Strict positive definiteness of F̃_{I/d} on H₀ for every IC-POVM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrame_inv_trace_lower_bound",
+          "coverage": "full",
+          "note": "App. D Eqs. (D17)–(D19), (D21): Cauchy–Schwarz trace lower bounds Tr(F_{I/d}⁻¹) ≥ 1/d + (d²-1)²/(d²℘ - d) ≥ d² + d - 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrame_trace_and_avgEffectPurity",
+          "coverage": "full",
+          "note": "App. D Eqs. (D16), (D22): Tr(F_{I/d}) = d² ℘, ℘ ∈ [1/d, 1], Tr(F_{I/d}) ≤ d², Tr(F̃_{I/d}) ≤ d(d - 1)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp_injective",
+          "coverage": "full",
+          "note": "App. D Eq. (D3): injectivity of the Choi representation J(Φ) = ∑ Φ(|i⟩⟨j|) ⊗ |i⟩⟨j|."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp_partialTranspose_complexOuter",
+          "coverage": "full",
+          "note": "App. D Eq. (D4): J(X ↦ Tr(A X) B)^{T_B} = B ⊗ A."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp_partialTranspose_id",
+          "coverage": "full",
+          "note": "App. D Eq. (D7): J(Id)^{T_B} = SWAP."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp_partialTranspose_traceId",
+          "coverage": "full",
+          "note": "App. D Eq. (D7): J(Tr(·) I)^{T_B} = I ⊗ I."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm_idHerm",
+          "coverage": "full",
+          "note": "U I U† = I for finite unitary U."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm_norm_sq",
+          "coverage": "full",
+          "note": "Unitary invariance of Hilbert–Schmidt norm ‖U X U†‖² = ‖X‖²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm_projTraceless",
+          "coverage": "full",
+          "note": "Unitary equivariance Π_{H₀}(U X U†) = U (Π_{H₀} X) U†."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm_trace",
+          "coverage": "full",
+          "note": "Unitary invariance of trace Tr(U X U†) = Tr(X)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.doubly_averaged_obs_variance",
+          "coverage": "full",
+          "note": "App. F Eqs. (F1)–(F10): doubly-averaged variance (V_d/(d²-1))(Tr(F_{I/d}⁻¹) - P), projector bound ≥ 2/3, Pauli bound, and exact Pauli-to-projector ratio d²/(d - 1)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.finrank_tracelessSubspace",
+          "coverage": "full",
+          "note": "Module.finrank ℝ (tracelessSubspace d) = d² - 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.hermitian_density_rayleigh_bounds",
+          "coverage": "full",
+          "note": "Spectral Rayleigh bounds λ_min(H) ≤ ⟪H, ρ⟫ ≤ λ_max(H) for Hermitian H and density ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.isospectral_obs_variance_eq",
+          "coverage": "full",
+          "note": "§IV Eqs. (22), (24) & App. E Eqs. (E3)–(E6): Var[ô | P, O] = ⟪O₀, F_{I/d}⁻¹ O₀⟫ - ((P - 1/d)/(d² - 1)) V_d(O)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.isospectral_obs_variance_rayleigh_bounds",
+          "coverage": "full",
+          "note": "§IV Eq. (25) & App. E Eqs. (E7)–(E9): Rayleigh eigenvalue bounds V_d/λ_max - ... ≤ Var[ô | P, O] ≤ V_d/λ_min - ...."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.isospectral_stateMSE_lower_bound",
+          "coverage": "full",
+          "note": "§III Eq. (16) & App. D Eqs. (D13)–(D20): universal isospectral state MSE lower bound E_ρ ≥ Tr(F_{I/d}⁻¹) - P ≥ d² + d - 1 - P over all state-independent dual frames."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.mem_tracelessSubspace",
+          "coverage": "full",
+          "note": "Membership characterization X ∈ H₀ ↔ Tr(X) = 0."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.min_eigenvalue_upper_bound_moments",
+          "coverage": "full",
+          "note": "§IV Eq. (26) & App. E Eq. (E15): exact moment upper bound λ_min ≤ a/m - √((m-1)(m b - a²))/(m(m-1)) = λ₁*."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread_eq",
+          "coverage": "full",
+          "note": "V_d(O) = ‖O‖² - Tr(O)² / d."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread_nonneg",
+          "coverage": "full",
+          "note": "Nonnegativity 0 ≤ V_d(O)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance_eq_mseMap",
+          "coverage": "full",
+          "note": "Equivalence of obsVariance with MSE quadratic form ⟪O, C_ρ(O)⟫."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.partialTransposeRight_involutive",
+          "coverage": "full",
+          "note": "Involutivity of partial transpose on the second tensor factor."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.posSemidef_trace_sq_bounds",
+          "coverage": "full",
+          "note": "App. D Eqs. (D16), (D22): Tr(A)²/d ≤ Tr(A²) ≤ Tr(A)² for every PSD A."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.state_dependent_variance_bounds",
+          "coverage": "full",
+          "note": "§V Eqs. (28)–(31): Var[ô | ρ] + ⟪O, ρ⟫² = ⟪A, ρ⟫ and spectral bounds λ_min(A) ≤ ⟪A, ρ⟫ ≤ λ_max(A), Var[ô | ρ] ≤ λ_max(A)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tightRankOne_canonical_closed_form",
+          "coverage": "full",
+          "note": "§III Eqs. (18)–(19) & App. D Eqs. (D9)–(D14): IC, F_{I/d}⁻¹ = ((d+1) Id - P(I))/d, Tr(F̃_{I/d}) = d(d-1), Tr(F_{I/d}⁻¹) = d²+d-1, μ̃^can_b = (d+1) P_b - I, C_{I/d} = ((d+1)/d) Π_{H₀}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tightRankOne_iff_weighted2Design",
+          "coverage": "full",
+          "note": "§III Eq. (17) & App. D Eqs. (D5)–(D8): exact biconditional F_{I/d} = (d/(d+1))(P(I)+Id) ↔ weighted complex projective 2-design."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tightRankOne_isospectral_obs_variance",
+          "coverage": "full",
+          "note": "§IV Eq. (27) & App. E Eqs. (E17)–(E20): tight rank-1 exact variance V_d(d² + d - 1 - P)/(d² - 1) and specializations to projectors, unit traceless, and Pauli observables."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessFrameEucl_isSymmetric",
+          "coverage": "full",
+          "note": "Symmetry of F̃_{I/d} represented on EuclideanSpace ℝ (Fin (d² - 1))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.unitary2Design_forwardTwirl1",
+          "coverage": "full",
+          "note": "First-order forward twirl E_U[U X U†] = (Tr(X)/d) • I for any finite unitary 2-design."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.unitary2Design_inner_sq_avg",
+          "coverage": "full",
+          "note": "Master second-moment inner-product average E_U[⟪O, U X U†⟫²] over any finite unitary 2-design."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.unitary2Design_state_inner_sq_avg",
+          "coverage": "full",
+          "note": "App. E Eq. (E4): β = E_U[⟪O, U ρ U†⟫²] = Tr(O)²/d² + ((P - 1/d)/(d² - 1)) V_d(O)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.varOp_posSemidef",
+          "coverage": "full",
+          "note": "§V Eq. (29): positive semidefiniteness of A = ∑ ⟪O, D_b⟫² μ_b."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.weighted3Design_exact_variance",
+          "coverage": "full",
+          "note": "§V Eqs. (32)–(36): exact non-averaged state- and observable-dependent variance for any weighted complex projective 3-design."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.weighted3Design_isWeighted2Design",
+          "coverage": "full",
+          "note": "Partial trace reduction: every weighted complex projective 3-design is automatically a weighted 2-design."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.weighted3Design_worst_case_variance_bound",
+          "coverage": "full",
+          "note": "§V Eq. (37): worst-case dimension-independent bound Var[ô | ρ] ≤ Tr(O²) + 2 λ_max(O²) ≤ 3 Tr(O²) for traceless O."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.worst_case_isospectral_variance_moment_bound",
+          "coverage": "full",
+          "note": "§IV Eq. (26) & App. E Eq. (E16): existence of unit-spread worst-case traceless observable achieving Var/V_d ≥ 1/λ₁* - (P - 1/d)/(d² - 1)."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "B",
+      "target": "Dimension scaling of state MSE (d² + d - 1 - P), tight rank-1 observable variance ([2/3, 1] dimension-independent for rank-1 projectors vs. Θ(d) for Pauli observables, exact ratio d²/(d - 1)), worst-case 3-design variance bound 3 Tr(O²) independent of d, spectral moment bound λ₁ ≤ λ₁*, and error/confidence sample scaling (Chebyshev O(v/(ε² δ)) vs. shared-record median-of-means O((v/ε²) log(M/δ)), dimension-independent for 3-designs on bounded traceless observables).",
+      "boundary": "Exact finite-d formulas and uniform dimension-independent bounds are proved for state MSE, tight rank-1 projector/unit-traceless/Pauli observable variances, 3-design worst-case variance, and Chebyshev / median-of-means sample budgets (with explicit d-independence for 3-designs). Remaining boundaries: Hoeffding/Bernstein sub-Gaussian concentration constants for the plain sample mean (which scale with the potentially d-dependent range ‖O‖ ‖F⁻²‖_op^{1/2} in Eq. (6)) are noted via the single-shot range bound rather than via an explicit Hoeffding tail lemma, and empirical CLT/histogram convergence in Fig. 4 is outside algebraic scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povm_chebyshev_sample_guarantee",
+          "coverage": "full",
+          "note": "Independent sample-mean O(v / (ε² δ)) Chebyshev scaling."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povm_shared_median_of_means_guarantee",
+          "coverage": "full",
+          "note": "Shared-record median-of-means O((v / ε²) log(M / δ)) scaling across M simultaneous observables."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.single_shot_boundedness_and_frame_norm",
+          "coverage": "full",
+          "note": "Single-shot score range bounded by ‖O‖ ‖F_α⁻²‖_op^{1/2} (Eqs. (6)–(8))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.weighted3Design_dim_independent_sample_complexity",
+          "coverage": "full",
+          "note": "Dimension-independent O((B / ε²) log(M / δ)) sample complexity for all weighted 3-designs on traceless observables with ‖O_z‖² ≤ B."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrame_inv_trace_lower_bound",
+          "coverage": "full",
+          "note": "Universal lower bound Tr(F_{I/d}⁻¹) ≥ d² + d - 1 and average-purity scaling 1/d + (d² - 1)²/(d² ℘ - d) (Eqs. (D19), (D21))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.doubly_averaged_obs_variance",
+          "coverage": "full",
+          "note": "Doubly-averaged dimension scaling: projector ≥ 2/3, Pauli ≥ d + 1 - (d P - 1)/(d² - 1), exact ratio d²/(d - 1) (Eqs. (F4)–(F10))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.isospectral_stateMSE_lower_bound",
+          "coverage": "full",
+          "note": "Universal Θ(d²) state-MSE lower bound E_ρ ≥ d² + d - 1 - P (Eq. (16), (D20))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.min_eigenvalue_upper_bound_moments",
+          "coverage": "full",
+          "note": "Exact finite-m spectral moment bound λ_min ≤ λ₁*."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tightRankOne_isospectral_obs_variance",
+          "coverage": "full",
+          "note": "Exact dimension scaling: [2/3, 1] O(1) for rank-1 projectors vs. d(d²+d-1-P)/(d²-1) = Θ(d) for Paulis (Eqs. (E18)–(E20))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.weighted3Design_worst_case_variance_bound",
+          "coverage": "full",
+          "note": "Dimension-independent worst-case 3-design bound Var[ô | ρ] ≤ 3 Tr(O²) (Eq. (37))."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Covariant random-unitary shadow measurement circuit model (random unitary rotation U_s followed by computational-basis projective measurement |b⟩⟨b|, realizing POVM μ_{s,b} = μ_s U_s† |b⟩⟨b| U_s with F_{I/d} = d M and classical shadows M⁻¹(U_s†|b⟩⟨b|U_s)), together with concrete finite implementations (24-element single-qubit Clifford covariant shadow, 6-outcome single-qubit MUB IC-POVM, and arbitrary n-qubit unitary 3-designs).",
+      "boundary": "The general finite-ensemble covariant POVM circuit construction covariantPOVM (with exact POVM completeness, F_{I/d} = d M, HKP depolarizing inverse, and shadow-norm equivalence for all finite unitary 2-designs), general n-qubit 3-design covariant reduction, explicit 24-element single-qubit Clifford covariant circuit, and explicit 6-outcome single-qubit MUB IC-POVM are fully formalized. Remaining boundaries: multi-qubit (n ≥ 2) elementary Clifford gate synthesis / stabilizer-tableau storage (explicitly deferred by the source paper in §VI p. 9 to [14]) and continuous Haar-measure sampling circuits are outside scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.clifford1_covariant_isWeighted3Design",
+          "coverage": "full",
+          "note": "Concrete assumption-free 24-element single-qubit Clifford covariant measurement circuit."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariant_canonFrame_eq_smul_hkpChannel",
+          "coverage": "full",
+          "note": "General finite-ensemble covariant POVM circuit μ_{s,b} = μ_s U_s†|b⟩⟨b|U_s satisfies F_{I/d} = d M."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariant_resource_ledger",
+          "coverage": "full",
+          "note": "Ancilla-free covariant measurement architecture ledger (0 ancillas, 6 MUB outcomes / 3 settings, 48 Clifford-24 outcomes, depth 1, 0 entangling gates)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariant_unitary2Design_hkp_equivalence",
+          "coverage": "full",
+          "note": "Full HKP covariant circuit equivalence, depolarizing inverse, and shadow-norm transport for every unitary 2-design."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubit3Design_covariant_isWeighted3Design",
+          "coverage": "full",
+          "note": "Any n-qubit unitary 3-design circuit yields a covariant weighted complex projective 3-design."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUB_isWeighted3Design_and_tight",
+          "coverage": "full",
+          "note": "Concrete 6-outcome single-qubit MUB measurement circuit (3 Pauli bases, depth 1, 0 entangling gates)."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Fresh-copy sample counts and outcome/setting/ancilla/depth resource accounting for general IC-POVM shadow tomography, comparing Chebyshev sample-mean budgets against simultaneous multi-observable shared-record median-of-means budgets and proving dimension-independent fresh-copy complexity for bounded traceless observables under weighted 3-designs.",
+      "boundary": "Formalizes exact copy counts for Chebyshev sample-mean estimation (L ≥ ⌈v/(ε² δ)⌉), simultaneous M-observable shared-record median-of-means estimation (medianShotBudget M v ε δ), dimension-independent 3-design copy complexity medianShotBudget M (3 B) ε δ, single-shot score range bounds (Eqs. (6)–(8)), and the ancilla-free covariant/MUB/Clifford-24 outcome/setting/depth resource ledger. Remaining boundaries: an explicit Hoeffding sub-Gaussian tail budget for the plain sample mean is left outside the Chebyshev/median-of-means comparison, and elementary two-qubit gate counts for general d-dimensional unitary designs or classical post-processing memory for non-stabilizer duals are not claimed by the source.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariant_resource_ledger",
+          "coverage": "full",
+          "note": "Explicit ancilla/outcome/setting/depth ledger and monotonic medianShotBudget comparison."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povm_chebyshev_sample_guarantee",
+          "coverage": "full",
+          "note": "Single-observable independent-copy Chebyshev budget L ≥ ⌈v/(ε² δ)⌉."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povm_shared_median_of_means_guarantee",
+          "coverage": "full",
+          "note": "Multi-observable shared-record median-of-means fresh-copy budget medianShotBudget |Z| v ε δ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.single_shot_boundedness_and_frame_norm",
+          "coverage": "full",
+          "note": "Single-shot score range bound via ‖F_α⁻²‖_op^{1/2} and rank-1 effect norm bound ≤ 1 (Eqs. (6)–(8))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.weighted3Design_dim_independent_sample_complexity",
+          "coverage": "full",
+          "note": "Dimension-independent fresh-copy budget medianShotBudget |Z| (3 B) ε δ for all weighted 3-designs."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "240007013afc5fc49db1808c81d43c9238c1ed40"
+  }
+}
