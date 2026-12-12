@@ -1,6 +1,9 @@
 module
 
 import Lean
+import all QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame
+import all QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl
+import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
 import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
 import all QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence

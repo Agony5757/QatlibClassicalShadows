@@ -6,7 +6,7 @@ An independent Lean 4 repository for the first C03 batch of the Qatlib 10,000-pa
 | --- | --- |
 | MinCliffMUB24 | Uniform Born law and exact centered moments from complete MUB projectors, including the mixed-state moment and the aligned fidelity variance. |
 | EquatStabSh25 | Real phase moments through order six, normalized Born reweighting, an unbiased real-observable matrix estimator, and simultaneous confidence at a two-copy-per-pair budget controlled by the centered Frobenius energy. |
-| BrickShad23 | The two-state periodic transfer matrix and two-sided bounds for the inverse periodic frame factor with full brick support. |
+| BrickShad23 | The periodic two-copy operator contraction and full-support frame diagonal for independent finite gate draws satisfying the local identity/swap range condition, together with two-sided inverse-frame bounds. |
 
 The fixed editions, digests, source locators, and public baseline are recorded in [the batch manifest](workflow/batch.json).
 
