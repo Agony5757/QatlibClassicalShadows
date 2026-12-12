@@ -1,48 +1,464 @@
 {
   "paper_id": "BrickShad23",
   "source_sha256": "160f1c95a811bea7c7c2b55c348a6e048f981616e3e66edf577e1e40857c5b2f",
-  "library_commit": "8f765029ecf85de767a4a01e31e9ef3726bba176",
+  "library_commit": "d622763bb2b505c400230435760ff0c1abc9d93a",
   "dimensions": {
     "math": {
-      "target": "Pauli-diagonal frame operator of one brickwork round: periodic and open scalar trace recurrences, their base data, the balance relation t2 = t1 + (5/2)t3, and the radical closed forms of Theorem 1.",
-      "boundary": "For full periodic shifted-brick support, the finite two-layer expectation contracts to Eq. (10) at every positive brick count. The local identity/swap range from Lemma 6 is an explicit ensemble hypothesis. A proof of that range for Haar measure or concrete Clifford gates, off-diagonal Pauli elements and the open-boundary circuit remain outside this result.",
+      "target": "Pauli-diagonal frame operator of one brickwork round: gate-distribution frame and unbiased snapshots (Eqs. (5)–(7)), Lemma 6 unitary 2-design moments and Appendix A.1 Local Clifford frame, Lemma 3–5 transfer recurrences and Theorem 1 Eqs. (8)–(11) closed forms for general periodic and open supports (with boundary/orientation check), Appendix C 3-design variance and centered-variance boundary (Prop. 2 Eqs. (12)–(13)), and §4 / Appendix D comparison bounds.",
+      "boundary": "Complete Pauli-basis diagonalization, unbiased snapshot estimation, canonical dual reconstruction, Lemma 6 2-design moments, explicit 24-element 1-qubit Clifford 2-design, Appendix A.1 Local Clifford frame 3^{-|supp|}, Lemma 5 open transfer recurrence & open_formula closed form, and general-support periodic and open Theorem 1 frame factorizations (with exact active-endpoint boundary corrections and machine-checked n = 4 counterexamples to literal printed Eq. (9) and Fig. 1 circuit orientation) are proved for all k and all Pauli words. Appendix C 3-copy variance (Prop. 2 / c004 / c011) and general-support / half-support §4 comparison thresholds (c012 beyond full periodic bounds) remain open for Phase 2.",
       "claims": {
         "c001": {
           "core": false,
-          "extent": "restricted",
+          "extent": "substantial",
           "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardOpenBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Literal Fig. 1 forward open brickwork circuit unitary V_open_shifted * U_unshifted."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Literal Fig. 1 forward periodic brickwork circuit unitary V_shifted * U_unshifted."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Exact frame diagonalization for the literal Fig. 1 forward periodic order: diagonal with eigenvalues determined by first-layer unshiftedSupportBits v."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.frameEntry_two_layers": {
+              "coverage": "full",
+              "note": "Eq. (17)/(20): exact two-copy trace factorization of frameEntry for any two independent unitary layers A * B."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.matchedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Any brick-matched two-qubit tensor-product layer is unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Full two-layer open-boundary brickwork circuit unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Open-boundary exact general-support frame diagonalization for all k, u, v, including the exact active-endpoint boundary vector bAct = (0, 2) vs. bId = (4, 2)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_frame_eigen": {
+              "coverage": "full",
+              "note": "Open brickwork Pauli eigenoperator identity with exact endpoint eigenvalues."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openShiftedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Open shifted brickwork layer on internal bonds (2i+1, 2i+2) with identity endpoints is unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Full two-layer periodic brickwork circuit unitary (Eq. (17)/(20) orientation)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Theorem 1 & Lemma 3 (periodic, general support): exact Pauli-basis diagonalization (off-diagonal 0, diagonal (chainMatrix (periodicSupportBits v)).trace) for all k, u, v and arbitrary independent 2-qubit unitary 2-designs."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_frame_eigen": {
+              "coverage": "full",
+              "note": "Periodic brickwork Pauli eigenoperator identity for arbitrary support."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicShiftedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Periodic shifted brickwork layer on bonds (2i+1, (2i+2) mod n) is unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unitary2Design_brick_pauli": {
+              "coverage": "full",
+              "note": "Lemma 6 Eq. (43) specialized to a two-qubit brick: exact 2-design twirl for matching/mismatching and trivial/nontrivial brick Paulis."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unitary2Design_brick_proj": {
+              "coverage": "full",
+              "note": "Lemma 6 Eq. (42) specialized to a two-qubit computational-basis projector: E[(U† |ab⟩⟨ab| U)⊗²] = (1/20)(1 + F)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unitary2Design_conjTranspose": {
+              "coverage": "partial_support",
+              "note": "The adjoint ensemble (μ, U†) of any finite unitary 2-design is also a unitary 2-design."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unshiftedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Unshifted brickwork layer on bonds (2i, 2i+1) is unitary."
+            },
             "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal": {
               "coverage": "restricted",
               "note": "Eqs. (15), (20)–(24): independent gate draws on the two staggered matchings give the exact Eq. (10) frame diagonal for trace-normalized measurement seeds and full-support Pauli factors, under a local two-copy Schur–Weyl range condition."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op_unitary": {
+              "coverage": "partial_support",
+              "note": "All 24 explicit single-qubit Clifford matrices are unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1_isUnitary2Design": {
+              "coverage": "full",
+              "note": "The explicit 24-element single-qubit Clifford group is a finite unitary 2-design on all 4×4 two-copy operators."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_born_nonneg": {
+              "coverage": "partial_support",
+              "note": "Born probabilities Tr(E_{x,U} ρ) are nonnegative for every positive semidefinite state ρ."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_born_sum": {
+              "coverage": "partial_support",
+              "note": "Born probabilities over outcomes x sum to Tr(ρ)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_right_mul": {
+              "coverage": "partial_support",
+              "note": "Right multiplication law E_{x, U V} = V† E_{x, U} V."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_sum_one": {
+              "coverage": "partial_support",
+              "note": "Computational measurement effects for any unitary U resolve the identity."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry_off_diag_zero": {
+              "coverage": "full",
+              "note": "§2.2: right-Pauli invariance forces all off-diagonal Pauli frame entries (u | S | v) = 0 for u ≠ v."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp_pauli_covariant": {
+              "coverage": "partial_support",
+              "note": "§2.2: right-Pauli invariance of a gate distribution implies Pauli-conjugation covariance of the frame superoperator S."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp_pauli_eigen": {
+              "coverage": "full",
+              "note": "§2.2: every Pauli operator W(v) is an eigenoperator of any right-Pauli-invariant frame S."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_conj": {
+              "coverage": "partial_support",
+              "note": "Single-qubit Pauli conjugation character W(a) W(v) W(a)† = (-1)^{[a,v]} W(v)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_exists_anticomm": {
+              "coverage": "partial_support",
+              "note": "Any two distinct single-qubit Paulis admit a Pauli that commutes with one and anticommutes with the other."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_conj": {
+              "coverage": "partial_support",
+              "note": "Multi-qubit Pauli conjugation character W(a) W(v) W(a)† = (-1)^{[a,v]} W(v)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_exists_anticomm": {
+              "coverage": "partial_support",
+              "note": "Distinct n-qubit Pauli words are separated by a Pauli character of product -1."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.unitary2Design_eq42": {
+              "coverage": "full",
+              "note": "Appendix A Lemma 6 Eq. (42): any finite unitary 2-design maps P ⊗ P (Tr P = Tr P² = 1) to (1 + F) / (d(d + 1))."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.unitary2Design_eq43": {
+              "coverage": "full",
+              "note": "Appendix A Lemma 6 Eq. (43): any n-qubit unitary 2-design maps W(u) ⊗ W(v) to 0 for u ≠ v, I⊗I for u = v = I, and (d F - I)/(d² - 1) otherwise."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.unitary2Design_swapRange": {
+              "coverage": "partial_support",
+              "note": "Bridge to LocalTwirl.SwapRange: every two-qubit unitary 2-design satisfies the local Schur–Weyl range condition."
             }
           }
         },
         "c002": {
           "core": true,
-          "extent": "restricted",
+          "extent": "full",
           "evidence": {
-            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodic_factor_eq": {
-              "coverage": "restricted",
-              "note": "Normalizes the previously proved periodic trace, keeping the alternating sign in the negative root."
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Exact frame diagonalization for the literal Fig. 1 forward periodic order: diagonal with eigenvalues determined by first-layer unshiftedSupportBits v."
             },
-            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.factor_from_transfer": {
-              "coverage": "restricted",
-              "note": "The normalization of the transfer trace agrees with Eq. (10)."
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Open-boundary exact general-support frame diagonalization for all k, u, v, including the exact active-endpoint boundary vector bAct = (0, 2) vs. bId = (4, 2)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_frame_eigen": {
+              "coverage": "full",
+              "note": "Open brickwork Pauli eigenoperator identity with exact endpoint eigenvalues."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_idle_endpoints_theorem1": {
+              "coverage": "full",
+              "note": "Theorem 1 Eqs. (9) & (11) for open boundaries under idle endpoints (v 0 = I, v (2k+1) = I): exact match to openRunProduct."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_pauliScore_unbiased": {
+              "coverage": "full",
+              "note": "Eqs. (6)–(7): unbiasedness of open brickwork Pauli snapshot estimation for all Pauli words (including active endpoints via corrected openChainVal)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Theorem 1 & Lemma 3 (periodic, general support): exact Pauli-basis diagonalization (off-diagonal 0, diagonal (chainMatrix (periodicSupportBits v)).trace) for all k, u, v and arbitrary independent 2-qubit unitary 2-designs."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_frame_eigen": {
+              "coverage": "full",
+              "note": "Periodic brickwork Pauli eigenoperator identity for arbitrary support."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_pauliScore_unbiased": {
+              "coverage": "full",
+              "note": "Eqs. (6)–(7): unbiasedness of periodic brickwork single-snapshot Pauli estimation on every density matrix ρ and every Pauli word W(v)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_theorem1_full": {
+              "coverage": "full",
+              "note": "Theorem 1 Eq. (10): full shifted-brick support on periodic brickwork yields periodicFactor k = Σ_pb(2k+2)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_theorem1_runs": {
+              "coverage": "full",
+              "note": "Theorem 1 Eqs. (9) & (11): any non-full periodic support factors into the exact open run product Σ_ob over contiguous active-brick runs."
             },
             "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal": {
               "coverage": "restricted",
               "note": "Eqs. (15), (20)–(24): independent gate draws on the two staggered matchings give the exact Eq. (10) frame diagonal for trace-normalized measurement seeds and full-support Pauli factors, under a local two-copy Schur–Weyl range condition."
             },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct_dot_bAct": {
+              "coverage": "partial_support",
+              "note": "Both-active endpoint inner product bAct · bAct = 4."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct_dot_bId": {
+              "coverage": "partial_support",
+              "note": "Active-left / idle-right endpoint inner product bAct · bId = 4."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId_dot_bAct": {
+              "coverage": "partial_support",
+              "note": "Idle-left / active-right endpoint inner product bId · bAct = 4."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_append": {
+              "coverage": "partial_support",
+              "note": "Multiplicativity of ordered 2×2 transfer step-matrix chains under list concatenation."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_replicate_true": {
+              "coverage": "partial_support",
+              "note": "Contiguous active-brick chain equals ((1/300) • transfer)^k."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_trace_all_true": {
+              "coverage": "partial_support",
+              "note": "Theorem 1 Eq. (10): all-active periodic chain trace equals periodicFactor k = Σ_pb(2k+2)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_trace_append_comm": {
+              "coverage": "partial_support",
+              "note": "Cyclic rotation invariance of periodic chain traces."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_trace_false_cons": {
+              "coverage": "partial_support",
+              "note": "An inactive brick at the periodic seam opens the ring to openRunProduct of the remaining bricks."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.oneRuns_pos": {
+              "coverage": "partial_support",
+              "note": "Every maximal contiguous active-brick run has positive length."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_idle_eq_runProduct": {
+              "coverage": "full",
+              "note": "Theorem 1 Eq. (9) open-chain factorization: arbitrary bitstring with idle endpoints equals the product of openFactor over maximal contiguous true-runs."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_nil_bothAct": {
+              "coverage": "partial_support",
+              "note": "Zero-interior-brick open chain with both endpoints active evaluates to 1/5."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_nil_idle": {
+              "coverage": "partial_support",
+              "note": "Zero-interior-brick open chain with idle endpoints evaluates to 1."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_nil_leftAct": {
+              "coverage": "partial_support",
+              "note": "Zero-interior-brick open chain with active left endpoint evaluates to 1/5."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_nil_rightAct": {
+              "coverage": "partial_support",
+              "note": "Zero-interior-brick open chain with active right endpoint evaluates to 1/5."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_pos": {
+              "coverage": "partial_support",
+              "note": "Strict positivity of every open brickwork chain eigenvalue (arbitrary endpoints and support)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_replicate_true_idle": {
+              "coverage": "partial_support",
+              "note": "Contiguous run of k + 1 active bricks with idle endpoints equals Σ_ob(2k+4) = openFactor k."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_split_false": {
+              "coverage": "partial_support",
+              "note": "Rank-one decoupling lemma: every inactive brick (false) factors an open chain into two independent open subchains with idle interior endpoints."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openFactor_eq": {
+              "coverage": "full",
+              "note": "Theorem 1 Eq. (11) & Lemma 5 Eq. (39): exact radical closed form for Σ_ob(2k+4) via Qatlib.Papers.BrickShad23.TraceRecurrence.open_formula."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openFactor_pos": {
+              "coverage": "partial_support",
+              "note": "Strict positivity of every open-boundary block factor Σ_ob(2k+4) > 0."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.open_n4_concrete_values": {
+              "coverage": "partial_support",
+              "note": "Exact n = 4 open-chain values: idle=1, middle-active=13/125, active-endpoint idle-middle=1/5, active-endpoint active-middle=9/125."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.periodic_chain_dichotomy": {
+              "coverage": "full",
+              "note": "Theorem 1 Eq. (9) full periodic dichotomy: all-active gives periodicFactor; any inactive brick opens the cycle to openRunProduct."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.periodic_chain_pos": {
+              "coverage": "partial_support",
+              "note": "Strict positivity of every periodic brickwork chain eigenvalue."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodic_factor_eq": {
+              "coverage": "restricted",
+              "note": "Normalizes the previously proved periodic trace, keeping the alternating sign in the negative root."
+            },
             "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.normalized_operator_trace": {
               "coverage": "restricted",
               "note": "Dividing the operator contraction by the local 20 and 15 factors yields the already verified Eq. (10) scalar."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.periodic_operator_trace": {
+              "coverage": "restricted",
+              "note": "Eq. (15): the actual two-layer operator trace in the doubled-qubit computational basis is the transfer power trace, including the periodic seam, at every positive brick count."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.factor_from_transfer": {
+              "coverage": "restricted",
+              "note": "The normalization of the transfer trace agrees with Eq. (10)."
             }
           }
         },
         "c003": {
           "core": true,
-          "extent": "restricted",
+          "extent": "full",
           "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.frameEntry_two_layers": {
+              "coverage": "full",
+              "note": "Eq. (17)/(20): exact two-copy trace factorization of frameEntry for any two independent unitary layers A * B."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Open-boundary exact general-support frame diagonalization for all k, u, v, including the exact active-endpoint boundary vector bAct = (0, 2) vs. bId = (4, 2)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_idle_endpoints_theorem1": {
+              "coverage": "full",
+              "note": "Theorem 1 Eqs. (9) & (11) for open boundaries under idle endpoints (v 0 = I, v (2k+1) = I): exact match to openRunProduct."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick_hermitian": {
+              "coverage": "partial_support",
+              "note": "Two-qubit brick Pauli operators are Hermitian."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick_hilbertSchmidt": {
+              "coverage": "partial_support",
+              "note": "Two-qubit brick Pauli Hilbert–Schmidt orthogonality."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick_trace": {
+              "coverage": "partial_support",
+              "note": "Two-qubit brick Pauli trace equals 4 on I⊗I and 0 otherwise."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Theorem 1 & Lemma 3 (periodic, general support): exact Pauli-basis diagonalization (off-diagonal 0, diagonal (chainMatrix (periodicSupportBits v)).trace) for all k, u, v and arbitrary independent 2-qubit unitary 2-designs."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_theorem1_full": {
+              "coverage": "full",
+              "note": "Theorem 1 Eq. (10): full shifted-brick support on periodic brickwork yields periodicFactor k = Σ_pb(2k+2)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_theorem1_runs": {
+              "coverage": "full",
+              "note": "Theorem 1 Eqs. (9) & (11): any non-full periodic support factors into the exact open run product Σ_ob over contiguous active-brick runs."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unitary2Design_brick_pauli": {
+              "coverage": "full",
+              "note": "Lemma 6 Eq. (43) specialized to a two-qubit brick: exact 2-design twirl for matching/mismatching and trivial/nontrivial brick Paulis."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unitary2Design_brick_proj": {
+              "coverage": "full",
+              "note": "Lemma 6 Eq. (42) specialized to a two-qubit computational-basis projector: E[(U† |ab⟩⟨ab| U)⊗²] = (1/20)(1 + F)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unitary2Design_conjTranspose": {
+              "coverage": "partial_support",
+              "note": "The adjoint ensemble (μ, U†) of any finite unitary 2-design is also a unitary 2-design."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal": {
+              "coverage": "restricted",
+              "note": "Eqs. (15), (20)–(24): independent gate draws on the two staggered matchings give the exact Eq. (10) frame diagonal for trace-normalized measurement seeds and full-support Pauli factors, under a local two-copy Schur–Weyl range condition."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.active_moment": {
+              "coverage": "restricted",
+              "note": "Eqs. (22)–(23): a traceless input of trace-square four has second moment (4F−I)/15 under the same local commutant condition."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.measurement_moment": {
+              "coverage": "restricted",
+              "note": "Eq. (21): trace and flip trace fix the two-copy measurement-seed moment to (I+F)/20 for a finite unitary ensemble with local Schur–Weyl range."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct_dot_bAct": {
+              "coverage": "partial_support",
+              "note": "Both-active endpoint inner product bAct · bAct = 4."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct_dot_bId": {
+              "coverage": "partial_support",
+              "note": "Active-left / idle-right endpoint inner product bAct · bId = 4."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId_dot_bAct": {
+              "coverage": "partial_support",
+              "note": "Idle-left / active-right endpoint inner product bId · bAct = 4."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId_dot_bId": {
+              "coverage": "partial_support",
+              "note": "Idle boundary inner product bId · bId = 20."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId_transfer_pow_bId": {
+              "coverage": "full",
+              "note": "Lemma 5 Eq. (37): bIdᵀ · transfer^(k+1) · bId = 4 t₁(2k+4) + 2 t₂(2k+4) = openTrace k."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_append": {
+              "coverage": "partial_support",
+              "note": "Multiplicativity of ordered 2×2 transfer step-matrix chains under list concatenation."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_replicate_true": {
+              "coverage": "partial_support",
+              "note": "Contiguous active-brick chain equals ((1/300) • transfer)^k."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_trace_all_true": {
+              "coverage": "partial_support",
+              "note": "Theorem 1 Eq. (10): all-active periodic chain trace equals periodicFactor k = Σ_pb(2k+2)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_trace_append_comm": {
+              "coverage": "partial_support",
+              "note": "Cyclic rotation invariance of periodic chain traces."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_trace_false_cons": {
+              "coverage": "partial_support",
+              "note": "An inactive brick at the periodic seam opens the ring to openRunProduct of the remaining bricks."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_idle_eq_runProduct": {
+              "coverage": "full",
+              "note": "Theorem 1 Eq. (9) open-chain factorization: arbitrary bitstring with idle endpoints equals the product of openFactor over maximal contiguous true-runs."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_replicate_true_idle": {
+              "coverage": "partial_support",
+              "note": "Contiguous run of k + 1 active bricks with idle endpoints equals Σ_ob(2k+4) = openFactor k."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_split_false": {
+              "coverage": "partial_support",
+              "note": "Rank-one decoupling lemma: every inactive brick (false) factors an open chain into two independent open subchains with idle interior endpoints."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openFactor_eq": {
+              "coverage": "full",
+              "note": "Theorem 1 Eq. (11) & Lemma 5 Eq. (39): exact radical closed form for Σ_ob(2k+4) via Qatlib.Papers.BrickShad23.TraceRecurrence.open_formula."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.periodic_chain_dichotomy": {
+              "coverage": "full",
+              "note": "Theorem 1 Eq. (9) full periodic dichotomy: all-active gives periodicFactor; any inactive brick opens the cycle to openRunProduct."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.transfer_pow_bId": {
+              "coverage": "full",
+              "note": "Lemma 5 Eqs. (35)–(36): iterating transfer^(k+1) on the idle boundary vector bId = (4, 2) reproduces the auxiliary pair openAux k = (t₁(2k+4), t₂(2k+4))."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.unitary2Design_eq42": {
+              "coverage": "full",
+              "note": "Appendix A Lemma 6 Eq. (42): any finite unitary 2-design maps P ⊗ P (Tr P = Tr P² = 1) to (1 + F) / (d(d + 1))."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.unitary2Design_eq43": {
+              "coverage": "full",
+              "note": "Appendix A Lemma 6 Eq. (43): any n-qubit unitary 2-design maps W(u) ⊗ W(v) to 0 for u ≠ v, I⊗I for u = v = I, and (d F - I)/(d² - 1) otherwise."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.unitary2Design_swapRange": {
+              "coverage": "partial_support",
+              "note": "Bridge to LocalTwirl.SwapRange: every two-qubit unitary 2-design satisfies the local Schur–Weyl range condition."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.normalized_operator_trace": {
+              "coverage": "restricted",
+              "note": "Dividing the operator contraction by the local 20 and 15 factors yields the already verified Eq. (10) scalar."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.periodic_operator_trace": {
+              "coverage": "restricted",
+              "note": "Eq. (15): the actual two-layer operator trace in the doubled-qubit computational basis is the transfer power trace, including the periodic seam, at every positive brick count."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.shifted_entry": {
+              "coverage": "restricted",
+              "note": "Eq. (15): the shifted full-support brick gives four times simultaneous exchange minus the identity."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.unshifted_entry": {
+              "coverage": "restricted",
+              "note": "Eq. (15): the unshifted brick matrix entries are the sum of identity and simultaneous two-site copy exchange."
+            },
             "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer_entries": {
               "coverage": "restricted",
               "note": "Eq. (15) local two-copy swap traces give the four matrix entries."
@@ -50,18 +466,6 @@
             "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer_trace": {
               "coverage": "restricted",
               "note": "The periodic matrix trace of each power matches the scalar recurrence of Eqs. (31)–(38)."
-            },
-            "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal": {
-              "coverage": "restricted",
-              "note": "Eqs. (15), (20)–(24): independent gate draws on the two staggered matchings give the exact Eq. (10) frame diagonal for trace-normalized measurement seeds and full-support Pauli factors, under a local two-copy Schur–Weyl range condition."
-            },
-            "QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.measurement_moment": {
-              "coverage": "restricted",
-              "note": "Eq. (21): trace and flip trace fix the two-copy measurement-seed moment to (I+F)/20 for a finite unitary ensemble with local Schur–Weyl range."
-            },
-            "QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.active_moment": {
-              "coverage": "restricted",
-              "note": "Eqs. (22)–(23): a traceless input of trace-square four has second moment (4F−I)/15 under the same local commutant condition."
             }
           }
         },
@@ -72,30 +476,287 @@
         },
         "c006": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.frameOp_pauli_eigen_of_entry": {
+              "coverage": "partial_support",
+              "note": "Pauli-diagonal frameEntry directly implies the Pauli eigenoperator identity S(W(v)) = λ W(v)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_frame_eigen": {
+              "coverage": "full",
+              "note": "Open brickwork Pauli eigenoperator identity with exact endpoint eigenvalues."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_pauliScore_unbiased": {
+              "coverage": "full",
+              "note": "Eqs. (6)–(7): unbiasedness of open brickwork Pauli snapshot estimation for all Pauli words (including active endpoints via corrected openChainVal)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliScore_unbiased_of_entry": {
+              "coverage": "partial_support",
+              "note": "Eqs. (6)–(7): unbiasedness of the inverse-eigenvalue Pauli snapshot estimator for any Pauli-diagonal frame with nonzero real eigenvalue."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_frame_eigen": {
+              "coverage": "full",
+              "note": "Periodic brickwork Pauli eigenoperator identity for arbitrary support."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_pauliScore_unbiased": {
+              "coverage": "full",
+              "note": "Eqs. (6)–(7): unbiasedness of periodic brickwork single-snapshot Pauli estimation on every density matrix ρ and every Pauli word W(v)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_pos": {
+              "coverage": "partial_support",
+              "note": "Strict positivity of every open brickwork chain eigenvalue (arbitrary endpoints and support)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.periodic_chain_pos": {
+              "coverage": "partial_support",
+              "note": "Strict positivity of every periodic brickwork chain eigenvalue."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.canonicalDual_reconstructs": {
+              "coverage": "full",
+              "note": "Eq. (6): applying the inverse frame superoperator S⁻¹ to S(ρ) reconstructs every operator ρ when all Pauli frame eigenvalues are nonzero."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_born_nonneg": {
+              "coverage": "partial_support",
+              "note": "Born probabilities Tr(E_{x,U} ρ) are nonnegative for every positive semidefinite state ρ."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_born_sum": {
+              "coverage": "partial_support",
+              "note": "Born probabilities over outcomes x sum to Tr(ρ)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_hermitian": {
+              "coverage": "partial_support",
+              "note": "Rank-one measurement effects E_{x,U} = U† |x⟩⟨x| U are Hermitian."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_right_mul": {
+              "coverage": "partial_support",
+              "note": "Right multiplication law E_{x, U V} = V† E_{x, U} V."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_sum_one": {
+              "coverage": "partial_support",
+              "note": "Computational measurement effects for any unitary U resolve the identity."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry_diag_real_nonneg": {
+              "coverage": "partial_support",
+              "note": "Diagonal Pauli frame entries (v | S | v) are real and nonnegative."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry_eq_sum": {
+              "coverage": "partial_support",
+              "note": "Eq. (17) Hilbert–Schmidt expansion of the Pauli-basis frame matrix element (u | S | v)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry_off_diag_zero": {
+              "coverage": "full",
+              "note": "§2.2: right-Pauli invariance forces all off-diagonal Pauli frame entries (u | S | v) = 0 for u ≠ v."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp_pauli_covariant": {
+              "coverage": "partial_support",
+              "note": "§2.2: right-Pauli invariance of a gate distribution implies Pauli-conjugation covariance of the frame superoperator S."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp_pauli_eigen": {
+              "coverage": "full",
+              "note": "§2.2: every Pauli operator W(v) is an eigenoperator of any right-Pauli-invariant frame S."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_completeness": {
+              "coverage": "partial_support",
+              "note": "Single-qubit Pauli completeness identity ∑_w W(w)_{yx}^* W(w)_{ab} = 2 δ_{ya} δ_{xb}."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_conj": {
+              "coverage": "partial_support",
+              "note": "Single-qubit Pauli conjugation character W(a) W(v) W(a)† = (-1)^{[a,v]} W(v)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_exists_anticomm": {
+              "coverage": "partial_support",
+              "note": "Any two distinct single-qubit Paulis admit a Pauli that commutes with one and anticommutes with the other."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_hermitian": {
+              "coverage": "partial_support",
+              "note": "Single-qubit Pauli operators W(v) are Hermitian."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_hilbertSchmidt": {
+              "coverage": "partial_support",
+              "note": "Single-qubit Pauli Hilbert–Schmidt orthogonality Tr(W(u)† W(v)) = 2 δ_{u,v}."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_sq": {
+              "coverage": "partial_support",
+              "note": "Single-qubit Pauli operators square to the identity."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_trace": {
+              "coverage": "partial_support",
+              "note": "Single-qubit Pauli trace equals 2 on I and 0 on X, Y, Z."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_unitary": {
+              "coverage": "partial_support",
+              "note": "Single-qubit Pauli operators are unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_conj": {
+              "coverage": "partial_support",
+              "note": "Multi-qubit Pauli conjugation character W(a) W(v) W(a)† = (-1)^{[a,v]} W(v)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_exists_anticomm": {
+              "coverage": "partial_support",
+              "note": "Distinct n-qubit Pauli words are separated by a Pauli character of product -1."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_expansion": {
+              "coverage": "partial_support",
+              "note": "Complete Pauli-basis operator expansion A = ∑_v (2⁻ⁿ Tr(W(v)† A)) W(v)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_hermitian": {
+              "coverage": "partial_support",
+              "note": "Multi-qubit Pauli operators W(v) are Hermitian."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_hilbertSchmidt": {
+              "coverage": "partial_support",
+              "note": "Multi-qubit Pauli Hilbert–Schmidt orthogonality Tr(W(u)† W(v)) = 2ⁿ δ_{u,v}."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_sq": {
+              "coverage": "partial_support",
+              "note": "Multi-qubit Pauli operators satisfy W(v)² = I."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_trace": {
+              "coverage": "partial_support",
+              "note": "Multi-qubit Pauli trace equals 2ⁿ on I^⊗n and 0 otherwise."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Multi-qubit Pauli operators are unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliScore_unbiased": {
+              "coverage": "full",
+              "note": "Eqs. (6)–(7): dividing the Pauli overlap of a recorded effect by a nonzero diagonal frame eigenvalue yields an unbiased estimator of Re Tr(W(v) ρ)."
+            }
+          }
         },
         "c007": {
           "core": false,
-          "extent": "restricted",
+          "extent": "full",
           "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardOpenBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Literal Fig. 1 forward open brickwork circuit unitary V_open_shifted * U_unshifted."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Literal Fig. 1 forward periodic brickwork circuit unitary V_shifted * U_unshifted."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Exact frame diagonalization for the literal Fig. 1 forward periodic order: diagonal with eigenvalues determined by first-layer unshiftedSupportBits v."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.frameEntry_two_layers": {
+              "coverage": "full",
+              "note": "Eq. (17)/(20): exact two-copy trace factorization of frameEntry for any two independent unitary layers A * B."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.matchedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Any brick-matched two-qubit tensor-product layer is unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Full two-layer open-boundary brickwork circuit unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Open-boundary exact general-support frame diagonalization for all k, u, v, including the exact active-endpoint boundary vector bAct = (0, 2) vs. bId = (4, 2)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_idle_endpoints_theorem1": {
+              "coverage": "full",
+              "note": "Theorem 1 Eqs. (9) & (11) for open boundaries under idle endpoints (v 0 = I, v (2k+1) = I): exact match to openRunProduct."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openShiftedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Open shifted brickwork layer on internal bonds (2i+1, 2i+2) with identity endpoints is unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Full two-layer periodic brickwork circuit unitary (Eq. (17)/(20) orientation)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Theorem 1 & Lemma 3 (periodic, general support): exact Pauli-basis diagonalization (off-diagonal 0, diagonal (chainMatrix (periodicSupportBits v)).trace) for all k, u, v and arbitrary independent 2-qubit unitary 2-designs."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicShiftedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Periodic shifted brickwork layer on bonds (2i+1, (2i+2) mod n) is unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unshiftedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Unshifted brickwork layer on bonds (2i, 2i+1) is unitary."
+            },
             "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal": {
               "coverage": "restricted",
               "note": "Eqs. (15), (20)–(24): independent gate draws on the two staggered matchings give the exact Eq. (10) frame diagonal for trace-normalized measurement seeds and full-support Pauli factors, under a local two-copy Schur–Weyl range condition."
             },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct_dot_bAct": {
+              "coverage": "partial_support",
+              "note": "Both-active endpoint inner product bAct · bAct = 4."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct_dot_bId": {
+              "coverage": "partial_support",
+              "note": "Active-left / idle-right endpoint inner product bAct · bId = 4."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId_dot_bAct": {
+              "coverage": "partial_support",
+              "note": "Idle-left / active-right endpoint inner product bId · bAct = 4."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_nil_bothAct": {
+              "coverage": "partial_support",
+              "note": "Zero-interior-brick open chain with both endpoints active evaluates to 1/5."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_nil_leftAct": {
+              "coverage": "partial_support",
+              "note": "Zero-interior-brick open chain with active left endpoint evaluates to 1/5."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_nil_rightAct": {
+              "coverage": "partial_support",
+              "note": "Zero-interior-brick open chain with active right endpoint evaluates to 1/5."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.open_n4_concrete_values": {
+              "coverage": "partial_support",
+              "note": "Exact n = 4 open-chain values: idle=1, middle-active=13/125, active-endpoint idle-middle=1/5, active-endpoint active-middle=9/125."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.normalized_operator_trace": {
+              "coverage": "restricted",
+              "note": "Dividing the operator contraction by the local 20 and 15 factors yields the already verified Eq. (10) scalar."
+            },
             "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.periodic_operator_trace": {
               "coverage": "restricted",
               "note": "Eq. (15): the actual two-layer operator trace in the doubled-qubit computational basis is the transfer power trace, including the periodic seam, at every positive brick count."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.shifted_entry": {
+              "coverage": "restricted",
+              "note": "Eq. (15): the shifted full-support brick gives four times simultaneous exchange minus the identity."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.unshifted_entry": {
+              "coverage": "restricted",
+              "note": "Eq. (15): the unshifted brick matrix entries are the sum of identity and simultaneous two-site copy exchange."
             }
           }
         },
         "c008": {
           "core": false,
-          "extent": "restricted",
+          "extent": "substantial",
           "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_theorem1_full": {
+              "coverage": "full",
+              "note": "Theorem 1 Eq. (10): full shifted-brick support on periodic brickwork yields periodicFactor k = Σ_pb(2k+2)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal": {
+              "coverage": "restricted",
+              "note": "Eqs. (15), (20)–(24): independent gate draws on the two staggered matchings give the exact Eq. (10) frame diagonal for trace-normalized measurement seeds and full-support Pauli factors, under a local two-copy Schur–Weyl range condition."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_replicate_true": {
+              "coverage": "partial_support",
+              "note": "Contiguous active-brick chain equals ((1/300) • transfer)^k."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_trace_all_true": {
+              "coverage": "partial_support",
+              "note": "Theorem 1 Eq. (10): all-active periodic chain trace equals periodicFactor k = Σ_pb(2k+2)."
+            },
             "QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodic_factor_eq": {
               "coverage": "restricted",
               "note": "Normalizes the previously proved periodic trace, keeping the alternating sign in the negative root."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.periodic_operator_trace": {
+              "coverage": "restricted",
+              "note": "Eq. (15): the actual two-layer operator trace in the doubled-qubit computational basis is the transfer power trace, including the periodic seam, at every positive brick count."
             },
             "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.factor_from_transfer": {
               "coverage": "restricted",
@@ -108,29 +769,122 @@
             "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer_trace": {
               "coverage": "restricted",
               "note": "The periodic matrix trace of each power matches the scalar recurrence of Eqs. (31)–(38)."
-            },
-            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.periodic_operator_trace": {
-              "coverage": "restricted",
-              "note": "Eq. (15): the actual two-layer operator trace in the doubled-qubit computational basis is the transfer power trace, including the periodic seam, at every positive brick count."
             }
           }
         },
         "c009": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_idle_endpoints_theorem1": {
+              "coverage": "full",
+              "note": "Theorem 1 Eqs. (9) & (11) for open boundaries under idle endpoints (v 0 = I, v (2k+1) = I): exact match to openRunProduct."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId_dot_bId": {
+              "coverage": "partial_support",
+              "note": "Idle boundary inner product bId · bId = 20."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId_transfer_pow_bId": {
+              "coverage": "full",
+              "note": "Lemma 5 Eq. (37): bIdᵀ · transfer^(k+1) · bId = 4 t₁(2k+4) + 2 t₂(2k+4) = openTrace k."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_replicate_true": {
+              "coverage": "partial_support",
+              "note": "Contiguous active-brick chain equals ((1/300) • transfer)^k."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openAux_pos": {
+              "coverage": "partial_support",
+              "note": "Strict positivity of the open auxiliary trace pair (t₁, t₂) for all block lengths."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_idle_eq_runProduct": {
+              "coverage": "full",
+              "note": "Theorem 1 Eq. (9) open-chain factorization: arbitrary bitstring with idle endpoints equals the product of openFactor over maximal contiguous true-runs."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_nil_idle": {
+              "coverage": "partial_support",
+              "note": "Zero-interior-brick open chain with idle endpoints evaluates to 1."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_replicate_true_idle": {
+              "coverage": "partial_support",
+              "note": "Contiguous run of k + 1 active bricks with idle endpoints equals Σ_ob(2k+4) = openFactor k."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openFactor_eq": {
+              "coverage": "full",
+              "note": "Theorem 1 Eq. (11) & Lemma 5 Eq. (39): exact radical closed form for Σ_ob(2k+4) via Qatlib.Papers.BrickShad23.TraceRecurrence.open_formula."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openFactor_pos": {
+              "coverage": "partial_support",
+              "note": "Strict positivity of every open-boundary block factor Σ_ob(2k+4) > 0."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.open_n4_concrete_values": {
+              "coverage": "partial_support",
+              "note": "Exact n = 4 open-chain values: idle=1, middle-active=13/125, active-endpoint idle-middle=1/5, active-endpoint active-middle=9/125."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.transfer_pow_bId": {
+              "coverage": "full",
+              "note": "Lemma 5 Eqs. (35)–(36): iterating transfer^(k+1) on the idle boundary vector bId = (4, 2) reproduces the auxiliary pair openAux k = (t₁(2k+4), t₂(2k+4))."
+            }
+          }
         },
         "c010": {
           "core": false,
-          "extent": "restricted",
+          "extent": "full",
           "evidence": {
-            "QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.measurement_moment": {
-              "coverage": "restricted",
-              "note": "Eq. (21): trace and flip trace fix the two-copy measurement-seed moment to (I+F)/20 for a finite unitary ensemble with local Schur–Weyl range."
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unitary2Design_brick_pauli": {
+              "coverage": "full",
+              "note": "Lemma 6 Eq. (43) specialized to a two-qubit brick: exact 2-design twirl for matching/mismatching and trivial/nontrivial brick Paulis."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unitary2Design_brick_proj": {
+              "coverage": "full",
+              "note": "Lemma 6 Eq. (42) specialized to a two-qubit computational-basis projector: E[(U† |ab⟩⟨ab| U)⊗²] = (1/20)(1 + F)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unitary2Design_conjTranspose": {
+              "coverage": "partial_support",
+              "note": "The adjoint ensemble (μ, U†) of any finite unitary 2-design is also a unitary 2-design."
             },
             "QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.active_moment": {
               "coverage": "restricted",
               "note": "Eqs. (22)–(23): a traceless input of trace-square four has second moment (4F−I)/15 under the same local commutant condition."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.measurement_moment": {
+              "coverage": "restricted",
+              "note": "Eq. (21): trace and flip trace fix the two-copy measurement-seed moment to (I+F)/20 for a finite unitary ensemble with local Schur–Weyl range."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op_unitary": {
+              "coverage": "partial_support",
+              "note": "All 24 explicit single-qubit Clifford matrices are unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1_isUnitary2Design": {
+              "coverage": "full",
+              "note": "The explicit 24-element single-qubit Clifford group is a finite unitary 2-design on all 4×4 two-copy operators."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1_twirl_pauli": {
+              "coverage": "partial_support",
+              "note": "Exact two-copy Pauli twirl of the uniform 24-element single-qubit Clifford group matches the Haar commutant projection."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localCliffordOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Every n-qubit local Clifford tensor-product operator is unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localClifford_frameEntry": {
+              "coverage": "full",
+              "note": "Appendix A.1 Eqs. (45)–(48): exact Pauli-basis matrix elements of the n-qubit local Clifford frame equal 3^{-|supp_LC(v)|} δ_{u,v}."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localClifford_frame_eigen": {
+              "coverage": "full",
+              "note": "Appendix A.1 Eq. (48): eigenoperator identity S_LC(W(v)) = 3^{-|supp_LC(v)|} W(v)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.unitary2Design_eq42": {
+              "coverage": "full",
+              "note": "Appendix A Lemma 6 Eq. (42): any finite unitary 2-design maps P ⊗ P (Tr P = Tr P² = 1) to (1 + F) / (d(d + 1))."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.unitary2Design_eq43": {
+              "coverage": "full",
+              "note": "Appendix A Lemma 6 Eq. (43): any n-qubit unitary 2-design maps W(u) ⊗ W(v) to 0 for u ≠ v, I⊗I for u = v = I, and (d F - I)/(d² - 1) otherwise."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.unitary2Design_swapRange": {
+              "coverage": "partial_support",
+              "note": "Bridge to LocalTwirl.SwapRange: every two-qubit unitary 2-design satisfies the local Schur–Weyl range condition."
             }
           }
         },
@@ -143,6 +897,10 @@
           "core": false,
           "extent": "restricted",
           "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localClifford_frameEntry": {
+              "coverage": "full",
+              "note": "Appendix A.1 Eqs. (45)–(48): exact Pauli-basis matrix elements of the n-qubit local Clifford frame equal 3^{-|supp_LC(v)|} δ_{u,v}."
+            },
             "QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodic_inverse_bounds": {
               "coverage": "restricted",
               "note": "Proves the two Appendix D scalar bounds and positivity at all positive brick counts. The inverse factor precedes mean subtraction."
@@ -153,12 +911,16 @@
     },
     "asymptotic": {
       "target": "Sample-complexity comparison between brickwork and local-Clifford shadows, including the 2.1^n versus 3^n scaling, the threshold |suppLC(v)| >= 0.68(n+1), and criterion Eq. (40).",
-      "boundary": "The exponential bounds hold for full periodic brick support. General support and open boundary thresholds remain open.",
+      "boundary": "The exponential two-sided inverse-frame bounds (4/5)·2^n ≤ Σ_pb(n)⁻¹ ≤ (6/5)·2.1^n hold for full periodic brick support alongside the exact Local Clifford baseline 3^{-|supp_LC|}. General-support, half-support, open-boundary, and Eq. (40) threshold inequalities remain open for Phase 2.",
       "claims": {
         "c012": {
           "core": true,
           "extent": "restricted",
           "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localClifford_frameEntry": {
+              "coverage": "partial_support",
+              "note": "Appendix A.1 Eqs. (45)–(48): exact Pauli-basis matrix elements of the n-qubit local Clifford frame equal 3^{-|supp_LC(v)|} δ_{u,v}."
+            },
             "QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodic_inverse_bounds": {
               "coverage": "restricted",
               "note": "Proves the two Appendix D scalar bounds and positivity at all positive brick counts. The inverse factor precedes mean subtraction."
@@ -169,29 +931,253 @@
     },
     "circuit": {
       "target": "One round of a brickwork circuit with two shifted two-local layers, open or periodic boundary conditions, and replacement of Haar randomness by a unitary two-design.",
-      "boundary": "The two independent finite gate draws per brick use the distinct unshifted and shifted two-site matchings. The periodic seam and normalization are explicit. The local design range is assumed. Off-diagonal characters, open boundaries and the physical synthesis of a specific gate ensemble remain open.",
+      "boundary": "Explicit unitary 2(k+1)-qubit two-layer brickwork circuits are constructed for both periodic and open boundaries and in both Eq. (17)/(20) and literal Fig. 1 forward orientations, parameterized by arbitrary independent finite 2-qubit unitary 2-designs (bridging Lemma 6 and LocalTwirl.SwapRange), alongside an explicit 24-element 1-qubit Clifford 2-design and n-qubit Local Clifford circuit. Explicit synthesis of a concrete finite 2-qubit Clifford/2-design gate decomposition remains outside this phase.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "restricted",
+          "extent": "substantial",
           "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardOpenBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Literal Fig. 1 forward open brickwork circuit unitary V_open_shifted * U_unshifted."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Literal Fig. 1 forward periodic brickwork circuit unitary V_shifted * U_unshifted."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Exact frame diagonalization for the literal Fig. 1 forward periodic order: diagonal with eigenvalues determined by first-layer unshiftedSupportBits v."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.frameEntry_two_layers": {
+              "coverage": "full",
+              "note": "Eq. (17)/(20): exact two-copy trace factorization of frameEntry for any two independent unitary layers A * B."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.matchedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Any brick-matched two-qubit tensor-product layer is unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Full two-layer open-boundary brickwork circuit unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Open-boundary exact general-support frame diagonalization for all k, u, v, including the exact active-endpoint boundary vector bAct = (0, 2) vs. bId = (4, 2)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_frame_eigen": {
+              "coverage": "full",
+              "note": "Open brickwork Pauli eigenoperator identity with exact endpoint eigenvalues."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openShiftedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Open shifted brickwork layer on internal bonds (2i+1, 2i+2) with identity endpoints is unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Full two-layer periodic brickwork circuit unitary (Eq. (17)/(20) orientation)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Theorem 1 & Lemma 3 (periodic, general support): exact Pauli-basis diagonalization (off-diagonal 0, diagonal (chainMatrix (periodicSupportBits v)).trace) for all k, u, v and arbitrary independent 2-qubit unitary 2-designs."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_frame_eigen": {
+              "coverage": "full",
+              "note": "Periodic brickwork Pauli eigenoperator identity for arbitrary support."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicShiftedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Periodic shifted brickwork layer on bonds (2i+1, (2i+2) mod n) is unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unitary2Design_brick_pauli": {
+              "coverage": "full",
+              "note": "Lemma 6 Eq. (43) specialized to a two-qubit brick: exact 2-design twirl for matching/mismatching and trivial/nontrivial brick Paulis."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unitary2Design_brick_proj": {
+              "coverage": "full",
+              "note": "Lemma 6 Eq. (42) specialized to a two-qubit computational-basis projector: E[(U† |ab⟩⟨ab| U)⊗²] = (1/20)(1 + F)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unitary2Design_conjTranspose": {
+              "coverage": "partial_support",
+              "note": "The adjoint ensemble (μ, U†) of any finite unitary 2-design is also a unitary 2-design."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unshiftedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Unshifted brickwork layer on bonds (2i, 2i+1) is unitary."
+            },
             "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal": {
               "coverage": "restricted",
               "note": "Eqs. (15), (20)–(24): independent gate draws on the two staggered matchings give the exact Eq. (10) frame diagonal for trace-normalized measurement seeds and full-support Pauli factors, under a local two-copy Schur–Weyl range condition."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op_unitary": {
+              "coverage": "partial_support",
+              "note": "All 24 explicit single-qubit Clifford matrices are unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1_isUnitary2Design": {
+              "coverage": "full",
+              "note": "The explicit 24-element single-qubit Clifford group is a finite unitary 2-design on all 4×4 two-copy operators."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_born_nonneg": {
+              "coverage": "partial_support",
+              "note": "Born probabilities Tr(E_{x,U} ρ) are nonnegative for every positive semidefinite state ρ."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_born_sum": {
+              "coverage": "partial_support",
+              "note": "Born probabilities over outcomes x sum to Tr(ρ)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_right_mul": {
+              "coverage": "partial_support",
+              "note": "Right multiplication law E_{x, U V} = V† E_{x, U} V."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_sum_one": {
+              "coverage": "partial_support",
+              "note": "Computational measurement effects for any unitary U resolve the identity."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry_off_diag_zero": {
+              "coverage": "full",
+              "note": "§2.2: right-Pauli invariance forces all off-diagonal Pauli frame entries (u | S | v) = 0 for u ≠ v."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp_pauli_covariant": {
+              "coverage": "partial_support",
+              "note": "§2.2: right-Pauli invariance of a gate distribution implies Pauli-conjugation covariance of the frame superoperator S."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp_pauli_eigen": {
+              "coverage": "full",
+              "note": "§2.2: every Pauli operator W(v) is an eigenoperator of any right-Pauli-invariant frame S."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_conj": {
+              "coverage": "partial_support",
+              "note": "Single-qubit Pauli conjugation character W(a) W(v) W(a)† = (-1)^{[a,v]} W(v)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_exists_anticomm": {
+              "coverage": "partial_support",
+              "note": "Any two distinct single-qubit Paulis admit a Pauli that commutes with one and anticommutes with the other."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_conj": {
+              "coverage": "partial_support",
+              "note": "Multi-qubit Pauli conjugation character W(a) W(v) W(a)† = (-1)^{[a,v]} W(v)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_exists_anticomm": {
+              "coverage": "partial_support",
+              "note": "Distinct n-qubit Pauli words are separated by a Pauli character of product -1."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.unitary2Design_eq42": {
+              "coverage": "full",
+              "note": "Appendix A Lemma 6 Eq. (42): any finite unitary 2-design maps P ⊗ P (Tr P = Tr P² = 1) to (1 + F) / (d(d + 1))."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.unitary2Design_eq43": {
+              "coverage": "full",
+              "note": "Appendix A Lemma 6 Eq. (43): any n-qubit unitary 2-design maps W(u) ⊗ W(v) to 0 for u ≠ v, I⊗I for u = v = I, and (d F - I)/(d² - 1) otherwise."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.unitary2Design_swapRange": {
+              "coverage": "partial_support",
+              "note": "Bridge to LocalTwirl.SwapRange: every two-qubit unitary 2-design satisfies the local Schur–Weyl range condition."
             }
           }
         },
         "c007": {
           "core": false,
-          "extent": "restricted",
+          "extent": "full",
           "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardOpenBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Literal Fig. 1 forward open brickwork circuit unitary V_open_shifted * U_unshifted."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Literal Fig. 1 forward periodic brickwork circuit unitary V_shifted * U_unshifted."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Exact frame diagonalization for the literal Fig. 1 forward periodic order: diagonal with eigenvalues determined by first-layer unshiftedSupportBits v."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.frameEntry_two_layers": {
+              "coverage": "full",
+              "note": "Eq. (17)/(20): exact two-copy trace factorization of frameEntry for any two independent unitary layers A * B."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.matchedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Any brick-matched two-qubit tensor-product layer is unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Full two-layer open-boundary brickwork circuit unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Open-boundary exact general-support frame diagonalization for all k, u, v, including the exact active-endpoint boundary vector bAct = (0, 2) vs. bId = (4, 2)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_idle_endpoints_theorem1": {
+              "coverage": "full",
+              "note": "Theorem 1 Eqs. (9) & (11) for open boundaries under idle endpoints (v 0 = I, v (2k+1) = I): exact match to openRunProduct."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openShiftedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Open shifted brickwork layer on internal bonds (2i+1, 2i+2) with identity endpoints is unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp_unitary": {
+              "coverage": "partial_support",
+              "note": "Full two-layer periodic brickwork circuit unitary (Eq. (17)/(20) orientation)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_frameEntry": {
+              "coverage": "full",
+              "note": "Theorem 1 & Lemma 3 (periodic, general support): exact Pauli-basis diagonalization (off-diagonal 0, diagonal (chainMatrix (periodicSupportBits v)).trace) for all k, u, v and arbitrary independent 2-qubit unitary 2-designs."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicShiftedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Periodic shifted brickwork layer on bonds (2i+1, (2i+2) mod n) is unitary."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unshiftedLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Unshifted brickwork layer on bonds (2i, 2i+1) is unitary."
+            },
             "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal": {
               "coverage": "restricted",
               "note": "Eqs. (15), (20)–(24): independent gate draws on the two staggered matchings give the exact Eq. (10) frame diagonal for trace-normalized measurement seeds and full-support Pauli factors, under a local two-copy Schur–Weyl range condition."
             },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct_dot_bAct": {
+              "coverage": "partial_support",
+              "note": "Both-active endpoint inner product bAct · bAct = 4."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct_dot_bId": {
+              "coverage": "partial_support",
+              "note": "Active-left / idle-right endpoint inner product bAct · bId = 4."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId_dot_bAct": {
+              "coverage": "partial_support",
+              "note": "Idle-left / active-right endpoint inner product bId · bAct = 4."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_nil_bothAct": {
+              "coverage": "partial_support",
+              "note": "Zero-interior-brick open chain with both endpoints active evaluates to 1/5."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_nil_leftAct": {
+              "coverage": "partial_support",
+              "note": "Zero-interior-brick open chain with active left endpoint evaluates to 1/5."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_nil_rightAct": {
+              "coverage": "partial_support",
+              "note": "Zero-interior-brick open chain with active right endpoint evaluates to 1/5."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.open_n4_concrete_values": {
+              "coverage": "partial_support",
+              "note": "Exact n = 4 open-chain values: idle=1, middle-active=13/125, active-endpoint idle-middle=1/5, active-endpoint active-middle=9/125."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.normalized_operator_trace": {
+              "coverage": "restricted",
+              "note": "Dividing the operator contraction by the local 20 and 15 factors yields the already verified Eq. (10) scalar."
+            },
             "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.periodic_operator_trace": {
               "coverage": "restricted",
               "note": "Eq. (15): the actual two-layer operator trace in the doubled-qubit computational basis is the transfer power trace, including the periodic seam, at every positive brick count."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.shifted_entry": {
+              "coverage": "restricted",
+              "note": "Eq. (15): the shifted full-support brick gives four times simultaneous exchange minus the identity."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.unshifted_entry": {
+              "coverage": "restricted",
+              "note": "Eq. (15): the unshifted brick matrix entries are the sum of identity and simultaneous two-site copy exchange."
             }
           }
         }
@@ -199,7 +1185,7 @@
     },
     "resource": {
       "target": "Sample complexity for Pauli estimation via the frame-operator variance bound and the resulting fresh-copy guarantee.",
-      "boundary": "An inverse-frame bound alone does not give the actual fresh-copy guarantee or resource ledger.",
+      "boundary": "An inverse-frame bound and unbiased single-snapshot estimator alone do not yet give the 3-design variance bound, fresh-copy Chebyshev/median-of-means complexity, or resource ledger (scheduled for Phase 2).",
       "claims": {
         "c004": {
           "core": true,

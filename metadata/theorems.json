@@ -1,4 +1,517 @@
 {
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardOpenBrickOp_unitary": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "theorem forwardOpenBrickOp_unitary : ∀ {k : ℕ} {G H : Type} (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (h : H), Matrix.conjTranspose (V h) * V h = 1) →\n    (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n      ∀ (hg : (Fin k → H) × (Fin (k + 1) → G)),\n        (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardOpenBrickOp V U hg).conjTranspose *\n            QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardOpenBrickOp V U hg =\n          1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem forwardOpenBrickOp_unitary : ∀ {k : ℕ} {G H : Type} (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (h : H), Matrix.conjTranspose (V h) * V h = 1) →\n    (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n      ∀ (hg : (Fin k → H) × (Fin (k + 1) → G)),\n        (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardOpenBrickOp V U hg).conjTranspose *\n            QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardOpenBrickOp V U hg =\n          1",
+    "statement_sha256": "34baa4fcca9bc4eac9f326690ce7c9aa774dbce00b86d3fcc79b0489da223ac0"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardOpenBrick_n4_first_wire": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Machine-checked `n = 4` forward Fig. 1 open-boundary counterexample: when the open shifted\nlayer is adjacent to measurement (`V_open_shifted * U_unshifted`), the diagonal frame entry of\n`X ⊗ I ⊗ I ⊗ I` equals `11 / 75` (neither the printed Eq. (9) value `1` nor the reversed-order\nvalue `1 / 5`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "BrickShad23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem forwardOpenBrick_n4_first_wire : ∀ {G H : Type} [inst : Fintype G] [inst_1 : Fintype H] (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n  (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design ν V →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n      (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry\n            (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardOpenBrickDist 1 ν μ)\n            (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardOpenBrickOp V U)\n            QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.word4_X0\n            QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.word4_X0 =\n          11 / 75",
+    "statement_sha256": "ad275fe226245c53a95276c346baa8e8a639d7ecc11bdd92f98d9a204f0db81f"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrickOp_unitary": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "theorem forwardPeriodicBrickOp_unitary : ∀ {k : ℕ} {G H : Type} (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (h : H), Matrix.conjTranspose (V h) * V h = 1) →\n    (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n      ∀ (hg : (Fin (k + 1) → H) × (Fin (k + 1) → G)),\n        (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrickOp V U hg).conjTranspose *\n            QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrickOp V U hg =\n          1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem forwardPeriodicBrickOp_unitary : ∀ {k : ℕ} {G H : Type} (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (h : H), Matrix.conjTranspose (V h) * V h = 1) →\n    (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n      ∀ (hg : (Fin (k + 1) → H) × (Fin (k + 1) → G)),\n        (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrickOp V U hg).conjTranspose *\n            QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrickOp V U hg =\n          1",
+    "statement_sha256": "1c1a28ecb42170a9be866fd89a4664847749f59d58c24497659172a351084a07"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrick_frameEntry": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Exact forward periodic brickwork frame diagonalization: under the literal Fig. 1 gate order\n`V_shifted * U_unshifted`, the frame is still diagonal in the Pauli basis with the exact same\nTheorem 1 chain formula, except the support bits are determined by the FIRST-layer unshifted\nbricks `unshiftedSupportBits v` rather than the printed Eq. (8) shifted bricks.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem forwardPeriodicBrick_frameEntry : ∀ {k : ℕ} {G H : Type} [inst : Fintype G] [inst_1 : Fintype H]\n  (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n  (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design ν V →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n      (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ (u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord (2 * (k + 1))),\n          QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrickDist k ν μ)\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrickOp V U) u v =\n            if u = v then\n              ↑(QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix\n                    (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unshiftedSupportBits v)).trace\n            else 0",
+    "statement_sha256": "c885417f55e401e96d510ff2396a9dabaf60a44fbc3fdad68d006700e7b9044c"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodic_n4_orientation_erratum": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Machine-checked `n = 4` periodic orientation erratum: on `X ⊗ X ⊗ I ⊗ I`, the literal Fig. 1\nforward periodic brickwork gives `13 / 125`, whereas the Eq. (17)/(20) orientation (matching the\nprinted Eq. (8)–(9) formula) gives `33 / 625 ≠ 13 / 125`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "BrickShad23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem forwardPeriodic_n4_orientation_erratum : ∀ {G H : Type} [inst : Fintype G] [inst_1 : Fintype H] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n      (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design ν V →\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrickDist 1 ν μ)\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.forwardPeriodicBrickOp V U)\n              QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.word4_X01\n              QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.word4_X01 =\n            13 / 125 ∧\n          QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickDist 1 μ ν)\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp U V)\n              QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.word4_X01\n              QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.word4_X01 =\n            33 / 625",
+    "statement_sha256": "949e2d6d658ef86dd1612f4fde8e97d9b4b765a724e40e54110bce531f052df5"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.frameEntry_two_layers": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Two-copy tensor trace formula for `frameEntry` of any two independent unitary layers `A * B`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem frameEntry_two_layers : ∀ {n : ℕ} {G H : Type} [inst : Fintype G] [inst_1 : Fintype H]\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n  (A :\n    G →\n      Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ)\n  (B :\n    H →\n      Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ)\n  (u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry (μ.independentPair ν) (fun gh => A gh.1 * B gh.2) u\n      v =\n    (∑ x,\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.twirl2 μ (fun g => (A g).conjTranspose)\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.of fun a b => if a = x ∧ b = x then 1 else 0)\n                (Matrix.of fun a b => if a = x ∧ b = x then 1 else 0)) *\n            QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.twirl2 ν B\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v)\n                (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp u))).trace) /\n      2 ^ n",
+    "statement_sha256": "1f5208cac1acc5a5fbb3f3a570ad57dcb9fb3e33f4c8a9536b80c0242cb713ff"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.frameOp_pauli_eigen_of_entry": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "General eigenoperator identity from diagonal `frameEntry`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem frameOp_pauli_eigen_of_entry : ∀ {n : ℕ} {G : Type} [inst : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U :\n    G →\n      Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ)\n  (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n) (lam : ℝ),\n  (∀ (u : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry μ U u v = if u = v then ↑lam else 0) →\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp μ U\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v) =\n      ↑lam • QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v",
+    "statement_sha256": "d74a7eb7211fb594869f05ecf762aa9b6b5e5383633c2f30a1662c2450e5f9b6"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.matchedLayer_unitary": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "theorem matchedLayer_unitary : ∀ {k : ℕ} {G : Type} (e : Fin (k + 1) × Fin 2 ≃ Fin (2 * (k + 1)))\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n    ∀ (g : Fin (k + 1) → G),\n      (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.matchedLayer e U g).conjTranspose *\n          QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.matchedLayer e U g =\n        1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem matchedLayer_unitary : ∀ {k : ℕ} {G : Type} (e : Fin (k + 1) × Fin 2 ≃ Fin (2 * (k + 1)))\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n    ∀ (g : Fin (k + 1) → G),\n      (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.matchedLayer e U g).conjTranspose *\n          QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.matchedLayer e U g =\n        1",
+    "statement_sha256": "29644b583df983e7945c6e3c53be25682ec5d050b5220ca769b4823a7a2ae63e"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp_unitary": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "theorem openBrickOp_unitary : ∀ {k : ℕ} {G H : Type} (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op)\n  (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n    (∀ (h : H), Matrix.conjTranspose (V h) * V h = 1) →\n      ∀ (gh : (Fin (k + 1) → G) × (Fin k → H)),\n        (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp U V gh).conjTranspose *\n            QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp U V gh =\n          1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openBrickOp_unitary : ∀ {k : ℕ} {G H : Type} (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op)\n  (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n    (∀ (h : H), Matrix.conjTranspose (V h) * V h = 1) →\n      ∀ (gh : (Fin (k + 1) → G) × (Fin k → H)),\n        (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp U V gh).conjTranspose *\n            QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp U V gh =\n          1",
+    "statement_sha256": "8248f4fa057e0b0f28cd8db52d1dd3182bd59ba369f6363b71f5c2ca024c6013"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_frameEntry": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Open-boundary exact general-support frame diagonalization: for EVERY `k : ℕ`, EVERY pair of\nPauli words `u, v : PauliWord (2 * (k + 1))`, and ANY independent 2-qubit unitary 2-designs\n`(μ, U)` and `(ν, V)`, the open brickwork frame is strictly diagonal in the Pauli basis with\nexact eigenvalue `openChainVal (v 0 ≠ I) (v (2k+1) ≠ I) (openSupportBits v)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002",
+          "c003",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openBrick_frameEntry : ∀ {k : ℕ} {G H : Type} [inst : Fintype G] [inst_1 : Fintype H]\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n      (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design ν V →\n        ∀ (u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord (2 * (k + 1))),\n          QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickDist k μ ν)\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp U V) u v =\n            if u = v then\n              ↑(QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal\n                  (decide (v 0 ≠ QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1))\n                  (decide (v ⟨2 * k + 1, ⋯⟩ ≠ QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1))\n                  (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openSupportBits v))\n            else 0",
+    "statement_sha256": "e23a1ef25dff4d14cfb63da27603668bd6b5c065298e879d3aec73a326ba533e"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_frame_eigen": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Open brickwork Pauli eigenoperator identity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openBrick_frame_eigen : ∀ {k : ℕ} {G H : Type} [inst : Fintype G] [inst_1 : Fintype H]\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n      (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design ν V →\n        ∀ (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord (2 * (k + 1))),\n          QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickDist k μ ν)\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp U V)\n              (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v) =\n            ↑(QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal\n                  (decide (v 0 ≠ QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1))\n                  (decide (v ⟨2 * k + 1, ⋯⟩ ≠ QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1))\n                  (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openSupportBits v)) •\n              QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v",
+    "statement_sha256": "20718dcb7e3a86dcb0ca710798bc3d526519cc7983c6e296f4a11d65e05a563d"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_idle_endpoints_theorem1": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Theorem 1 Eqs. (9) & (11) for open boundaries under idle endpoints: whenever both untreated\nboundary qubits carry `I` (`v 0 = I` and `v (2k+1) = I`), the open brickwork diagonal eigenvalue\nmatches the printed run-product formula `openRunProduct (openSupportBits v)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c007",
+          "c009"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openBrick_idle_endpoints_theorem1 : ∀ {k : ℕ} {G H : Type} [inst : Fintype G] [inst_1 : Fintype H]\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n      (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design ν V →\n        ∀ (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord (2 * (k + 1))),\n          v 0 = QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1 →\n            v ⟨2 * k + 1, ⋯⟩ = QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1 →\n              QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry\n                  (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickDist k μ ν)\n                  (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp U V) v v =\n                ↑(QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openRunProduct\n                    (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openSupportBits v))",
+    "statement_sha256": "ec6432db092003b654c44fc5c5fdf92e5a6b54701ceca1288468228bc7086979"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_n4_endpoint_errata": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Machine-checked `n = 4` open-boundary active-endpoint errata to printed Theorem 1 Eq. (9):\n1. On `X ⊗ I ⊗ I ⊗ I`, the true open-boundary frame eigenvalue is `1 / 5`, whereas printed Eq. (9)\n   (`openRunProduct (openSupportBits word4_X0)`) evaluates to `1`.\n2. On `X ⊗ X ⊗ I ⊗ I`, the true open-boundary frame eigenvalue is `9 / 125`, whereas printed Eq. (9)\n   (`openRunProduct (openSupportBits word4_X01)`) evaluates to `Σ_ob(4) = 13 / 125`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "BrickShad23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem openBrick_n4_endpoint_errata : ∀ {G H : Type} [inst : Fintype G] [inst_1 : Fintype H] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n      (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design ν V →\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickDist 1 μ ν)\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp U V)\n              QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.word4_X0\n              QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.word4_X0 =\n            1 / 5 ∧\n          QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openRunProduct\n                (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openSupportBits\n                  QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.word4_X0) =\n              1 ∧\n            QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry\n                  (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickDist 1 μ ν)\n                  (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp U V)\n                  QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.word4_X01\n                  QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.word4_X01 =\n                9 / 125 ∧\n              QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openRunProduct\n                  (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openSupportBits\n                    QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.word4_X01) =\n                13 / 125",
+    "statement_sha256": "05718d2d765fee76231157cad2ee4d2bbae66b84e292adf05b1e765f30f5cb79"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrick_pauliScore_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Open brickwork unbiasedness (Eqs. (6)–(7)) for EVERY Pauli observable `W(v)` (including\nactive-endpoint observables using the exact corrected eigenvalue `openChainVal`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openBrick_pauliScore_unbiased : ∀ {k : ℕ} {G H : Type} [inst : Fintype G] [inst_1 : Fintype H]\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op)\n  (h2U : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U)\n  (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n  (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op)\n  (h2V : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design ν V)\n  (ρ :\n    Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord (2 * (k + 1)))\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord (2 * (k + 1))) ℂ)\n  (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n  (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord (2 * (k + 1))),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.snapshotLaw\n          (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickDist k μ ν)\n          (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp U V) ⋯ ρ hρ ht).expect\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliScore\n        (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openBrickOp U V) v\n        (QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal\n          (decide (v 0 ≠ QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1))\n          (decide (v ⟨2 * k + 1, ⋯⟩ ≠ QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1))\n          (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openSupportBits v))) =\n    (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v * ρ).trace.re",
+    "statement_sha256": "259e7d2f4f5183b169f4eb1e345f11077d9448b9d54e3e24c684696b95a8e4d4"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openShiftedLayer_unitary": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "theorem openShiftedLayer_unitary : ∀ {k : ℕ} {H : Type} (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (h : H), Matrix.conjTranspose (V h) * V h = 1) →\n    ∀ (h : Fin k → H),\n      (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openShiftedLayer V h).conjTranspose *\n          QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openShiftedLayer V h =\n        1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openShiftedLayer_unitary : ∀ {k : ℕ} {H : Type} (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (h : H), Matrix.conjTranspose (V h) * V h = 1) →\n    ∀ (h : Fin k → H),\n      (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openShiftedLayer V h).conjTranspose *\n          QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.openShiftedLayer V h =\n        1",
+    "statement_sha256": "b8393ba0194b033a3232fe2230cb589cc1cfb6d1ab9d6c9e95b22f05dd27123b"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick_hermitian": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "theorem pauliBrick_hermitian : ∀ (p q : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  Matrix.conjTranspose (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick p q) =\n    QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick p q",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauliBrick_hermitian : ∀ (p q : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  Matrix.conjTranspose (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick p q) =\n    QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick p q",
+    "statement_sha256": "fa98696945b9f8eae2929719d72b9e0fbf0c87db4ee9aa1f4e2b70eea3822cf6"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick_hilbertSchmidt": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "theorem pauliBrick_hilbertSchmidt : ∀ (p1 q1 p2 q2 : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  (Matrix.conjTranspose (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick p1 q1) *\n        QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick p2 q2).trace =\n    if p1 = p2 ∧ q1 = q2 then 4 else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauliBrick_hilbertSchmidt : ∀ (p1 q1 p2 q2 : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  (Matrix.conjTranspose (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick p1 q1) *\n        QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick p2 q2).trace =\n    if p1 = p2 ∧ q1 = q2 then 4 else 0",
+    "statement_sha256": "efd760de60513bf6641e0c8c9a38d3a401e84a24d556bcee891f2140cd466ffc"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick_trace": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "theorem pauliBrick_trace : ∀ (p q : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  Matrix.trace (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick p q) =\n    if\n        p = QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1 ∧\n          q = QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1 then\n      4\n    else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauliBrick_trace : ∀ (p q : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  Matrix.trace (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick p q) =\n    if\n        p = QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1 ∧\n          q = QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1 then\n      4\n    else 0",
+    "statement_sha256": "92bab0608ce9e6ce83ca34e45cb5573fa08c09ed821c4f7fad50c102cbaa44cd"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliScore_unbiased_of_entry": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "General Eqs. (6)–(7) unbiasedness for any Pauli-diagonal frame with nonzero real eigenvalue `lam`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauliScore_unbiased_of_entry : ∀ {n : ℕ} {G : Type} [inst : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U :\n    G →\n      Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ)\n  (hU : ∀ (g : G), (U g).conjTranspose * U g = 1)\n  (ρ :\n    Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ)\n  (hρ : ρ.PosSemidef) (ht : ρ.trace = 1) (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n)\n  (lam : ℝ),\n  lam ≠ 0 →\n    (∀ (u : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry μ U u v = if u = v then ↑lam else 0) →\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.snapshotLaw μ U hU ρ hρ ht).expect\n          (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliScore U v lam) =\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v * ρ).trace.re",
+    "statement_sha256": "20a628334458761f646221ca929cf8cb4d3f636a8d429d47863e1ef2ca9936a9"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp_unitary": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "theorem periodicBrickOp_unitary : ∀ {k : ℕ} {G H : Type} (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op)\n  (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n    (∀ (h : H), Matrix.conjTranspose (V h) * V h = 1) →\n      ∀ (gh : (Fin (k + 1) → G) × (Fin (k + 1) → H)),\n        (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp U V gh).conjTranspose *\n            QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp U V gh =\n          1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem periodicBrickOp_unitary : ∀ {k : ℕ} {G H : Type} (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op)\n  (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n    (∀ (h : H), Matrix.conjTranspose (V h) * V h = 1) →\n      ∀ (gh : (Fin (k + 1) → G) × (Fin (k + 1) → H)),\n        (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp U V gh).conjTranspose *\n            QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp U V gh =\n          1",
+    "statement_sha256": "2a06c820d8292d3733d0b49d3d361a74abba63ecc6194b8549e0cb598fb58b1b"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_frameEntry": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Theorem 1 & Lemma 3 (periodic general support): for EVERY `k : ℕ`, EVERY pair of Pauli words\n`u, v : PauliWord (2 * (k + 1))`, and ANY independent 2-qubit unitary 2-designs `(μ, U)` and\n`(ν, V)`, the periodic brickwork frame is strictly diagonal in the Pauli basis with exact\neigenvalue `(chainMatrix (periodicSupportBits v)).trace`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002",
+          "c003",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem periodicBrick_frameEntry : ∀ {k : ℕ} {G H : Type} [inst : Fintype G] [inst_1 : Fintype H]\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n      (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design ν V →\n        ∀ (u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord (2 * (k + 1))),\n          QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickDist k μ ν)\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp U V) u v =\n            if u = v then\n              ↑(QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix\n                    (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicSupportBits v)).trace\n            else 0",
+    "statement_sha256": "d08a380c7906f5cbaa075cd5741b4f21300f10d8ad10274d43937bed84a22044"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_frame_eigen": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Periodic brickwork Pauli eigenoperator identity `S_pb(W(v)) = λ_pb(v) W(v)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem periodicBrick_frame_eigen : ∀ {k : ℕ} {G H : Type} [inst : Fintype G] [inst_1 : Fintype H]\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n      (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design ν V →\n        ∀ (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord (2 * (k + 1))),\n          QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickDist k μ ν)\n              (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp U V)\n              (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v) =\n            ↑(QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix\n                    (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicSupportBits v)).trace •\n              QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v",
+    "statement_sha256": "e4cdf569e3d930cd014fc996e4c7d5ffac55ffe5eaa88311d5ad29c2586c1bed"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_pauliScore_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Periodic brickwork unbiasedness (Eqs. (6)–(7)): for EVERY Pauli observable `W(v)` and EVERY\ndensity matrix `ρ`, the inverse-eigenvalue snapshot estimator has exact mean `Re Tr(W(v) ρ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem periodicBrick_pauliScore_unbiased : ∀ {k : ℕ} {G H : Type} [inst : Fintype G] [inst_1 : Fintype H]\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op)\n  (h2U : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U)\n  (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n  (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op)\n  (h2V : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design ν V)\n  (ρ :\n    Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord (2 * (k + 1)))\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord (2 * (k + 1))) ℂ)\n  (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n  (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord (2 * (k + 1))),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.snapshotLaw\n          (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickDist k μ ν)\n          (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp U V) ⋯ ρ hρ ht).expect\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliScore\n        (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp U V) v\n        (QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix\n            (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicSupportBits v)).trace) =\n    (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v * ρ).trace.re",
+    "statement_sha256": "62461985e7f7e45d993047496783322b5e5dbea2d89eb89c0a26328455fb54dd"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_theorem1_full": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Theorem 1 Eq. (10): when every periodic shifted brick is active, the diagonal frame\neigenvalue equals `periodicFactor k = Σ_pb(2k + 2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c008"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem periodicBrick_theorem1_full : ∀ {k : ℕ} {G H : Type} [inst : Fintype G] [inst_1 : Fintype H]\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n      (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design ν V →\n        ∀ (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord (2 * (k + 1))),\n          (∀ (i : Fin (k + 1)),\n              QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicSupportBit v i = true) →\n            QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry\n                (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickDist k μ ν)\n                (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp U V) v v =\n              ↑(QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodicFactor k)",
+    "statement_sha256": "f94b97a74516c16f3723660b623f15cca50e51a82123aa7d8b57be3c9b8ca415"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrick_theorem1_runs": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Theorem 1 Eqs. (9) & (11): whenever at least one periodic shifted brick is inactive\n(`periodicSupportBits v = l1 ++ false :: l2`), the diagonal frame eigenvalue factors as the\nexact open run product `∏_{l ∈ oneRuns (l2 ++ l1)} Σ_ob(2l + 2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem periodicBrick_theorem1_runs : ∀ {k : ℕ} {G H : Type} [inst : Fintype G] [inst_1 : Fintype H]\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n      (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design ν V →\n        ∀ (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord (2 * (k + 1))) (l1 l2 : List Bool),\n          QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicSupportBits v = l1 ++ false :: l2 →\n            QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry\n                (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickDist k μ ν)\n                (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicBrickOp U V) v v =\n              ↑(QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openRunProduct (l2 ++ l1))",
+    "statement_sha256": "a1e293df4ca8f8e711bd4245e80ae69e75b17cf00b1ed036655227e779a20c36"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicShiftedLayer_unitary": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "theorem periodicShiftedLayer_unitary : ∀ {k : ℕ} {H : Type} (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (h : H), Matrix.conjTranspose (V h) * V h = 1) →\n    ∀ (h : Fin (k + 1) → H),\n      (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicShiftedLayer V h).conjTranspose *\n          QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicShiftedLayer V h =\n        1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem periodicShiftedLayer_unitary : ∀ {k : ℕ} {H : Type} (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (h : H), Matrix.conjTranspose (V h) * V h = 1) →\n    ∀ (h : Fin (k + 1) → H),\n      (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicShiftedLayer V h).conjTranspose *\n          QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.periodicShiftedLayer V h =\n        1",
+    "statement_sha256": "290503116a7154edb492d0819f444d65f2636ef24b2a968ed3e488579a1b3f11"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unitary2Design_brick_pauli": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Lemma 6 Eq. (43) specialized to a two-qubit brick: any 2-qubit unitary 2-design maps\n`pauliBrick p1 q1 ⊗ pauliBrick p2 q2` to `0` if `(p1,q1) ≠ (p2,q2)`, `1` if both are `I⊗I`,\nand `(1/15)(4 F - 1)` otherwise.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003",
+          "c010"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem unitary2Design_brick_pauli : ∀ {H : Type} [inst : Fintype H] (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n  (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design ν V →\n    ∀ (p1 q1 p2 q2 : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.twirl2 ν V\n          (Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n            (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick p1 q1)\n            (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.pauliBrick p2 q2)) =\n        if p1 = p2 ∧ q1 = q2 then\n          if\n              p1 = QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1 ∧\n                q1 = QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1 then\n            1\n          else\n            (1 / 15) •\n              (4 •\n                  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp\n                    QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Brick -\n                1)\n        else 0",
+    "statement_sha256": "713bfa39149f7c2dfabbbf1b867f9a6b47553008b57b7db5e575d330bf0a5241"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unitary2Design_brick_proj": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "Lemma 6 Eq. (42) specialized to a two-qubit brick measurement projector `|ab⟩⟨ab|`:\nany 2-qubit unitary 2-design satisfies `E[(U† |ab⟩⟨ab| U)⊗²] = (1/20)(1 + F)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003",
+          "c010"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem unitary2Design_brick_proj : ∀ {G : Type} [inst : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ab : QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Brick),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.twirl2 μ (fun g => Matrix.conjTranspose (U g))\n          (Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n            (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.projBrick ab)\n            (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.projBrick ab)) =\n        (1 / 20) •\n          (1 +\n            QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp\n              QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Brick)",
+    "statement_sha256": "70e4c65630c4170350492e9870a4e84530d2cf86b3a0e751628e39338e3031a6"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unitary2Design_conjTranspose": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "The adjoint ensemble `(μ, U†)` of any finite unitary 2-design `(μ, U)` is also a unitary\n2-design.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003",
+          "c010"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem unitary2Design_conjTranspose : ∀ {J G : Type} [inst : Fintype J] [inst_1 : DecidableEq J] [inst_2 : Fintype G]\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (U : G → Matrix J J ℂ),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ fun g => (U g).conjTranspose",
+    "statement_sha256": "6464b1d0484f4a0672d6bb386cc7451930522debfc1acf9fe0a32461e5ea27a7"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unshiftedLayer_unitary": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/GeneralSupportFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame",
+    "note": "theorem unshiftedLayer_unitary : ∀ {k : ℕ} {G : Type} (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n    ∀ (g : Fin (k + 1) → G),\n      (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unshiftedLayer U g).conjTranspose *\n          QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unshiftedLayer U g =\n        1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem unshiftedLayer_unitary : ∀ {k : ℕ} {G : Type} (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n    ∀ (g : Fin (k + 1) → G),\n      (QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unshiftedLayer U g).conjTranspose *\n          QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame.unshiftedLayer U g =\n        1",
+    "statement_sha256": "56d9bad69084bf88b2959fe22c86a5017f54b1d83740401f83a51a26f83ece5c"
+  },
   "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal": {
     "file": "QatlibClassicalShadows/Papers/BrickShad23/IndependentFrame.lean",
     "module": "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame",
@@ -52,6 +565,1068 @@
     ],
     "statement": "theorem measurement_moment : ∀ {G : Type} [inst : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n    QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.SwapRange μ U →\n      ∀ (P : QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n        Matrix.trace P = 1 →\n          (P * P).trace = 1 →\n            QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.moment μ U P =\n              (1 / 20) • (1 + QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.flip)",
     "statement_sha256": "7e33eaee0c1c878ae8bee9a6e4b6b6252e789083442f955443b8fd12875cd07d"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct_dot_bAct": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "theorem bAct_dot_bAct : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct ⬝ᵥ\n    QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct =\n  4",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem bAct_dot_bAct : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct ⬝ᵥ\n    QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct =\n  4",
+    "statement_sha256": "edcc4642f55fde03de0cf2744d8f9fa639d8e7ed9738f7c93338ec5cf17817b2"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct_dot_bId": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "theorem bAct_dot_bId : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct ⬝ᵥ\n    QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId =\n  4",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem bAct_dot_bId : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct ⬝ᵥ\n    QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId =\n  4",
+    "statement_sha256": "961079f9588281adb1fefc615c7c4b35fae3848d7dbc0b847ea2cdfd4265f929"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId_dot_bAct": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "theorem bId_dot_bAct : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId ⬝ᵥ\n    QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct =\n  4",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem bId_dot_bAct : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId ⬝ᵥ\n    QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bAct =\n  4",
+    "statement_sha256": "068401d5767c2758374aa46e1621c8db4761b02fb06c907ac1957cde79e8c424"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId_dot_bId": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "theorem bId_dot_bId : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId ⬝ᵥ\n    QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId =\n  20",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c009"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem bId_dot_bId : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId ⬝ᵥ\n    QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId =\n  20",
+    "statement_sha256": "d18d47fec3f60ae9b714ba08cdfde825b07e0e620576ac82e04c480409de26e0"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId_transfer_pow_bId": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "Lemma 5 Eq. (37): `bIdᵀ · transfer^(k+1) · bId = 4 t₁(2k+4) + 2 t₂(2k+4) = openTrace k`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c009"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem bId_transfer_pow_bId : ∀ (k : ℕ),\n  QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId ⬝ᵥ\n      (QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer ^ (k + 1)).mulVec\n        QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId =\n    Qatlib.Papers.BrickShad23.TraceRecurrence.openTrace k",
+    "statement_sha256": "fa72ea2c45d3297f01df3bb03caf8e7419b42850ba88e63ce43322f097c8ebc1"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_append": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "theorem chainMatrix_append : ∀ (l1 l2 : List Bool),\n  QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix (l1 ++ l2) =\n    QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix l1 *\n      QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix l2",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem chainMatrix_append : ∀ (l1 l2 : List Bool),\n  QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix (l1 ++ l2) =\n    QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix l1 *\n      QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix l2",
+    "statement_sha256": "f18f0ae92b6db280c6784b88a7af598d9545beee4a71036394e1612ed58fe029"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_replicate_true": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "theorem chainMatrix_replicate_true : ∀ (k : ℕ),\n  QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix (List.replicate k true) =\n    ((1 / 300) • QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer) ^ k",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c008",
+          "c009"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem chainMatrix_replicate_true : ∀ (k : ℕ),\n  QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix (List.replicate k true) =\n    ((1 / 300) • QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer) ^ k",
+    "statement_sha256": "aa4bd60da013a40f98cdbac0751154c186ccb92ea27692c1693f372a514d6873"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_trace_all_true": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "Periodic full-support chain trace equals `periodicFactor k = Σ_pb(2k + 2)` (Eq. (10)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c008"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem chainMatrix_trace_all_true : ∀ (k : ℕ),\n  (QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix (List.replicate (k + 1) true)).trace =\n    QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodicFactor k",
+    "statement_sha256": "38434ce0ad98bedd9df456ed9511fe44b56ec454241832715a15a7a0ae46217e"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_trace_append_comm": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "Cyclic trace invariance for periodic brickwork chains: rotating the ring preserves the trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem chainMatrix_trace_append_comm : ∀ (l1 l2 : List Bool),\n  (QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix (l1 ++ l2)).trace =\n    (QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix (l2 ++ l1)).trace",
+    "statement_sha256": "65ae9a8a2a914c7f14d618ca3c02381b83cede8caecf44465bdba6e7a406807a"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix_trace_false_cons": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "Periodic chain with an inactive brick (`false`) at the seam opens to `openChainVal false false`\nand therefore equals the exact Theorem 1 Eq. (9) run product.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem chainMatrix_trace_false_cons : ∀ (rest : List Bool),\n  (QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix (false :: rest)).trace =\n    QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openRunProduct rest",
+    "statement_sha256": "d32a23feab34b469d91d9f193054e237f9ee695d7cd1db6207a2ea8bca5a324d"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.oneRuns_pos": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "theorem oneRuns_pos : ∀ (bits : List Bool), ∀ l ∈ QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.oneRuns bits, 0 < l",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem oneRuns_pos : ∀ (bits : List Bool), ∀ l ∈ QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.oneRuns bits, 0 < l",
+    "statement_sha256": "169612fbfe79eed541acf66147054393cc905438ded49e804319f87f78d06e26"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openAux_pos": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "theorem openAux_pos : ∀ (k : ℕ),\n  0 < (Qatlib.Papers.BrickShad23.TraceRecurrence.openAux k).1 ∧\n    0 < (Qatlib.Papers.BrickShad23.TraceRecurrence.openAux k).2",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openAux_pos : ∀ (k : ℕ),\n  0 < (Qatlib.Papers.BrickShad23.TraceRecurrence.openAux k).1 ∧\n    0 < (Qatlib.Papers.BrickShad23.TraceRecurrence.openAux k).2",
+    "statement_sha256": "cdba6ab722d074b581c54a06a484bcd1abc41db9421565c3f5922b5732bac0f1"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_idle_eq_runProduct": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "Theorem 1 Eq. (9) open-chain factorization: for any sequence of second-layer brick support\nbits with idle endpoints, `openChainVal false false bits` equals the exact product of\n`Σ_ob(2l + 2)` over all maximal contiguous `true`-runs `l ∈ oneRuns bits`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c009"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openChainVal_idle_eq_runProduct : ∀ (bits : List Bool),\n  QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal false false bits =\n    QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openRunProduct bits",
+    "statement_sha256": "994f98e975b8cb7e567c945976cc5befde4544ac7ee698085030ce11c67ace58"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_nil_bothAct": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "theorem openChainVal_nil_bothAct : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal true true [] = 1 / 5",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openChainVal_nil_bothAct : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal true true [] = 1 / 5",
+    "statement_sha256": "9c02b27023f585d151ea8f2ae7d406567fb34bb74d3d42a08c7af844198c0c67"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_nil_idle": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "theorem openChainVal_nil_idle : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal false false [] = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c009"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openChainVal_nil_idle : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal false false [] = 1",
+    "statement_sha256": "6ae2bba35eb806d4cf869eb9f3f86db16d04dba729cc58199cda74fb25579f4a"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_nil_leftAct": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "theorem openChainVal_nil_leftAct : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal true false [] = 1 / 5",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openChainVal_nil_leftAct : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal true false [] = 1 / 5",
+    "statement_sha256": "001f1fcb9502e41ed33ac54bdf99b0f89912588cbfa1015f4d6adbbfd41b5069"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_nil_rightAct": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "theorem openChainVal_nil_rightAct : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal false true [] = 1 / 5",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openChainVal_nil_rightAct : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal false true [] = 1 / 5",
+    "statement_sha256": "6767ffbd082332846ef4692da3fdcc7415f19a8809fc16ea6e5e4d76c18a3915"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_pos": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "Positivity of `openChainVal` for arbitrary endpoints and arbitrary support bitstrings\n(ensuring invertibility of every brickwork frame eigenvalue).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openChainVal_pos : ∀ (la ra : Bool) (bits : List Bool), 0 < QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal la ra bits",
+    "statement_sha256": "2f62b7dcf387bb858f2b1b790e3ad96d3b4c5f7324108dc2cdd766790ac20ce3"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_replicate_true_idle": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "A contiguous run of `k + 1` active bricks with idle endpoints evaluates to `openFactor k`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c009"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openChainVal_replicate_true_idle : ∀ (k : ℕ),\n  QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal false false (List.replicate (k + 1) true) =\n    QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openFactor k",
+    "statement_sha256": "17bd35d82aa4a93ea40196821da81743eea0f16fb6ead98b6c3925d374a2bd43"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal_split_false": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "Rank-one decoupling lemma: every inactive second-layer brick (`false`) splits an open chain\ninto the exact product of two independent open subchains with idle interior endpoints.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openChainVal_split_false : ∀ (la ra : Bool) (l1 l2 : List Bool),\n  QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal la ra (l1 ++ false :: l2) =\n    QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal la false l1 *\n      QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal false ra l2",
+    "statement_sha256": "f7b52052179f0fb99ddda0163a002ffa17bc0250c8db65f8fc1f1a7772bc477f"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openFactor_eq": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "Theorem 1 Eq. (11): closed-form radical expression for `openFactor k = Σ_ob(2k+4)`, derived\nfrom `Qatlib.Papers.BrickShad23.TraceRecurrence.open_formula`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c009"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openFactor_eq : ∀ (k : ℕ),\n  QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openFactor k =\n    5 / (2 * √41) * ((25 - 3 * √41) * ((5 + √41) / 50) ^ (k + 2) - (25 + 3 * √41) * ((5 - √41) / 50) ^ (k + 2))",
+    "statement_sha256": "3088bf1f0e808a9515c3f2789767f4d76cd292a1f1619dd247c159d01ea82170"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openFactor_pos": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "theorem openFactor_pos : ∀ (k : ℕ), 0 < QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openFactor k",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c009"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem openFactor_pos : ∀ (k : ℕ), 0 < QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openFactor k",
+    "statement_sha256": "ce7ed23056dadc41c2bc478d0df1170a3731ff9d95b06ba8c3e341f51b74c26a"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.open_n4_concrete_values": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "Concrete `n = 4` open-boundary evaluations (demonstrating exact active-endpoint values vs.\nprinted Theorem 1 Eq. (9)):\n- `I⊗I⊗I⊗I`: `1`\n- `I⊗X⊗I⊗I`: `openFactor 0 = 13 / 125`\n- `X⊗I⊗I⊗I` (active left endpoint, idle middle brick): `1 / 5` (printed Eq. (9) gives `1`)\n- `X⊗X⊗I⊗I` (active left endpoint, active middle brick): `9 / 125` (printed Eq. (9) gives `13 / 125`)",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007",
+          "c009"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem open_n4_concrete_values : QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal false false [false] = 1 ∧\n  QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal false false [true] = 13 / 125 ∧\n    QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openFactor 0 = 13 / 125 ∧\n      QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal true false [false] = 1 / 5 ∧\n        QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openChainVal true false [true] = 9 / 125",
+    "statement_sha256": "dc913a55945c7764aaa65830d02e117da395e8b995ffda29e5dc84e14dfb11d3"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.periodic_chain_dichotomy": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "Theorem 1 Eq. (9) full periodic transfer dichotomy: for any nonempty brick-support list `bits`,\neither every brick is active and `(chainMatrix bits).trace = periodicFactor (bits.length - 1)`,\nor some brick is inactive (`bits = l1 ++ false :: l2`) and `(chainMatrix bits).trace` equals\nthe exact open run product `openRunProduct (l2 ++ l1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem periodic_chain_dichotomy : ∀ (bits : List Bool),\n  bits ≠ [] →\n    (∀ b ∈ bits, b = true → True) ∧\n      ((∀ b ∈ bits, b = true) →\n          (QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix bits).trace =\n            QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodicFactor (bits.length - 1)) ∧\n        ∀ (l1 l2 : List Bool),\n          bits = l1 ++ false :: l2 →\n            (QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix bits).trace =\n              QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.openRunProduct (l2 ++ l1)",
+    "statement_sha256": "a9485fc93ae187fc739283bb24248c4073ff5310bb8b30d141b1d6b7c72f2f20"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.periodic_chain_pos": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "Positivity of every nonempty periodic chain trace (all brickwork Pauli eigenvalues are > 0).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem periodic_chain_pos : ∀ (bits : List Bool), bits ≠ [] → 0 < (QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.chainMatrix bits).trace",
+    "statement_sha256": "41b503784330fd1db0e95545147b7193852cdd3e7b4f2a172823e63796b5bad0"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.transfer_pow_bId": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/OpenTransfer.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer",
+    "note": "Lemma 5 Eqs. (35)–(36): iterating `transfer` on the idle boundary vector `bId = (4, 2)`\nproduces the exact auxiliary trace pair `(t₁(2k+4), t₂(2k+4)) = openAux k`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c009"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem transfer_pow_bId : ∀ (k : ℕ),\n  (QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer ^ (k + 1)).mulVec\n        QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId 0 =\n      (Qatlib.Papers.BrickShad23.TraceRecurrence.openAux k).1 ∧\n    (QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer ^ (k + 1)).mulVec\n        QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer.bId 1 =\n      (Qatlib.Papers.BrickShad23.TraceRecurrence.openAux k).2",
+    "statement_sha256": "6e62983aa2869fd9daba1158fd68fa88a2bf17019f25a0f067a288d424c2dda9"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.canonicalDual_reconstructs": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "Eq. (6) full operator reconstruction: if every Pauli eigenvalue is nonzero, applying the\ninverse frame `S⁻¹(E_{x,U})` reproduces `ρ` in expectation (canonical dual frame identity).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem canonicalDual_reconstructs : ∀ {n : ℕ} {G : Type} [inst : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U :\n    G →\n      Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.RightPauliInvariant μ U →\n    (∀ (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry μ U v v ≠ 0) →\n      ∀\n        (ρ :\n          Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n            (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ),\n        have dualInv := fun A =>\n          ∑ v,\n            (((QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v).conjTranspose * A).trace / 2 ^ n /\n                QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry μ U v v) •\n              QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v;\n        dualInv (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp μ U ρ) = ρ",
+    "statement_sha256": "d5214f3d113688cb5cd37125c947c6de0d65a9affb82ad2cc72e8d979a5829c1"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op_unitary": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem clifford1Op_unitary : ∀ (g : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Clifford1),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op g).conjTranspose *\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op g =\n    1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c010"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem clifford1Op_unitary : ∀ (g : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Clifford1),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op g).conjTranspose *\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op g =\n    1",
+    "statement_sha256": "fa5f369deddeba50c4fe94476fe94911fbe1daa1a9f0568a08cd1267ff5e2915"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1_isUnitary2Design": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "Exact 1-qubit unitary 2-design theorem: the explicit 24-element single-qubit Clifford group\nsatisfies `IsUnitary2Design` on every two-copy operator `A ∈ ℂ^{4×4}` (Lemma 6 Eq. (44)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c010"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem clifford1_isUnitary2Design : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op",
+    "statement_sha256": "5a5e70dffcf601b7edade261c3ee5f57ebb7eb4d4ea5beb0523c1817a20b070a"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1_twirl_pauli": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "The explicit 24-element single-qubit Clifford group matches the Haar second moment on every\npair of single-qubit Pauli operators (Eq. (43)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem clifford1_twirl_pauli : ∀ (u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.twirl2\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op\n      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 u)\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v)) =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.haarTwirl2\n      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 u)\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v))",
+    "statement_sha256": "e92ddf58b793b3d870570e345bad7938b586ff79c9e67c8d7d3a59d1c35f4e41"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_born_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem effect_born_nonneg : ∀ {n : ℕ}\n  (U ρ :\n    Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ),\n  ρ.PosSemidef →\n    ∀ (x : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n),\n      0 ≤ (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect U x * ρ).trace.re",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem effect_born_nonneg : ∀ {n : ℕ}\n  (U ρ :\n    Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ),\n  ρ.PosSemidef →\n    ∀ (x : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n),\n      0 ≤ (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect U x * ρ).trace.re",
+    "statement_sha256": "22ca483cedf45032932677634db9f99b4af23b657d067484553d422bf8343f2f"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_born_sum": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem effect_born_sum : ∀ {n : ℕ}\n  (U ρ :\n    Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ),\n  U.conjTranspose * U = 1 → ∑ x, (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect U x * ρ).trace = ρ.trace",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem effect_born_sum : ∀ {n : ℕ}\n  (U ρ :\n    Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ),\n  U.conjTranspose * U = 1 → ∑ x, (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect U x * ρ).trace = ρ.trace",
+    "statement_sha256": "0e5e9bb337d83a27e794fe4bd92a1702e588dd7b38c976632f63e1333040c4a6"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_hermitian": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem effect_hermitian : ∀ {n : ℕ}\n  (U :\n    Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ)\n  (x : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect U x).conjTranspose =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect U x",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem effect_hermitian : ∀ {n : ℕ}\n  (U :\n    Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ)\n  (x : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect U x).conjTranspose =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect U x",
+    "statement_sha256": "150f16f8c6a77bbb6f2160b1acc7958b751e9e9b4f6b2390bc085e25f4aa8cef"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_right_mul": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem effect_right_mul : ∀ {n : ℕ}\n  (U V :\n    Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ)\n  (x : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect (U * V) x =\n    V.conjTranspose * QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect U x * V",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem effect_right_mul : ∀ {n : ℕ}\n  (U V :\n    Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ)\n  (x : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect (U * V) x =\n    V.conjTranspose * QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect U x * V",
+    "statement_sha256": "fa1258d1f38112db127db80eb9c332f4aa1956048c164d9a15bb43f92feac011"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect_sum_one": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem effect_sum_one : ∀ {n : ℕ}\n  (U :\n    Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ),\n  U.conjTranspose * U = 1 → ∑ x, QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect U x = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem effect_sum_one : ∀ {n : ℕ}\n  (U :\n    Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ),\n  U.conjTranspose * U = 1 → ∑ x, QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect U x = 1",
+    "statement_sha256": "9661a52a87c33d98d428027cd07bcabf8dedb01a2c5bc9ef2b577f968db63ba4"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry_diag_real_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "Diagonal frame entries `(v | S | v)` are nonnegative real numbers.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem frameEntry_diag_real_nonneg : ∀ {n : ℕ} {G : Type} [inst : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U :\n    G →\n      Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ)\n  (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry μ U v v).im = 0 ∧\n    0 ≤ (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry μ U v v).re",
+    "statement_sha256": "187cfdeedbd27f0eb4aba651e59548799d35a47c5b151bd495f81b315d8eb864"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry_eq_sum": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "Explicit Hilbert–Schmidt expansion of `(u | S | v)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem frameEntry_eq_sum : ∀ {n : ℕ} {G : Type} [inst : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U :\n    G →\n      Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ)\n  (u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry μ U u v =\n    (∑ g,\n        ↑(μ.prob g) *\n          ∑ x,\n            (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect (U g) x *\n                  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v).trace *\n              ((QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp u).conjTranspose *\n                  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.effect (U g) x).trace) /\n      2 ^ n",
+    "statement_sha256": "1869479460b4a5f1714ae6af81eef08a3377ccd70c95980bcf9de8ca4f3b61bb"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry_off_diag_zero": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "§2.2 Pauli-basis diagonalization: for any right-Pauli-invariant ensemble, all off-diagonal\nframe entries vanish (`(u | S | v) = 0` for `u ≠ v`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem frameEntry_off_diag_zero : ∀ {n : ℕ} {G : Type} [inst : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U :\n    G →\n      Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.RightPauliInvariant μ U →\n    ∀ {u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n},\n      u ≠ v → QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry μ U u v = 0",
+    "statement_sha256": "fc290a562f8070466f17e60d473aa2ac8a87cd35914a9fbd5cc9a40113237245"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp_pauli_covariant": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "Right-Pauli invariance implies Pauli-group covariance `W(a) S(W(a) ρ W(a)†) W(a)† = S(ρ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem frameOp_pauli_covariant : ∀ {n : ℕ} {G : Type} [inst : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U :\n    G →\n      Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.RightPauliInvariant μ U →\n    ∀ (a : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n)\n      (ρ :\n        Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n          (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp a *\n            QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp μ U\n              (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp a * ρ *\n                (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp a).conjTranspose) *\n          (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp a).conjTranspose =\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp μ U ρ",
+    "statement_sha256": "d97f3c29b3388542f87b38b22e07aa412c36f817e51bdffbd2ab8c86725def7d"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp_pauli_eigen": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "Every Pauli operator `W(v)` is an eigenvector of a right-Pauli-invariant frame operator `S`\nwith eigenvalue `(v | S | v)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem frameOp_pauli_eigen : ∀ {n : ℕ} {G : Type} [inst : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U :\n    G →\n      Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.RightPauliInvariant μ U →\n    ∀ (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp μ U\n          (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v) =\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry μ U v v •\n          QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v",
+    "statement_sha256": "58af07c819e66105a1a424d6e37055b6cb40c98ead0f7971f49dd6124e9a682c"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localCliffordOp_unitary": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem localCliffordOp_unitary : ∀ {n : ℕ} (g : Fin n → QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Clifford1),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localCliffordOp g).conjTranspose *\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localCliffordOp g =\n    1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem localCliffordOp_unitary : ∀ {n : ℕ} (g : Fin n → QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Clifford1),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localCliffordOp g).conjTranspose *\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localCliffordOp g =\n    1",
+    "statement_sha256": "8ba5a9708786cd6eb340bb395ebedef0f221e8a043b3bcbe7d0b83ded25abe26"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localClifford_frameEntry": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "Appendix A.1 Eqs. (45)–(48): the `n`-qubit local Clifford frame is diagonal in the Pauli\nbasis with exact eigenvalue `3^{-|supp_LC(v)|}` (and off-diagonal entries zero).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010",
+          "c012"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem localClifford_frameEntry : ∀ {n : ℕ} (u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localCliffordDist n)\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localCliffordOp u v =\n    if u = v then (1 / 3) ^ QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliWeight v else 0",
+    "statement_sha256": "4c7f58fcb6fbedccccf92fb737c076c5504cef164e28e45522316622df116173"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localClifford_frame_eigen": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "Local Clifford frame eigenoperator identity: `S_LC(W(v)) = 3^{-|supp_LC(v)|} W(v)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem localClifford_frame_eigen : ∀ {n : ℕ} (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameOp\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localCliffordDist n)\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.localCliffordOp\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v) =\n    (1 / 3) ^ QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliWeight v •\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v",
+    "statement_sha256": "b8bd967582258b38add90da1ec38673b4f5b43d3d6c76956aa9437aa13f60993"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_completeness": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem pauli1_completeness : ∀ (a b x y : Fin 2),\n  ∑ v,\n      star (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v x y) *\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v a b =\n    if a = x ∧ b = y then 2 else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauli1_completeness : ∀ (a b x y : Fin 2),\n  ∑ v,\n      star (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v x y) *\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v a b =\n    if a = x ∧ b = y then 2 else 0",
+    "statement_sha256": "16298e8dc0cb16c6e820e478c60778ef430fa2e73cb5e11b5afdc6cd24a807a5"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_conj": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem pauli1_conj : ∀ (a v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 a *\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v *\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 a).conjTranspose =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pSign\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.symp1 a v) •\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauli1_conj : ∀ (a v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 a *\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v *\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 a).conjTranspose =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pSign\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.symp1 a v) •\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v",
+    "statement_sha256": "a9846ff447247eade99c417ea01e70934189b9e6ac27529477b32cae8695b73c"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_exists_anticomm": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem pauli1_exists_anticomm : ∀ {u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1},\n  u ≠ v →\n    ∃ a,\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pSign\n            (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.symp1 a u) *\n          QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pSign\n            (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.symp1 a v) =\n        -1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauli1_exists_anticomm : ∀ {u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1},\n  u ≠ v →\n    ∃ a,\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pSign\n            (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.symp1 a u) *\n          QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pSign\n            (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.symp1 a v) =\n        -1",
+    "statement_sha256": "334f223abc40e50c6062c58c52a5f78e6e3701fcb744b5942b1c4225fd353a37"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_hermitian": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem pauli1_hermitian : ∀ (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v).conjTranspose =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauli1_hermitian : ∀ (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v).conjTranspose =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v",
+    "statement_sha256": "190d023e743d3a474ee01dfcd33be370c865db3c9da4821c4715be0f726ee25c"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_hilbertSchmidt": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem pauli1_hilbertSchmidt : ∀ (u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  ((QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 u).conjTranspose *\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v).trace =\n    if u = v then 2 else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauli1_hilbertSchmidt : ∀ (u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  ((QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 u).conjTranspose *\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v).trace =\n    if u = v then 2 else 0",
+    "statement_sha256": "90dd62485d5361a46d3a258324fb9807f618d21a6176f12b54bf70f61a4a3c09"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_sq": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem pauli1_sq : ∀ (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v *\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v =\n    1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauli1_sq : ∀ (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v *\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v =\n    1",
+    "statement_sha256": "01b806dc38793ecec8117e6cfa9f1b8c82d14d2f736f885567a2c1bd9670f748"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_trace": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem pauli1_trace : ∀ (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v).trace =\n    if v = QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1 then 2 else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauli1_trace : ∀ (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v).trace =\n    if v = QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId1 then 2 else 0",
+    "statement_sha256": "ddb7a24eba517f171701cd729d5c5bef28fa7375eee7f4e8305bef693eefefa5"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1_unitary": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem pauli1_unitary : ∀ (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v).conjTranspose *\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v =\n    1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauli1_unitary : ∀ (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Pauli1),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v).conjTranspose *\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 v =\n    1",
+    "statement_sha256": "f07d78f97dbcc48bae342d37c100e9aae0bb32db1f7218127540b66dbde8b6ab"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_conj": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem pauliOp_conj : ∀ {n : ℕ} (a v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp a *\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v *\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp a).conjTranspose =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliSympSign a v •\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauliOp_conj : ∀ {n : ℕ} (a v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp a *\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v *\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp a).conjTranspose =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliSympSign a v •\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v",
+    "statement_sha256": "d339431995ab9c60f0cee3899b81c7527f6328fffbc9feb03d5080218131a984"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_exists_anticomm": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem pauliOp_exists_anticomm : ∀ {n : ℕ} {u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n},\n  u ≠ v →\n    ∃ a,\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliSympSign a u *\n          QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliSympSign a v =\n        -1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauliOp_exists_anticomm : ∀ {n : ℕ} {u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n},\n  u ≠ v →\n    ∃ a,\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliSympSign a u *\n          QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliSympSign a v =\n        -1",
+    "statement_sha256": "0f5983f3df8fc8b5c8238367b56b134daf21e2a4d2cfdb1cfb6a54da1fa0ace7"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_expansion": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "Completeness of the `n`-qubit Pauli basis: every `2ⁿ × 2ⁿ` matrix expands in `{W(v)}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauliOp_expansion : ∀ {n : ℕ}\n  (A :\n    Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ),\n  A =\n    ∑ v,\n      (((QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v).conjTranspose * A).trace / 2 ^ n) •\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v",
+    "statement_sha256": "5f04ed598d1e5c9559167ee0597e7ecb2d6c53268c8e1ec3be61df1fdc0f07cb"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_hermitian": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem pauliOp_hermitian : ∀ {n : ℕ} (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v).conjTranspose =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauliOp_hermitian : ∀ {n : ℕ} (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v).conjTranspose =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v",
+    "statement_sha256": "80f734697a1762f5e00772f2918c383b92886f2dc22845d45f48a4be6ee2140c"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_hilbertSchmidt": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "Hilbert–Schmidt orthogonality of the `n`-qubit Pauli basis (Eqs. (1) & (4)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauliOp_hilbertSchmidt : ∀ {n : ℕ} (u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  ((QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp u).conjTranspose *\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v).trace =\n    if u = v then 2 ^ n else 0",
+    "statement_sha256": "7f8ee5fbb540def146211c0a0c5f2af4d0b6716b6a6f8f8002a68b686b011896"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_sq": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem pauliOp_sq : ∀ {n : ℕ} (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v *\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v =\n    1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauliOp_sq : ∀ {n : ℕ} (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v *\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v =\n    1",
+    "statement_sha256": "c17a67b30cce2ee8321d70ed641f820af8bdc730442e646fe3bea4eacb35a8c0"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_trace": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem pauliOp_trace : ∀ {n : ℕ} (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v).trace =\n    if v = QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId n then 2 ^ n else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauliOp_trace : ∀ {n : ℕ} (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v).trace =\n    if v = QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId n then 2 ^ n else 0",
+    "statement_sha256": "1e1b48fbebc74c58da96391369074a11403f43923e7c372f32f3fd8457eceb6d"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp_unitary": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "theorem pauliOp_unitary : ∀ {n : ℕ} (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v).conjTranspose *\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v =\n    1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauliOp_unitary : ∀ {n : ℕ} (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v).conjTranspose *\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v =\n    1",
+    "statement_sha256": "03cb244c40b5be3d4eee53ba84431cc1a8590e28a35b29e4bd9786ba7110e400"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliScore_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "Eq. (6)–(7) unbiasedness: for a right-Pauli-invariant ensemble with nonzero diagonal frame\neigenvalue `λ = (v | S | v) ≠ 0`, the inverse-frame Pauli estimator has exact expectation\n`Re Tr(W(v) ρ)` on every density matrix `ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem pauliScore_unbiased : ∀ {n : ℕ} {G : Type} [inst : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U :\n    G →\n      Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ)\n  (hU : ∀ (g : G), (U g).conjTranspose * U g = 1),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.RightPauliInvariant μ U →\n    ∀\n      (ρ :\n        Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n          (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ)\n      (hρ : ρ.PosSemidef) (ht : ρ.trace = 1) (v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry μ U v v).re ≠ 0 →\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.snapshotLaw μ U hU ρ hρ ht).expect\n            (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliScore U v\n              (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.frameEntry μ U v v).re) =\n          (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v * ρ).trace.re",
+    "statement_sha256": "9d21911e287c81dca574a346716413564c6d62187505b2a587e2461eb68c55af"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.unitary2Design_eq42": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "Lemma 6 Eq. (42) for `k = 2`: any unitary 2-design maps `P ⊗ P` (with `Tr P = 1, Tr P² = 1`)\nto `(1 / (d (d + 1))) (1 + F)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003",
+          "c010"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem unitary2Design_eq42 : ∀ {J G : Type} [inst : Fintype J] [inst_1 : DecidableEq J] [inst_2 : Fintype G],\n  2 ≤ Fintype.card J →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (U : G → Matrix J J ℂ),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ (P : Matrix J J ℂ),\n          P.trace = 1 →\n            (P * P).trace = 1 →\n              QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.twirl2 μ U\n                  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) P P) =\n                (1 / (↑(Fintype.card J) * (↑(Fintype.card J) + 1))) •\n                  (1 + QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp J)",
+    "statement_sha256": "6918a74d94e01a46124f269f00e60779dc956df91ba60cfbd3c8cbd111ce038e"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.unitary2Design_eq43": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "Lemma 6 Eq. (43): for any `n`-qubit unitary 2-design (`n ≥ 1`), twirling `W(u) ⊗ W(v)` gives\n`I ⊗ I` when `u = v = 0`, `0` when `u ≠ v`, and `(d F - I) / (d² - 1)` when `u = v ≠ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003",
+          "c010"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem unitary2Design_eq43 : ∀ {n : ℕ} {G : Type} [inst : Fintype G],\n  1 ≤ n →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n      (U :\n        G →\n          Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n            (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ (u v : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.PauliWord n),\n          QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.twirl2 μ U\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp u)\n                (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliOp v)) =\n            if u = v then\n              if u = QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauliId n then 1\n              else\n                (1 / ((2 ^ n) ^ 2 - 1)) •\n                  (2 ^ n •\n                      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp\n                        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) -\n                    1)\n            else 0",
+    "statement_sha256": "5697ef3a0c8a210986bdcc408687a0e0ea00ed99b08fbd55a5da81b5d0eb66ce"
+  },
+  "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.unitary2Design_swapRange": {
+    "file": "QatlibClassicalShadows/Papers/BrickShad23/PauliFrame.lean",
+    "module": "QatlibClassicalShadows.Papers.BrickShad23.PauliFrame",
+    "note": "Bridge to `LocalTwirl.SwapRange`: any two-qubit unitary 2-design automatically satisfies\n`LocalTwirl.SwapRange` and therefore plugs directly into `LocalTwirl` and `IndependentFrame`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003",
+          "c010"
+        ],
+        "paper_id": "BrickShad23"
+      }
+    ],
+    "statement": "theorem unitary2Design_swapRange : ∀ {G : Type} [inst : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.SwapRange μ U",
+    "statement_sha256": "9e5260057a12662a749b4613089bd301a7250b6a7b40dda3bb8472643919b109"
   },
   "QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodic_factor_eq": {
     "file": "QatlibClassicalShadows/Papers/BrickShad23/PeriodicBounds.lean",
