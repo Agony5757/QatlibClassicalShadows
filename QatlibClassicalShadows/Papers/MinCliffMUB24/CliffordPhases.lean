@@ -105,7 +105,12 @@ theorem phase_add (D : Matrix (Fin n) (Fin n) (ZMod 2))
 theorem phase_unit (D : Matrix (Fin n) (Fin n) (ZMod 2)) (x : Word n) :
     star (phase D x) * phase D x = 1 := by
   have hu (b : ZMod 2) : star (sGate b) * sGate b = 1 := by
-    by_cases h : b = 0 <;> simp [sGate, h, Complex.star_def]
+    by_cases h : b = 0
+    · rw [sGate, ite_eq_left h]
+      simp
+    · rw [sGate, ite_eq_right h]
+      change Complex.conj Complex.I * Complex.I = 1
+      simp
   have hc (b : ZMod 2) : star (sign b) * sign b = 1 := by
     by_cases h : b = 0 <;> simp [sign, h]
   simp only [phase, star_mul', star_prod]

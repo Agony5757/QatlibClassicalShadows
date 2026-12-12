@@ -52,4 +52,12 @@ theorem circuit_effect (D : Matrix (Fin n) (Fin n) (ZMod 2)) (b x y : Word n) :
   simp only [circuit_entry, star_div₀, star_pow, Complex.star_def, Complex.conj_ofReal, effect]
   rw [div_mul_div_comm, ← mul_pow, hs]
 
+/-- A diagonal Pauli sign only XORs the recorded Walsh outcome, with the wire order fixed. -/
+theorem relabel_output (D : Matrix (Fin n) (Fin n) (ZMod 2)) (p b x : Word n) :
+    circuit D b x * walsh p x = circuit D (b+p) x := by
+  have pair : walsh (b+p) x = walsh b x * walsh p x := by
+    rw [walsh_comm (b+p), walsh_add, walsh_comm x b, walsh_comm x p]
+  simp only [circuit_entry, amplitude, pair]
+  ring
+
 end QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix
