@@ -1,0 +1,1322 @@
+{
+  "id": "CvShadowPrec22",
+  "cite_key": "CvShadowPrec22",
+  "title": "Precision Bounds on Continuous-Variable State Tomography using Classical Shadows",
+  "authors": [
+    "Srilekha Gandhari",
+    "Victor V. Albert",
+    "Thomas Gerrits",
+    "Jacob M. Taylor",
+    "Michael J. Gullans"
+  ],
+  "year": "2022",
+  "arxiv_id": "2211.05149",
+  "source": {
+    "kind": "paper",
+    "sha256": "42cfaa19b35aeb95ea51d942072a86f13605370f578aeff818b8441413d1b0f5",
+    "url": "https://arxiv.org/pdf/2211.05149v2",
+    "version": "v2"
+  },
+  "claims": [
+    {
+      "aspects": [
+        "resource",
+        "math",
+        "asymptotic"
+      ],
+      "id": "c001",
+      "locator": "§§II–III pp.3–5, Lemma II.1 Theorem III.1, Eqs. (1)–(15)",
+      "statement": "For a truncated N-dimensional single-mode block, construct measurement-dependent snapshots, and apply a bounded independent self-adjoint matrix-mean tail to repeated records. For homodyne data and 0<ε,δ<1 the displayed sufficient sample budget is (2C₁/ε²)N^(13/3)(log(1/δ)+log(2N)). Keep the source's norm convention and imported pattern-function estimate separate."
+    },
+    {
+      "aspects": [
+        "resource",
+        "asymptotic",
+        "math"
+      ],
+      "id": "c002",
+      "locator": "§III.B pp.5–6 and Appendix A pp.11–12, Eqs. (16)–(25)",
+      "statement": "Displace in a finite-area region and resolve photons or parity to build truncated PNR/parity shadows. The parity r=0 case has polynomial order N⁴ log N for fixed precision/confidence under the analyzed region scaling. The text distinguishes truncation approximation and the ill-conditioned heterodyne endpoint r=−1."
+    },
+    {
+      "aspects": [
+        "resource",
+        "math",
+        "asymptotic"
+      ],
+      "id": "c003",
+      "locator": "§IV pp.6–8, Theorem IV.1 Corollary IV.1.1, Eqs. (26)–(30)",
+      "statement": "Use tensor snapshots for a potentially entangled M-mode state via a signed product expansion. The sufficient budget uses N^(2M), the single-mode second-moment factor to the Mth power and ∑|cα|; for a specified k-mode reduced state, use the analogous k-mode bound."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c004",
+      "locator": "§III.A pp.4–5, Eqs. (9)–(10); §IV pp.6–7, Eqs. (26)–(28d)",
+      "statement": "The measurement families used for CV shadows are POVMs: for each quadrature angle the (non-normalizable) eigenstates resolve the identity, so homodyne yields a valid POVM, and multimode shadows are built from local, joint single-mode measurements with product effects σ(μ) = ⊗ᵢ σ(μⁱ). Positive normalized local effects therefore combine into a joint POVM on the truncated multimode space, which makes the sampled product effects a legitimate probability distribution."
+    }
+  ],
+  "summary": "Complete Lean 4 formalization of precision bounds for continuous-variable classical shadows (2211.05149v2), extending the locked Qatlib 5d52b36c TensorMoments algebraic core: proves the full general Tropp (2015) Matrix Bernstein inequality with separate variance ν² and range R for arbitrary ε > 0, the centered-vs.-uncentered second-moment Loewner inequality 𝔼[(S-ρ)²] = 𝔼[S²] - ρ² ≤ 𝔼[S²], trace-norm/operator-norm equivalence ‖X‖_∞ ≤ ‖X‖_1 ≤ N ‖X‖_∞, and Lemma II.1 (Eqs. (6)–(7)) in direct operator norm, trace norm, and printed form. Formalizes truncated Fock-space quadratures X_θ, truncated CCR [a_N, a_N†] = I - N |N-1⟩⟨N-1|, symmetric pattern-function snapshots (Eq. (11)), Theorem III.1 homodyne sample bounds (Eq. (16) and the exact printed 2 N^(13/3) C₁ / ε² (log(1/δ) + log(2N)) bound for N ≥ 2, C₁ ≥ 1), and Filter.Tendsto O(N^(13/3) log N) scaling under the explicit Artiles–Gill–Guţă [20] pattern-function norm hypothesis. Formalizes §III.B & Appendix A displaced-Fock T_r eigenvalues λ_r^{(n)}, dual involution T̄_r = T_{-r}, monotonicity and product bounds (Eqs. (A2)–(A4)), photon-parity r = 0 O(N⁴ log N) sample complexity (Eq. (24) and disk area A = 4πN) asymptotically beating the homodyne bound by O(N^(-1/3)), general |r| < 1 Eq. (A5) bounds, super-polynomial exponential divergence ((1+|r|)/(1-|r|))^(2N) for all 0 < |r| < 1, heterodyne endpoint r → -1⁺ divergence, and explicit triangle separation of statistical error from truncation bias. Directly imports and invokes TensorMoments.tensor_moment_law to prove productMatrix operator-norm submultiplicativity, multimode Born distributions and marginalization, unbiasedness (Eqs. (28a)–(28d)), ν_M² ≤ ν₁^(2M) ∑|c_α| (Eqs. (30a)–(30f)), separable ∑|c_α| = 1, Theorem IV.1 (Eq. (29)), Corollary IV.1.1 (Eq. (31)) both for any fixed k-mode subset and simultaneously across all binom(M, k) k-local reduced states (O(k log(2NM)) scaling), matrix Hölder (Eq. (33)), repaired quadratic-‖O_i‖_1² Corollary IV.1.2, and machine-checked Erratum e001 refuting printed linear-‖O_i‖_1 Eq. (34).",
+  "relations": [],
+  "supplemental_results": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Corollary IV.1.2 (p. 8) and Eq. (34) (p. 9) print the sufficient shadow size for estimating M multimode observables {O_i}_{i=1}^M as T = max_i (2 ‖O_i‖_1 N^(2k_i) ν^(2k_i) / ε²)(k_i log(2N) + log(M/δ)), which is linear in ‖O_i‖_1 (and omits both the separable-expansion factor ∑|c_α| and the Bernstein linear term Rε/(3 N^(k_i) ‖O_i‖_1)). Yet inverting the paper's own preceding matrix-Bernstein inequality on p. 8 (with (ε/‖O_i‖_1)² in the numerator of the exponent) requires quadratic scaling ‖O_i‖_1². On a valid single-mode N = 2, M = 1, k = 1 unbiased computational-basis POVM shadow of ρ = I/2 (ν₁² = 1/2, R = 1/2, ∑|c_α| = 1) with observable O = 200 Z (‖O‖_1 = 400), ε = 1/2, and δ = 1/8, the finite-sample Paley–Zygmund lower bound for i.i.d. Rademacher sums proves that the ceiling T of printed Eq. (34) achieves Pr(|Tr(O(σ_T - ρ))| ≤ ε) ≤ 13/16 < 7/8 = 1 - δ, refuting printed Eq. (34). Restoring ‖O_i‖_1², ∑|c_α|, and the Bernstein linear term restores the simultaneous 1 - δ guarantee.",
+      "source": {
+        "locator": "arXiv:2211.05149v2 PDF p. 8 Corollary IV.1.2 & bottom displayed matrix-Bernstein tail, and p. 9 Eq. (34).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2211.05149v2",
+          "https://arxiv.org/pdf/2211.05149v2#page=8",
+          "https://arxiv.org/pdf/2211.05149v2#page=9"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2211.05149v2: erratum_e001_eq34_exponent_gap proves that substituting printed Eq. (34) into the paper's own p. 8 tail bound yields exponent at most (k log(2N) + log(L/δ))/‖O‖_1, strictly too small whenever ‖O‖_1 > 1; rademacher_sum_paley_zygmund proves Pr((∑ ξ_t)² > T/4) ≥ 3/16 for every T ≥ 1; erratum_e001_eq34_counterexample constructs a concrete valid POVM shadow (N=2, M=1, k=1, ρ=I/2, O=200 Z, ε=1/2, δ=1/8) at T = ⌈T_lit⌉ where Pr(|Tr(O(σ_T - ρ))| ≤ ε) < 1 - δ; corollary_IV_1_2_repaired proves the corrected simultaneous 1 - δ bound with ‖O_i‖_1² and ∑|c_α|."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.erratum_e001_eq34_exponent_gap",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.rademacher_sum_paley_zygmund",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.erratum_e001_eq34_counterexample",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.corollary_IV_1_2_repaired",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.bernstein_exp_le_delta",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact algebraic inversion 2d exp(-Tε²/(2B)) ≤ δ for T ≥ (2B/ε²)(log(2d) + log(1/δ))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.bernstein_fact_bound",
+      "claims": [
+        "c001"
+      ],
+      "note": "Factorial lower bound 2·3^m ≤ (m+2)! driving the scalar Bernstein MGF series."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.centered_second_moment_eq",
+      "claims": [
+        "c001"
+      ],
+      "note": "Algebraic identity 𝔼[(S - ρ)²] = 𝔼[S²] - ρ² for matrix second moments."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.centered_second_moment_le_uncentered",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (7a) justification (p. 4): 𝔼[(S - ρ)²] ≤ 𝔼[S²] in Loewner order."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.centered_second_moment_le_uncentered_norm",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (7a): centered matrix variance bounded by ‖𝔼[S²]‖_∞ · I."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.exp_le_bernstein_matrix",
+      "claims": [
+        "c001"
+      ],
+      "note": "Hermitian functional-calculus lift of the scalar Bernstein MGF inequality."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.exp_le_bernstein_scalar",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact Tropp (2015) scalar Bernstein MGF bound exp(θx) ≤ 1 + θx + (θ²/(2(1-θR/3))) x² for |x| ≤ R, 0 ≤ θR < 3."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm_le_dim_mul_opNorm",
+      "claims": [
+        "c001"
+      ],
+      "note": "p. 4 norm equivalence upper half: ‖X‖_1 ≤ N ‖X‖_∞."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Nonnegativity of the Hermitian trace norm ∑|λ_i|."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitian_le_opNorm_smul_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "Loewner upper bound A ≤ ‖A‖_∞ · I for every finite Hermitian matrix."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitian_opNorm_eq_pi_norm_eigenvalues",
+      "claims": [
+        "c001"
+      ],
+      "note": "Spectral characterization of the operator norm of a Hermitian matrix."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyneSnapshot_isHermitian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (11): symmetric real pattern functions f_{mn} = f_{nm} make homodyne snapshots F(x_θ, θ) Hermitian."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyne_exponent_identity",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exponent identity N² · N^(7/3) = N^(13/3) = N^(4+1/3)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyne_range_bound_eq14",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (14): Artiles–Gill–Guţă [20] pattern-function bound yields deviation radius R = √C₁ N^(7/6) + 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyne_variance_bound_eq15",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eqs. (15a)–(15d): homodyne uncentered second-moment norm bound ν² ≤ C₁ N^(7/3)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_from_uncentered_variance",
+      "claims": [
+        "c001"
+      ],
+      "note": "Lemma II.1 driven directly by the uncentered second-moment parameter ν² = ‖𝔼[S²]‖_∞ (Eq. (7a))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_opNorm_sharp",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sharp direct operator-norm Lemma II.1 without the extra N² trace-norm conversion factor."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_printed",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact printed Lemma II.1 Eq. (6) with Rε/(2N) guaranteeing both ‖σ_T - ρ‖_1 ≤ ε and ‖σ_T - ρ‖_∞ ≤ ε."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_traceNorm",
+      "claims": [
+        "c001"
+      ],
+      "note": "p. 4 proof of Lemma II.1: trace-norm and operator-norm guarantee with exact Rε/(3N) term."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.matrix_bernstein_tail",
+      "claims": [
+        "c001"
+      ],
+      "note": "Full general Tropp (2015) Matrix Bernstein inequality Pr(‖∑ X_t‖_∞ ≥ Tε) ≤ 2d exp(-Tε²/(2(ν² + Rε/3))) for arbitrary ε > 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.matrix_bernstein_tail_sample_average",
+      "claims": [
+        "c001"
+      ],
+      "note": "Matrix Bernstein tail directly for the empirical shadow deviation ‖σ_T - ρ‖_∞."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.one_draw_matrix_mgf_bernstein",
+      "claims": [
+        "c001"
+      ],
+      "note": "One-draw matrix MGF upper bound with separate range R and second-moment ν²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.opNorm_le_hermitianTraceNorm",
+      "claims": [
+        "c001"
+      ],
+      "note": "p. 4 norm equivalence lower half: ‖X‖_∞ ≤ ‖X‖_1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.probEvent_compl",
+      "claims": [
+        "c001"
+      ],
+      "note": "Complement probability identity on finite independent sample tapes."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.probEvent_mono",
+      "claims": [
+        "c001"
+      ],
+      "note": "Monotonicity of finite-sample event probability."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.quadratureOp_isHermitian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (8): Hermiticity of the truncated Fock-space quadrature operator X_θ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.quadratureOp_pi_div_two",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (8): θ = π/2 yields the momentum quadrature (-i a + i a†)/√2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.quadratureOp_zero",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (8): θ = 0 yields the position quadrature (a + a†)/√2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.regularizedShadow_eq_average",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (5): Fock-space projection P_N σ_T P_N commutes with sample averaging."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.regularizedState_opNorm_le_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "Operator norm bound ‖P_N ρ P_N‖_∞ ≤ 1 for projected density matrices."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.regularizedState_psd",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (5): projected density matrix P_N ρ P_N preserves positive semidefiniteness."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage_expectation",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (4): unbiasedness 𝔼_𝒯[σ_T] = 𝔼_μ[σ(μ)] of the size-T classical shadow."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.theorem_III_1_asymptotic_scaling",
+      "claims": [
+        "c001"
+      ],
+      "note": "Filter.Tendsto proof that Eq. (16) homodyne sample budget scales as (2 C₁ / ε²) N^(13/3) log N."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.theorem_III_1_eq16_traceNorm",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (16): full trace-norm and operator-norm Theorem III.1 for all N ≥ 1 including subleading 1 + √C₁ N^(1/6) ε/2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.theorem_III_1_homodyne_printed",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact printed Theorem III.1 headline budget (2 N^(13/3) C₁ / ε²)(log(1/δ) + log(2N)) proved literally for N ≥ 2, C₁ ≥ 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.truncated_ccr",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact finite-Fock canonical commutation relation [a_N, a_N†] = I - N |N-1⟩⟨N-1| exhibiting the cutoff boundary."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.two_sided_trace_markov",
+      "claims": [
+        "c001"
+      ],
+      "note": "Two-sided trace-exponential Markov inequality for independent Hermitian sums."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.uncentered_second_moment_norm_le_pointwise",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eqs. (15a)–(15d): pointwise bound ‖S o‖² ≤ B implies ‖𝔼[S²]‖_∞ ≤ B."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.born_real_smul_eq_shadowMean",
+      "claims": [
+        "c004",
+        "c003"
+      ],
+      "note": "Bridge identifying real Born-probability weighting with TensorMoments.shadowMean."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.conjTranspose_mul_self_le_sq_norm",
+      "claims": [
+        "c003"
+      ],
+      "note": "C*-norm inequality Aᴴ A ≤ ‖A‖_∞² · I for arbitrary complex matrices."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.corollary_IV_1_1_all_k_local",
+      "claims": [
+        "c003"
+      ],
+      "note": "Corollary IV.1.1 simultaneous union bound across all binom(M, k) k-local reduced states with O(k log(2NM)) scaling."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.corollary_IV_1_1_fixed_subset",
+      "claims": [
+        "c003"
+      ],
+      "note": "Corollary IV.1.1 Eq. (31) for any fixed k-mode reduced state ρ_K using local measurements on all M modes."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.corollary_IV_1_2_repaired",
+      "claims": [
+        "c003"
+      ],
+      "note": "Repaired Corollary IV.1.2 (Eqs. (32)–(34)) with quadratic ‖O_i‖_1² factor, separable weight ∑|c_α|, and Bernstein linear term."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.erratum_e001_eq34_counterexample",
+      "claims": [
+        "c003"
+      ],
+      "note": "Machine-checked Erratum e001 finite-sample counterexample (N=2, M=1, k=1, ρ=I/2, O=200 Z, ε=1/2, δ=1/8) refuting printed Eq. (34)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.erratum_e001_eq34_exponent_gap",
+      "claims": [
+        "c003"
+      ],
+      "note": "Erratum e001 algebraic proof: printed Eq. (34) linear-in-‖O‖_1 budget falls short of the p. 8 exponential tail by a factor ‖O‖_1 > 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.hermitian_le_opNorm_smul_one_gen",
+      "claims": [
+        "c003"
+      ],
+      "note": "Finite-index Loewner bound H ≤ ‖H‖_∞ · I supporting productMatrix norm submultiplicativity."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.log_two_mul_pow_le",
+      "claims": [
+        "c003"
+      ],
+      "note": "Logarithmic bound log(2 N^M) ≤ M log(2N) used in Theorem IV.1 Eq. (29)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.matrix_holder_trace_le",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eq. (33): matrix Hölder inequality |Tr(O A)| ≤ ‖O‖_1 ‖A‖_∞ for Hermitian observables O."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimodeBornDist_marginal_eq",
+      "claims": [
+        "c003",
+        "c004"
+      ],
+      "note": "POVM marginalization identity: marginalizing the M-mode product Born distribution onto K yields the |K|-mode Born law of ρ_K."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimode_second_moment_bound",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eqs. (30a)–(30f): multimode second-moment operator-norm bound ν_M² ≤ ν₁^(2M) ∑|c_α| invoking TensorMoments.signed_product_second_moment."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimode_shadow_unbiased",
+      "claims": [
+        "c003",
+        "c004"
+      ],
+      "note": "Eqs. (28a)–(28d): unbiased multimode local-POVM shadow reconstruction directly invoking TensorMoments.tensor_moment_law."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.opNorm_le_of_posSemidef_le_smul_one",
+      "claims": [
+        "c003"
+      ],
+      "note": "PSD Loewner upper bound A ≤ r · I implies ‖A‖_∞ ≤ r."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.posSemidef_trace_mul_nonneg",
+      "claims": [
+        "c004"
+      ],
+      "note": "Born probability nonnegativity and reality Tr(ρ E) ≥ 0 for PSD states and POVM effects."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.probEvent_exists_le_sum",
+      "claims": [
+        "c003"
+      ],
+      "note": "Finite union bound for independent sample-record events."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.probEvent_marginal_eq",
+      "claims": [
+        "c003",
+        "c004"
+      ],
+      "note": "Pushforward identity equating full-register marginal event probabilities to reduced-register independent sampling."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.productMatrix_opNorm_le",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eq. (30d): operator-norm submultiplicativity ‖productMatrix A‖_∞ ≤ ∏ ‖A_m‖_∞ for arbitrary complex matrix families."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.productMatrix_posSemidef_le",
+      "claims": [
+        "c003"
+      ],
+      "note": "Loewner monotonicity of productMatrix for PSD tensor factors via TensorRegisters.productMatrix_psd."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.productMatrix_update_sub",
+      "claims": [
+        "c003"
+      ],
+      "note": "Single-coordinate multilinearity of productMatrix under subtraction."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.rademacher_sum_moments",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact first four moments of i.i.d. Rademacher sums (𝔼[S²] = T, 𝔼[S⁴] = 3T² - 2T) by induction."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.rademacher_sum_paley_zygmund",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact finite-sample Paley–Zygmund lower bound Pr((∑ ξ_t)² > T/4) ≥ 3/16 for every T ≥ 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.reindex_le_iff",
+      "claims": [
+        "c003"
+      ],
+      "note": "Equivalence of Loewner order under register reindexing."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.reindex_opNorm_eq",
+      "claims": [
+        "c003"
+      ],
+      "note": "L2-operator-norm isometry of register reindexing bridging Fin M → Fin N to Operator (N^M)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.scaledPauliZ_isHermitian",
+      "claims": [
+        "c003"
+      ],
+      "note": "Hermiticity of the counterexample observable λ Z on Fin 2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.scaledPauliZ_traceNorm",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact trace norm ‖λ Z‖_1 = 2 λ for 0 ≤ λ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.separable_expansion_weight_one",
+      "claims": [
+        "c003"
+      ],
+      "note": "p. 8 separable/convex-combination remark: nonnegative unit-sum coefficients give ∑|c_α| = 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState_unit_trace",
+      "claims": [
+        "c003"
+      ],
+      "note": "p. 8 partial-trace identity preserving expansion coefficients c_α for unit-trace local factors."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.theorem_IV_1_multimode",
+      "claims": [
+        "c003",
+        "c004"
+      ],
+      "note": "Exact printed Theorem IV.1 Eq. (29) sample-complexity guarantee for M-mode local CV shadows."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.heterodyne_endpoint_divergence",
+      "claims": [
+        "c002"
+      ],
+      "note": "p. 6 heterodyne endpoint r → -1⁺ singularity: |λ_r^{(n)}| diverges beyond every finite bound."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrDualParam_involutive",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eq. (18): dual parameter involution r ↦ -r for T̄_r = T_{-r}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_abs",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eq. (20): closed-form |λ_r^{(n)}| = (2/(π(1+r)))((1-r)/(1+r))^n for |r| < 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_extremal_product",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eqs. (A2b)–(A2c) extremal product identity |λ_{|r|}^{(0)} λ_{-|r|}^{(N)}| = (4/(π²(1-|r|²)))((1+|r|)/(1-|r|))^N."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_neg_le_top",
+      "claims": [
+        "c002"
+      ],
+      "note": "Monotonicity of |λ_{-r}^{(n)}| ≤ |λ_{-r}^{(N)}| for 0 ≤ r < 1 and n ≤ N (Appendix A)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_nonneg_le_zero",
+      "claims": [
+        "c002"
+      ],
+      "note": "Monotonicity of |λ_r^{(n)}| ≤ |λ_r^{(0)}| for 0 ≤ r < 1 (Appendix A)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_product_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eqs. (A2b)–(A2c): universal product bound |λ_r^{(n)} λ_{-r}^{(m)}| for all |r| < 1 and n, m ≤ N."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_product_zero",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact parity product value |λ_0^{(n)} λ_0^{(m)}| = 4/π² at r = 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_zero_abs",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eq. (20) at r = 0: |λ_0^{(n)}| = 2/π independent of photon number n."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_zero_index",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact value |λ_r^{(0)}| = 2/(π(1+r)) for |r| < 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrRangeBound_eq",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eq. (A2c): explicit closed form of the PNR deviation radius R."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSampleBudgetGeneral_linear_area",
+      "claims": [
+        "c002"
+      ],
+      "note": "Substitution A = a N recovering Eq. (A5) N⁴ scaling."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSampleBudgetGeneral_zero",
+      "claims": [
+        "c002"
+      ],
+      "note": "Specialization of Eq. (A5) at r = 0 to Eq. (24) parity budget."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot_isHermitian",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eq. (22): Hermiticity of PNR/parity snapshots A λ_r^{(n)} T̄_r^{(N)}(α)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot_opNorm_le",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eq. (A2b): operator-norm bound on single-shot PNR/parity snapshots."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrVarianceBound_zero",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eq. (A4) at r = 0: ν² ≤ 16 A² / π⁴."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_beats_homodyne_asymptotically",
+      "claims": [
+        "c002",
+        "c001"
+      ],
+      "note": "p. 6 remark: r = 0 parity upper bound asymptotically beats homodyne O(N^(13/3) log N) with ratio O(N^(-1/3)) → 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_exponential_divergence_nonzero_r",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A Eq. (A5): super-polynomial / exponential blowup ((1+|r|)/(1-|r|))^(2N) beating every N^k for 0 < |r| < 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_general_eqA5_printed",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact printed Appendix A Eq. (A5) operator-norm guarantee for N ≥ 2 and π²/4 ≤ A."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_general_traceNorm_sample_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Full Lemma II.1 trace-norm and operator-norm PNR guarantee for all N ≥ 1, |r| < 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_parity_asymptotic_N4_logN",
+      "claims": [
+        "c002"
+      ],
+      "note": "Filter.Tendsto proof of exact O(N⁴ log N) parity sample complexity."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_parity_disk_area_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Disk area A = 4πN (α_max² = N, p. 6) specialization giving (512 N⁴/(π² ε²))(log(2N)+log(1/δ))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_parity_eq24_printed",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact printed Eq. (24) photon-parity (r = 0) sample-complexity guarantee (32 N² A²/(π⁴ ε²))(log(2N)+log(1/δ))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_range_bound_eqA2",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eqs. (A2a)–(A2c): centered snapshot deviation bound ‖S - ρ‖_∞ ≤ R for 1 ≤ A."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_variance_bound_eqA4",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eqs. (A3a)–(A4): uncentered second-moment norm bound ν² ≤ (16 A²/(π⁴(1-|r|²)²))((1+|r|)/(1-|r|))^(2N)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncatedTOp_isHermitian",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eq. (19): Hermiticity of truncated displaced-Fock T_r operators."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncatedTOp_opNorm_eq",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact spectral operator norm of unitarily displaced truncated T_r operators."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncatedTOp_zero_opNorm",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact operator norm ‖T_0^{(N)}‖_∞ = 2/π of truncated parity operators for N > 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncation_and_statistical_triangle",
+      "claims": [
+        "c002"
+      ],
+      "note": "Explicit triangle separation of statistical shadow error from phase-space / Fock truncation bias."
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Complete analytical and probabilistic framework for continuous-variable classical shadows on truncated N-photon subspaces (2211.05149v2 §§II–IV, Eqs. (1)–(34), Lemma II.1, Theorem III.1, Theorem IV.1, Corollaries IV.1.1–IV.1.2, Appendix A Eqs. (A1)–(A5)): full Tropp (2015) Matrix Bernstein tail with separate variance and range, centered-vs.-uncentered second-moment Loewner inequality, trace/operator norm equivalence, Lemma II.1, truncated Fock quadratures and pattern-function snapshots, Theorem III.1 homodyne precision bound under the Artiles–Gill–Guţă [20] pattern-function bound, §III.B & Appendix A T_r eigenvalues / dual involution / PNR & parity variance and exponential divergence / heterodyne endpoint singularity, and §IV multimode tensor POVMs (reusing locked Qatlib TensorMoments.tensor_moment_law), productMatrix operator-norm submultiplicativity, Theorem IV.1, Corollary IV.1.1 fixed and all-k-local union bounds, matrix Hölder Eq. (33), repaired Corollary IV.1.2, and machine-checked Erratum e001 refuting printed linear-‖O_i‖_1 Eq. (34).",
+      "boundary": "All finite-dimensional operator algebra, full general Tropp (2015) Matrix Bernstein concentration (lifting the ε ≤ 1 and R = B restrictions of FiniteMatrixTail), centered-vs.-uncentered variance domination, Lemma II.1 in operator norm / trace norm / printed form, truncated Fock quadratures & CCR, pattern-function snapshot Hermiticity, Theorem III.1 (Eq. (16) and printed N^(13/3) log N), §III.B & Appendix A T_r eigenvalue bounds / parity O(N⁴ log N) / r ≠ 0 exponential divergence / heterodyne r → -1⁺ singularity / truncation-bias triangle separation, and §IV multimode local-POVM Born distributions, productMatrix operator-norm submultiplicativity, Theorem IV.1, Corollary IV.1.1 (fixed subset and simultaneous all-binom(M, k) union bound), matrix Hölder Eq. (33), repaired Corollary IV.1.2, and Erratum e001 counterexample are proved in Lean 4 using only propext, Classical.choice, and Quot.sound, directly importing locked Qatlib 5d52b36c TensorMoments. Remaining boundaries: continuous phase-space / quadrature Lebesgue integrals over ℝ and ℂ and infinite-dimensional Fock-space convergence are modeled via finite truncated distributions on N-dimensional Fock blocks; the Artiles–Gill–Guţă [20, Thm. 3.2] pattern-function operator-norm bound ‖F^{(N)}‖_∞² ≤ C₁ N^(7/3) is entered as an explicit hypothesis rather than re-derived from Hermite-function asymptotics; and Section V numerical simulations and 2010 optical homodyne experimental data analysis are outside formal theorem scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.centered_second_moment_le_uncentered",
+          "coverage": "full",
+          "note": "Eq. (7a) justification (p. 4): 𝔼[(S - ρ)²] ≤ 𝔼[S²] in Loewner order."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.centered_second_moment_le_uncentered_norm",
+          "coverage": "full",
+          "note": "Eq. (7a): centered matrix variance bounded by ‖𝔼[S²]‖_∞ · I."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.exp_le_bernstein_matrix",
+          "coverage": "full",
+          "note": "Hermitian functional-calculus lift of the scalar Bernstein MGF inequality."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.exp_le_bernstein_scalar",
+          "coverage": "full",
+          "note": "Exact Tropp (2015) scalar Bernstein MGF bound exp(θx) ≤ 1 + θx + (θ²/(2(1-θR/3))) x² for |x| ≤ R, 0 ≤ θR < 3."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm_le_dim_mul_opNorm",
+          "coverage": "full",
+          "note": "p. 4 norm equivalence upper half: ‖X‖_1 ≤ N ‖X‖_∞."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyneSnapshot_isHermitian",
+          "coverage": "full",
+          "note": "Eq. (11): symmetric real pattern functions f_{mn} = f_{nm} make homodyne snapshots F(x_θ, θ) Hermitian."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyne_range_bound_eq14",
+          "coverage": "full",
+          "note": "Eq. (14): Artiles–Gill–Guţă [20] pattern-function bound yields deviation radius R = √C₁ N^(7/6) + 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyne_variance_bound_eq15",
+          "coverage": "full",
+          "note": "Eqs. (15a)–(15d): homodyne uncentered second-moment norm bound ν² ≤ C₁ N^(7/3)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_from_uncentered_variance",
+          "coverage": "full",
+          "note": "Lemma II.1 driven directly by the uncentered second-moment parameter ν² = ‖𝔼[S²]‖_∞ (Eq. (7a))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_opNorm_sharp",
+          "coverage": "full",
+          "note": "Sharp direct operator-norm Lemma II.1 without the extra N² trace-norm conversion factor."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_printed",
+          "coverage": "full",
+          "note": "Exact printed Lemma II.1 Eq. (6) with Rε/(2N) guaranteeing both ‖σ_T - ρ‖_1 ≤ ε and ‖σ_T - ρ‖_∞ ≤ ε."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_traceNorm",
+          "coverage": "full",
+          "note": "p. 4 proof of Lemma II.1: trace-norm and operator-norm guarantee with exact Rε/(3N) term."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.matrix_bernstein_tail",
+          "coverage": "full",
+          "note": "Full general Tropp (2015) Matrix Bernstein inequality Pr(‖∑ X_t‖_∞ ≥ Tε) ≤ 2d exp(-Tε²/(2(ν² + Rε/3))) for arbitrary ε > 0."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.matrix_bernstein_tail_sample_average",
+          "coverage": "full",
+          "note": "Matrix Bernstein tail directly for the empirical shadow deviation ‖σ_T - ρ‖_∞."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.one_draw_matrix_mgf_bernstein",
+          "coverage": "full",
+          "note": "One-draw matrix MGF upper bound with separate range R and second-moment ν²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.opNorm_le_hermitianTraceNorm",
+          "coverage": "full",
+          "note": "p. 4 norm equivalence lower half: ‖X‖_∞ ≤ ‖X‖_1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.quadratureOp_isHermitian",
+          "coverage": "full",
+          "note": "Eq. (8): Hermiticity of the truncated Fock-space quadrature operator X_θ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.quadratureOp_pi_div_two",
+          "coverage": "full",
+          "note": "Eq. (8): θ = π/2 yields the momentum quadrature (-i a + i a†)/√2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.quadratureOp_zero",
+          "coverage": "full",
+          "note": "Eq. (8): θ = 0 yields the position quadrature (a + a†)/√2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.regularizedShadow_eq_average",
+          "coverage": "full",
+          "note": "Eq. (5): Fock-space projection P_N σ_T P_N commutes with sample averaging."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.regularizedState_psd",
+          "coverage": "full",
+          "note": "Eq. (5): projected density matrix P_N ρ P_N preserves positive semidefiniteness."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage_expectation",
+          "coverage": "full",
+          "note": "Eq. (4): unbiasedness 𝔼_𝒯[σ_T] = 𝔼_μ[σ(μ)] of the size-T classical shadow."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.theorem_III_1_eq16_traceNorm",
+          "coverage": "restricted",
+          "note": "Eq. (16): full trace-norm and operator-norm Theorem III.1 for all N ≥ 1 including subleading 1 + √C₁ N^(1/6) ε/2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.theorem_III_1_homodyne_printed",
+          "coverage": "restricted",
+          "note": "Exact printed Theorem III.1 headline budget (2 N^(13/3) C₁ / ε²)(log(1/δ) + log(2N)) proved literally for N ≥ 2, C₁ ≥ 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.truncated_ccr",
+          "coverage": "full",
+          "note": "Exact finite-Fock canonical commutation relation [a_N, a_N†] = I - N |N-1⟩⟨N-1| exhibiting the cutoff boundary."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.two_sided_trace_markov",
+          "coverage": "full",
+          "note": "Two-sided trace-exponential Markov inequality for independent Hermitian sums."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.uncentered_second_moment_norm_le_pointwise",
+          "coverage": "full",
+          "note": "Eqs. (15a)–(15d): pointwise bound ‖S o‖² ≤ B implies ‖𝔼[S²]‖_∞ ≤ B."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.born_real_smul_eq_shadowMean",
+          "coverage": "full",
+          "note": "Bridge identifying real Born-probability weighting with TensorMoments.shadowMean."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.corollary_IV_1_1_all_k_local",
+          "coverage": "full",
+          "note": "Corollary IV.1.1 simultaneous union bound across all binom(M, k) k-local reduced states with O(k log(2NM)) scaling."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.corollary_IV_1_1_fixed_subset",
+          "coverage": "full",
+          "note": "Corollary IV.1.1 Eq. (31) for any fixed k-mode reduced state ρ_K using local measurements on all M modes."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.corollary_IV_1_2_repaired",
+          "coverage": "full",
+          "note": "Repaired Corollary IV.1.2 (Eqs. (32)–(34)) with quadratic ‖O_i‖_1² factor, separable weight ∑|c_α|, and Bernstein linear term."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.erratum_e001_eq34_counterexample",
+          "coverage": "full",
+          "note": "Machine-checked Erratum e001 finite-sample counterexample (N=2, M=1, k=1, ρ=I/2, O=200 Z, ε=1/2, δ=1/8) refuting printed Eq. (34)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.erratum_e001_eq34_exponent_gap",
+          "coverage": "full",
+          "note": "Erratum e001 algebraic proof: printed Eq. (34) linear-in-‖O‖_1 budget falls short of the p. 8 exponential tail by a factor ‖O‖_1 > 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.log_two_mul_pow_le",
+          "coverage": "full",
+          "note": "Logarithmic bound log(2 N^M) ≤ M log(2N) used in Theorem IV.1 Eq. (29)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.matrix_holder_trace_le",
+          "coverage": "full",
+          "note": "Eq. (33): matrix Hölder inequality |Tr(O A)| ≤ ‖O‖_1 ‖A‖_∞ for Hermitian observables O."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimodeBornDist_marginal_eq",
+          "coverage": "full",
+          "note": "POVM marginalization identity: marginalizing the M-mode product Born distribution onto K yields the |K|-mode Born law of ρ_K."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimode_second_moment_bound",
+          "coverage": "full",
+          "note": "Eqs. (30a)–(30f): multimode second-moment operator-norm bound ν_M² ≤ ν₁^(2M) ∑|c_α| invoking TensorMoments.signed_product_second_moment."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimode_shadow_unbiased",
+          "coverage": "full",
+          "note": "Eqs. (28a)–(28d): unbiased multimode local-POVM shadow reconstruction directly invoking TensorMoments.tensor_moment_law."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.posSemidef_trace_mul_nonneg",
+          "coverage": "full",
+          "note": "Born probability nonnegativity and reality Tr(ρ E) ≥ 0 for PSD states and POVM effects."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.probEvent_exists_le_sum",
+          "coverage": "full",
+          "note": "Finite union bound for independent sample-record events."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.probEvent_marginal_eq",
+          "coverage": "full",
+          "note": "Pushforward identity equating full-register marginal event probabilities to reduced-register independent sampling."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.productMatrix_opNorm_le",
+          "coverage": "full",
+          "note": "Eq. (30d): operator-norm submultiplicativity ‖productMatrix A‖_∞ ≤ ∏ ‖A_m‖_∞ for arbitrary complex matrix families."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.productMatrix_posSemidef_le",
+          "coverage": "full",
+          "note": "Loewner monotonicity of productMatrix for PSD tensor factors via TensorRegisters.productMatrix_psd."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.rademacher_sum_paley_zygmund",
+          "coverage": "full",
+          "note": "Exact finite-sample Paley–Zygmund lower bound Pr((∑ ξ_t)² > T/4) ≥ 3/16 for every T ≥ 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.reindex_opNorm_eq",
+          "coverage": "full",
+          "note": "L2-operator-norm isometry of register reindexing bridging Fin M → Fin N to Operator (N^M)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.separable_expansion_weight_one",
+          "coverage": "full",
+          "note": "p. 8 separable/convex-combination remark: nonnegative unit-sum coefficients give ∑|c_α| = 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState_unit_trace",
+          "coverage": "full",
+          "note": "p. 8 partial-trace identity preserving expansion coefficients c_α for unit-trace local factors."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.theorem_IV_1_multimode",
+          "coverage": "full",
+          "note": "Exact printed Theorem IV.1 Eq. (29) sample-complexity guarantee for M-mode local CV shadows."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.heterodyne_endpoint_divergence",
+          "coverage": "full",
+          "note": "p. 6 heterodyne endpoint r → -1⁺ singularity: |λ_r^{(n)}| diverges beyond every finite bound."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrDualParam_involutive",
+          "coverage": "full",
+          "note": "Eq. (18): dual parameter involution r ↦ -r for T̄_r = T_{-r}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_abs",
+          "coverage": "full",
+          "note": "Eq. (20): closed-form |λ_r^{(n)}| = (2/(π(1+r)))((1-r)/(1+r))^n for |r| < 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_extremal_product",
+          "coverage": "full",
+          "note": "Eqs. (A2b)–(A2c) extremal product identity |λ_{|r|}^{(0)} λ_{-|r|}^{(N)}| = (4/(π²(1-|r|²)))((1+|r|)/(1-|r|))^N."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_neg_le_top",
+          "coverage": "full",
+          "note": "Monotonicity of |λ_{-r}^{(n)}| ≤ |λ_{-r}^{(N)}| for 0 ≤ r < 1 and n ≤ N (Appendix A)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_nonneg_le_zero",
+          "coverage": "full",
+          "note": "Monotonicity of |λ_r^{(n)}| ≤ |λ_r^{(0)}| for 0 ≤ r < 1 (Appendix A)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_product_bound",
+          "coverage": "full",
+          "note": "Eqs. (A2b)–(A2c): universal product bound |λ_r^{(n)} λ_{-r}^{(m)}| for all |r| < 1 and n, m ≤ N."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_product_zero",
+          "coverage": "full",
+          "note": "Exact parity product value |λ_0^{(n)} λ_0^{(m)}| = 4/π² at r = 0."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_zero_abs",
+          "coverage": "full",
+          "note": "Eq. (20) at r = 0: |λ_0^{(n)}| = 2/π independent of photon number n."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot_isHermitian",
+          "coverage": "full",
+          "note": "Eq. (22): Hermiticity of PNR/parity snapshots A λ_r^{(n)} T̄_r^{(N)}(α)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot_opNorm_le",
+          "coverage": "full",
+          "note": "Eq. (A2b): operator-norm bound on single-shot PNR/parity snapshots."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_general_eqA5_printed",
+          "coverage": "full",
+          "note": "Exact printed Appendix A Eq. (A5) operator-norm guarantee for N ≥ 2 and π²/4 ≤ A."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_general_traceNorm_sample_bound",
+          "coverage": "restricted",
+          "note": "Full Lemma II.1 trace-norm and operator-norm PNR guarantee for all N ≥ 1, |r| < 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_parity_disk_area_bound",
+          "coverage": "full",
+          "note": "Disk area A = 4πN (α_max² = N, p. 6) specialization giving (512 N⁴/(π² ε²))(log(2N)+log(1/δ))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_parity_eq24_printed",
+          "coverage": "restricted",
+          "note": "Exact printed Eq. (24) photon-parity (r = 0) sample-complexity guarantee (32 N² A²/(π⁴ ε²))(log(2N)+log(1/δ))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_range_bound_eqA2",
+          "coverage": "full",
+          "note": "Eqs. (A2a)–(A2c): centered snapshot deviation bound ‖S - ρ‖_∞ ≤ R for 1 ≤ A."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_variance_bound_eqA4",
+          "coverage": "full",
+          "note": "Eqs. (A3a)–(A4): uncentered second-moment norm bound ν² ≤ (16 A²/(π⁴(1-|r|²)²))((1+|r|)/(1-|r|))^(2N)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncatedTOp_isHermitian",
+          "coverage": "full",
+          "note": "Eq. (19): Hermiticity of truncated displaced-Fock T_r operators."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncatedTOp_opNorm_eq",
+          "coverage": "full",
+          "note": "Exact spectral operator norm of unitarily displaced truncated T_r operators."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncatedTOp_zero_opNorm",
+          "coverage": "full",
+          "note": "Exact operator norm ‖T_0^{(N)}‖_∞ = 2/π of truncated parity operators for N > 0."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncation_and_statistical_triangle",
+          "coverage": "full",
+          "note": "Explicit triangle separation of statistical shadow error from phase-space / Fock truncation bias."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "B",
+      "target": "Large-cutoff N and multimode M, k asymptotic scalings: O(N^(13/3) log N) for homodyne shadows (Theorem III.1, Eq. (16)), O(N⁴ log N) for r = 0 PNR/photon-parity shadows beating homodyne by O(N^(-1/3)) (Eq. (24)), super-polynomial/exponential blowup ((1+|r|)/(1-|r|))^(2N) for all 0 < |r| < 1 and r → -1⁺ heterodyne divergence (Appendix A Eq. (A5)), and multiplicative N^(2M) ν₁^(2M) ∑|c_α| (Theorem IV.1 Eq. (29)) plus O(k log(2NM)) simultaneous k-local scaling across all binom(M, k) subsystems (Corollary IV.1.1).",
+      "boundary": "Filter.Tendsto limits prove exact O(N^(13/3) log N) homodyne convergence (theorem_III_1_asymptotic_scaling), exact O(N⁴ log N) parity convergence (pnr_parity_asymptotic_N4_logN), exact O(N^(-1/3)) → 0 parity-over-homodyne asymptotic ratio (pnr_beats_homodyne_asymptotically), super-polynomial exponential divergence N^k / ((1+|r|)/(1-|r|))^(2N) → 0 for every 0 < |r| < 1 and every degree k (pnr_exponential_divergence_nonzero_r), unbounded heterodyne endpoint growth as r → -1⁺ (heterodyne_endpoint_divergence), and explicit N^(2M) ν₁^(2M) ∑|c_α| and O(k log(2NM)) simultaneous k-local bounds (theorem_IV_1_multimode, corollary_IV_1_1_all_k_local). Optimal information-theoretic lower bounds for CV shadow tomography (explicitly left open by the paper in §I and §VI) and continuous Hermite-function asymptotics behind Ref. [20] remain external.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyne_exponent_identity",
+          "coverage": "full",
+          "note": "Exponent identity N² · N^(7/3) = N^(13/3) = N^(4+1/3)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.theorem_III_1_asymptotic_scaling",
+          "coverage": "restricted",
+          "note": "Filter.Tendsto proof that Eq. (16) homodyne sample budget scales as (2 C₁ / ε²) N^(13/3) log N (conditioned on Ref. [20] pattern-function exponent)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.corollary_IV_1_1_all_k_local",
+          "coverage": "full",
+          "note": "Corollary IV.1.1 simultaneous union bound across all binom(M, k) k-local reduced states with O(k log(2NM)) scaling."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.corollary_IV_1_2_repaired",
+          "coverage": "full",
+          "note": "Repaired Corollary IV.1.2 (Eqs. (32)–(34)) with quadratic ‖O_i‖_1² factor, separable weight ∑|c_α|, and Bernstein linear term."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.log_two_mul_pow_le",
+          "coverage": "full",
+          "note": "Logarithmic bound log(2 N^M) ≤ M log(2N) used in Theorem IV.1 Eq. (29)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimode_second_moment_bound",
+          "coverage": "full",
+          "note": "Eqs. (30a)–(30f): multimode second-moment operator-norm bound ν_M² ≤ ν₁^(2M) ∑|c_α| invoking TensorMoments.signed_product_second_moment."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.theorem_IV_1_multimode",
+          "coverage": "full",
+          "note": "Exact printed Theorem IV.1 Eq. (29) sample-complexity guarantee for M-mode local CV shadows."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.heterodyne_endpoint_divergence",
+          "coverage": "full",
+          "note": "p. 6 heterodyne endpoint r → -1⁺ singularity: |λ_r^{(n)}| diverges beyond every finite bound."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_beats_homodyne_asymptotically",
+          "coverage": "full",
+          "note": "p. 6 remark: r = 0 parity upper bound asymptotically beats homodyne O(N^(13/3) log N) with ratio O(N^(-1/3)) → 0."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_exponential_divergence_nonzero_r",
+          "coverage": "full",
+          "note": "Appendix A Eq. (A5): super-polynomial / exponential blowup ((1+|r|)/(1-|r|))^(2N) beating every N^k for 0 < |r| < 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_parity_asymptotic_N4_logN",
+          "coverage": "restricted",
+          "note": "Filter.Tendsto proof of exact O(N⁴ log N) parity sample complexity under linear disk-area scaling A = a N."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The paper contains no gate-level quantum circuit synthesis or depth/gate-count analysis; it analyzes continuous-variable optical measurement settings (homodyne, displaced-Fock PNR, photon-parity, heterodyne) and measurement sample counts. Consistent with the locked reference Metadata v4.0.4, there is no applicable circuit-model target to grade."
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Rigorous finite-sample measurement copy complexity budgets (with explicit constants and ε, δ, N, M, k, ‖O_i‖_1 dependence) for general single-mode CV shadows (Lemma II.1 Eq. (6)), homodyne detection (Theorem III.1 Eq. (16) and printed N^(13/3) log N), PNR/photon-parity detection (Eq. (24) & disk area A = 4πN, Appendix A Eq. (A5)), M-mode local shadows (Theorem IV.1 Eq. (29)), fixed and simultaneous all-binom(M, k) k-local reduced states (Corollary IV.1.1 Eq. (31)), and multi-observable estimation (repaired Corollary IV.1.2 with quadratic ‖O_i‖_1² and Erratum e001 refutation of linear Eq. (34)).",
+      "boundary": "All explicit finite-sample copy budgets with exact constants, log(2N) + log(1/δ) confidence factors, and trace-norm / operator-norm guarantees are formally verified from Matrix Bernstein concentration and union bounds, including exact printed formulas for Lemma II.1, Theorem III.1 (N ≥ 2, C₁ ≥ 1), Eq. (24) / Eq. (A5) (N ≥ 2, A ≥ π²/4), Theorem IV.1, Corollary IV.1.1 (fixed & all k-local), and repaired Corollary IV.1.2, together with the finite-sample Erratum e001 counterexample to printed Eq. (34). Classical post-processing complexity of evaluating pattern-function recursions [38], experimental detector loss/efficiency modeling (assumed lossless in §§II–IV), and empirical numerical/experimental sample counts in §V are outside the formal resource model.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.bernstein_exp_le_delta",
+          "coverage": "full",
+          "note": "Exact algebraic inversion 2d exp(-Tε²/(2B)) ≤ δ for T ≥ (2B/ε²)(log(2d) + log(1/δ))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_from_uncentered_variance",
+          "coverage": "full",
+          "note": "Lemma II.1 driven directly by the uncentered second-moment parameter ν² = ‖𝔼[S²]‖_∞ (Eq. (7a))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_opNorm_sharp",
+          "coverage": "full",
+          "note": "Sharp direct operator-norm Lemma II.1 without the extra N² trace-norm conversion factor."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_printed",
+          "coverage": "full",
+          "note": "Exact printed Lemma II.1 Eq. (6) with Rε/(2N) guaranteeing both ‖σ_T - ρ‖_1 ≤ ε and ‖σ_T - ρ‖_∞ ≤ ε."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_traceNorm",
+          "coverage": "full",
+          "note": "p. 4 proof of Lemma II.1: trace-norm and operator-norm guarantee with exact Rε/(3N) term."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.theorem_III_1_eq16_traceNorm",
+          "coverage": "restricted",
+          "note": "Eq. (16): full trace-norm and operator-norm Theorem III.1 for all N ≥ 1 including subleading 1 + √C₁ N^(1/6) ε/2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.theorem_III_1_homodyne_printed",
+          "coverage": "restricted",
+          "note": "Exact printed Theorem III.1 headline budget (2 N^(13/3) C₁ / ε²)(log(1/δ) + log(2N)) proved literally for N ≥ 2, C₁ ≥ 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.corollary_IV_1_1_all_k_local",
+          "coverage": "full",
+          "note": "Corollary IV.1.1 simultaneous union bound across all binom(M, k) k-local reduced states with O(k log(2NM)) scaling."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.corollary_IV_1_1_fixed_subset",
+          "coverage": "full",
+          "note": "Corollary IV.1.1 Eq. (31) for any fixed k-mode reduced state ρ_K using local measurements on all M modes."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.corollary_IV_1_2_repaired",
+          "coverage": "full",
+          "note": "Repaired Corollary IV.1.2 (Eqs. (32)–(34)) with quadratic ‖O_i‖_1² factor, separable weight ∑|c_α|, and Bernstein linear term."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.erratum_e001_eq34_counterexample",
+          "coverage": "full",
+          "note": "Machine-checked Erratum e001 finite-sample counterexample (N=2, M=1, k=1, ρ=I/2, O=200 Z, ε=1/2, δ=1/8) refuting printed Eq. (34)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.erratum_e001_eq34_exponent_gap",
+          "coverage": "full",
+          "note": "Erratum e001 algebraic proof: printed Eq. (34) linear-in-‖O‖_1 budget falls short of the p. 8 exponential tail by a factor ‖O‖_1 > 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.separable_expansion_weight_one",
+          "coverage": "full",
+          "note": "p. 8 separable/convex-combination remark: nonnegative unit-sum coefficients give ∑|c_α| = 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.theorem_IV_1_multimode",
+          "coverage": "full",
+          "note": "Exact printed Theorem IV.1 Eq. (29) sample-complexity guarantee for M-mode local CV shadows."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSampleBudgetGeneral_linear_area",
+          "coverage": "full",
+          "note": "Substitution A = a N recovering Eq. (A5) N⁴ scaling."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSampleBudgetGeneral_zero",
+          "coverage": "full",
+          "note": "Specialization of Eq. (A5) at r = 0 to Eq. (24) parity budget."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_general_eqA5_printed",
+          "coverage": "full",
+          "note": "Exact printed Appendix A Eq. (A5) operator-norm guarantee for N ≥ 2 and π²/4 ≤ A."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_general_traceNorm_sample_bound",
+          "coverage": "restricted",
+          "note": "Full Lemma II.1 trace-norm and operator-norm PNR guarantee for all N ≥ 1, |r| < 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_parity_disk_area_bound",
+          "coverage": "full",
+          "note": "Disk area A = 4πN (α_max² = N, p. 6) specialization giving (512 N⁴/(π² ε²))(log(2N)+log(1/δ))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_parity_eq24_printed",
+          "coverage": "restricted",
+          "note": "Exact printed Eq. (24) photon-parity (r = 0) sample-complexity guarantee (32 N² A²/(π⁴ ε²))(log(2N)+log(1/δ))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncation_and_statistical_triangle",
+          "coverage": "full",
+          "note": "Explicit triangle separation of statistical shadow error from phase-space / Fock truncation bias."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "90f0fb94fb91577f70862c3a04497c4ed3570f91"
+  }
+}
