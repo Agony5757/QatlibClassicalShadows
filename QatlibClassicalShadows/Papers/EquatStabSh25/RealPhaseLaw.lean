@@ -123,7 +123,8 @@ def phaseBits (seed : SignCube (PhaseTerm I)) : SignCube (I → Bool) := fun z =
   classical
   exact decide (phaseSign seed z = 1)
 
-private theorem sign_bits (seed : SignCube (PhaseTerm I)) (z : I → Bool) :
+/-- The sign of the induced bit is the original phase sign. -/
+theorem sign_bits (seed : SignCube (PhaseTerm I)) (z : I → Bool) :
     boolSign (phaseBits seed z) = phaseSign seed z := by
   have hs := phase_pow seed z 2
   rw [ite_eq_left (show Even (2 : ℕ) by decide)] at hs

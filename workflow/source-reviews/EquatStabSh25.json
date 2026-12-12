@@ -1,11 +1,11 @@
 {
   "paper_id": "EquatStabSh25",
   "source_sha256": "2214a07ae4c77856f31d3294561a7f0d504b4800eff4e34b4df1e58f84515f04",
-  "library_commit": "9f8f8fe42b85a87ebe7f62066c3da74f4f9a8a7a",
+  "library_commit": "5a7c650981cb475484bbcec20029c667a50016fb",
   "dimensions": {
     "math": {
       "target": "Derive unbiased physical paired measurement scores, their moments and the fixed-state and averaged variance bounds for real and complex equatorial measurements.",
-      "boundary": "Proves the real branch's circuit readout law, unbiased paired scores and a centered squared Frobenius variance bound, and transports finite paired confidence to the real readout on complex input states. The complex ESPOVM branch and average-case constants remain open.",
+      "boundary": "Proves the normalized real and complex third projector moments in Lemma 1. The real branch also has a circuit readout law, unbiased paired scores, and finite simultaneous confidence controlled by the centered squared Frobenius norm. Complex circuit readout, complex score variance, and average-state constants remain open.",
       "claims": {
         "c001": {
           "core": true,
@@ -80,6 +80,14 @@
             "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.circuit_confidence": {
               "coverage": "restricted",
               "note": "Algorithm 1 lines 26–31: an independent computational readout on a second copy pairs with the real circuit readout and satisfies the existing finite simultaneous median guarantee."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment.real_tensor_entry": {
+              "coverage": "restricted",
+              "note": "Eq. (18): the physical uniform real ensemble's third normalized projector moment is d⁻³ for even word multiplicities and zero otherwise."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_tensor_entry": {
+              "coverage": "restricted",
+              "note": "Eq. (19): the uniform complex ensemble's third normalized projector moment is d⁻³ for matching ket and bra multisets and zero otherwise."
             }
           }
         },
@@ -122,6 +130,18 @@
             "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_variance_le": {
               "coverage": "restricted",
               "note": "The real paired variance is bounded by ten times tr(O₀²) with no separate square-energy hypotheses."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment.real_tensor_entry": {
+              "coverage": "restricted",
+              "note": "Eq. (18): the physical uniform real ensemble's third normalized projector moment is d⁻³ for even word multiplicities and zero otherwise."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.complex_support_iff": {
+              "coverage": "restricted",
+              "note": "Eq. (20) and Appendix E.1: even total multiplicities and the modulo-four diagonal tests force matching ket and bra multiplicities."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_tensor_entry": {
+              "coverage": "restricted",
+              "note": "Eq. (19): the uniform complex ensemble's third normalized projector moment is d⁻³ for matching ket and bra multisets and zero otherwise."
             }
           }
         },

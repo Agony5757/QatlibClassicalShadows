@@ -271,14 +271,49 @@
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.circuit_confidence",
           "note": "Algorithm 1 lines 26–31: an independent computational readout on a second copy pairs with the real circuit readout and satisfies the existing finite simultaneous median guarantee.",
           "statement": "theorem circuit_confidence {Z : Type} [Fintype Z] [DecidableEq Z] [Nonempty Z]\n    (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n    (obs : Z → Matrix (I → Bool) (I → Bool) ℝ) (hsym : ∀ z i j, obs z j i = obs z i j)\n    {energy ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ)\n    (henergy : ∀ z, (centered (obs z) * centered (obs z)).trace ≤ energy) :\n    let m := medianBlockSize (10 * energy) ε\n    let r := medianHalfWidth (Fintype.card Z) δ\n    let p := (physicalReadoutLaw ρ hρ ht).independentPair\n      (diagLaw (realPart ρ) (real_part_psd ρ hρ) (real_part_trace ρ ht))\n    medianFailure p (fun z => matrixScore (obs z)) (fun z => (ρ * complexify (obs z)).trace.re) r m ε ≤ δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.sign_bits",
+          "note": "Relates the Boolean sign representation to the actual phase amplitude.",
+          "statement": "theorem sign_bits (seed : SignCube (PhaseTerm I)) (z : I → Bool) :\n    boolSign (phaseBits seed z) = phaseSign seed z"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment.physical_tuple_mean",
+          "note": "The uniform real six-factor sign moment is invariant under removing the auxiliary common bit.",
+          "statement": "theorem physical_tuple_mean (word : Fin 6 → I → Bool) :\n    uniformMean (fun s : PhaseCoefficients I → Bool => ∏ i, phaseSign (liftPhase s true) (word i)) =\n      if oddWords word = ∅ then 1 else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment.real_tensor_entry",
+          "note": "Eq. (18): the physical uniform real ensemble's third normalized projector moment is d⁻³ for even word multiplicities and zero otherwise.",
+          "statement": "theorem real_tensor_entry (x y : Fin 3 → I → Bool) :\n    uniformMean (fun s : PhaseCoefficients I → Bool =>\n      (∏ i, realPhaseVector (liftPhase s true) (x i)) *\n        ∏ i, realPhaseVector (liftPhase s true) (y i)) =\n      if oddWords (Fin.append x y) = ∅ then ((Fintype.card (I → Bool) : ℝ) ^ 3)⁻¹ else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.complex_support_iff",
+          "note": "Eq. (20) and Appendix E.1: even total multiplicities and the modulo-four diagonal tests force matching ket and bra multiplicities.",
+          "statement": "theorem complex_support_iff (ket bra : Fin 3 → I → Bool) :\n    (oddWords (Fin.append ket bra) = ∅ ∧ ∀ i, (4 : ℤ) ∣ diagDiff ket bra i) ↔\n      wordCount ket = wordCount bra"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.diag_diff_even",
+          "note": "The real parity test implies that each signed complex diagonal frequency is even.",
+          "statement": "theorem diag_diff_even (ket bra : Fin 3 → I → Bool)\n    (h : oddWords (Fin.append ket bra) = ∅) (i : I) : Even (diagDiff ket bra i)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_phase_unit",
+          "note": "The modulo-four phase vector has unit squared norm.",
+          "statement": "theorem complex_phase_unit (s : (PhaseCoefficients I → Bool) × (I → Bool)) :\n    (∑ w, ‖complexPhaseVector s w‖ ^ 2) = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_tensor_entry",
+          "note": "Eq. (19): the uniform complex ensemble's third normalized projector moment is d⁻³ for matching ket and bra multisets and zero otherwise.",
+          "statement": "theorem complex_tensor_entry (x y : Fin 3 → I → Bool) :\n    (∑ s : (PhaseCoefficients I → Bool) × (I → Bool),\n      (∏ k, complexPhaseVector s (x k)) * (∏ k, (starRingEnd ℂ) (complexPhaseVector s (y k)))) /\n          (Fintype.card ((PhaseCoefficients I → Bool) × (I → Bool)) : ℂ) =\n      if wordCount x = wordCount y then ((Fintype.card (I → Bool) : ℂ) ^ 3)⁻¹ else 0"
         }
       ],
       "dimensions": {
         "math": {
           "published_rank": "C",
           "proposed_rank": "C",
-          "source_location": "Eq. (13); Theorem 2(i); Algorithm 1 lines 5–31, real analogue of Appendix A (A17)–(A22)",
-          "reason": "Proves the real branch's circuit readout law, unbiased paired scores and a centered squared Frobenius variance bound, and transports finite paired confidence to the real readout on complex input states. The complex ESPOVM branch and average-case constants remain open."
+          "source_location": "Eq. (13); Theorem 2(i); Algorithm 1 lines 5–31, real analogue of Appendix A (A17)–(A22). Lemma 1, Eqs. (18)–(20), Appendix E.1",
+          "reason": "Proves the normalized real and complex third projector moments in Lemma 1. The real branch also has a circuit readout law, unbiased paired scores, and finite simultaneous confidence controlled by the centered squared Frobenius norm. Complex circuit readout, complex score variance, and average-state constants remain open."
         },
         "asymptotic": {
           "published_rank": "D",
@@ -306,7 +341,7 @@
         },
         {
           "path": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseLaw.lean",
-          "sha256": "b03c9b499bccd479119ad437e2eb671f08171e21da2caa8d949066f367daf8f1"
+          "sha256": "5613cdeef2b0ae83fa434baad011c988e4c0f286e2f5e120edf91816cc56eaea"
         },
         {
           "path": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseVariance.lean",
@@ -326,11 +361,23 @@
         },
         {
           "path": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseReadout.lean",
-          "sha256": "c57900acc8e0f78092247878fffb977e09f82e2e72096531ab27caee9beb0009"
+          "sha256": "6b0e2c8d9010d323925ff40cba44fa30f17941a23c03fe291c3b44691c07596b"
         },
         {
           "path": "QatlibClassicalShadows/Papers/EquatStabSh25/PhysicalConfidence.lean",
           "sha256": "72d2334b8dca6cd2b858337cdc3c8b57bd93afcbff1f962c07424140deb9ad7c"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexMomentSupport.lean",
+          "sha256": "0435f8f6920fd3cd4164fd47b3c2c200b5be348479d4bd7ef2ccc0d079bd2c0a"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexTensorMoment.lean",
+          "sha256": "ac57423cdf3c4d32d4c801be58769cf04051ee6a4c13e774f301769bfdc2228a"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/RealTensorMoment.lean",
+          "sha256": "a0946300f89a96ae13266a887a0996e4679f8c4112b72cfcb008bce73bb8f838"
         }
       ]
     },
@@ -429,11 +476,13 @@
     }
   },
   "local_verification": {
-    "commit": "9f8f8fe42b85a87ebe7f62066c3da74f4f9a8a7a",
+    "original_local_code_commit": "01b5a35e0e7f6ca156db5c506e4ca1a8daf60f8b",
+    "integrated_verification": "https://github.com/Agony5757/QatlibClassicalShadows/actions/runs/48924807860",
+    "commit": "5a7c650981cb475484bbcec20029c667a50016fb",
     "toolchain": "leanprover/lean4:v4.35.0",
     "targeted_build": {
       "result": "passed",
-      "modules": 13
+      "modules": 19
     },
     "aggregate_import": {
       "file": "QatlibClassicalShadows.lean",
@@ -443,15 +492,11 @@
       "file": "verification/BatchConsumer.lean",
       "result": "passed"
     },
-    "frame_consumer": {
-      "file": "verification/FrameConsumer.lean",
-      "result": "passed"
-    },
     "axiom_audit": {
-      "file": "verification/AxiomAudit.lean",
+      "command": "python3 -B scripts/check.py audit",
       "result": "passed",
-      "modules": 13,
-      "declarations": 294,
+      "modules": 20,
+      "declarations": 481,
       "allowed": [
         "propext",
         "Classical.choice",
@@ -464,13 +509,13 @@
     },
     "domain_axiom_audit": {
       "result": "passed",
-      "modules": 14,
-      "declarations": 294
+      "modules": 20,
+      "declarations": 481
     },
     "metadata_v4": {
       "result": "passed",
-      "compiled_declarations": 67,
-      "compiled_registry_sha256": "06587360a73645f21626c639ecc05a3b69953e1214bdd31e6bf6c2c6ebe8bc03",
+      "compiled_declarations": 81,
+      "compiled_registry_sha256": "a7fd9e94f1ab5dd16ffd76c18075077c95fb0fb0bf1a9a8d67360a91274c89bd",
       "reader_files": 4,
       "work_identities": 3,
       "retained_paper_reviews": 2
@@ -480,10 +525,10 @@
     "paper_id": "EquatStabSh25",
     "versioned_arxiv_id": "2311.14622v4",
     "source_sha256": "2214a07ae4c77856f31d3294561a7f0d504b4800eff4e34b4df1e58f84515f04",
-    "library_commit": "9f8f8fe42b85a87ebe7f62066c3da74f4f9a8a7a",
-    "base_commit": "069a0a7fa978883d0b2b4121939a1b41844dbc50",
-    "scope": "Algorithm 1 steps 5–31, Eq. (12), Theorem 2(i), and the real counterpart of Appendix A (A17)–(A22).",
-    "finding": "The complemented sign bits implement the printed real coefficient update. The normalized conditional readout gives the real Born label law. Appending an independent classical fair bit restores the lifted law pointwise with unchanged scores, and the second independent computational acquisition transfers the finite simultaneous guarantee to two copies per pair.",
-    "remaining": "The proofs use ideal closed-form layer matrices and real symmetric observables. Gate-list realization, coupling and depth schedules, complex ESPOVM, and averaged constants have separate obligations. The finite theorem tracks integer confidence bounds."
+    "library_commit": "5a7c650981cb475484bbcec20029c667a50016fb",
+    "base_commit": "62852218a3563c52b0593d7f689e8bd0bfb0157d",
+    "scope": "Lemma 1, Eqs. (18)–(20), and Appendix E.1 (E1)–(E10).",
+    "finding": "Even total multiplicities give the real support. For the complex formula the modulo-four diagonal tests force equal ket and bra multiplicities. The Eq. (20) wording agrees when the other two positions are counted after deleting one occurrence on each side. The coefficient encoding and d⁻³ factor match the fixed source.",
+    "remaining": "Lean proves the entrywise multiplicity formulation. The source matrix-label bijection, assembled tensor operator identity, complex circuit readout and Appendix E.2 variance bounds have separate obligations."
   }
 }

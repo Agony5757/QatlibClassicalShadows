@@ -5,6 +5,8 @@ public import QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl
 public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
 public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
+public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport
+public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence
@@ -14,5 +16,6 @@ public import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
 public import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout
 public import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance
 public import QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction
+public import QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
