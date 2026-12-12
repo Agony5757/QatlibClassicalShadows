@@ -65,15 +65,14 @@ private theorem mean_cs {X : Type} [Fintype X] (f g : X → ℝ) :
   simp only [uniformMean, div_pow, div_mul_div_comm, ← pow_two]
   exact div_le_div_of_nonneg_right (Finset.sum_mul_sq_le_sq_mul_sq Finset.univ f g) (sq_nonneg _)
 
-/-- The real equatorial contribution has variance at most nine times the energy
-when the state and centered score have the indicated uniform square energies. -/
-theorem born_variance_le (state score : SignCube (I → Bool) → ℝ)
-    (hdeg : DegreeAtMost state 2) (hscore : DegreeAtMost score 2)
-    (hpos : ∀ x, 0 ≤ state x) (htrace : uniformMean state = 1)
-    (energy : ℝ) (hstateSq : uniformMean (fun x => (state x) ^ 2) ≤ 3)
+/-- Cauchy–Schwarz and the degree-two fourth-moment inequality control a
+state-weighted score on an arbitrary finite sign cube. -/
+theorem weighted_cube_bound {J : Type} [Fintype J] [DecidableEq J]
+    (state score : SignCube J → ℝ) (hscore : DegreeAtMost score 2)
+    (hpos : ∀ x, 0 ≤ state x) (energy : ℝ)
+    (hstateSq : uniformMean (fun x => (state x) ^ 2) ≤ 3)
     (hscoreSq : uniformMean (fun x => (score x) ^ 2) ≤ 2 * energy) :
-    (bornLaw state hdeg hpos htrace).variance (fun seed => score (phaseBits seed) / 2) ≤
-      9 * energy := by
+    uniformMean (fun x => state x * score x ^ 2) ≤ 36 * energy := by
   have hscoreNN := mean_nonnegative (fun x => (score x) ^ 2) (fun _ => sq_nonneg _)
   have henergy : 0 ≤ energy := by linarith only [hscoreNN, hscoreSq]
   have hfourth := fourthMoment_le score hscore
@@ -83,13 +82,23 @@ theorem born_variance_le (state score : SignCube (I → Bool) → ℝ)
   have hfourthNN := mean_nonnegative (fun x => (score x) ^ 4) (fun _ => by positivity)
   have hcs := mean_cs state (fun x => (score x) ^ 2)
   simp only [← pow_mul, show (2 : ℕ) * 2 = 4 by decide] at hcs
-  have hmoment : uniformMean (fun x => state x * (score x) ^ 2) ≤ 36 * energy := by
-    apply (sq_le_sq₀ (mean_nonnegative _ (fun x => mul_nonneg (hpos x) (sq_nonneg _)))
-      (by positivity)).mp
-    calc
-      _ ≤ 3 * (81 * (2 * energy) ^ 2) :=
-        hcs.trans (mul_le_mul hstateSq hfourthLe hfourthNN (by norm_num))
-      _ ≤ (36 * energy) ^ 2 := by nlinarith only [sq_nonneg energy]
+  apply (sq_le_sq₀ (mean_nonnegative _ (fun x => mul_nonneg (hpos x) (sq_nonneg _)))
+    (by positivity)).mp
+  calc
+    _ ≤ 3 * (81 * (2 * energy) ^ 2) :=
+      hcs.trans (mul_le_mul hstateSq hfourthLe hfourthNN (by norm_num))
+    _ ≤ (36 * energy) ^ 2 := by nlinarith only [sq_nonneg energy]
+
+/-- The real equatorial contribution has variance at most nine times the energy
+when the state and centered score have the indicated uniform square energies. -/
+theorem born_variance_le (state score : SignCube (I → Bool) → ℝ)
+    (hdeg : DegreeAtMost state 2) (hscore : DegreeAtMost score 2)
+    (hpos : ∀ x, 0 ≤ state x) (htrace : uniformMean state = 1)
+    (energy : ℝ) (hstateSq : uniformMean (fun x => (state x) ^ 2) ≤ 3)
+    (hscoreSq : uniformMean (fun x => (score x) ^ 2) ≤ 2 * energy) :
+    (bornLaw state hdeg hpos htrace).variance (fun seed => score (phaseBits seed) / 2) ≤
+      9 * energy := by
+  have hmoment := weighted_cube_bound state score hscore hpos energy hstateSq hscoreSq
   rw [FinDist.variance_eq_expect_sq_sub, born_second_moment state score hdeg hscore hpos htrace]
   have hscaled := mul_le_mul_of_nonneg_left hmoment (show 0 ≤ (1 / 4 : ℝ) by norm_num)
   linarith only [hscaled, sq_nonneg ((bornLaw state hdeg hpos htrace).expect

@@ -208,6 +208,86 @@
     "statement": "theorem transfer_trace : ∀ (k : ℕ),\n  (QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer ^ (k + 1)).trace =\n    Qatlib.Papers.BrickShad23.TraceRecurrence.periodicTrace k",
     "statement_sha256": "d14c1f2e6e36218c532a7b3762d5fd0f4ce4baf0bc1474a27ae896c8e2de239a"
   },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad.mixed_quad_blocks": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexMixedQuad.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad",
+    "note": "The degree-three uniform equatorial moment of Hermitian forms is a real sign-cube moment.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem mixed_quad_blocks : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (A : Fin 3 → Matrix (I → Bool) (I → Bool) ℂ),\n  (∀ (k : Fin 3), (A k).IsHermitian) →\n    (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun s =>\n        ∏ k,\n          (QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.complexQuad (A k)\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s)).re) =\n      Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x =>\n        ∏ k,\n          QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock (A k)) x",
+    "statement_sha256": "96226f53fb5d489b2a68afd4859a55232cd1c06f4cb72bfd5f5237e1ad2d7aad"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad.normalized_quad": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexMixedQuad.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad",
+    "note": "The physical dimension times the normalized projector pairing is the phase quadratic.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem normalized_quad : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (A : Matrix (I → Bool) (I → Bool) ℂ)\n  (s : (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) × (I → Bool)),\n  ↑(Fintype.card (I → Bool)) *\n      (QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.complexQuad A\n          (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s)).re =\n    (QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.complexQuad A\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s)).re",
+    "statement_sha256": "05a39db940336b58e4d1568b32768d0e834fc19acb70b54896033307db1ba405"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad.pair_quad": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexMixedQuad.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad",
+    "note": "The two-form mixed moment follows by contracting the last copy with identity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem pair_quad : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ A : Matrix (I → Bool) (I → Bool) ℂ),\n  ρ.IsHermitian →\n    A.IsHermitian →\n      (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun s =>\n          (QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.complexQuad ρ\n                (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s)).re *\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.complexQuad A\n                (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s)).re) =\n        Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x =>\n          QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock ρ) x *\n            QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock A) x",
+    "statement_sha256": "12a823418d790e9b40b3d1991c8e873295feaea300935a14c00c073d420e2fbb"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad.phase_one": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexMixedQuad.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad",
+    "note": "The unnormalized phase has squared norm equal to the Hilbert-space dimension.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem phase_one : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (s : (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) × (I → Bool)),\n  (QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.complexQuad 1\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s)).re =\n    ↑(Fintype.card (I → Bool))",
+    "statement_sha256": "507184f721e639d4c9c7a53a7179f00c34f2cac5c75d0393ff95b1f002e0fb0a"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad.square_quad": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexMixedQuad.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad",
+    "note": "The state-weighted second moment is transferred to the real sign cube exactly.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem square_quad : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ A : Matrix (I → Bool) (I → Bool) ℂ),\n  ρ.IsHermitian →\n    A.IsHermitian →\n      (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun s =>\n          (QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.complexQuad ρ\n                (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s)).re *\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.complexQuad A\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s)).re ^\n              2) =\n        Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x =>\n          QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock ρ) x *\n            QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad\n                (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock A) x ^\n              2",
+    "statement_sha256": "22cb12a0dec37142cf31f0bb8200db7dbd1edd5e3a034f1a5b86f1dace1b2bde"
+  },
   "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.complex_support_iff": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexMomentSupport.lean",
     "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport",
@@ -239,6 +319,75 @@
     ],
     "statement": "theorem diag_diff_even : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ket bra : Fin 3 → I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.oddWords (Fin.append ket bra) = ∅ →\n    ∀ (i : I), Even (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.diagDiff ket bra i)",
     "statement_sha256": "fbc669140efb982f0b14b616c895850ecfb511223b091e908f225005c8727fa7"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_confidence": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexProtocol.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol",
+    "note": "Theorem 2(i) for the complex ESPOVM score with two copies per independent pair.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_confidence : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] {Z : Type} [inst_2 : Fintype Z] [inst_3 : DecidableEq Z]\n  [Nonempty Z] (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n  (obs : Z → Matrix (I → Bool) (I → Bool) ℂ),\n  (∀ (z : Z), (obs z).IsHermitian) →\n    ∀ {energy ε δ : ℝ},\n      0 < ε →\n        0 < δ →\n          (∀ (z : Z),\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter (obs z) *\n                      QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter (obs z)).trace.re ≤\n                energy) →\n            have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize (19 * energy) ε;\n            have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n            QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.medianFailure\n                (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair ρ hρ ht)\n                (fun z => QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore (obs z))\n                (fun z => (ρ * obs z).trace.re) r m ε ≤\n              δ",
+    "statement_sha256": "6ae88e4a26374f7a1efc4ab3e9d6129eff10aa9898ca5c9672ebc844d767a68f"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_copy_bound": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexProtocol.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol",
+    "note": "The exact maximum energy bounds both the complex failure probability and the\nrounded total number of physical copies, even for a scalar observable family.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_copy_bound : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] {Z : Type} [inst_2 : Fintype Z] [inst_3 : Nonempty Z]\n  [inst_4 : DecidableEq Z] (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n  (obs : Z → Matrix (I → Bool) (I → Bool) ℂ),\n  (∀ (z : Z), (obs z).IsHermitian) →\n    ∀ {ε δ : ℝ},\n      0 < ε →\n        0 < δ →\n          δ ≤ 1 →\n            have v := 19 * QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.maxEnergy obs;\n            have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize v ε;\n            have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n            QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.medianFailure\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair ρ hρ ht)\n                  (fun z => QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore (obs z))\n                  (fun z => (ρ * obs z).trace.re) r m ε ≤\n                δ ∧\n              ↑(QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.pairedCopyBudget (Fintype.card Z) v ε δ) ≤\n                12 * Real.logb 4 (2 * ↑(Fintype.card Z) / δ) * (1 + 16 * v / ε ^ 2)",
+    "statement_sha256": "db79bf99d090160ba5f6b03bd2b840ddd5d18116b90f794256a27d1ee19114de"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_score_mean": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexProtocol.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol",
+    "note": "The complex two-copy estimate is unbiased for arbitrary Hermitian observables.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_score_mean : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ A : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1),\n  A.IsHermitian →\n    (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair ρ hρ ht).expect\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore A) =\n      (ρ * A).trace.re",
+    "statement_sha256": "e3e5d9d4bb632bbecede591d00eb4e89dfae5d1d849f0f02b878ad25b4832a67"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complex_variance_le": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexProtocol.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol",
+    "note": "Complex Eq. (13) with the explicit constant 19 for the centered trace square.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_variance_le : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ A : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1),\n  A.IsHermitian →\n    (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair ρ hρ ht).variance\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore A) ≤\n      19 *\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter A *\n              QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter A).trace.re",
+    "statement_sha256": "efc1f694b8de0c7b2f175a9a170c175bbdbe3931f262fe1250d505af6f21595e"
   },
   "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complex_circuit_row": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexReadout.lean",
@@ -336,6 +485,134 @@
     "statement": "theorem complex_readout_sum : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℂ)\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I),\n  ∑ p, QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexReadoutProb ρ s p = ρ.trace.re",
     "statement_sha256": "8f6c5a10b43271e5f23b1b6ef6926cf7c06bd0c2ee9b35ab4f37e37aed03259e"
   },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.block_pair_mean": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexRealMatrix.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix",
+    "note": "The full complex phase score needs exactly one computational diagonal correction.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem block_pair_mean : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (ρ A : Matrix J J ℂ),\n  A.IsHermitian →\n    (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x =>\n        QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock ρ) x *\n          QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock A) x) =\n      ρ.trace.re * A.trace.re + (ρ * A).trace.re - ∑ i, (ρ i i).re * (A i i).re",
+    "statement_sha256": "cc02914eb7064513b9872c25d5dd50183c408b7de96e1f1e32af93b663d32745"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.block_quadratic": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexRealMatrix.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix",
+    "note": "The real block quadratic is half the real part of the complex quadratic.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem block_quadratic : ∀ {J : Type} [inst : Fintype J] (A : Matrix J J ℂ) (v : Bool × J → ℝ),\n  v ⬝ᵥ (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock A).mulVec v =\n    (star (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.complexVector v) ⬝ᵥ\n          A.mulVec (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.complexVector v)).re /\n      2",
+    "statement_sha256": "bc7d2f92a2ef5bea5f0c5d3613b08bf2eea3a1cd437a6beeb5d231d372c2c48e"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.block_symm": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexRealMatrix.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix",
+    "note": "A Hermitian observable gives a symmetric real block.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem block_symm : ∀ {J : Type} (A : Matrix J J ℂ),\n  A.IsHermitian →\n    ∀ (i j : Bool × J),\n      QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock A j i =\n        QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock A i j",
+    "statement_sha256": "e5d6ec3ab9849f2c983e3a4d3a2255ffc1c87912e14771488518d04c70d84826"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.block_trace_pair": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexRealMatrix.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix",
+    "note": "The scaled real trace pairing gives half the real part of the complex pairing.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem block_trace_pair : ∀ {J : Type} [inst : Fintype J] (ρ A : Matrix J J ℂ),\n  2 *\n      (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock ρ *\n          QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock A).trace =\n    (ρ * A).trace.re",
+    "statement_sha256": "93f2b2b25c5b232897b33fc30cbba4ce6e06eaa9bd35a10cd47a3486ae65f0c9"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.real_block_frob": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexRealMatrix.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix",
+    "note": "The half-scaled real block has half the original squared Frobenius norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem real_block_frob : ∀ {J : Type} [inst : Fintype J] (A : Matrix J J ℂ),\n  QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.frobSq\n      (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock A) =\n    (∑ i, ∑ j, Complex.normSq (A i j)) / 2",
+    "statement_sha256": "d5ceb496b5ea16f5a88f940286307d70ca79699111f183dd53cb555e12b58e22"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.real_block_psd": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexRealMatrix.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix",
+    "note": "The block construction maps complex positive semidefinite matrices to real ones.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem real_block_psd : ∀ {J : Type} [Fintype J] (ρ : Matrix J J ℂ),\n  ρ.PosSemidef → (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock ρ).PosSemidef",
+    "statement_sha256": "8e0639ec165d5c6ab03e1727f8c45ab7a46d4beb0ed8ecfd87033d55f740835e"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.real_block_trace": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexRealMatrix.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix",
+    "note": "The real block contains both real coordinate copies and preserves the real trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem real_block_trace : ∀ {J : Type} [inst : Fintype J] (A : Matrix J J ℂ),\n  (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock A).trace = A.trace.re",
+    "statement_sha256": "ec666f0db5ca96b09cf453f377fce44027018506b8ab4df9c1f9ef2c5b5bec77"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_phase_entry": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexTensorMoment.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment",
+    "note": "Entrywise third projector moment of the physical complex ensemble before normalization.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_phase_entry : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (x y : Fin 3 → I → Bool),\n  (∑ s,\n        (∏ k, QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s (x k)) *\n          ∏ k, (starRingEnd ℂ) (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s (y k))) /\n      ↑(Fintype.card\n          ((QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) × (I → Bool))) =\n    if\n        QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.wordCount x =\n          QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.wordCount y then\n      1\n    else 0",
+    "statement_sha256": "97f1d4426df1b1b38a824c9908ecee8893b5abc2f59883ccc8bbe7a1d2c9b208"
+  },
   "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_phase_unit": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexTensorMoment.lean",
     "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment",
@@ -368,6 +645,70 @@
     ],
     "statement": "theorem complex_tensor_entry : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (x y : Fin 3 → I → Bool),\n  (∑ s,\n        (∏ k, QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s (x k)) *\n          ∏ k,\n            (starRingEnd ℂ)\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s (y k))) /\n      ↑(Fintype.card\n          ((QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) × (I → Bool))) =\n    if\n        QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.wordCount x =\n          QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.wordCount y then\n      (↑(Fintype.card (I → Bool)) ^ 3)⁻¹\n    else 0",
     "statement_sha256": "2069fa9a9955b771a37306ebf2ba2dc3deb2b572d069876e069d12240762aec9"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.independent_triple_entry": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/IndependentRoots.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots",
+    "note": "Uniform independent fourth roots have the same unnormalized third projector\nmoment support as the complex equatorial ensemble.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem independent_triple_entry : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ket bra : Fin 3 → I → Bool),\n  (∑ r,\n        (∏ k, QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.root (r (ket k))) *\n          ∏ k, (starRingEnd ℂ) (QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.root (r (bra k)))) /\n      ↑(Fintype.card ((I → Bool) → Fin 4)) =\n    if\n        QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.wordCount ket =\n          QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.wordCount bra then\n      1\n    else 0",
+    "statement_sha256": "d65d943e1120d17010e1ede721f38f741b8cbf4dd361c5284f989210b1951f7f"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.root_block_quadratic": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/IndependentRoots.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots",
+    "note": "Under the uniform sign-to-root equivalence, the physical complex quadratic is the real block quadratic.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem root_block_quadratic : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (A : Matrix J J ℂ)\n  (x : Qatlib.Foundations.BooleanFourier.CubeExpansion.SignCube (Bool × J)),\n  (QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.complexQuad A fun j =>\n        QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.root\n          ((QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.rootsOnSigns J) x j)).re =\n    QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad\n      (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix.realBlock A) x",
+    "statement_sha256": "b7bbd8ef85957e8e8596de8225b22dcc235eb80e6d5be6cf6a471202ac41fa47"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.root_index_value": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/IndependentRoots.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots",
+    "note": "Independent signs are mapped bijectively to a uniform unit phase with the displayed amplitudes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem root_index_value : ∀ (b : Bool × Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.root\n      (QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.rootIndex b) =\n    (↑(Qatlib.Foundations.BooleanFourier.CubeExpansion.boolSign b.1) +\n        Complex.I * ↑(Qatlib.Foundations.BooleanFourier.CubeExpansion.boolSign b.2)) /\n      (1 + Complex.I)",
+    "statement_sha256": "ff472a57192f0139dc6fde915ca3b22249bffbfdb396b77a3703227f48193316"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.uniform_root_zpow": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/IndependentRoots.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots",
+    "note": "A signed frequency survives uniform averaging of a fourth root exactly modulo four.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem uniform_root_zpow : ∀ (e : ℤ), (∑ k, QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.root k ^ e) / 4 = if 4 ∣ e then 1 else 0",
+    "statement_sha256": "14c3757f2964b933ea22597317189cda7d33279e820d1a4cdd1a67770bfba70a"
   },
   "QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.complex_operator_moment": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/OperatorMoment.lean",
@@ -402,6 +743,40 @@
     ],
     "statement": "theorem real_operator_moment : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  (↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool)))⁻¹ •\n      ∑ s,\n        Matrix.vecMulVec\n          (QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.cubeVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true)))\n          (QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.cubeVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true))) =\n    Matrix.of fun x y =>\n      if QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.oddWords (Fin.append x y) = ∅ then\n        (↑(Fintype.card (I → Bool)) ^ 3)⁻¹\n      else 0",
     "statement_sha256": "3973c75f422e344138084b59537ef16ed3884591d91f6f1ce0a934bff71dd0ca"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget.paired_budget_le": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PairedBudget.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget",
+    "note": "With all ceiling terms included, the physical copy count grows logarithmically\nin the number of observables divided by the permitted failure probability.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem paired_budget_le : ∀ {M : ℕ},\n  0 < M →\n    ∀ {v ε δ : ℝ},\n      0 ≤ v →\n        0 < δ →\n          δ ≤ 1 →\n            ↑(QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.pairedCopyBudget M v ε δ) ≤\n              12 * Real.logb 4 (2 * ↑M / δ) * (1 + 16 * v / ε ^ 2)",
+    "statement_sha256": "e8ef490313314c5302696eced798b7f417d22e56217e08a202d749e685dd519f"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget.paired_budget_rate": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PairedBudget.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget",
+    "note": "Once the variance budget is at least the squared tolerance, the usual\ninverse-square logarithmic bound absorbs the one-shot rounding term.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem paired_budget_rate : ∀ {M : ℕ},\n  0 < M →\n    ∀ {v ε δ : ℝ},\n      0 < ε →\n        ε ^ 2 ≤ v →\n          0 < δ →\n            δ ≤ 1 →\n              ↑(QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.pairedCopyBudget M v ε δ) ≤\n                204 * (v / ε ^ 2) * Real.logb 4 (2 * ↑M / δ)",
+    "statement_sha256": "cf7be22bf06491a16ebc63f187856aee1b73a9284e39b29812d7426811200082"
   },
   "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.diagonal_variance_le": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PairedConfidence.lean",
@@ -713,6 +1088,22 @@
     "statement": "theorem quad_mean_sq_le : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (A : Matrix I I ℝ),\n  (∀ (i j : I), A j i = A i j) →\n    (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x =>\n        QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad A x ^ 2) ≤\n      A.trace ^ 2 + 2 * QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.frobSq A",
     "statement_sha256": "d49a50fc0b6c026f01aeafe1ac817644b70f1560f7ced4c833054b9c307e036f"
   },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.density_frob_le": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealMatrixProtocol.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol",
+    "note": "A real density matrix has squared Frobenius norm at most one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem density_frob_le : ∀ {J : Type} [inst : Fintype J] {ρ : Matrix J J ℝ},\n  ρ.PosSemidef → ρ.trace = 1 → QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.frobSq ρ ≤ 1",
+    "statement_sha256": "c792eb3a6253368b6fb9e701ead9c7bef4b8f4ce9435a8402274895d60da8b10"
+  },
   "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_median_confidence": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealMatrixProtocol.lean",
     "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol",
@@ -778,6 +1169,22 @@
     ],
     "statement": "theorem matrix_variance_traceless : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ A : Matrix (I → Bool) (I → Bool) ℝ) (hρ : ρ.PosSemidef)\n  (htrace : ρ.trace = 1),\n  (∀ (i j : I → Bool), A j i = A i j) →\n    A.trace = 0 →\n      ((QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.equatLaw ρ hρ htrace).independentPair\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.diagLaw ρ hρ htrace)).variance\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore A) ≤\n        10 * QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.frobSq A",
     "statement_sha256": "fcd8eb0bb6ad6ae7a8c8f33f943265dcb020769b1bc9c864423818d7169eb7fc"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.trace_split": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealMatrixProtocol.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol",
+    "note": "Split the trace pairing into its diagonal and off-diagonal parts.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem trace_split : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] (ρ A : Matrix J J ℝ),\n  (∀ (i j : J), A j i = A i j) → (ρ * A).trace = ∑ i, ρ i i * A i i + ∑ i, ∑ j, if i = j then 0 else ρ i j * A i j",
+    "statement_sha256": "b2dd360ec6ad0c5d8d8618ecc65ad875d65139a242506872112b2a1052789d99"
   },
   "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phase_product_mean": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseLaw.lean",
@@ -1101,6 +1508,22 @@
     "statement": "theorem paired_variance_le : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] {B : Type} [inst_2 : Fintype B] [DecidableEq B]\n  (state score : Qatlib.Foundations.BooleanFourier.CubeExpansion.SignCube (I → Bool) → ℝ)\n  (hdeg : Qatlib.Foundations.BooleanFourier.KwiseMoments.DegreeAtMost state 2),\n  Qatlib.Foundations.BooleanFourier.KwiseMoments.DegreeAtMost score 2 →\n    ∀ (hpos : ∀ (x : Qatlib.Foundations.BooleanFourier.CubeExpansion.SignCube (I → Bool)), 0 ≤ state x)\n      (htrace : Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean state = 1)\n      (comp : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist B) (diagonal : B → ℝ) (correction energy : ℝ),\n      (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x => state x ^ 2) ≤ 3 →\n        (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x => score x ^ 2) ≤ 2 * energy →\n          ∑ b, diagonal b ^ 2 ≤ energy →\n            ((QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.bornLaw state hdeg hpos\n                        htrace).independentPair\n                    comp).variance\n                (QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.pairedScore\n                  (fun seed => score (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits seed) / 2)\n                  diagonal correction) ≤\n              10 * energy",
     "statement_sha256": "b0299e36f738fafe3ff017dbf88b598d874c5bd15628d167e25c9020609ad698"
   },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.weighted_cube_bound": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseVariance.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance",
+    "note": "Cauchy–Schwarz and the degree-two fourth-moment inequality control a\nstate-weighted score on an arbitrary finite sign cube.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem weighted_cube_bound : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J]\n  (state score : Qatlib.Foundations.BooleanFourier.CubeExpansion.SignCube J → ℝ),\n  Qatlib.Foundations.BooleanFourier.KwiseMoments.DegreeAtMost score 2 →\n    (∀ (x : Qatlib.Foundations.BooleanFourier.CubeExpansion.SignCube J), 0 ≤ state x) →\n      ∀ (energy : ℝ),\n        (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x => state x ^ 2) ≤ 3 →\n          (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x => score x ^ 2) ≤ 2 * energy →\n            (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x => state x * score x ^ 2) ≤ 36 * energy",
+    "statement_sha256": "798610e34314face600bdd8d36923d60e92258df2526176a5ecd0543f7cca58e"
+  },
   "QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complex_state_confidence": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealStateReduction.lean",
     "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction",
@@ -1262,6 +1685,22 @@
     ],
     "statement": "theorem real_tensor_entry : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (x y : Fin 3 → I → Bool),\n  (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun s =>\n      (∏ i,\n          QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) (x i)) *\n        ∏ i,\n          QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) (y i)) =\n    if QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.oddWords (Fin.append x y) = ∅ then\n      (↑(Fintype.card (I → Bool)) ^ 3)⁻¹\n    else 0",
     "statement_sha256": "fca834755c2899d83fe3b6b8c8f139f53e01545c3bfaebfa1a6400135333b705"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.contract_three": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentContract.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract",
+    "note": "Contracting a third projector moment with three matrices gives the mixed moment\nof the three quadratic forms.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem contract_three : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S] (A : Fin 3 → Matrix J J ℂ) (φ : S → J → ℂ),\n  (∑ s, ∏ k, QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.complexQuad (A k) (φ s)) /\n      ↑(Fintype.card S) =\n    ∑ ket,\n      ∑ bra,\n        (∏ k, A k (bra k) (ket k)) *\n          ((∑ s, QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.tripleEntry (φ s) ket bra) /\n            ↑(Fintype.card S))",
+    "statement_sha256": "42e610bdbeca95dc042c7ca39d1b9fba05310af76521649bd13944c18fa70d44"
   },
   "QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.different_gram": {
     "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/CircuitGram.lean",
