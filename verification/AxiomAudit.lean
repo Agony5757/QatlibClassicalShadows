@@ -6,12 +6,14 @@ import all QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl
 import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
 import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
+import all QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix
 import all QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots
 import all QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget
+import all QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment

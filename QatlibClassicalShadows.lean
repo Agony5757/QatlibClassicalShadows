@@ -5,6 +5,7 @@ public import QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl
 public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
 public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
+public import QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol
@@ -24,6 +25,7 @@ public import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout
 public import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance
 public import QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction
 public import QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment
+public import QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases
