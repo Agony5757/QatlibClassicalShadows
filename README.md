@@ -10,6 +10,29 @@ An independent Lean 4 repository for the first C03 batch of the Qatlib 10,000-pa
 
 The fixed editions, digests, source locators, and public baseline are recorded in [the batch manifest](workflow/batch.json).
 
+## Obtain the papers
+
+The [batch manifest](workflow/batch.json) is the reading list. Each entry gives the Paper ID, QAtlas registry ID, exact arXiv edition, PDF SHA-256 and source sections. This batch has three papers. Run the following from the repository root with Python 3.11 or newer, Git and internet access. The PDF download needs no QAtlas account.
+
+```sh
+python3 -m venv .paper-tools
+. .paper-tools/bin/activate
+python -m pip install 'qatlas-cli==0.34.0'
+python scripts/fetch_papers.py --list
+python scripts/fetch_papers.py --download .papers
+```
+
+The command runs `qatlas parser <versioned-arxiv-id> -o <directory>` for each paper and checks its original PDF against the manifest before saving it. For example, BrickShad23 uses `2211.09835v2`. Re-running verifies existing files. The [download workflow](.github/workflows/paper-sources.yml) repeats the acquisition on a fresh runner when the list or downloader changes.
+
+To check the QAtlas work IDs or obtain reading Markdown, configure your own registry login once. The registered work ID identifies the paper across editions. Use the verified PDF for equation numbers and proofs.
+
+```sh
+qatlas config set server_url https://qatlas.chenzhaoyun.com
+qatlas auth login
+python scripts/fetch_papers.py --check-registry
+qatlas paper get markdown 2211.09835v2 --output .papers/BrickShad23.md
+```
+
 ## Build and verify
 
 ```sh

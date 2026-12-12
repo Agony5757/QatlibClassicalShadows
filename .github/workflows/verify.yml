@@ -37,6 +37,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/shadows-meta"
           "$RUNNER_TEMP/shadows-meta/bin/python" -m pip -q install --no-cache-dir 'jsonschema>=4.18,<5'
+      - run: python3 -B scripts/fetch_papers.py --list
       - run: python3 -B scripts/check.py lint
       - uses: leanprover/lean-action@v1.7.1
         with:
