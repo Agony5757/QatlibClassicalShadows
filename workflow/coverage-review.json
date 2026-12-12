@@ -5153,6 +5153,532 @@
           "sha256": "4e34aad7eeb5ce43c3fd70be2a50f1cc7bd65209c04f280d0e8351015fd7d4a3"
         }
       ]
+    },
+    "CvShadowPrec22": {
+      "arxiv_id": "2211.05149",
+      "versioned_arxiv_id": "2211.05149v2",
+      "source_sha256": "42cfaa19b35aeb95ea51d942072a86f13605370f578aeff818b8441413d1b0f5",
+      "library_commit": "90f0fb94fb91577f70862c3a04497c4ed3570f91",
+      "source_file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+      "source_file_sha256": "023b3eae09b0cbb0efd691959e119ba7209fd7c4f4ce89b0d53aeedcbfb9fca4",
+      "additional_source_files": [
+        {
+          "path": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "sha256": "dd1903061cc51011cd7b7fcf3d835618c4307083609873fee48c666625b4421a"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "sha256": "b663af2a74bcffc28247adacc78c49664e98906e4f5e1ddf3e1c93ec1c80962d"
+        }
+      ],
+      "declarations": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.bernstein_exp_le_delta",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem bernstein_exp_le_delta : ∀ {d : ℕ},\n  0 < d →\n    ∀ {T : ℕ} {B ε δ : ℝ},\n      0 < B →\n        0 < ε →\n          0 < δ →\n            2 * B / ε ^ 2 * (Real.log (2 * ↑d) + Real.log (1 / δ)) ≤ ↑T → 2 * ↑d * Real.exp (-↑T * ε ^ 2 / (2 * B)) ≤ δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.bernstein_fact_bound",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem bernstein_fact_bound : ∀ (m : ℕ), 2 * 3 ^ m ≤ ↑(m + 2).factorial"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.centered_second_moment_eq",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem centered_second_moment_eq : ∀ {d : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (S : Ω → Qatlib.Foundations.PureStateMath.Operator d),\n  have μ := ∑ o, p.prob o • S o;\n  (Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p fun o => S o - μ) =\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p S - μ ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.centered_second_moment_le_uncentered",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem centered_second_moment_le_uncentered : ∀ {d : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (S : Ω → Qatlib.Foundations.PureStateMath.Operator d),\n  (∀ (o : Ω), Matrix.IsHermitian (S o)) →\n    have μ := ∑ o, p.prob o • S o;\n    (Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p fun o => S o - μ) ≤\n      Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p S"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.centered_second_moment_le_uncentered_norm",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem centered_second_moment_le_uncentered_norm : ∀ {d : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (S : Ω → Qatlib.Foundations.PureStateMath.Operator d),\n  (∀ (o : Ω), Matrix.IsHermitian (S o)) →\n    have μ := ∑ o, p.prob o • S o;\n    (Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p fun o => S o - μ) ≤\n      ‖Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p S‖ • 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.exp_le_bernstein_matrix",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem exp_le_bernstein_matrix : ∀ (d : ℕ),\n  0 < d →\n    ∀ (Y : Qatlib.Foundations.PureStateMath.Operator d),\n      Matrix.IsHermitian Y →\n        ∀ {R θ : ℝ},\n          0 < R →\n            0 ≤ θ → θ * R < 3 → ‖Y‖ ≤ R → NormedSpace.exp (θ • Y) ≤ 1 + θ • Y + (θ ^ 2 / (2 * (1 - θ * R / 3))) • Y ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.exp_le_bernstein_scalar",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem exp_le_bernstein_scalar : ∀ {x R θ : ℝ},\n  0 < R → 0 ≤ θ → θ * R < 3 → |x| ≤ R → Real.exp (θ * x) ≤ 1 + θ * x + θ ^ 2 / (2 * (1 - θ * R / 3)) * x ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm_le_dim_mul_opNorm",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem hermitianTraceNorm_le_dim_mul_opNorm : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d) (hA : Matrix.IsHermitian A),\n  QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm A hA ≤ ↑d * ‖A‖"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm_nonneg",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem hermitianTraceNorm_nonneg : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d) (hA : Matrix.IsHermitian A),\n  0 ≤ QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm A hA"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitian_le_opNorm_smul_one",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem hermitian_le_opNorm_smul_one : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d), Matrix.IsHermitian A → A ≤ ‖A‖ • 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitian_opNorm_eq_pi_norm_eigenvalues",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem hermitian_opNorm_eq_pi_norm_eigenvalues : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d) (hA : Matrix.IsHermitian A),\n  ‖A‖ = ‖fun i => ↑(hA.eigenvalues i)‖"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyneSnapshot_isHermitian",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem homodyneSnapshot_isHermitian : ∀ (N : ℕ) (f : Fin N → Fin N → ℝ),\n  (∀ (m n : Fin N), f m n = f n m) →\n    ∀ (θ : ℝ),\n      Matrix.IsHermitian\n        (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyneSnapshot N f θ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyne_exponent_identity",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem homodyne_exponent_identity : ∀ (N : ℕ), ↑N ^ 2 * ↑N ^ (7 / 3) = ↑N ^ (13 / 3)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyne_range_bound_eq14",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem homodyne_range_bound_eq14 : ∀ {N : ℕ} {Ω : Type u_1} (S : Ω → Qatlib.Foundations.PureStateMath.Operator N)\n  (ρ : Qatlib.Foundations.PureStateMath.Operator N) {C₁ : ℝ},\n  0 ≤ C₁ → ‖ρ‖ ≤ 1 → (∀ (o : Ω), ‖S o‖ ^ 2 ≤ C₁ * ↑N ^ (7 / 3)) → ∀ (o : Ω), ‖S o - ρ‖ ≤ √C₁ * ↑N ^ (7 / 6) + 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyne_variance_bound_eq15",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem homodyne_variance_bound_eq15 : ∀ {N : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (S : Ω → Qatlib.Foundations.PureStateMath.Operator N) {C₁ : ℝ},\n  (∀ (o : Ω), ‖S o‖ ^ 2 ≤ C₁ * ↑N ^ (7 / 3)) →\n    ‖Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p S‖ ≤ C₁ * ↑N ^ (7 / 3)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_from_uncentered_variance",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem lemma_II_1_from_uncentered_variance : ∀ {N : ℕ},\n  0 < N →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n      (S : Ω → Qatlib.Foundations.PureStateMath.Operator N) (ρ : Qatlib.Foundations.PureStateMath.Operator N),\n      (∀ (o : Ω), Matrix.IsHermitian (S o)) →\n        ∑ o, p.prob o • S o = ρ →\n          ∀ {R νsq ε δ : ℝ},\n            0 < R →\n              0 < νsq →\n                0 < ε →\n                  0 < δ →\n                    δ < 1 →\n                      (∀ (o : Ω), ‖S o - ρ‖ ≤ R) →\n                        ‖Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p S‖ ≤ νsq →\n                          ∀ (T : ℕ),\n                            0 < T →\n                              2 * ↑N ^ 2 * (νsq + R * ε / (2 * ↑N)) / ε ^ 2 * (Real.log (2 * ↑N) + Real.log (1 / δ)) ≤\n                                  ↑T →\n                                1 - δ ≤\n                                  p.probEvent fun z =>\n                                    ‖QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                            S z -\n                                          ρ‖ ≤\n                                      ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_opNorm_sharp",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem lemma_II_1_opNorm_sharp : ∀ {N : ℕ},\n  0 < N →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n      (S : Ω → Qatlib.Foundations.PureStateMath.Operator N) (ρ : Qatlib.Foundations.PureStateMath.Operator N),\n      (∀ (o : Ω), Matrix.IsHermitian (S o)) →\n        ∑ o, p.prob o • S o = ρ →\n          ∀ {R νsq ε δ : ℝ},\n            0 < R →\n              0 < νsq →\n                0 < ε →\n                  0 < δ →\n                    (∀ (o : Ω), ‖S o - ρ‖ ≤ R) →\n                      (Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p fun o => S o - ρ) ≤ νsq • 1 →\n                        ∀ (T : ℕ),\n                          0 < T →\n                            2 * (νsq + R * ε / 3) / ε ^ 2 * (Real.log (2 * ↑N) + Real.log (1 / δ)) ≤ ↑T →\n                              1 - δ ≤\n                                p.probEvent fun z =>\n                                  ‖QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                          S z -\n                                        ρ‖ ≤\n                                    ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_printed",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem lemma_II_1_printed : ∀ {N : ℕ},\n  0 < N →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n      (S : Ω → Qatlib.Foundations.PureStateMath.Operator N) (ρ : Qatlib.Foundations.PureStateMath.Operator N),\n      (∀ (o : Ω), Matrix.IsHermitian (S o)) →\n        ∑ o, p.prob o • S o = ρ →\n          ∀ {R νsq ε δ : ℝ},\n            0 < R →\n              0 < νsq →\n                0 < ε →\n                  0 < δ →\n                    δ < 1 →\n                      (∀ (o : Ω), ‖S o - ρ‖ ≤ R) →\n                        (Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p fun o => S o - ρ) ≤ νsq • 1 →\n                          ∀ (T : ℕ),\n                            0 < T →\n                              2 * ↑N ^ 2 * (νsq + R * ε / (2 * ↑N)) / ε ^ 2 * (Real.log (2 * ↑N) + Real.log (1 / δ)) ≤\n                                  ↑T →\n                                (∀\n                                    (hdiff :\n                                      ∀ (z : Fin T → Ω),\n                                        Matrix.IsHermitian\n                                          (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                              S z -\n                                            ρ)),\n                                    1 - δ ≤\n                                      p.probEvent fun z =>\n                                        QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm\n                                            (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                                S z -\n                                              ρ)\n                                            ⋯ ≤\n                                          ε) ∧\n                                  1 - δ ≤\n                                    p.probEvent fun z =>\n                                      ‖QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                              S z -\n                                            ρ‖ ≤\n                                        ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.lemma_II_1_traceNorm",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem lemma_II_1_traceNorm : ∀ {N : ℕ},\n  0 < N →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n      (S : Ω → Qatlib.Foundations.PureStateMath.Operator N) (ρ : Qatlib.Foundations.PureStateMath.Operator N),\n      (∀ (o : Ω), Matrix.IsHermitian (S o)) →\n        ∑ o, p.prob o • S o = ρ →\n          ∀ {R νsq ε δ : ℝ},\n            0 < R →\n              0 < νsq →\n                0 < ε →\n                  0 < δ →\n                    (∀ (o : Ω), ‖S o - ρ‖ ≤ R) →\n                      (Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p fun o => S o - ρ) ≤ νsq • 1 →\n                        ∀ (T : ℕ),\n                          0 < T →\n                            2 * ↑N ^ 2 * (νsq + R * ε / (3 * ↑N)) / ε ^ 2 * (Real.log (2 * ↑N) + Real.log (1 / δ)) ≤\n                                ↑T →\n                              (∀\n                                  (hdiff :\n                                    ∀ (z : Fin T → Ω),\n                                      Matrix.IsHermitian\n                                        (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                            S z -\n                                          ρ)),\n                                  1 - δ ≤\n                                    p.probEvent fun z =>\n                                      QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm\n                                          (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                              S z -\n                                            ρ)\n                                          ⋯ ≤\n                                        ε) ∧\n                                1 - δ ≤\n                                  p.probEvent fun z =>\n                                    ‖QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                            S z -\n                                          ρ‖ ≤\n                                      ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.matrix_bernstein_tail",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem matrix_bernstein_tail : ∀ {d : ℕ},\n  0 < d →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n      (X : Ω → Qatlib.Foundations.PureStateMath.Operator d),\n      (∀ (o : Ω), Matrix.IsHermitian (X o)) →\n        ∀ {R νsq : ℝ},\n          0 < R →\n            0 < νsq →\n              (∀ (o : Ω), ‖X o‖ ≤ R) →\n                ∑ o, p.prob o • X o = 0 →\n                  Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p X ≤ νsq • 1 →\n                    ∀ (T : ℕ),\n                      0 < T →\n                        ∀ {ε : ℝ},\n                          0 < ε →\n                            (p.probEvent fun z => ↑T * ε ≤ ‖∑ t, X (z t)‖) ≤\n                              2 * ↑d * Real.exp (-↑T * ε ^ 2 / (2 * (νsq + R * ε / 3)))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.matrix_bernstein_tail_sample_average",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem matrix_bernstein_tail_sample_average : ∀ {d : ℕ},\n  0 < d →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n      (S : Ω → Qatlib.Foundations.PureStateMath.Operator d) (ρ : Qatlib.Foundations.PureStateMath.Operator d),\n      (∀ (o : Ω), Matrix.IsHermitian (S o)) →\n        ∑ o, p.prob o • S o = ρ →\n          ∀ {R νsq : ℝ},\n            0 < R →\n              0 < νsq →\n                (∀ (o : Ω), ‖S o - ρ‖ ≤ R) →\n                  (Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p fun o => S o - ρ) ≤ νsq • 1 →\n                    ∀ (T : ℕ),\n                      0 < T →\n                        ∀ {ε : ℝ},\n                          0 < ε →\n                            (p.probEvent fun z =>\n                                ε ≤\n                                  ‖QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                        S z -\n                                      ρ‖) ≤\n                              2 * ↑d * Real.exp (-↑T * ε ^ 2 / (2 * (νsq + R * ε / 3)))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.one_draw_matrix_mgf_bernstein",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem one_draw_matrix_mgf_bernstein : ∀ {d : ℕ},\n  0 < d →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n      (X : Ω → Qatlib.Foundations.PureStateMath.Operator d),\n      (∀ (o : Ω), Matrix.IsHermitian (X o)) →\n        ∀ {R νsq θ : ℝ},\n          0 < R →\n            0 ≤ θ →\n              θ * R < 3 →\n                (∀ (o : Ω), ‖X o‖ ≤ R) →\n                  ∑ o, p.prob o • X o = 0 →\n                    Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p X ≤ νsq • 1 →\n                      Qatlib.Concepts.MonteCarloMean.FinDistBounds.oneDrawMatrixMgf p X θ ≤\n                        Real.exp (θ ^ 2 * νsq / (2 * (1 - θ * R / 3))) • 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.opNorm_le_hermitianTraceNorm",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem opNorm_le_hermitianTraceNorm : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d) (hA : Matrix.IsHermitian A),\n  ‖A‖ ≤ QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm A hA"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.probEvent_compl",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem probEvent_compl : ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) {T : ℕ}\n  (E : (Fin T → Ω) → Prop) [inst_1 : DecidablePred E], (p.probEvent fun z => ¬E z) = 1 - p.probEvent E"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.probEvent_mono",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem probEvent_mono : ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) {T : ℕ}\n  {E₁ E₂ : (Fin T → Ω) → Prop} [inst_1 : DecidablePred E₁] [inst_2 : DecidablePred E₂],\n  (∀ (z : Fin T → Ω), E₁ z → E₂ z) → p.probEvent E₁ ≤ p.probEvent E₂"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.quadratureOp_isHermitian",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem quadratureOp_isHermitian : ∀ (N : ℕ) (θ : ℝ),\n  Matrix.IsHermitian (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.quadratureOp N θ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.quadratureOp_pi_div_two",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem quadratureOp_pi_div_two : ∀ (N : ℕ),\n  QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.quadratureOp N (Real.pi / 2) =\n    (↑√2)⁻¹ •\n      (-Complex.I • QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.fockLower N +\n        Complex.I • QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.fockRaise N)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.quadratureOp_zero",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem quadratureOp_zero : ∀ (N : ℕ),\n  QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.quadratureOp N 0 =\n    (↑√2)⁻¹ •\n      (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.fockLower N +\n        QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.fockRaise N)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.regularizedShadow_eq_average",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem regularizedShadow_eq_average : ∀ {d : ℕ} {Ω : Type u_1} (P : Qatlib.Foundations.PureStateMath.Operator d)\n  (S : Ω → Qatlib.Foundations.PureStateMath.Operator d) {T : ℕ} (z : Fin T → Ω),\n  P * QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage S z * P =\n    QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage (fun o => P * S o * P) z"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.regularizedState_opNorm_le_one",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem regularizedState_opNorm_le_one : ∀ {d : ℕ} (P ρ : Qatlib.Foundations.PureStateMath.Operator d), ‖P‖ ≤ 1 → ‖ρ‖ ≤ 1 → ‖P * ρ * P‖ ≤ 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.regularizedState_psd",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem regularizedState_psd : ∀ {d : ℕ} (P ρ : Qatlib.Foundations.PureStateMath.Operator d),\n  Matrix.IsHermitian P → Matrix.PosSemidef ρ → (P * ρ * P).PosSemidef"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage_expectation",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem shadowAverage_expectation : ∀ {d : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (S : Ω → Qatlib.Foundations.PureStateMath.Operator d) {T : ℕ},\n  0 < T →\n    ∑ z, p.probOf z • QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage S z =\n      ∑ o, p.prob o • S o"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.theorem_III_1_asymptotic_scaling",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem theorem_III_1_asymptotic_scaling : ∀ {C₁ ε δ : ℝ},\n  0 < C₁ →\n    0 < ε →\n      0 < δ →\n        Filter.Tendsto\n          (fun N =>\n            QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyneSampleBudgetEq16 N C₁ ε\n                δ /\n              (↑N ^ (13 / 3) * Real.log ↑N))\n          Filter.atTop (nhds (2 * C₁ / ε ^ 2))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.theorem_III_1_eq16_traceNorm",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem theorem_III_1_eq16_traceNorm : ∀ {N : ℕ},\n  0 < N →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n      (S : Ω → Qatlib.Foundations.PureStateMath.Operator N) (ρ : Qatlib.Foundations.PureStateMath.Operator N),\n      (∀ (o : Ω), Matrix.IsHermitian (S o)) →\n        ∑ o, p.prob o • S o = ρ →\n          ‖ρ‖ ≤ 1 →\n            ∀ {C₁ ε δ : ℝ},\n              0 < C₁ →\n                0 < ε →\n                  ε < 1 →\n                    0 < δ →\n                      δ < 1 →\n                        (∀ (o : Ω), ‖S o‖ ^ 2 ≤ C₁ * ↑N ^ (7 / 3)) →\n                          ∀ (T : ℕ),\n                            0 < T →\n                              QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyneSampleBudgetEq16\n                                    N C₁ ε δ ≤\n                                  ↑T →\n                                (∀\n                                    (hdiff :\n                                      ∀ (z : Fin T → Ω),\n                                        Matrix.IsHermitian\n                                          (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                              S z -\n                                            ρ)),\n                                    1 - δ ≤\n                                      p.probEvent fun z =>\n                                        QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm\n                                            (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                                S z -\n                                              ρ)\n                                            ⋯ ≤\n                                          ε) ∧\n                                  1 - δ ≤\n                                    p.probEvent fun z =>\n                                      ‖QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                              S z -\n                                            ρ‖ ≤\n                                        ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.theorem_III_1_homodyne_printed",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem theorem_III_1_homodyne_printed : ∀ {N : ℕ},\n  2 ≤ N →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n      (S : Ω → Qatlib.Foundations.PureStateMath.Operator N) (ρ : Qatlib.Foundations.PureStateMath.Operator N),\n      (∀ (o : Ω), Matrix.IsHermitian (S o)) →\n        ∑ o, p.prob o • S o = ρ →\n          ‖ρ‖ ≤ 1 →\n            ∀ {C₁ ε δ : ℝ},\n              1 ≤ C₁ →\n                0 < ε →\n                  ε < 1 →\n                    0 < δ →\n                      δ < 1 →\n                        (∀ (o : Ω), ‖S o‖ ^ 2 ≤ C₁ * ↑N ^ (7 / 3)) →\n                          ∀ (T : ℕ),\n                            0 < T →\n                              QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyneSampleBudgetPrinted\n                                    N C₁ ε δ ≤\n                                  ↑T →\n                                1 - δ ≤\n                                  p.probEvent fun z =>\n                                    ‖QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                            S z -\n                                          ρ‖ ≤\n                                      ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.truncated_ccr",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem truncated_ccr : ∀ (N : ℕ) (i j : Fin N),\n  (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.fockLower N *\n          QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.fockRaise N -\n        QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.fockRaise N *\n          QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.fockLower N)\n      i j =\n    if i = j then if ↑i + 1 = N then 1 - ↑N else 1 else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.two_sided_trace_markov",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem two_sided_trace_markov : ∀ {d : ℕ},\n  0 < d →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n      (X : Ω → Qatlib.Foundations.PureStateMath.Operator d),\n      (∀ (o : Ω), Matrix.IsHermitian (X o)) →\n        ∀ (T : ℕ) (θ b : ℝ),\n          0 ≤ θ →\n            0 < b →\n              (p.probEvent fun z => b ≤ ‖∑ t, X (z t)‖) * Real.exp (θ * b) ≤\n                ∑ z, p.probOf z * Qatlib.Concepts.MonteCarloMean.FinDistBounds.traceExp (θ • ∑ t, X (z t)) +\n                  ∑ z, p.probOf z * Qatlib.Concepts.MonteCarloMean.FinDistBounds.traceExp (-θ • ∑ t, X (z t))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.uncentered_second_moment_norm_le_pointwise",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MatrixBernsteinAndSingleMode.lean",
+          "statement": "theorem uncentered_second_moment_norm_le_pointwise : ∀ {d : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (S : Ω → Qatlib.Foundations.PureStateMath.Operator d) {B : ℝ},\n  (∀ (o : Ω), ‖S o‖ ^ 2 ≤ B) → ‖Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p S‖ ≤ B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.born_real_smul_eq_shadowMean",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem born_real_smul_eq_shadowMean : ∀ {α : Type u_1} {Ω : Type u_2} [inst : Fintype α] [DecidableEq α] [inst_2 : Fintype Ω] (ρ : Matrix α α ℂ),\n  ρ.PosSemidef →\n    ∀ (E S : Ω → Matrix α α ℂ),\n      (∀ (o : Ω), (E o).PosSemidef) →\n        ∑ o, (ρ * E o).trace.re • S o = Qatlib.Papers.CvShadowPrec22.TensorMoments.shadowMean ρ E S"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.conjTranspose_mul_self_le_sq_norm",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem conjTranspose_mul_self_le_sq_norm : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (A : Matrix α α ℂ), A.conjTranspose * A ≤ ‖A‖ ^ 2 • 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.corollary_IV_1_1_all_k_local",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem corollary_IV_1_1_all_k_local : ∀ {M N k : ℕ},\n  1 ≤ M →\n    1 ≤ k →\n      k ≤ M →\n        1 ≤ N →\n          ∀ {A : Type} [inst : Fintype A] {Ω : Fin M → Type} [inst_1 : (m : Fin M) → Fintype (Ω m)] (c : A → ℂ)\n            (ρ : A → Fin M → Qatlib.Foundations.PureStateMath.Operator N)\n            (E S : (m : Fin M) → Ω m → Qatlib.Foundations.PureStateMath.Operator N)\n            (hE_psd : ∀ (m : Fin M) (o : Ω m), Matrix.PosSemidef (E m o)) (hE_comp : ∀ (m : Fin M), ∑ o, E m o = 1),\n            (∀ (m : Fin M) (o : Ω m), Matrix.IsHermitian (S m o)) →\n              (∀ (a : A) (m : Fin M),\n                  Qatlib.Papers.CvShadowPrec22.TensorMoments.shadowMean (ρ a m) (E m) (S m) = ρ a m) →\n                (∀ (a : A) (m : Fin M), Matrix.trace (ρ a m) = 1) →\n                  ∀ (hρ_psd : (∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a)).PosSemidef)\n                    (hρ_tr : (∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a)).trace = 1),\n                    (∀ K ∈ Finset.powersetCard k Finset.univ,\n                        (QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState c ρ\n                            K).PosSemidef) →\n                      (∀ K ∈ Finset.powersetCard k Finset.univ,\n                          (QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState c ρ\n                                K).trace =\n                            1) →\n                        ∀ {ν₁ R ε δ : ℝ},\n                          0 < ν₁ →\n                            0 < R →\n                              0 < ε →\n                                0 < δ →\n                                  δ < 1 →\n                                    0 < ∑ a, ‖c a‖ →\n                                      (∀ (a : A) (m : Fin M),\n                                          ‖Qatlib.Papers.CvShadowPrec22.TensorMoments.shadowMean (ρ a m) (E m) fun o =>\n                                                S m o * S m o‖ ≤\n                                            ν₁ ^ 2) →\n                                        (∀ K ∈ Finset.powersetCard k Finset.univ,\n                                            ∀ (oK : (m : ↥K) → Ω ↑m),\n                                              ‖(Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix fun m =>\n                                                      S (↑m) (oK m)) -\n                                                    QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState\n                                                      c ρ K‖ ≤\n                                                R) →\n                                          ∀ (T : ℕ),\n                                            0 < T →\n                                              2 * ↑N ^ (2 * k) * (ν₁ ^ (2 * k) * ∑ a, ‖c a‖ + R * ε / (3 * ↑N ^ k)) /\n                                                      ε ^ 2 *\n                                                    (↑k * Real.log (2 * ↑N * ↑M) + Real.log (1 / δ)) ≤\n                                                  ↑T →\n                                                let ρ_tot :=\n                                                  ∑ a,\n                                                    c a •\n                                                      Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a);\n                                                have p :=\n                                                  QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimodeBornDist\n                                                    ρ_tot hρ_psd hρ_tr E hE_psd hE_comp;\n                                                1 - δ ≤\n                                                  p.probEvent fun z =>\n                                                    ∀ K ∈ Finset.powersetCard k Finset.univ,\n                                                      ‖((↑T)⁻¹ •\n                                                              ∑ t,\n                                                                Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix\n                                                                  fun m => S (↑m) (z t ↑m)) -\n                                                            QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState\n                                                              c ρ K‖ ≤\n                                                        ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.corollary_IV_1_1_fixed_subset",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem corollary_IV_1_1_fixed_subset : ∀ {M N k : ℕ},\n  1 ≤ k →\n    1 ≤ N →\n      ∀ {A : Type} [inst : Fintype A] {Ω : Fin M → Type} [inst_1 : (m : Fin M) → Fintype (Ω m)] (c : A → ℂ)\n        (ρ : A → Fin M → Qatlib.Foundations.PureStateMath.Operator N)\n        (E S : (m : Fin M) → Ω m → Qatlib.Foundations.PureStateMath.Operator N)\n        (hE_psd : ∀ (m : Fin M) (o : Ω m), Matrix.PosSemidef (E m o)) (hE_comp : ∀ (m : Fin M), ∑ o, E m o = 1),\n        (∀ (m : Fin M) (o : Ω m), Matrix.IsHermitian (S m o)) →\n          (∀ (a : A) (m : Fin M), Qatlib.Papers.CvShadowPrec22.TensorMoments.shadowMean (ρ a m) (E m) (S m) = ρ a m) →\n            (∀ (a : A) (m : Fin M), Matrix.trace (ρ a m) = 1) →\n              ∀ (hρ_psd : (∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a)).PosSemidef)\n                (hρ_tr : (∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a)).trace = 1)\n                (K : Finset (Fin M)),\n                K.card = k →\n                  (QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState c ρ\n                        K).PosSemidef →\n                    (QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState c ρ\n                            K).trace =\n                        1 →\n                      ∀ {ν₁ R ε δ : ℝ},\n                        0 < ν₁ →\n                          0 < R →\n                            0 < ε →\n                              0 < δ →\n                                δ < 1 →\n                                  0 < ∑ a, ‖c a‖ →\n                                    (∀ (a : A) (m : Fin M),\n                                        ‖Qatlib.Papers.CvShadowPrec22.TensorMoments.shadowMean (ρ a m) (E m) fun o =>\n                                              S m o * S m o‖ ≤\n                                          ν₁ ^ 2) →\n                                      (∀ (oK : (m : ↥K) → Ω ↑m),\n                                          ‖(Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix fun m =>\n                                                  S (↑m) (oK m)) -\n                                                QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState\n                                                  c ρ K‖ ≤\n                                            R) →\n                                        ∀ (T : ℕ),\n                                          0 < T →\n                                            QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimodeSampleBudgetEq29\n                                                  k N ν₁ (∑ a, ‖c a‖) R ε δ ≤\n                                                ↑T →\n                                              let ρ_tot :=\n                                                ∑ a,\n                                                  c a •\n                                                    Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a);\n                                              have p :=\n                                                QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimodeBornDist\n                                                  ρ_tot hρ_psd hρ_tr E hE_psd hE_comp;\n                                              have S_K := fun o =>\n                                                Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix fun m =>\n                                                  S (↑m) (o ↑m);\n                                              1 - δ ≤\n                                                p.probEvent fun z =>\n                                                  ‖(↑T)⁻¹ • ∑ t, S_K (z t) -\n                                                        QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState\n                                                          c ρ K‖ ≤\n                                                    ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.corollary_IV_1_2_repaired",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem corollary_IV_1_2_repaired : ∀ {M N L : ℕ},\n  1 ≤ N →\n    1 ≤ L →\n      ∀ {A : Type} [inst : Fintype A] {Ω : Fin M → Type} [inst_1 : (m : Fin M) → Fintype (Ω m)] (c : A → ℂ)\n        (ρ : A → Fin M → Qatlib.Foundations.PureStateMath.Operator N)\n        (E S : (m : Fin M) → Ω m → Qatlib.Foundations.PureStateMath.Operator N)\n        (hE_psd : ∀ (m : Fin M) (o : Ω m), Matrix.PosSemidef (E m o)) (hE_comp : ∀ (m : Fin M), ∑ o, E m o = 1),\n        (∀ (m : Fin M) (o : Ω m), Matrix.IsHermitian (S m o)) →\n          (∀ (a : A) (m : Fin M), Qatlib.Papers.CvShadowPrec22.TensorMoments.shadowMean (ρ a m) (E m) (S m) = ρ a m) →\n            (∀ (a : A) (m : Fin M), Matrix.trace (ρ a m) = 1) →\n              ∀ (hρ_psd : (∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a)).PosSemidef)\n                (hρ_tr : (∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a)).trace = 1)\n                (K : Fin L → Finset (Fin M)) (k : Fin L → ℕ),\n                (∀ (i : Fin L), 1 ≤ k i) →\n                  ∀ (hK_card : ∀ (i : Fin L), (K i).card = k i),\n                    (∀ (i : Fin L),\n                        (QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState c ρ\n                            (K i)).PosSemidef) →\n                      (∀ (i : Fin L),\n                          (QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState c ρ\n                                (K i)).trace =\n                            1) →\n                        ∀ (O : (i : Fin L) → Qatlib.Foundations.PureStateMath.Operator (N ^ k i))\n                          (hO_herm : ∀ (i : Fin L), Matrix.IsHermitian (O i)),\n                          (∀ (i : Fin L),\n                              0 <\n                                QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm\n                                  (O i) ⋯) →\n                            ∀ {ν₁ R ε δ : ℝ},\n                              0 < ν₁ →\n                                0 < R →\n                                  0 < ε →\n                                    0 < δ →\n                                      δ < 1 →\n                                        0 < ∑ a, ‖c a‖ →\n                                          (∀ (a : A) (m : Fin M),\n                                              ‖Qatlib.Papers.CvShadowPrec22.TensorMoments.shadowMean (ρ a m) (E m)\n                                                    fun o => S m o * S m o‖ ≤\n                                                ν₁ ^ 2) →\n                                            (∀ (i : Fin L) (oK : (m : ↥(K i)) → Ω ↑m),\n                                                ‖(Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix fun m =>\n                                                        S (↑m) (oK m)) -\n                                                      QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState\n                                                        c ρ (K i)‖ ≤\n                                                  R) →\n                                              ∀ (T : ℕ),\n                                                0 < T →\n                                                  (∀ (i : Fin L),\n                                                      QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.repairedObservableBudget\n                                                          (k i) N L\n                                                          (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm\n                                                            (O i) ⋯)\n                                                          ν₁ (∑ a, ‖c a‖) R ε δ ≤\n                                                        ↑T) →\n                                                    let ρ_tot :=\n                                                      ∑ a,\n                                                        c a •\n                                                          Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix\n                                                            (ρ a);\n                                                    have p :=\n                                                      QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimodeBornDist\n                                                        ρ_tot hρ_psd hρ_tr E hE_psd hE_comp;\n                                                    1 - δ ≤\n                                                      p.probEvent fun z =>\n                                                        ∀ (i : Fin L),\n                                                          have eI := Fintype.equivFinOfCardEq ⋯;\n                                                          ‖(O i *\n                                                                  (Matrix.reindex eI eI)\n                                                                    (⋯ -\n                                                                      QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState\n                                                                        c ρ (K i))).trace‖ ≤\n                                                            ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.erratum_e001_eq34_counterexample",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem erratum_e001_eq34_counterexample : have ρ := (1 / 2) • 1;\nlet O := QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.scaledPauliZ 200;\nhave ε := 1 / 2;\nhave δ := 1 / 8;\nhave ν₁ := √(1 / 2);\nhave T :=\n  ⌈QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.printedEq34Budget 1 2 1\n      (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm O ⋯) ν₁ ε δ⌉₊;\n(∀ (b : Bool),\n    Matrix.PosSemidef (QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.qubitBasisSnap b)) ∧\n  ∑ b, QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.qubitBasisSnap b = 1 ∧\n    (∀ (b : Bool),\n        Matrix.IsHermitian (QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.qubitBasisSnap b)) ∧\n      ∑ b,\n            QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.fairCoinDist.prob b •\n              QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.qubitBasisSnap b =\n          ρ ∧\n        ‖Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond\n                QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.fairCoinDist\n                QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.qubitBasisSnap‖ ≤\n            ν₁ ^ 2 ∧\n          0 < T ∧\n            QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.printedEq34Budget 1 2 1\n                  (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm O ⋯) ν₁\n                  ε δ ≤\n                ↑T ∧\n              (QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.fairCoinDist.probEvent fun z =>\n                  ‖(O *\n                          (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                              QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.qubitBasisSnap z -\n                            ρ)).trace‖ ≤\n                    ε) <\n                1 - δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.erratum_e001_eq34_exponent_gap",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem erratum_e001_eq34_exponent_gap : ∀ {k N L : ℕ},\n  1 ≤ N →\n    1 ≤ L →\n      ∀ {L₁ ν₁ R ε δ : ℝ},\n        1 < L₁ →\n          0 < ν₁ →\n            0 ≤ R →\n              0 < ε →\n                0 < δ →\n                  δ < 1 →\n                    have T_lit :=\n                      QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.printedEq34Budget k N L L₁ ν₁\n                        ε δ;\n                    have B_log := ↑k * Real.log (2 * ↑N) + Real.log (↑L / δ);\n                    T_lit * (ε / L₁) ^ 2 / (2 * ↑N ^ (2 * k) * (ν₁ ^ (2 * k) + R * ε / (3 * ↑N ^ k * L₁))) ≤\n                        B_log / L₁ ∧\n                      B_log / L₁ < B_log"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.hermitian_le_opNorm_smul_one_gen",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem hermitian_le_opNorm_smul_one_gen : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (A : Matrix α α ℂ), A.IsHermitian → A ≤ ‖A‖ • 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.log_two_mul_pow_le",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem log_two_mul_pow_le : ∀ {M N : ℕ}, 1 ≤ M → 1 ≤ N → Real.log (2 * ↑N ^ M) ≤ ↑M * Real.log (2 * ↑N)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.matrix_holder_trace_le",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem matrix_holder_trace_le : ∀ {d : ℕ} (O A : Qatlib.Foundations.PureStateMath.Operator d) (hO : Matrix.IsHermitian O),\n  ‖(O * A).trace‖ ≤\n    QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm O hO * ‖A‖"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimodeBornDist_marginal_eq",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem multimodeBornDist_marginal_eq : ∀ {M N : ℕ} {A : Type} [inst : Fintype A] {Ω : Fin M → Type} [inst_1 : (m : Fin M) → Fintype (Ω m)] (c : A → ℂ)\n  (ρ : A → Fin M → Qatlib.Foundations.PureStateMath.Operator N)\n  (E : (m : Fin M) → Ω m → Qatlib.Foundations.PureStateMath.Operator N),\n  (∀ (m : Fin M), ∑ o, E m o = 1) →\n    ∀ (K : Finset (Fin M)) (oK : (m : ↥K) → Ω ↑m),\n      ∑ o with QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.restrictOutcome K o = oK,\n          ((∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a)) *\n              Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix fun m => E m (o m)).trace =\n        (QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState c ρ K *\n            Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix fun m => E (↑m) (oK m)).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimode_second_moment_bound",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem multimode_second_moment_bound : ∀ {M A : Type} [inst : Fintype M] [inst_1 : DecidableEq M] [inst_2 : Fintype A] {I Ω : M → Type}\n  [inst_3 : (m : M) → Fintype (I m)] [inst_4 : (m : M) → DecidableEq (I m)] [inst_5 : (m : M) → Fintype (Ω m)]\n  (c : A → ℂ) (ρ : A → (m : M) → Matrix (I m) (I m) ℂ) (E S : (m : M) → Ω m → Matrix (I m) (I m) ℂ)\n  (hE_psd : ∀ (m : M) (o : Ω m), (E m o).PosSemidef) (hE_comp : ∀ (m : M), ∑ o, E m o = 1)\n  (hρ_psd : (∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a)).PosSemidef)\n  (hρ_tr : (∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a)).trace = 1) {ν₁ : ℝ},\n  0 ≤ ν₁ →\n    (∀ (a : A) (m : M),\n        ‖Qatlib.Papers.CvShadowPrec22.TensorMoments.shadowMean (ρ a m) (E m) fun o => S m o * S m o‖ ≤ ν₁ ^ 2) →\n      let ρ_tot := ∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a);\n      have p :=\n        QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimodeBornDist ρ_tot hρ_psd hρ_tr E\n          hE_psd hE_comp;\n      ‖∑ o, p.prob o • (Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix fun m => S m (o m)) ^ 2‖ ≤\n        ν₁ ^ (2 * Fintype.card M) * ∑ a, ‖c a‖"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimode_shadow_unbiased",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem multimode_shadow_unbiased : ∀ {M A : Type} [inst : Fintype M] [inst_1 : DecidableEq M] [inst_2 : Fintype A] {I Ω : M → Type}\n  [inst_3 : (m : M) → Fintype (I m)] [inst_4 : (m : M) → DecidableEq (I m)] [inst_5 : (m : M) → Fintype (Ω m)]\n  (c : A → ℂ) (ρ : A → (m : M) → Matrix (I m) (I m) ℂ) (E S : (m : M) → Ω m → Matrix (I m) (I m) ℂ)\n  (hE_psd : ∀ (m : M) (o : Ω m), (E m o).PosSemidef) (hE_comp : ∀ (m : M), ∑ o, E m o = 1),\n  (∀ (a : A) (m : M), Qatlib.Papers.CvShadowPrec22.TensorMoments.shadowMean (ρ a m) (E m) (S m) = ρ a m) →\n    ∀ (hρ_psd : (∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a)).PosSemidef)\n      (hρ_tr : (∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a)).trace = 1),\n      let ρ_tot := ∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a);\n      have p :=\n        QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimodeBornDist ρ_tot hρ_psd hρ_tr E\n          hE_psd hE_comp;\n      (∑ o, p.prob o • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix fun m => S m (o m)) = ρ_tot"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.opNorm_le_of_posSemidef_le_smul_one",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem opNorm_le_of_posSemidef_le_smul_one : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (A : Matrix α α ℂ),\n  A.PosSemidef → ∀ {r : ℝ}, 0 ≤ r → A ≤ r • 1 → ‖A‖ ≤ r"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.posSemidef_trace_mul_nonneg",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem posSemidef_trace_mul_nonneg : ∀ {α : Type u_1} [inst : Fintype α] [DecidableEq α] {A B : Matrix α α ℂ},\n  A.PosSemidef → B.PosSemidef → 0 ≤ (A * B).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.probEvent_exists_le_sum",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem probEvent_exists_le_sum : ∀ {Ω ι : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) {T : ℕ} (s : Finset ι)\n  (E : ι → (Fin T → Ω) → Prop) [inst_1 : (i : ι) → DecidablePred (E i)],\n  (p.probEvent fun z => ∃ i ∈ s, E i z) ≤ ∑ i ∈ s, p.probEvent (E i)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.probEvent_marginal_eq",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem probEvent_marginal_eq : ∀ {Ω Ω' : Type} [inst : Fintype Ω] [inst_1 : Fintype Ω'] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω') (f : Ω → Ω'),\n  (∀ (y : Ω'), (∑ x, if f x = y then p.prob x else 0) = q.prob y) →\n    ∀ {T : ℕ} (E : (Fin T → Ω') → Prop) [inst_2 : DecidablePred E],\n      (p.probEvent fun z => E fun t => f (z t)) = q.probEvent E"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.productMatrix_opNorm_le",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem productMatrix_opNorm_le : ∀ {M : Type u_1} [inst : Fintype M] [inst_1 : DecidableEq M] {I : M → Type u_2} [inst_2 : (m : M) → Fintype (I m)]\n  [inst_3 : (m : M) → DecidableEq (I m)] (A : (m : M) → Matrix (I m) (I m) ℂ),\n  ‖Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix A‖ ≤ ∏ m, ‖A m‖"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.productMatrix_posSemidef_le",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem productMatrix_posSemidef_le : ∀ {M : Type u_1} [inst : Fintype M] [DecidableEq M] {I : M → Type u_2} [(m : M) → Fintype (I m)]\n  [inst_3 : (m : M) → DecidableEq (I m)] (B : (m : M) → Matrix (I m) (I m) ℂ) (c : M → ℝ),\n  (∀ (m : M), (B m).PosSemidef) →\n    (∀ (m : M), 0 ≤ c m) →\n      (∀ (m : M), B m ≤ c m • 1) → Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix B ≤ (∏ m, c m) • 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.productMatrix_update_sub",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem productMatrix_update_sub : ∀ {M : Type u_1} [inst : Fintype M] [inst_1 : DecidableEq M] {I : M → Type u_2} (F : (m : M) → Matrix (I m) (I m) ℂ)\n  (a : M) (X Y : Matrix (I a) (I a) ℂ),\n  Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (Function.update F a (X - Y)) =\n    Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (Function.update F a X) -\n      Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (Function.update F a Y)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.rademacher_sum_moments",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem rademacher_sum_moments : ∀ (T : ℕ),\n  ∑ z,\n        QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.fairCoinDist.probOf z *\n          ∑ t, QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.rademacherSign (z t) =\n      0 ∧\n    ∑ z,\n          QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.fairCoinDist.probOf z *\n            (∑ t, QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.rademacherSign (z t)) ^ 2 =\n        ↑T ∧\n      ∑ z,\n            QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.fairCoinDist.probOf z *\n              (∑ t, QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.rademacherSign (z t)) ^ 3 =\n          0 ∧\n        ∑ z,\n            QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.fairCoinDist.probOf z *\n              (∑ t, QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.rademacherSign (z t)) ^ 4 =\n          3 * ↑T ^ 2 - 2 * ↑T"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.rademacher_sum_paley_zygmund",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem rademacher_sum_paley_zygmund : ∀ {T : ℕ},\n  0 < T →\n    3 / 16 ≤\n      QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.fairCoinDist.probEvent fun z =>\n        ↑T / 4 < (∑ t, QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.rademacherSign (z t)) ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.reindex_le_iff",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem reindex_le_iff : ∀ {α : Type u_1} {β : Type u_2} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β] (e : α ≃ β)\n  (A B : Matrix α α ℂ), (Matrix.reindex e e) A ≤ (Matrix.reindex e e) B ↔ A ≤ B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.reindex_opNorm_eq",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem reindex_opNorm_eq : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] [inst_2 : Fintype β]\n  [inst_3 : DecidableEq β] (e : α ≃ β) (A : Matrix α α ℂ), ‖(Matrix.reindex e e) A‖ = ‖A‖"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.scaledPauliZ_isHermitian",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem scaledPauliZ_isHermitian : ∀ (lam : ℝ), Matrix.IsHermitian (QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.scaledPauliZ lam)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.scaledPauliZ_traceNorm",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem scaledPauliZ_traceNorm : ∀ {lam : ℝ},\n  0 ≤ lam →\n    QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm\n        (QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.scaledPauliZ lam) ⋯ =\n      2 * lam"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.separable_expansion_weight_one",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem separable_expansion_weight_one : ∀ {A : Type u_1} [inst : Fintype A] (c : A → ℂ),\n  (∀ (a : A), 0 ≤ (c a).re) → (∀ (a : A), (c a).im = 0) → ∑ a, (c a).re = 1 → ∑ a, ‖c a‖ = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState_unit_trace",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem subsetReducedState_unit_trace : ∀ {M N : ℕ} {A : Type} [inst : Fintype A] (c : A → ℂ) (ρ : A → Fin M → Qatlib.Foundations.PureStateMath.Operator N)\n  (K : Finset (Fin M)),\n  (∀ (a : A) (m : Fin M), Matrix.trace (ρ a m) = 1) →\n    QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.subsetReducedState c ρ K =\n      ∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix fun m => ρ a ↑m"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.theorem_IV_1_multimode",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/MultimodeAndLocalBounds.lean",
+          "statement": "theorem theorem_IV_1_multimode : ∀ {M N : ℕ},\n  1 ≤ M →\n    1 ≤ N →\n      ∀ {A : Type} [inst : Fintype A] {Ω : Fin M → Type} [inst_1 : (m : Fin M) → Fintype (Ω m)] (c : A → ℂ)\n        (ρ : A → Fin M → Qatlib.Foundations.PureStateMath.Operator N)\n        (E S : (m : Fin M) → Ω m → Qatlib.Foundations.PureStateMath.Operator N)\n        (hE_psd : ∀ (m : Fin M) (o : Ω m), Matrix.PosSemidef (E m o)) (hE_comp : ∀ (m : Fin M), ∑ o, E m o = 1),\n        (∀ (m : Fin M) (o : Ω m), Matrix.IsHermitian (S m o)) →\n          (∀ (a : A) (m : Fin M), Qatlib.Papers.CvShadowPrec22.TensorMoments.shadowMean (ρ a m) (E m) (S m) = ρ a m) →\n            ∀ (hρ_psd : (∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a)).PosSemidef)\n              (hρ_tr : (∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a)).trace = 1)\n              {ν₁ R ε δ : ℝ},\n              0 < ν₁ →\n                0 < R →\n                  0 < ε →\n                    0 < δ →\n                      δ < 1 →\n                        0 < ∑ a, ‖c a‖ →\n                          (∀ (a : A) (m : Fin M),\n                              ‖Qatlib.Papers.CvShadowPrec22.TensorMoments.shadowMean (ρ a m) (E m) fun o =>\n                                    S m o * S m o‖ ≤\n                                ν₁ ^ 2) →\n                            (∀ (o : (m : Fin M) → Ω m),\n                                ‖(Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix fun m => S m (o m)) -\n                                      ∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a)‖ ≤\n                                  R) →\n                              ∀ (T : ℕ),\n                                0 < T →\n                                  QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimodeSampleBudgetEq29\n                                        M N ν₁ (∑ a, ‖c a‖) R ε δ ≤\n                                      ↑T →\n                                    let ρ_tot :=\n                                      ∑ a, c a • Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix (ρ a);\n                                    have p :=\n                                      QatlibClassicalShadows.Papers.CvShadowPrec22.MultimodeAndLocalBounds.multimodeBornDist\n                                        ρ_tot hρ_psd hρ_tr E hE_psd hE_comp;\n                                    have S_prod := fun o =>\n                                      Qatlib.Concepts.TensorRegisters.RegisterModel.productMatrix fun m => S m (o m);\n                                    1 - δ ≤ p.probEvent fun z => ‖(↑T)⁻¹ • ∑ t, S_prod (z t) - ρ_tot‖ ≤ ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.heterodyne_endpoint_divergence",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem heterodyne_endpoint_divergence : ∀ (n : ℕ) (M : ℝ),\n  ∃ η,\n    0 < η ∧\n      ∀ (r : ℝ),\n        -1 < r → r < -1 + η → M < |QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue r n|"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrDualParam_involutive",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnrDualParam_involutive : ∀ (r : ℝ),\n  QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrDualParam\n      (QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrDualParam r) =\n    r"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_abs",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnrEigenvalue_abs : ∀ {r : ℝ},\n  |r| < 1 →\n    ∀ (n : ℕ),\n      |QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue r n| =\n        2 / (Real.pi * (1 + r)) * ((1 - r) / (1 + r)) ^ n"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_extremal_product",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnrEigenvalue_extremal_product : ∀ {r : ℝ},\n  |r| < 1 →\n    ∀ (N : ℕ),\n      |QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue |r| 0 *\n            QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue (-|r|) N| =\n        4 / (Real.pi ^ 2 * (1 - |r| ^ 2)) * ((1 + |r|) / (1 - |r|)) ^ N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_neg_le_top",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnrEigenvalue_neg_le_top : ∀ {r : ℝ},\n  0 ≤ r →\n    r < 1 →\n      ∀ {n N : ℕ},\n        n ≤ N →\n          |QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue (-r) n| ≤\n            |QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue (-r) N|"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_nonneg_le_zero",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnrEigenvalue_nonneg_le_zero : ∀ {r : ℝ},\n  0 ≤ r →\n    r < 1 →\n      ∀ (n : ℕ),\n        |QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue r n| ≤\n          |QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue r 0|"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_product_bound",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnrEigenvalue_product_bound : ∀ {r : ℝ},\n  |r| < 1 →\n    ∀ {n m N : ℕ},\n      n ≤ N →\n        m ≤ N →\n          |QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue r n *\n                QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue (-r) m| ≤\n            4 / (Real.pi ^ 2 * (1 - |r| ^ 2)) * ((1 + |r|) / (1 - |r|)) ^ N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_product_zero",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnrEigenvalue_product_zero : ∀ (n m : ℕ),\n  |QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue 0 n *\n        QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue (-0) m| =\n    4 / Real.pi ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_zero_abs",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnrEigenvalue_zero_abs : ∀ (n : ℕ), |QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue 0 n| = 2 / Real.pi"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue_zero_index",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnrEigenvalue_zero_index : ∀ {r : ℝ},\n  |r| < 1 →\n    |QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue r 0| = 2 / (Real.pi * (1 + r))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrRangeBound_eq",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnrRangeBound_eq : ∀ {A r : ℝ},\n  |r| < 1 →\n    ∀ (N : ℕ),\n      QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrRangeBound A r N =\n        4 * A / (Real.pi ^ 2 * (1 - |r| ^ 2)) * ((1 + |r|) / (1 - |r|)) ^ N + A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSampleBudgetGeneral_linear_area",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnrSampleBudgetGeneral_linear_area : ∀ (N : ℕ) (a r ε δ : ℝ),\n  QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSampleBudgetGeneral N (a * ↑N) r ε δ =\n    QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSampleBudgetEqA5 N a r ε δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSampleBudgetGeneral_zero",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnrSampleBudgetGeneral_zero : ∀ (N : ℕ) (A ε δ : ℝ),\n  QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSampleBudgetGeneral N A 0 ε δ =\n    QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSampleBudgetParityEq24 N A ε δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot_isHermitian",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnrSnapshot_isHermitian : ∀ (N : ℕ) (r A : ℝ) (n : Fin N) (U : Qatlib.Foundations.PureStateMath.Operator N),\n  Matrix.IsHermitian (QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot N r A n U)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot_opNorm_le",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnrSnapshot_opNorm_le : ∀ {N : ℕ} {r A : ℝ},\n  |r| < 1 →\n    0 ≤ A →\n      ∀ (n : Fin N),\n        ∀ U ∈ 𝐔[Fin N],\n          ‖QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot N r A n U‖ ≤\n            4 * A / (Real.pi ^ 2 * (1 - |r| ^ 2)) * ((1 + |r|) / (1 - |r|)) ^ N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrVarianceBound_zero",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnrVarianceBound_zero : ∀ (A : ℝ) (N : ℕ),\n  QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrVarianceBound A 0 N = 16 * A ^ 2 / Real.pi ^ 4"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_beats_homodyne_asymptotically",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnr_beats_homodyne_asymptotically : ∀ {a C₁ ε δ : ℝ},\n  0 < C₁ →\n    0 < ε →\n      0 < δ →\n        δ < 1 →\n          Filter.Tendsto\n            (fun N =>\n              QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSampleBudgetEqA5 N a 0 ε δ /\n                QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.homodyneSampleBudgetPrinted N\n                  C₁ ε δ)\n            Filter.atTop (nhds 0)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_exponential_divergence_nonzero_r",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnr_exponential_divergence_nonzero_r : ∀ {r : ℝ},\n  r ≠ 0 →\n    |r| < 1 → ∀ (k : ℕ), Filter.Tendsto (fun N => ↑N ^ k / ((1 + |r|) / (1 - |r|)) ^ (2 * N)) Filter.atTop (nhds 0)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_general_eqA5_printed",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnr_general_eqA5_printed : ∀ {N : ℕ},\n  2 ≤ N →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) {r A ε δ : ℝ},\n      |r| < 1 →\n        Real.pi ^ 2 / 4 ≤ A →\n          0 < ε →\n            ε < 1 →\n              0 < δ →\n                δ < 1 →\n                  ∀ (nOf : Ω → Fin N) (UOf : Ω → Qatlib.Foundations.PureStateMath.Operator N)\n                    (ρ_trunc : Qatlib.Foundations.PureStateMath.Operator N),\n                    (∀ (o : Ω), UOf o ∈ 𝐔[Fin N]) →\n                      ∑ o,\n                            p.prob o •\n                              QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot N r A (nOf o)\n                                (UOf o) =\n                          ρ_trunc →\n                        ‖ρ_trunc‖ ≤ 1 →\n                          ∀ (T : ℕ),\n                            0 < T →\n                              QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSampleBudgetGeneral N\n                                    A r ε δ ≤\n                                  ↑T →\n                                have S := fun o =>\n                                  QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot N r A\n                                    (nOf o) (UOf o);\n                                1 - δ ≤\n                                  p.probEvent fun z =>\n                                    ‖QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                            S z -\n                                          ρ_trunc‖ ≤\n                                      ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_general_traceNorm_sample_bound",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnr_general_traceNorm_sample_bound : ∀ {N : ℕ},\n  0 < N →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) {r A ε δ : ℝ},\n      |r| < 1 →\n        1 ≤ A →\n          0 < ε →\n            0 < δ →\n              δ < 1 →\n                ∀ (nOf : Ω → Fin N) (UOf : Ω → Qatlib.Foundations.PureStateMath.Operator N)\n                  (ρ_trunc : Qatlib.Foundations.PureStateMath.Operator N),\n                  (∀ (o : Ω), UOf o ∈ 𝐔[Fin N]) →\n                    ∑ o,\n                          p.prob o •\n                            QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot N r A (nOf o)\n                              (UOf o) =\n                        ρ_trunc →\n                      ‖ρ_trunc‖ ≤ 1 →\n                        ∀ (T : ℕ),\n                          0 < T →\n                            2 * ↑N ^ 2 *\n                                      (QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrVarianceBound\n                                          A r N +\n                                        QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrRangeBound A\n                                              r N *\n                                            ε /\n                                          (2 * ↑N)) /\n                                    ε ^ 2 *\n                                  (Real.log (2 * ↑N) + Real.log (1 / δ)) ≤\n                                ↑T →\n                              have S := fun o =>\n                                QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot N r A\n                                  (nOf o) (UOf o);\n                              (∀\n                                  (hdiff :\n                                    ∀ (z : Fin T → Ω),\n                                      Matrix.IsHermitian\n                                        (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                            S z -\n                                          ρ_trunc)),\n                                  1 - δ ≤\n                                    p.probEvent fun z =>\n                                      QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.hermitianTraceNorm\n                                          (QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                              S z -\n                                            ρ_trunc)\n                                          ⋯ ≤\n                                        ε) ∧\n                                1 - δ ≤\n                                  p.probEvent fun z =>\n                                    ‖QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                            S z -\n                                          ρ_trunc‖ ≤\n                                      ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_parity_asymptotic_N4_logN",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnr_parity_asymptotic_N4_logN : ∀ {a ε δ : ℝ},\n  0 < ε →\n    Filter.Tendsto\n      (fun N =>\n        QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSampleBudgetEqA5 N a 0 ε δ /\n          (↑N ^ 4 * Real.log ↑N))\n      Filter.atTop (nhds (32 * a ^ 2 / (Real.pi ^ 4 * ε ^ 2)))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_parity_disk_area_bound",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnr_parity_disk_area_bound : ∀ {N : ℕ},\n  2 ≤ N →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) {ε δ : ℝ},\n      0 < ε →\n        ε < 1 →\n          0 < δ →\n            δ < 1 →\n              ∀ (nOf : Ω → Fin N) (UOf : Ω → Qatlib.Foundations.PureStateMath.Operator N)\n                (ρ_trunc : Qatlib.Foundations.PureStateMath.Operator N),\n                (∀ (o : Ω), UOf o ∈ 𝐔[Fin N]) →\n                  ∑ o,\n                        p.prob o •\n                          QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot N 0\n                            (4 * Real.pi * ↑N) (nOf o) (UOf o) =\n                      ρ_trunc →\n                    ‖ρ_trunc‖ ≤ 1 →\n                      ∀ (T : ℕ),\n                        0 < T →\n                          512 * ↑N ^ 4 / (Real.pi ^ 2 * ε ^ 2) * (Real.log (2 * ↑N) + Real.log (1 / δ)) ≤ ↑T →\n                            have S := fun o =>\n                              QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot N 0\n                                (4 * Real.pi * ↑N) (nOf o) (UOf o);\n                            1 - δ ≤\n                              p.probEvent fun z =>\n                                ‖QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                        S z -\n                                      ρ_trunc‖ ≤\n                                  ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_parity_eq24_printed",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnr_parity_eq24_printed : ∀ {N : ℕ},\n  2 ≤ N →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) {A ε δ : ℝ},\n      Real.pi ^ 2 / 4 ≤ A →\n        0 < ε →\n          ε < 1 →\n            0 < δ →\n              δ < 1 →\n                ∀ (nOf : Ω → Fin N) (UOf : Ω → Qatlib.Foundations.PureStateMath.Operator N)\n                  (ρ_trunc : Qatlib.Foundations.PureStateMath.Operator N),\n                  (∀ (o : Ω), UOf o ∈ 𝐔[Fin N]) →\n                    ∑ o,\n                          p.prob o •\n                            QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot N 0 A (nOf o)\n                              (UOf o) =\n                        ρ_trunc →\n                      ‖ρ_trunc‖ ≤ 1 →\n                        ∀ (T : ℕ),\n                          0 < T →\n                            QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSampleBudgetParityEq24 N\n                                  A ε δ ≤\n                                ↑T →\n                              have S := fun o =>\n                                QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot N 0 A\n                                  (nOf o) (UOf o);\n                              1 - δ ≤\n                                p.probEvent fun z =>\n                                  ‖QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage\n                                          S z -\n                                        ρ_trunc‖ ≤\n                                    ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_range_bound_eqA2",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnr_range_bound_eqA2 : ∀ {N : ℕ} {r A : ℝ},\n  |r| < 1 →\n    1 ≤ A →\n      ∀ (n : Fin N) (U ρ : Qatlib.Foundations.PureStateMath.Operator N),\n        U ∈ 𝐔[Fin N] →\n          ‖ρ‖ ≤ 1 →\n            ‖QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot N r A n U - ρ‖ ≤\n              QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrRangeBound A r N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnr_variance_bound_eqA4",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem pnr_variance_bound_eqA4 : ∀ {N : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) {r A : ℝ},\n  |r| < 1 →\n    0 ≤ A →\n      ∀ (nOf : Ω → Fin N) (UOf : Ω → Qatlib.Foundations.PureStateMath.Operator N),\n        (∀ (o : Ω), UOf o ∈ 𝐔[Fin N]) →\n          ‖Qatlib.Concepts.MonteCarloMean.FinDistBounds.finiteMatrixSecond p fun o =>\n                QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrSnapshot N r A (nOf o) (UOf o)‖ ≤\n            QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrVarianceBound A r N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncatedTOp_isHermitian",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem truncatedTOp_isHermitian : ∀ (N : ℕ) (r : ℝ) (U : Qatlib.Foundations.PureStateMath.Operator N),\n  Matrix.IsHermitian (QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncatedTOp N r U)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncatedTOp_opNorm_eq",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem truncatedTOp_opNorm_eq : ∀ (N : ℕ) (r : ℝ),\n  ∀ U ∈ 𝐔[Fin N],\n    ‖QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncatedTOp N r U‖ =\n      ‖fun n => ↑(QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.pnrEigenvalue r ↑n)‖"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncatedTOp_zero_opNorm",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem truncatedTOp_zero_opNorm : ∀ {N : ℕ},\n  0 < N →\n    ∀ U ∈ 𝐔[Fin N], ‖QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncatedTOp N 0 U‖ = 2 / Real.pi"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows.truncation_and_statistical_triangle",
+          "file": "QatlibClassicalShadows/Papers/CvShadowPrec22/PNRAndParityShadows.lean",
+          "statement": "theorem truncation_and_statistical_triangle : ∀ {N : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (S : Ω → Qatlib.Foundations.PureStateMath.Operator N) (ρ_trunc ρ_target : Qatlib.Foundations.PureStateMath.Operator N)\n  {T : ℕ} {ε η δ : ℝ},\n  ‖ρ_trunc - ρ_target‖ ≤ η →\n    (1 - δ ≤\n        p.probEvent fun z =>\n          ‖QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage S z - ρ_trunc‖ ≤ ε) →\n      1 - δ ≤\n        p.probEvent fun z =>\n          ‖QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode.shadowAverage S z - ρ_target‖ ≤\n            ε + η"
+        }
+      ],
+      "ratings": {
+        "math": {
+          "published_rank": "B",
+          "proposed_rank": "B",
+          "source_location": "§§II–IV Eqs. (1)–(34), Lemma II.1, Theorem III.1, Theorem IV.1, Corollaries IV.1.1–IV.1.2, Appendix A Eqs. (A1)–(A5)",
+          "reason": "Proves full Tropp (2015) Matrix Bernstein inequality, centered-vs.-uncentered second-moment Loewner bound, Lemma II.1, truncated Fock quadratures and pattern-function snapshots, Theorem III.1 under explicit Ref. [20] hypothesis, §III.B & Appendix A PNR/parity/heterodyne theory, and §IV multimode local shadows reusing locked Qatlib TensorMoments with productMatrix operator-norm submultiplicativity, Corollaries IV.1.1–IV.1.2, and machine-checked Erratum e001 counterexample."
+        },
+        "asymptotic": {
+          "published_rank": "C+",
+          "proposed_rank": "B",
+          "source_location": "Theorem III.1 Eq. (16), §III.B Eq. (24), Appendix A Eq. (A5), Theorem IV.1 Eq. (29), Corollary IV.1.1",
+          "reason": "Proves exact Filter.Tendsto O(N^(13/3) log N) homodyne scaling, O(N⁴ log N) parity scaling beating homodyne by O(N^(-1/3)), exponential divergence ((1+|r|)/(1-|r|))^(2N) for all 0 < |r| < 1, heterodyne r → -1⁺ divergence, and multiplicative N^(2M) ν₁^(2M) ∑|c_α| plus O(k log(2NM)) simultaneous k-local scaling."
+        },
+        "circuit": {
+          "published_rank": "not_applicable",
+          "proposed_rank": "not_applicable",
+          "source_location": "Whole paper (2211.05149v2)",
+          "reason": "The paper analyzes continuous-variable optical measurement settings and sample counts with no gate-level quantum circuit construction."
+        },
+        "resource": {
+          "published_rank": "C+",
+          "proposed_rank": "B",
+          "source_location": "Lemma II.1 Eq. (6), Theorem III.1 Eq. (16), §III.B Eq. (24), Appendix A Eq. (A5), Theorem IV.1 Eq. (29), Corollaries IV.1.1–IV.1.2",
+          "reason": "Proves explicit finite-sample copy budgets with exact constants and confidence factors for Lemma II.1, Theorem III.1, PNR/parity Eq. (24) & Eq. (A5), Theorem IV.1, Corollary IV.1.1 (fixed and all binom(M,k) subsystems), and repaired quadratic-‖O_i‖_1² Corollary IV.1.2, plus finite-sample Erratum e001 refutation of printed linear Eq. (34)."
+        }
+      }
     }
   },
   "local_verification": {
