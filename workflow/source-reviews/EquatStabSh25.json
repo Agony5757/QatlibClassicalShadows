@@ -1,11 +1,11 @@
 {
   "paper_id": "EquatStabSh25",
   "source_sha256": "2214a07ae4c77856f31d3294561a7f0d504b4800eff4e34b4df1e58f84515f04",
-  "library_commit": "4f7fa4fd845b0774ac59af290705a89e7cca1b77",
+  "library_commit": "851825abd9119ac87ac0170cbd7d7066da3bee52",
   "dimensions": {
     "math": {
       "target": "Derive unbiased physical paired measurement scores, their moments and the fixed-state and averaged variance bounds for real and complex equatorial measurements.",
-      "boundary": "Proves real coefficient moments through order six and bounds the Born-weighted paired variance under square-energy bounds. Connecting those bounds to the Frobenius norm of physical observables, identifying the circuit output laws, and proving the complex moment remain open.",
+      "boundary": "Proves unbiasedness of the real protocol and a paired variance bound in the squared Frobenius norm of the centered real observable, also for complex input states. Identifying the circuit output laws and proving the complex equatorial observable scheme remain open.",
       "claims": {
         "c001": {
           "core": true,
@@ -18,6 +18,14 @@
             "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_score_variance": {
               "coverage": "restricted",
               "note": "Independence removes the centered cross term for Eq. (13)."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_score_mean": {
+              "coverage": "restricted",
+              "note": "The real estimator in Eq. (12) has expectation tr(ρO) for a positive semidefinite trace-one real input and a symmetric real observable."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.normalized_phase_probability": {
+              "coverage": "restricted",
+              "note": "With a unit phase vector the Born factor is multiplied by the dimension and divided by the seed count, as in the RESPOVM model."
             }
           }
         },
@@ -36,6 +44,18 @@
             "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.paired_variance_le": {
               "coverage": "restricted",
               "note": "Cauchy–Schwarz, the cube fourth-moment bound, and the diagonal contribution give the paired variance bound from the uniform square energies."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_variance_le": {
+              "coverage": "restricted",
+              "note": "The real paired variance is bounded by ten times tr(O₀²) with no separate square-energy hypotheses."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_median_confidence": {
+              "coverage": "restricted",
+              "note": "The real matrix form of Theorem 2(i) supplies the complete simultaneous failure event at the explicit shared paired-record budget."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complex_state_confidence": {
+              "coverage": "restricted",
+              "note": "The real symmetric observable confidence statement extends to complex positive semidefinite trace-one states via their entrywise real part."
             }
           }
         },
@@ -74,6 +94,10 @@
             "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.paired_variance_le": {
               "coverage": "restricted",
               "note": "Cauchy–Schwarz, the cube fourth-moment bound, and the diagonal contribution give the paired variance bound from the uniform square energies."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_variance_le": {
+              "coverage": "restricted",
+              "note": "The real paired variance is bounded by ten times tr(O₀²) with no separate square-energy hypotheses."
             }
           }
         },
@@ -84,6 +108,14 @@
             "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence": {
               "coverage": "restricted",
               "note": "Pairs form independent records. Every observable is evaluated on the same records and the per-score certificates control the simultaneous failure event."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_median_confidence": {
+              "coverage": "restricted",
+              "note": "The real matrix form of Theorem 2(i) supplies the complete simultaneous failure event at the explicit shared paired-record budget."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complex_state_confidence": {
+              "coverage": "restricted",
+              "note": "The real symmetric observable confidence statement extends to complex positive semidefinite trace-one states via their entrywise real part."
             }
           }
         },
@@ -111,7 +143,7 @@
     },
     "asymptotic": {
       "target": "Sampling-complexity theorem for (R)ESPOVM shadow tomography: O(max_j tr(O_j'^2) log(2M/delta) / epsilon^2) copies for simultaneous additive-accuracy estimation, with pure-state averaged constants and n-independent complexity for rank-one state observables (Theorem 2, Lemma 1, Appendices B and E).",
-      "boundary": "A finite integer median budget links confidence to the variance certificate. Frobenius and average-case constants still require the state and observable moments.",
+      "boundary": "For the real protocol the explicit integer median budget and Frobenius variance bound give simultaneous confidence at a finite two-copy-per-pair budget. The complex scheme and average-case constants remain open.",
       "claims": {
         "c002": {
           "core": true,
@@ -124,6 +156,18 @@
             "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.paired_variance_le": {
               "coverage": "restricted",
               "note": "Cauchy–Schwarz, the cube fourth-moment bound, and the diagonal contribution give the paired variance bound from the uniform square energies."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_variance_le": {
+              "coverage": "restricted",
+              "note": "The real paired variance is bounded by ten times tr(O₀²) with no separate square-energy hypotheses."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_median_confidence": {
+              "coverage": "restricted",
+              "note": "The real matrix form of Theorem 2(i) supplies the complete simultaneous failure event at the explicit shared paired-record budget."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complex_state_confidence": {
+              "coverage": "restricted",
+              "note": "The real symmetric observable confidence statement extends to complex positive semidefinite trace-one states via their entrywise real part."
             }
           }
         },
@@ -139,6 +183,10 @@
             "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.paired_variance_le": {
               "coverage": "restricted",
               "note": "Cauchy–Schwarz, the cube fourth-moment bound, and the diagonal contribution give the paired variance bound from the uniform square energies."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_variance_le": {
+              "coverage": "restricted",
+              "note": "The real paired variance is bounded by ten times tr(O₀²) with no separate square-energy hypotheses."
             }
           }
         },
@@ -149,6 +197,14 @@
             "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence": {
               "coverage": "restricted",
               "note": "Pairs form independent records. Every observable is evaluated on the same records and the per-score certificates control the simultaneous failure event."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_median_confidence": {
+              "coverage": "restricted",
+              "note": "The real matrix form of Theorem 2(i) supplies the complete simultaneous failure event at the explicit shared paired-record budget."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complex_state_confidence": {
+              "coverage": "restricted",
+              "note": "The real symmetric observable confidence statement extends to complex positive semidefinite trace-one states via their entrywise real part."
             }
           }
         },
@@ -192,7 +248,7 @@
     },
     "resource": {
       "target": "Resource ledger of the scheme: O(n^2) long-range CZ gates at depth n, n^2 nearest-neighbour CNOT gates at depth 2n, separate equatorial and computational records, and paired-copy accounting in the estimator (Theorems 1-3, Algorithm 1, Appendix C).",
-      "boundary": "Counts the two physical copies of each independent trial under the supplied certificate. Gate counts and the quantum moment cost remain open.",
+      "boundary": "Counts the real scheme's two acquisitions per independent pair in the explicit confidence budget. Circuit gate costs remain open.",
       "claims": {
         "c002": {
           "core": true,
@@ -201,6 +257,10 @@
             "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence": {
               "coverage": "restricted",
               "note": "Pairs form independent records. Every observable is evaluated on the same records and the per-score certificates control the simultaneous failure event."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complex_state_confidence": {
+              "coverage": "restricted",
+              "note": "The real symmetric observable confidence statement extends to complex positive semidefinite trace-one states via their entrywise real part."
             }
           }
         },
@@ -225,6 +285,10 @@
             "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence": {
               "coverage": "restricted",
               "note": "Pairs form independent records. Every observable is evaluated on the same records and the per-score certificates control the simultaneous failure event."
+            },
+            "QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complex_state_confidence": {
+              "coverage": "restricted",
+              "note": "The real symmetric observable confidence statement extends to complex positive semidefinite trace-one states via their entrywise real part."
             }
           }
         },
