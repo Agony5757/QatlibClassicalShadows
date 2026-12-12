@@ -12,8 +12,11 @@ import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexRealMatrix
 import all QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots
+import all QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit
 import all QatlibClassicalShadows.Papers.EquatStabSh25.PairedBudget
+import all QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout
+import all QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment
