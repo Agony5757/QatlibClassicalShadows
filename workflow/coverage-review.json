@@ -751,14 +751,174 @@
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.plus_i_scores",
           "note": "Counterexample to printed Eq. (21) omitting conjugation: on (|0⟩ + i|1⟩)/√2 with a₁₁ = 1 (mod 4) and no flip, readout p = 0 has probability 1 and projector score 2 while unconjugated positive-phase Eq. (21) gives 0.",
           "statement": "theorem plus_i_scores : have v :=\n  QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector\n    QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.plusISeed;\nhave ρ := Matrix.vecMulVec v (star v);\nρ.PosSemidef ∧\n  ρ.trace = 1 ∧\n    (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexReadoutProb ρ\n          QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.plusISeed fun x => false) =\n        1 ∧\n      QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.phaseScore ρ\n            QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.plusISeed =\n          2 ∧\n        Complex.normSq\n            (v ⬝ᵥ\n              QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase\n                QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.plusISeed) =\n          0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.real_matrix_cardinality",
+          "note": "Eq. (4): the upper-triangular binary matrix family has exact cardinality 2^(n + choose(n,2)).",
+          "statement": "theorem real_matrix_cardinality : ∀ (n : ℕ),\n  Nat.card (QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.RealEquatMatrix n) = 2 ^ (n + n.choose 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.real_phase_eq_matrix",
+          "note": "Eq. (4): the real equatorial sign equals (-1)^(xᵀ A x) for the bijectively corresponding upper-triangular ZMod 2 matrix A.",
+          "statement": "theorem real_phase_eq_matrix : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool)\n  (x : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) x =\n    (-1) ^\n      (QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.realQuadForm\n          ((QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.realMatrixEquiv n) s) x).val"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.real_phase_vector_eq_matrix",
+          "note": "Eq. (4): the normalized real equatorial state vector equals (-1)^(xᵀ A x) / √(2ⁿ).",
+          "statement": "theorem real_phase_vector_eq_matrix : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool)\n  (x : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) x =\n    (-1) ^\n        (QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.realQuadForm\n            ((QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.realMatrixEquiv n) s) x).val /\n      √↑(Fintype.card (Fin n → Bool))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.complex_matrix_cardinality",
+          "note": "Eq. (3): the symmetric ZMod 4 matrix family with binary off-diagonal entries has exact cardinality 2^(2n + choose(n,2)).",
+          "statement": "theorem complex_matrix_cardinality : ∀ (n : ℕ),\n  Nat.card (QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.ComplexEquatMatrix n) =\n    2 ^ (n + n.choose 2 + n)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.complex_phase_eq_matrix",
+          "note": "Eq. (3): the unnormalized complex equatorial phase equals i^(xᵀ A x) for the bijectively corresponding symmetric ZMod 4 matrix A.",
+          "statement": "theorem complex_phase_eq_matrix : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)) (x : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s x =\n    Complex.I ^\n      (QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.complexQuadForm\n          ((QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.complexMatrixEquiv n) s) x).val"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.complex_phase_vector_eq_matrix",
+          "note": "Eq. (3): the normalized complex equatorial state vector equals i^(xᵀ A x) / √(2ⁿ).",
+          "statement": "theorem complex_phase_vector_eq_matrix : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)) (x : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s x =\n    Complex.I ^\n        (QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.complexQuadForm\n            ((QatlibClassicalShadows.Papers.EquatStabSh25.MatrixParametrization.complexMatrixEquiv n) s) x).val /\n      ↑√↑(Fintype.card (Fin n → Bool))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_first_moment",
+          "note": "Appendix A Lemma 2(i) Eq. (A1): the uniform complex equatorial first projector moment equals I / 2ⁿ.",
+          "statement": "theorem complex_first_moment : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  (↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I)))⁻¹ •\n      ∑ s,\n        Matrix.vecMulVec (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s)\n          (star (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s)) =\n    (↑(Fintype.card (I → Bool)))⁻¹ • 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_povm_sum_one",
+          "note": "ESPOVM completeness: the normalized complex equatorial effects (2ⁿ / |S_n^eq|) |ϕ_A^eq⟩⟨ϕ_A^eq| sum to the identity operator.",
+          "statement": "theorem complex_povm_sum_one : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  ∑ s,\n      (↑(Fintype.card (I → Bool)) /\n          ↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I))) •\n        Matrix.vecMulVec (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s)\n          (star (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s)) =\n    1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_first_moment",
+          "note": "Appendix A Lemma 2(i) Eq. (A1): the uniform real equatorial first projector moment equals I / 2ⁿ.",
+          "statement": "theorem real_first_moment : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  (↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool)))⁻¹ •\n      ∑ s,\n        Matrix.vecMulVec\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true))\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true)) =\n    (↑(Fintype.card (I → Bool)))⁻¹ • 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_povm_sum_one",
+          "note": "RESPOVM completeness: the normalized real equatorial effects (2ⁿ / |S_n^eq,R|) |ϕ_A^eq,R⟩⟨ϕ_A^eq,R| sum to the identity operator.",
+          "statement": "theorem real_povm_sum_one : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  ∑ s,\n      (↑(Fintype.card (I → Bool)) /\n          ↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool))) •\n        Matrix.vecMulVec\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true))\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true)) =\n    1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_second_moment",
+          "note": "Appendix A Lemma 2(ii) Eq. (A2): the uniform complex equatorial second moment equals (I + SWAP - ∑|xx⟩⟨xx|) / 4ⁿ.",
+          "statement": "theorem complex_second_moment : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  (↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I)))⁻¹ •\n      ∑ s,\n        Matrix.vecMulVec\n          (QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.sqVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s))\n          (star\n            (QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.sqVector\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s))) =\n    (↑(Fintype.card (I → Bool)) ^ 2)⁻¹ •\n      (1 + QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complexSwapOp I -\n        QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complexDiagPairOp I)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_second_moment",
+          "note": "Appendix A Lemma 2(iii) Eq. (A3): the uniform real equatorial second moment equals (I + SWAP + ∑|xx⟩⟨yy| - 2∑|xx⟩⟨xx|) / 4ⁿ.",
+          "statement": "theorem real_second_moment : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  (↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool)))⁻¹ •\n      ∑ s,\n        Matrix.vecMulVec\n          (QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.sqVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true)))\n          (QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.sqVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true))) =\n    (↑(Fintype.card (I → Bool)) ^ 2)⁻¹ •\n      (1 + QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.realSwapOp I +\n          QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.realBellPairOp I -\n        2 • QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.realDiagPairOp I)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_channel_inverse",
+          "note": "Eqs. (10)–(11) & (A15): the joint complex equatorial and computational measurement channels invert exactly on every operator ρ.",
+          "statement": "theorem complex_channel_inverse : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℂ),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complexInverseChannel\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complexEquatChannel ρ)\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.compBasisChannel ρ) =\n    ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_channel_inverse_trace_one",
+          "note": "Eq. (11): for every trace-one operator ρ, 2ⁿ M₁(ρ) + M₂(ρ) - I = ρ.",
+          "statement": "theorem complex_channel_inverse_trace_one : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℂ),\n  ρ.trace = 1 →\n    ↑(Fintype.card (I → Bool)) • QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complexEquatChannel ρ +\n          QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.compBasisChannel ρ -\n        1 =\n      ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_expectation_identity",
+          "note": "Eqs. (6) & (A11): exact complex equatorial and computational expectation identity reproducing tr(ρO) for all operators ρ, O.",
+          "statement": "theorem complex_expectation_identity : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ O : Matrix (I → Bool) (I → Bool) ℂ),\n  ∑ s,\n          ↑(Fintype.card (I → Bool)) ^ 2 /\n                ↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I)) *\n              star (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s) ⬝ᵥ\n                ρ.mulVec (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s) *\n            star (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s) ⬝ᵥ\n              O.mulVec (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s) +\n        ∑ x, ρ x x * O x x -\n      ρ.trace * O.trace =\n    (ρ * O).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_channel_transpose_even",
+          "note": "Eqs. (10)–(11) & Appendix A: the inverted real equatorial and computational channels reconstruct the exact transpose-even part (ρ + ρᵀ)/2.",
+          "statement": "theorem real_channel_transpose_even : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℂ),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.realInverseChannel\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.realEquatChannel ρ)\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.compBasisChannel ρ) =\n    (1 / 2) • (ρ + ρ.transpose)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_channel_hermitian_real_part",
+          "note": "On any Hermitian operator ρ, the inverted real equatorial and computational channels reconstruct the entrywise real part Re(ρ).",
+          "statement": "theorem real_channel_hermitian_real_part : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℂ),\n  ρ.IsHermitian →\n    QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.realInverseChannel\n        (QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.realEquatChannel ρ)\n        (QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.compBasisChannel ρ) =\n      QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complexify\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart ρ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_channel_inverse_symm",
+          "note": "On any transpose-symmetric operator ρᵀ = ρ, the inverted real equatorial and computational channels give exact reconstruction.",
+          "statement": "theorem real_channel_inverse_symm : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℂ),\n  ρ.transpose = ρ →\n    QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.realInverseChannel\n        (QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.realEquatChannel ρ)\n        (QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.compBasisChannel ρ) =\n      ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.real_expectation_identity",
+          "note": "Eqs. (7) & (A14): exact RESPOVM and computational expectation identity reproducing tr(ρO) for every transpose-symmetric observable O.",
+          "statement": "theorem real_expectation_identity : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ O : Matrix (I → Bool) (I → Bool) ℂ),\n  O.transpose = O →\n    (∑ s,\n            (↑(Fintype.card (I → Bool)) ^ 2 /\n                  (2 *\n                    ↑(Fintype.card\n                        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool))) *\n                (star fun z =>\n                    ↑(QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n                        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) z)) ⬝ᵥ\n                  ρ.mulVec fun z =>\n                    ↑(QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n                        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) z)) *\n              (star fun z =>\n                  ↑(QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n                      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) z)) ⬝ᵥ\n                O.mulVec fun z =>\n                  ↑(QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n                      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) z)) +\n          ∑ x, ρ x x * O x x -\n        ρ.trace * O.trace / 2 =\n      (ρ * O).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frame_op_quad",
+          "note": "Appendix F Lemma 7 Eq. (F2): quadratic form ⟨v|F|v⟩ = ∑_a w_a⁻¹ |⟨⟨E_a|v⟩⟩|² of a weighted POVM frame operator.",
+          "statement": "theorem frame_op_quad : ∀ {J α : Type} [inst : Fintype J] [inst_1 : Fintype α] (E : α → Matrix J J ℂ) (w : α → ℝ) (v : J × J → ℂ),\n  (star v ⬝ᵥ (QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frameOp E w).mulVec v).re =\n    ∑ a,\n      (w a)⁻¹ * Complex.normSq (star (QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.vecOp (E a)) ⬝ᵥ v)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.ker_frame_eq_ker_vec_adj",
+          "note": "Appendix F Lemma 7: for strictly positive weights, F v = 0 iff every vectorized POVM effect is orthogonal to v.",
+          "statement": "theorem ker_frame_eq_ker_vec_adj : ∀ {J α : Type} [inst : Fintype J] [inst_1 : Fintype α] (E : α → Matrix J J ℂ) (w : α → ℝ),\n  (∀ (a : α), 0 < w a) →\n    ∀ (v : J × J → ℂ),\n      (QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frameOp E w).mulVec v = 0 ↔\n        ∀ (a : α), star (QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.vecOp (E a)) ⬝ᵥ v = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frame_invertible_iff_spans",
+          "note": "Appendix F Lemmas 6–7: for strictly positive weights, the frame operator is invertible iff the effects span Matrix J J ℂ.",
+          "statement": "theorem frame_invertible_iff_spans : ∀ {J α : Type} [inst : Fintype J] [inst_1 : Fintype α] [inst_2 : DecidableEq J] (E : α → Matrix J J ℂ) (w : α → ℝ),\n  (∀ (a : α), 0 < w a) →\n    (IsUnit (QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frameOp E w) ↔\n      Submodule.span ℂ (Set.range E) = ⊤)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.esEffect_trace",
+          "note": "Each normalized ESPOVM effect has trace weight 2ⁿ / |S_n^eq|.",
+          "statement": "theorem esEffect_trace : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I),\n  (QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.esEffect s).trace =\n    ↑(QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.esWeight s)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.es_frame_op_eq",
+          "note": "Appendix F Eqs. (F4)–(F5): the ESPOVM frame operator equals (I + ∑_{x ≠ y} |xx⟩⟨yy|) / 2ⁿ.",
+          "statement": "theorem es_frame_op_eq : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frameOp\n      QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.esEffect\n      QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.esWeight =\n    (↑(Fintype.card (I → Bool)))⁻¹ • (1 + QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.offDiagBellOp I)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.comp_frame_op_eq",
+          "note": "The computational-basis frame operator equals ∑_x |xx⟩⟨xx|.",
+          "statement": "theorem comp_frame_op_eq : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  (QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frameOp\n      QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.compEffect fun x => 1) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complexDiagPairOp I"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.es_frame_null_eigenvector",
+          "note": "Appendix F Eq. (F6): for every nonempty register (n ≥ 1), |0ⁿ,0ⁿ⟩ - |1ⁿ,1ⁿ⟩ is a nonzero null vector of the ESPOVM frame operator.",
+          "statement": "theorem es_frame_null_eigenvector : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [Nonempty I],\n  ∃ v,\n    v ≠ 0 ∧\n      (QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frameOp\n              QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.esEffect\n              QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.esWeight).mulVec\n          v =\n        0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.es_not_ic",
+          "note": "Appendix F Proposition 4 (negative part): ESPOVM alone has a singular frame operator and is not informationally complete for n ≥ 1.",
+          "statement": "theorem es_not_ic : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [Nonempty I],\n  ¬IsUnit\n        (QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frameOp\n          QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.esEffect\n          QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.esWeight) ∧\n    Submodule.span ℂ (Set.range QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.esEffect) ≠ ⊤"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.joint_frame_op_eq",
+          "note": "Appendix F Eq. (F8): the joint ESPOVM + computational frame operator equals 2⁻ⁿ I + 2⁻ⁿ ∑|xx⟩⟨yy| + (1 - 2⁻ⁿ) ∑|xx⟩⟨xx|.",
+          "statement": "theorem joint_frame_op_eq : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frameOp\n      QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.jointEffect\n      QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.jointWeight =\n    (↑(Fintype.card (I → Bool)))⁻¹ • 1 +\n        (↑(Fintype.card (I → Bool)))⁻¹ •\n          QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.complexBellPairOp I +\n      (1 - (↑(Fintype.card (I → Bool)))⁻¹) •\n        QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complexDiagPairOp I"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.joint_frame_pos_def",
+          "note": "Appendix F Eq. (F8): the joint ESPOVM + computational frame operator is strictly positive definite on all nonzero vectors.",
+          "statement": "theorem joint_frame_pos_def : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (v : QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.PairWord I → ℂ),\n  v ≠ 0 →\n    0 <\n      (star v ⬝ᵥ\n          (QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frameOp\n                QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.jointEffect\n                QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.jointWeight).mulVec\n            v).re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.joint_frame_mul_inv",
+          "note": "Explicit closed-form left and right matrix inverse jointFrameInv of the joint ESPOVM + computational frame operator.",
+          "statement": "theorem joint_frame_mul_inv : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frameOp\n          QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.jointEffect\n          QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.jointWeight *\n        QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.jointFrameInv I =\n      1 ∧\n    QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.jointFrameInv I *\n        QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frameOp\n          QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.jointEffect\n          QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.jointWeight =\n      1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.joint_frame_is_ic",
+          "note": "Appendix F Proposition 4 (positive part): ESPOVM together with the computational basis has an invertible frame operator and is informationally complete.",
+          "statement": "theorem joint_frame_is_ic : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  IsUnit\n      (QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.frameOp\n        QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.jointEffect\n        QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.jointWeight) ∧\n    Submodule.span ℂ (Set.range QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.jointEffect) = ⊤"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.real_joint_spans_transpose_even",
+          "note": "Appendix F / §III real boundary: the complex span of RESPOVM and computational-basis effects is precisely the transpose-symmetric subspace Aᵀ = A.",
+          "statement": "theorem real_joint_spans_transpose_even : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (A : Matrix (I → Bool) (I → Bool) ℂ),\n  A.transpose = A ↔\n    A ∈ Submodule.span ℂ (Set.range QatlibClassicalShadows.Papers.EquatStabSh25.FrameCompleteness.realJointEffect)"
         }
       ],
       "dimensions": {
         "math": {
           "published_rank": "C",
           "proposed_rank": "C",
-          "source_location": "Eq. (13); Theorem 2(i); Algorithm 1 lines 5–31, real analogue of Appendix A (A17)–(A22). Lemma 1, Eqs. (18)–(20), Appendix E.1; complex ideal readout, Appendix A (A17)–(A22); Eqs. (12)–(13), (16)–(17) and Theorem 2(i); Eqs. (3)–(4), Theorem 1 and Appendix A (A18)–(A22); §IV Fig. 3 constant-diagonal single-copy; §V Eqs. (21)–(23)",
-          "reason": "Exact real and complex projector counts, normalized third moments, both scheduled readout laws, single-copy constant-diagonal estimators/confidence, terminal bit-flip parity invariance, GHZ Eq. (22), W-state Eq. (23) and the Eq. (21) conjugation boundary are proved. Two-copy (and single-copy constant-diagonal) variance bounds have factors 10 (RESPOVM) and 19 (ESPOVM). First/second moments, inverse-frame proofs, pure-state averages, sharper appendix constants and separate CZ state-injection noise thresholds remain open."
+          "source_location": "§II Eqs. (3)–(4); §III Eqs. (6)–(13); Theorem 1 & 2(i); Algorithm 1; Appendix A Lemma 2 Eqs. (A1)–(A22); Lemma 1, Eqs. (18)–(20), Appendix E.1; Appendix F Lemmas 6–7 & Proposition 4 Eqs. (F1)–(F8); §IV Fig. 3 constant-diagonal single-copy; §V Eqs. (21)–(23)",
+          "reason": "Exact Eqs. (3)–(4) matrix parametrizations and projector counts, first/second/third projector moments (Appendix A Lemma 2, Eqs. (18)–(20)), POVM completeness, joint channel inversion and expectation identities (Eqs. (6)–(11), (A11)–(A15)), frame-operator informational completeness (Appendix F Lemmas 6–7 & Proposition 4, with explicit inverse and real transpose-even span), both scheduled readout laws, single-copy constant-diagonal estimators/confidence, terminal bit-flip parity invariance, GHZ Eq. (22), W-state Eq. (23) and the Eq. (21) conjugation boundary are proved. Two-copy (and single-copy constant-diagonal) variance bounds currently have factors 10 (RESPOVM) and 19 (ESPOVM). Sharper Appendix B Lemma 3 constants (14/13, 15/14), sample-mean Eqs. (14)–(15), pure-state averages (Lemma 4, Theorem 2(ii)–(iii)) and separate CZ state-injection noise thresholds remain open."
         },
         "asymptotic": {
           "published_rank": "C",
@@ -875,6 +1035,18 @@
         {
           "path": "QatlibClassicalShadows/Papers/EquatStabSh25/TargetOverlap.lean",
           "sha256": "904cdf2ac7d3d2234fbc886c5fc5c9181d3d62f54fb1846a2003a6a4c9eac818"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/MatrixParametrization.lean",
+          "sha256": "bc0d1a6394a685f33c2428edcf15af7b7dd46612f398f9aa7dd1d690923551e1"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/LowOrderMoments.lean",
+          "sha256": "aa9463c2035ba4858a285ea6b73020e4a6d2a3b053f6868f23ca20c464b81f8b"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/FrameCompleteness.lean",
+          "sha256": "c4d4f4a0a4765f0f7ed4fcac3e7fc48952c2c1ef173f9313068e39cd9a992d0f"
         }
       ]
     },
