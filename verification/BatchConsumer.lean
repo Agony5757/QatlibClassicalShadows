@@ -3,6 +3,8 @@ module
 import QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 import QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
 import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment
+import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout
+import QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment
 import QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence
 import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
 import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout
@@ -29,6 +31,8 @@ open QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction
 open QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout
 open QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport
 open QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment
+open QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout
+open QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment
 open QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment
 
 namespace BatchConsumer
@@ -116,6 +120,36 @@ theorem one_qubit_complex_third_diagonal (x : Fin 3 → Fin 1 → Bool) :
           (Fintype.card ((PhaseCoefficients (Fin 1) → Bool) × (Fin 1 → Bool)) : ℂ) =
       ((Fintype.card (Fin 1 → Bool) : ℂ) ^ 3)⁻¹ := by
   rw [complex_tensor_entry, ite_eq_left rfl]
+
+/-- The one-qubit ESPOVM label law is read from the evolved matrix diagonals. -/
+theorem one_qubit_complex_label_readout
+    (ρ : Matrix (Fin 1 → Bool) (Fin 1 → Bool) ℂ) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)
+    (target : ComplexSeed (Fin 1)) :
+    (complexLabelLaw ρ hρ ht).prob target =
+      ∑ p : Fin 1 → Bool, ∑ s : ComplexSeed (Fin 1),
+        if foldComplex s p = target then
+          ((complexCircuit s * ρ * (complexCircuit s)ᴴ) p p).re /
+            (Fintype.card (ComplexSeed (Fin 1)) : ℝ)
+        else 0 := by
+  rw [complex_law_from_circuit]
+  simp only [complexReadoutLaw, complex_readout_diagonal]
+
+/-- The real operator moment gives the normalized diagonal on a single qubit. -/
+theorem one_qubit_real_operator_diagonal (x : TripleWord (Fin 1)) :
+    ((Fintype.card (PhaseCoefficients (Fin 1) → Bool) : ℝ)⁻¹ •
+        (∑ s : PhaseCoefficients (Fin 1) → Bool,
+          vecMulVec (cubeVector (realPhaseVector (liftPhase s true)))
+            (cubeVector (realPhaseVector (liftPhase s true))))) x x =
+      ((Fintype.card (Fin 1 → Bool) : ℝ) ^ 3)⁻¹ := by
+  rw [real_operator_moment, Matrix.of_apply, ite_eq_left ((complex_support_iff x x).mpr rfl).1]
+
+/-- A single-qubit third tensor projector retains the normalized diagonal entry. -/
+theorem one_qubit_complex_operator_diagonal (x : TripleWord (Fin 1)) :
+    ((Fintype.card (ComplexSeed (Fin 1)) : ℂ)⁻¹ •
+        (∑ s : ComplexSeed (Fin 1),
+          vecMulVec (cubeVector (complexPhaseVector s)) (star (cubeVector (complexPhaseVector s))))) x x =
+      ((Fintype.card (Fin 1 → Bool) : ℂ) ^ 3)⁻¹ := by
+  rw [complex_operator_moment, Matrix.of_apply, ite_eq_left rfl]
 
 #check @paired_median_confidence
 #check @paired_variance_centered
