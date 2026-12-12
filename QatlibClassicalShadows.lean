@@ -48,6 +48,9 @@ public import QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract
 public import QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal
+public import QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples
+public import QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals
+public import QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField
