@@ -230,6 +230,73 @@
     "statement": "theorem small_odd_support_empty : ∀ {I : Type} (S : Finset (I → Bool)),\n  S.card ≤ 6 →\n    Even S.card →\n      (∀ (i : I), Even {z ∈ S | z i = true}.card) → (∀ (i j : I), Even {z ∈ S | z i = true ∧ z j = true}.card) → S = ∅",
     "statement_sha256": "b3a3feb87926a573a92805e43e15f719a6d5cf8622361f0dd5ae239677dc3a8d"
   },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.circuit_confidence": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhysicalConfidence.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence",
+    "note": "The real equatorial readout and a separate computational readout on independent\ncopies satisfy the simultaneous median error bound for real symmetric observables.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem circuit_confidence : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] {Z : Type} [inst_2 : Fintype Z] [inst_3 : DecidableEq Z]\n  [Nonempty Z] (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n  (obs : Z → Matrix (I → Bool) (I → Bool) ℝ),\n  (∀ (z : Z) (i j : I → Bool), obs z j i = obs z i j) →\n    ∀ {energy ε δ : ℝ},\n      0 < ε →\n        0 < δ →\n          (∀ (z : Z),\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.centered (obs z) *\n                    QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.centered (obs z)).trace ≤\n                energy) →\n            have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize (10 * energy) ε;\n            have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n            have p :=\n              (QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.physicalReadoutLaw ρ hρ\n                    ht).independentPair\n                (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.diagLaw\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart ρ) ⋯ ⋯);\n            QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.medianFailure p\n                (fun z => QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore (obs z))\n                (fun z =>\n                  (ρ * QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complexify (obs z)).trace.re)\n                r m ε ≤\n              δ",
+    "statement_sha256": "cc1bc2119364341a889a9276d171d5eceff0ce50683878332c99ad60de4fc59e"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.physical_readout_eq": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhysicalConfidence.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence",
+    "note": "The real circuit's fair-bit labeling realizes the law used by the phase moments.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem physical_readout_eq : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.physicalReadoutLaw ρ hρ ht =\n    QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.equatLaw\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart ρ) ⋯ ⋯",
+    "statement_sha256": "558b31179232ec2e51a3248c0bb2983febcc00adb08a1c50a765289163d01d60"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.readout_fair_bit_mass": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhysicalConfidence.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence",
+    "note": "Appending an independent fair classical bit gives exactly each lifted seed mass.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem readout_fair_bit_mass : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℝ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1) (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.PhaseTerm I → Bool),\n  (∑ p,\n        ∑ setting,\n          if\n              QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase setting p =\n                ((QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhaseEquiv I) s).2 then\n            QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readoutProb ρ setting p /\n              ↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool))\n          else 0) /\n      2 =\n    (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.equatLaw ρ hρ ht).prob s",
+    "statement_sha256": "048358dabdd6f0432a6d1e9a569955dbbf72780fb99e108ab188d52a1bcf4f56"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.score_common_sign": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhysicalConfidence.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence",
+    "note": "The phase-moment score is unchanged by the independent fair classical bit.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem score_common_sign : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (A : Matrix (I → Bool) (I → Bool) ℝ)\n  (target : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (b : Bool)\n  (p : I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore A\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase target b, p) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore A\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase target true, p)",
+    "statement_sha256": "57756256cf0e94f10e50d704ea8c0c43bfacd983952ace9e6cbdff61638692e9"
+  },
   "QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.frob_eq_trace_sq": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/QuadraticMatrix.lean",
     "module": "QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix",
@@ -455,6 +522,198 @@
     ],
     "statement": "theorem weighted_square_mean : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (state score : Qatlib.Foundations.BooleanFourier.CubeExpansion.SignCube (I → Bool) → ℝ),\n  Qatlib.Foundations.BooleanFourier.KwiseMoments.DegreeAtMost state 2 →\n    Qatlib.Foundations.BooleanFourier.KwiseMoments.DegreeAtMost score 2 →\n      (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun seed =>\n          state (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits seed) *\n            score (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits seed) ^ 2) =\n        Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x => state x * score x ^ 2",
     "statement_sha256": "f294fe9e656d978bd60c0f4ce548066ed4bcfbfd1bf4ed7266bc5e1196400eca"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.fold_born_mass": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout",
+    "note": "Marginalizing the uniformly selected settings and the conditional readout gives the\nBorn weight of the recorded real equatorial label.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem fold_born_mass : ∀ {I : Type} [inst : LinearOrder I] [inst_1 : Fintype I] (ρ : Matrix (I → Bool) (I → Bool) ℝ)\n  (target : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool),\n  (∑ p,\n      ∑ seed,\n        if QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase seed p = target then\n          QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readoutProb ρ seed p /\n            ↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool))\n        else 0) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad ρ\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase target true)) /\n      ↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool))",
+    "statement_sha256": "c6759ae64e704499b3a0219363050181bf482968b9c36a03435a53487af271d9"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.fold_phase_twice": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout",
+    "note": "For a fixed readout word, toggling is its own inverse.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem fold_phase_twice : ∀ {I : Type} [inst : LinearOrder I]\n  (seed : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (p : I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase seed p) p =\n    seed",
+    "statement_sha256": "fb31dcab7c772f3493899fe405384836d115ed41654e06e60181144b878961bd"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.lifted_card": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout",
+    "note": "The lifted seed space has exactly twice the number of physical coefficient labels.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lifted_card : ∀ (I : Type) [inst : Fintype I] [inst_1 : LinearOrder I],\n  Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.PhaseTerm I → Bool) =\n    2 * Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool)",
+    "statement_sha256": "056688375d2af8a940db353f1aa41a2c341a42a963e3a7230f8bddfa76b0985e"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.phase_global_pair": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout",
+    "note": "The real projector entries are invariant under the lifted common sign.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem phase_global_pair : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (seed : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (b : Bool)\n  (x y : I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase seed b) x *\n      QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase seed b) y =\n    QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase seed true) x *\n      QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase seed true) y",
+    "statement_sha256": "b04535c7f219864a8c4a8ef1e6937a4fd52f318773b88e74d8d8a6ab8bab684a"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.phase_global_sign": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout",
+    "note": "The independently sampled common sign multiplies every phase amplitude by the same sign.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem phase_global_sign : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (seed : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (b : Bool)\n  (z : I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase seed b) z =\n    Qatlib.Foundations.BooleanFourier.CubeExpansion.boolSign b *\n      QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase seed true) z",
+    "statement_sha256": "27a9a8ce32e3e70a247dc8afdaf47ec800067e58ee57fdf70cd5eddc49e69e6a"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.quad_global_sign": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout",
+    "note": "A real phase quadratic depends only on the original coefficient label.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem quad_global_sign : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℝ)\n  (seed : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (b : Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad ρ\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase seed b)) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad ρ\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase seed true))",
+    "statement_sha256": "6a58b1a808c544a48f62e18d8b0bf3c7a9d3746c5bad5b282dda82339aff5ce2"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.quotient_born_mass": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout",
+    "note": "Marginalizing the two common signs recovers the real label probability.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem quotient_born_mass : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℝ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1) (seed : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool),\n  (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.equatLaw ρ hρ ht).prob\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase seed false) +\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.equatLaw ρ hρ ht).prob\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase seed true) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad ρ\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase seed true)) /\n      ↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool))",
+    "statement_sha256": "72d7259116513b5a54311cfb73458dac7da75181a0744384c03a9dba2a54bb29"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_amplitude": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout",
+    "note": "The circuit row is the normalized real equatorial vector for the recorded label.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem readout_amplitude : ∀ {I : Type} [inst : LinearOrder I] [inst_1 : Fintype I]\n  (seed : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (p z : I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readoutAmp seed p z =\n    QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase seed p) true)\n        z /\n      √↑(Fintype.card (I → Bool))",
+    "statement_sha256": "fc978666f3b933a1de1e04ce03ebd9d8d01583bd8989032a3d8d4ee6a0b6c1b4"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_matches_equat": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout",
+    "note": "Real circuit sampling and forgetting the auxiliary common sign give the same label law.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem readout_matches_equat : ∀ {I : Type} [inst : LinearOrder I] [inst_1 : Fintype I] (ρ : Matrix (I → Bool) (I → Bool) ℝ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1) (target : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool),\n  (∑ p,\n      ∑ seed,\n        if QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase seed p = target then\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readoutLaw ρ hρ ht seed).prob p /\n            ↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool))\n        else 0) =\n    (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.equatLaw ρ hρ ht).prob\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase target false) +\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.equatLaw ρ hρ ht).prob\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase target true)",
+    "statement_sha256": "bd94b4a0769e176cba0b794bf8b9ec2c7932a4755a37e14494fdfde295f98e25"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_prob_complex": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout",
+    "note": "Taking the real part of the complex Born quadratic gives the same conditional probability.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem readout_prob_complex : ∀ {I : Type} [inst : LinearOrder I] [inst_1 : Fintype I] (ρ : Matrix (I → Bool) (I → Bool) ℂ)\n  (seed : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (p : I → Bool),\n  ((star fun z => ↑(QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readoutAmp seed p z)) ⬝ᵥ\n        ρ.mulVec fun z => ↑(QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readoutAmp seed p z)).re =\n    QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readoutProb\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart ρ) seed p",
+    "statement_sha256": "58b2ec6493941b4055d8e7be397c8c3e8046594b9de712ba6b806c575debc112"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_prob_fold": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout",
+    "note": "The conditional probability is the equatorial quadratic divided by the word count.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem readout_prob_fold : ∀ {I : Type} [inst : LinearOrder I] [inst_1 : Fintype I] (ρ : Matrix (I → Bool) (I → Bool) ℝ)\n  (seed : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (p : I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readoutProb ρ seed p =\n    QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad ρ\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase seed p) true)) /\n      ↑(Fintype.card (I → Bool))",
+    "statement_sha256": "af22de09d1cd0fc4781e632050890abeba2c869342f28ce8d6213db9f04f4a07"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_sum": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseReadout.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout",
+    "note": "For each fixed circuit setting, summing over the readout words gives the input trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem readout_sum : ∀ {I : Type} [inst : LinearOrder I] [inst_1 : Fintype I] (ρ : Matrix (I → Bool) (I → Bool) ℝ)\n  (seed : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool),\n  ∑ p, QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readoutProb ρ seed p = ρ.trace",
+    "statement_sha256": "e57fb7df91d246fa38817f6e977b315d48244afb1608d2efe14fe2ca5741c05d"
   },
   "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.born_second_moment": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseVariance.lean",

@@ -130,7 +130,7 @@
       "statement": "A terminal XOR error contributes a sign determined by its binary dot product with each support word. If all such dot products vanish modulo two the phases are preserved. For the GHZ score, even parity preserves the equatorial term with the computational sample held fixed."
     }
   ],
-  "summary": "The source studies equatorial stabilizer tomography. This implementation proves real phase moments, normalized Born weights, unbiased real-observable paired scores and simultaneous confidence for complex input states at a finite budget controlled by the centered squared Frobenius norm.",
+  "summary": "The source studies equatorial stabilizer tomography. This implementation proves the real equatorial circuit readout law, real phase moments, normalized Born weights, and unbiased real-observable scores with finite simultaneous confidence for the paired circuit and computational acquisitions.",
   "relations": [],
   "supplemental_results": [],
   "errata": [],
@@ -200,6 +200,37 @@
         "c007"
       ],
       "note": "The six-index configuration from Eq. (18) cannot have a nonempty odd support satisfying every linear and quadratic parity test."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.circuit_confidence",
+      "claims": [
+        "c002",
+        "c008"
+      ],
+      "note": "Algorithm 1 lines 26–31: an independent computational readout on a second copy pairs with the real circuit readout and satisfies the existing finite simultaneous median guarantee."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.physical_readout_eq",
+      "claims": [
+        "c001",
+        "c008"
+      ],
+      "note": "The output law, obtained from actual conditional circuit probabilities and one fair bit, equals the abstract seed law for complex density matrices."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.readout_fair_bit_mass",
+      "claims": [
+        "c001",
+        "c008"
+      ],
+      "note": "An independent fair classical bit after real circuit readout restores the per-seed distribution used in the existing confidence theorem."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.score_common_sign",
+      "claims": [
+        "c001"
+      ],
+      "note": "The real paired score ignores the auxiliary common sign, so adding a fair bit does not change observed scores."
     },
     {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.frob_eq_trace_sq",
@@ -302,6 +333,90 @@
       "note": "The sixth-order identity transfers a state-weighted squared quadratic score to the independent sign cube."
     },
     {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.fold_born_mass",
+      "claims": [
+        "c001"
+      ],
+      "note": "The real analogue of (A22) sums the uniformly chosen settings that yield the target label, giving precisely its real equatorial Born mass."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.fold_phase_twice",
+      "claims": [
+        "c001"
+      ],
+      "note": "For a fixed terminal bit word, flipping its designated diagonal coefficients is invertible and is its own inverse."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.lifted_card",
+      "claims": [
+        "c005"
+      ],
+      "note": "There are exactly two lifted labels per physical real coefficient assignment."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.phase_global_pair",
+      "claims": [
+        "c005"
+      ],
+      "note": "The common sign cancels from pairs of real amplitudes."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.phase_global_sign",
+      "claims": [
+        "c005"
+      ],
+      "note": "Multiplication by the auxiliary common bit changes every phase amplitude by the same sign."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.quad_global_sign",
+      "claims": [
+        "c001"
+      ],
+      "note": "A real matrix quadratic is invariant under the auxiliary common sign."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.quotient_born_mass",
+      "claims": [
+        "c001"
+      ],
+      "note": "Forgetting the common sign sums two lifted weights to the physical label mass."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_amplitude",
+      "claims": [
+        "c001"
+      ],
+      "note": "Algorithm 1 lines 5–31: the Hadamard-layer matrix factor gives the normalized amplitude of the label with the designated linear coefficients toggled."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_matches_equat",
+      "claims": [
+        "c001"
+      ],
+      "note": "The full recorded-label law of the real circuit equals the existing real equatorial law with the common sign forgotten."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_prob_complex",
+      "claims": [
+        "c001"
+      ],
+      "note": "For a complex input, the real part of the conditional Born quadratic equals the real-state reduction."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_prob_fold",
+      "claims": [
+        "c001"
+      ],
+      "note": "The real analogue of (A20)–(A21) identifies the conditional probability as the quadratic for the folded label divided by the word count."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_sum",
+      "claims": [
+        "c001"
+      ],
+      "note": "Walsh orthogonality makes the conditional probabilities sum to the trace for each fixed circuit setting."
+    },
+    {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.born_second_moment",
       "claims": [
         "c007"
@@ -386,7 +501,7 @@
     "math": {
       "rank": "C",
       "target": "Derive unbiased physical paired measurement scores, their moments and the fixed-state and averaged variance bounds for real and complex equatorial measurements.",
-      "boundary": "Proves unbiasedness of the real protocol and a paired variance bound in the squared Frobenius norm of the centered real observable, also for complex input states. Identifying the circuit output laws and proving the complex equatorial observable scheme remain open.",
+      "boundary": "Proves the real branch's circuit readout law, unbiased paired scores and a centered squared Frobenius variance bound, and transports finite paired confidence to the real readout on complex input states. The complex ESPOVM branch and average-case constants remain open.",
       "covered_by": [
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence",
@@ -402,6 +517,16 @@
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_score_variance",
           "coverage": "restricted",
           "note": "Independence removes the centered cross term for Eq. (13)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.circuit_confidence",
+          "coverage": "restricted",
+          "note": "Algorithm 1 lines 26–31: an independent computational readout on a second copy pairs with the real circuit readout and satisfies the existing finite simultaneous median guarantee."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.physical_readout_eq",
+          "coverage": "restricted",
+          "note": "The output law, obtained from actual conditional circuit probabilities and one fair bit, equals the abstract seed law for complex density matrices."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_median_confidence",
@@ -427,6 +552,26 @@
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.weighted_square_mean",
           "coverage": "restricted",
           "note": "The sixth-order identity transfers a state-weighted squared quadratic score to the independent sign cube."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_matches_equat",
+          "coverage": "restricted",
+          "note": "The full recorded-label law of the real circuit equals the existing real equatorial law with the common sign forgotten."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_prob_complex",
+          "coverage": "restricted",
+          "note": "For a complex input, the real part of the conditional Born quadratic equals the real-state reduction."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_prob_fold",
+          "coverage": "restricted",
+          "note": "The real analogue of (A20)–(A21) identifies the conditional probability as the quadratic for the folded label divided by the word count."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_sum",
+          "coverage": "restricted",
+          "note": "Walsh orthogonality makes the conditional probabilities sum to the trace for each fixed circuit setting."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.paired_variance_le",
@@ -456,6 +601,11 @@
           "note": "Pairs form independent records. Every observable is evaluated on the same records and the per-score certificates control the simultaneous failure event."
         },
         {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.circuit_confidence",
+          "coverage": "restricted",
+          "note": "Algorithm 1 lines 26–31: an independent computational readout on a second copy pairs with the real circuit readout and satisfies the existing finite simultaneous median guarantee."
+        },
+        {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_median_confidence",
           "coverage": "restricted",
           "note": "The real matrix form of Theorem 2(i) supplies the complete simultaneous failure event at the explicit shared paired-record budget."
@@ -478,9 +628,31 @@
       ]
     },
     "circuit": {
-      "rank": "D",
+      "rank": "C",
       "target": "Circuit realization of (R)ESPOVM measurements: an n-depth long-range CZ word using exactly the sampled CZ edges, and a 2n-depth nearest-neighbour CNOT schedule whose classical output parities and wire reversal recover the final effects (Theorems 1 and 3, Appendix G).",
-      "boundary": "The new estimator results do not model the CZ or nearest-neighbor CNOT schedules."
+      "boundary": "The real branch's diagonal-phase and Hadamard matrix elements give the probabilities of the recorded labels, with the terminal bits applied. Complex ESPOVM, gate-list synthesis, coupling schedules, depth, and nearest-neighbor processing remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.fold_born_mass",
+          "coverage": "restricted",
+          "note": "The real analogue of (A22) sums the uniformly chosen settings that yield the target label, giving precisely its real equatorial Born mass."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_amplitude",
+          "coverage": "restricted",
+          "note": "Algorithm 1 lines 5–31: the Hadamard-layer matrix factor gives the normalized amplitude of the label with the designated linear coefficients toggled."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_matches_equat",
+          "coverage": "restricted",
+          "note": "The full recorded-label law of the real circuit equals the existing real equatorial law with the common sign forgotten."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.readout_prob_fold",
+          "coverage": "restricted",
+          "note": "The real analogue of (A20)–(A21) identifies the conditional probability as the quadratic for the folded label divided by the word count."
+        }
+      ]
     },
     "resource": {
       "rank": "C",
@@ -498,6 +670,11 @@
           "note": "Pairs form independent records. Every observable is evaluated on the same records and the per-score certificates control the simultaneous failure event."
         },
         {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.circuit_confidence",
+          "coverage": "restricted",
+          "note": "Algorithm 1 lines 26–31: an independent computational readout on a second copy pairs with the real circuit readout and satisfies the existing finite simultaneous median guarantee."
+        },
+        {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complex_state_confidence",
           "coverage": "restricted",
           "note": "The real symmetric observable confidence statement extends to complex positive semidefinite trace-one states via their entrywise real part."
@@ -507,6 +684,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "851825abd9119ac87ac0170cbd7d7066da3bee52"
+    "library_commit": "9f8f8fe42b85a87ebe7f62066c3da74f4f9a8a7a"
   }
 }

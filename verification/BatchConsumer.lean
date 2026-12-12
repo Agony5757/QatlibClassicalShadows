@@ -2,7 +2,9 @@ module
 
 import QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 import QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
+import QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence
 import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
+import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout
 import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance
 import QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction
 import QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
@@ -12,14 +14,17 @@ import Mathlib.Tactic.NormNum
 
 set_option autoImplicit false
 
-open scoped ComplexOrder
+open scoped BigOperators ComplexOrder
+open Matrix
 open Qatlib.Concepts.MonteCarloMean.FinDistBounds
 open Qatlib.Papers.ShadowTomog26.EnergyEstimate
 open QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 open QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
+open QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence
 open QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 open QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol
 open QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction
+open QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout
 
 namespace BatchConsumer
 
@@ -65,6 +70,31 @@ theorem one_qubit_real_confidence
     medianFailure p (fun _ : Unit => matrixScore A) (fun _ => (ρ * complexify A).trace.re) r m ε ≤ δ :=
   complex_state_confidence ρ hρ htrace (fun _ : Unit => A) (fun _ => hA) hε hδ
     (fun _ => le_rfl)
+
+/-- With one qubit even a complex input yields the same recorded label weights as the phase law. -/
+theorem one_qubit_readout_law (ρ : Matrix (Fin 1 → Bool) (Fin 1 → Bool) ℂ)
+    (hρ : ρ.PosSemidef) (ht : ρ.trace = 1) (target : PhaseCoefficients (Fin 1) → Bool) :
+    let law := equatLaw (realPart ρ) (real_part_psd ρ hρ) (real_part_trace ρ ht)
+    (∑ p : Fin 1 → Bool, ∑ seed : PhaseCoefficients (Fin 1) → Bool,
+      if foldPhase seed p = target then
+        (star (fun z => (readoutAmp seed p z : ℂ)) ⬝ᵥ
+          (ρ *ᵥ fun z => (readoutAmp seed p z : ℂ))).re /
+          (Fintype.card (PhaseCoefficients (Fin 1) → Bool) : ℝ)
+      else 0) = law.prob (liftPhase target false) + law.prob (liftPhase target true) := by
+  simp only [readout_prob_complex]
+  exact readout_matches_equat (realPart ρ) (real_part_psd ρ hρ) (real_part_trace ρ ht) target
+
+/-- The two one-qubit acquisitions give simultaneous confidence for the designated singleton. -/
+theorem one_qubit_circuit_confidence
+    (ρ : Matrix (Fin 1 → Bool) (Fin 1 → Bool) ℂ) (hρ : ρ.PosSemidef) (htrace : ρ.trace = 1)
+    (A : Matrix (Fin 1 → Bool) (Fin 1 → Bool) ℝ) (hA : ∀ i j, A j i = A i j)
+    {ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ) :
+    let m := medianBlockSize (10 * (centered A * centered A).trace) ε
+    let r := medianHalfWidth (Fintype.card Unit) δ
+    let p := (physicalReadoutLaw ρ hρ htrace).independentPair
+      (diagLaw (realPart ρ) (real_part_psd ρ hρ) (real_part_trace ρ htrace))
+    medianFailure p (fun _ : Unit => matrixScore A) (fun _ => (ρ * complexify A).trace.re) r m ε ≤ δ :=
+  circuit_confidence ρ hρ htrace (fun _ : Unit => A) (fun _ => hA) hε hδ (fun _ => le_rfl)
 
 #check @paired_median_confidence
 #check @paired_variance_centered
