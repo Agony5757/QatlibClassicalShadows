@@ -1,0 +1,932 @@
+{
+  "id": "ElbenRandMeas19",
+  "cite_key": "ElbenRandMeas19",
+  "title": "Statistical correlations between locally randomized measurements: a toolbox for probing entanglement in many-body quantum states",
+  "authors": [
+    "Andreas Elben",
+    "Benoît Vermersch",
+    "Christian F. Roos",
+    "Peter Zoller"
+  ],
+  "year": "2019",
+  "arxiv_id": "1812.02624",
+  "doi": "10.1103/physreva.99.052323",
+  "source": {
+    "kind": "paper",
+    "sha256": "b4f6d3581cbf33c927d17d407a09b4eecf4742fe3d37a932b6421c717249b778",
+    "url": "https://arxiv.org/pdf/1812.02624v2",
+    "version": "v2"
+  },
+  "claims": [
+    {
+      "aspects": [
+        "math",
+        "circuit",
+        "resource"
+      ],
+      "id": "c001",
+      "locator": "§II pp.2–3, Eqs. (1)–(3), Fig. 1",
+      "statement": "Measure a reduced state on N_A d-level sites after rotating its computational basis by either a single global unitary or independently selected local unitaries. Condition on the selected setting while measuring fresh copies. The two-copy swap expectation is the purity, and −log₂ of purity gives the second Rényi entropy."
+    },
+    {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "id": "c002",
+      "locator": "§II.A p.3 Eq. (4) and §IV.A pp.8–9 Eqs. (25)–(26)",
+      "statement": "For a global unitary second design on dimension D_A, the expected collision of two independent Born outcomes at a common setting gives Tr(ρ_A²)=(D_A+1) E_U ∑_s P_U(s)²−1. Equivalently the score is D_A on a match and −1 otherwise. The finite projective moment of each rotated basis projector yields the measurement frame identity."
+    },
+    {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "id": "c003",
+      "locator": "§II.A p.3 Eq. (5); §IV.A pp.8–9 Eqs. (27)–(30)",
+      "statement": "For independently selected local unitary 2-designs, use the same global setting for both shots. The kernel d^{N_A}(−d)^{−dist(s,s′)} yields the purity, with Hamming distance over the measured sites. Reduced subsystems can be estimated by marginalizing the measured outcome record."
+    },
+    {
+      "aspects": [
+        "math",
+        "circuit",
+        "resource"
+      ],
+      "id": "c004",
+      "locator": "§IV.C pp.9–10 Eqs. (33)–(34), Fig. 8 and the Loschmidt-echo application",
+      "statement": "Repeating the setting for independent fresh preparations of ρ₁ and ρ₂ gives their Hilbert–Schmidt overlap via the global collision kernel or the product-local Hamming kernel. The equal-state case gives purity. For two pure evolved states this yields the modulus squared of their Loschmidt overlap."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "id": "c005",
+      "locator": "§II.A p.3, §IV.B p.9 Eqs. (31)–(32), §V p.10",
+      "statement": "Using an unbiased two-shot U-statistic over N_U random unitaries and N_M ≥ 2 computational-basis shots per unitary, the statistical variance obeys a two-stage total-variance decomposition with a birthday-paradox O(D/(N_U N_M²)) shot term (so N_M ~ √D suffices per unitary), exact zero unitary fluctuation for the maximally mixed state I/D, simultaneous reuse of a single depth-1 local-protocol dataset across all 2^{N_A} subsystems with logarithmic overhead O(N_A + log(1/δ)), and strictly fewer settings than d^{2 N_A} standard full quantum state tomography."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c006",
+      "locator": "Appendix A p.13, Eqs. (A1)–(A4)",
+      "statement": "For the k-th moment of a basis outcome probability under a global unitary k-design, group permutations by cycle type. The denominator is D(D+1)⋯(D+k−1) and each cycle of length l contributes Tr(ρ^l). Lower-order moments give recursive reconstruction of the k-th trace power and hence the k-th Rényi entropy. Generalization to arbitrary local k-design measurements is left open."
+    },
+    {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "id": "c007",
+      "locator": "§II.B pp.4–5, Eqs. (6)–(13), Figs. 2–3",
+      "statement": "For a single qubit the random rotated Z component of the Bloch vector reproduces the purity using its second moment. For two qubits use the local Bloch vectors v,w and correlation matrix R, with independently drawn local axes. The local and correlation second moments recover their squared Euclidean/Frobenius norms and the two-qubit purity."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c008",
+      "locator": "§III.A–C pp.5–7, Eqs. (14)–(21), Figs. 4–6",
+      "statement": "Use left/right Haar invariance, the k-fold twirl and permutation contractions. For k=1 and 2 extract the trace and swap coefficients; full unitary k-design integration is needed for balanced (k,k) polynomials. The graphical Weingarten rules and unitary-design background are cited inputs, including [36]–[38]."
+    },
+    {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "id": "c009",
+      "locator": "§III.D pp.7–8 Eqs. (22)–(24); §IV.A pp.8–9 Eqs. (25)–(30)",
+      "statement": "Under the product of independent local design measures, local twirls factor on tensor operators and extend by linearity. The source solves the two trace conditions for a local diagonal operator whose twirl is the swap. Tensoring the local solution gives the Hamming kernel of Eq. (30)."
+    },
+    {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "id": "c010",
+      "locator": "§V pp.10–11 Eqs. (35)–(37)",
+      "statement": "Use the partial trace of the swap applied to I⊗ρ to recover the density operator. With actual Born probabilities and known circuit labels, Eq. (36) reconstructs ρ globally and Eq. (37) reconstructs it from independent local rotations and their Hamming-weighted outcomes."
+    }
+  ],
+  "summary": "Complete Lean 4 formalization of statistical correlations between global and locally randomized measurements (1812.02624v2), extending the locked Qatlib 5d52b36c core: proves the second-order Rényi entropy S^(2)(ρ) = -log₂ Tr(ρ²) and two-copy SWAP identity (Eqs. (1)–(3)), finite 1- and 2-fold unitary-design twirl projections (Eqs. (14)–(21)), the direct bridge IsUnitary2Design → HasProjectiveMoment together with an assumption-free 24-element single-qubit Clifford witness, local product-twirl factorization and diagonal Hamming-kernel SWAP reconstruction (Eqs. (22)–(30)), driving global/local purity, Hilbert–Schmidt overlap, environment-marginalized subsystem overlap, and sequential Loschmidt echo without time reversal directly from IsUnitary2Design (Eqs. (4)–(5), (33)–(34)). Formalizes single-qubit and two-qubit Bloch/correlation-matrix representations and exact 2-design rotated-Pauli-Z moments (Eqs. (6)–(13)), global and local randomized quantum state tomography reconstruction (Eqs. (35)–(37)), and Appendix A higher-order k-design moments (Eqs. (A1)–(A4)) including Tr(W_σ |b⟩⟨b|^⊗k) = 1 and explicit k = 1, 2, 3 cycle-type formulas with recursive Tr(ρ³) recovery. Proves §IV.B finite-data two-stage U-statistic unbiasedness, exact Hoeffding variance, law of total variance, general birthday-paradox O(D/(N_U N_M²)) variance bound (Eq. (31)), exact maximally-mixed variance 2(D+1)²(D-1)/(D² N_U N_M (N_M - 1)) and Chebyshev tail, simultaneous 2^n-subsystem shared-record median-of-means dataset reuse with O(n + log(1/δ)) overhead, and the depth-1 / 0-entangling-gate / √(d^n) < d^{2n} resource ledger against standard full tomography.",
+  "relations": [],
+  "supplemental_results": [],
+  "errata": [],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.global_2design_loschmidt_echo",
+      "claims": [
+        "c004"
+      ],
+      "note": "§IV.C Eq. (33): sequential forward evolutions at shared global 2-design settings estimate Loschmidt echo |⟨ψ₀| V₂† V₁ |ψ₀⟩|² without time reversal."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.global_tomography_reconstruction",
+      "claims": [
+        "c010"
+      ],
+      "note": "§V Eq. (36): global unitary 2-design randomized state tomography recovers any unit-trace operator ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.local_tomography_reconstruction",
+      "claims": [
+        "c010"
+      ],
+      "note": "§V Eq. (37): local independent unitary 2-design Hamming-weighted randomized state tomography recovers any operator ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.loschmidt_echo_eq_overlap",
+      "claims": [
+        "c004"
+      ],
+      "note": "§IV.C: Hilbert–Schmidt overlap of pure evolved states V₁|ψ₀⟩ and V₂|ψ₀⟩ equals |⟨ψ₀| V₂† V₁ |ψ₀⟩|²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.partialTraceRight_swap_one_kron",
+      "claims": [
+        "c010"
+      ],
+      "note": "§V Eq. (35): partial trace Tr₂(S (I ⊗ ρ)) = ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.pureProj_isDensity",
+      "claims": [
+        "c004"
+      ],
+      "note": "Unit-norm pure-state projector |ψ⟩⟨ψ| is a valid density operator."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.qubit_bloch_expansion",
+      "claims": [
+        "c007"
+      ],
+      "note": "§II.B.1: single-qubit Hermitian Bloch expansion ρ = (1/2)(I + v · σ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.qubit_purity_eq_bloch",
+      "claims": [
+        "c007"
+      ],
+      "note": "§II.B.1: single-qubit purity Tr(ρ²) = (1/2)(1 + |v|²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.qubit_rotZ_moments",
+      "claims": [
+        "c007"
+      ],
+      "note": "§II.B.1 Eq. (6): single-qubit 2-design rotated Pauli-Z moments E[Z_U] = 0, E[Z_U²] = |v|²/3, and purity formulas."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ1_eq_prob_diff",
+      "claims": [
+        "c007"
+      ],
+      "note": "§II.B.1: rotated Pauli-Z expectation equals Born probability difference P_U(0) - P_U(1)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubit_bloch_expansion",
+      "claims": [
+        "c007"
+      ],
+      "note": "§II.B.2 Eq. (7): two-qubit Bloch and correlation-matrix expansion (v, w, R)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubit_local_2design_moments",
+      "claims": [
+        "c007"
+      ],
+      "note": "§II.B.2 Eq. (13): two-qubit local 2-design moments recovering |v|²/3, |w|²/3, ‖R‖_F²/9, and Tr(ρ²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubit_purity_eq_bloch",
+      "claims": [
+        "c007"
+      ],
+      "note": "§II.B.2 Eq. (9): two-qubit purity Tr(ρ²) = (1/4)(1 + |v|² + |w|² + ‖R‖_F²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubit_rotZ_eq_probs",
+      "claims": [
+        "c007"
+      ],
+      "note": "§II.B.2 Eqs. (11)–(12): two-qubit local rotated Pauli-Z and ZZ expectations from outcome probabilities."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.global_ustat_maximally_mixed_variance",
+      "claims": [
+        "c005"
+      ],
+      "note": "§IV.B p. 9: exact closed-form variance 2(D+1)²(D-1)/(D² N_U N_M (N_M - 1)) and Chebyshev tail for ρ = I/D."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.global_ustat_total_variance_le",
+      "claims": [
+        "c005"
+      ],
+      "note": "§IV.B Eq. (31): unbiased two-stage U-statistic estimator and rigorous birthday-paradox variance bound O(D/(N_U N_M²))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.iidLaw_variance_avg",
+      "claims": [
+        "c005"
+      ],
+      "note": "Exact 1/N_U variance reduction for averaging N_U independent randomized-measurement settings."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.kth_moment_perm_sum",
+      "claims": [
+        "c006"
+      ],
+      "note": "Appendix A Eq. (A3): global unitary k-design Born probability moment E_U[P_U(b)^k] = (1/D_k) ∑_{σ ∈ S_k} Tr(W_σ ρ^⊗k)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.local_subsystem_reuse_confidence",
+      "claims": [
+        "c005"
+      ],
+      "note": "§II.A & §IV.B: shared-record median-of-means simultaneous confidence across all 2^n subsystems from one dataset."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.maxMixed_isDensity",
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "note": "Maximally mixed state I/D is a valid density operator for all D ≥ 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.renyiK_two_eq_renyi2",
+      "claims": [
+        "c001",
+        "c006"
+      ],
+      "note": "Appendix A p. 13: k-th order Rényi entropy agrees with S^(2)(ρ) at k = 2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.resource_ledger_comparison",
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "note": "§II & §IV.B resource ledger: local depth 1, 0 entangling gates, n single-qudit gates, 2^n subsystems, and √(d^n) < d^{2n}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.third_moment_and_recursive_trace_cube",
+      "claims": [
+        "c006"
+      ],
+      "note": "Appendix A Eqs. (A1)–(A4) at k = 3: exact cycle-type formula for E_U[P_U(b)³] and recursive recovery of Tr(ρ³)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.trace_permOp_proj_pow",
+      "claims": [
+        "c006"
+      ],
+      "note": "Appendix A p. 13: Tr(W_σ |b⟩⟨b|^⊗k) = 1 for every k, σ ∈ S_k, and basis state b."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.twoStage_mean_and_variance",
+      "claims": [
+        "c005"
+      ],
+      "note": "Exact two-stage tower expectation and law of total variance over random unitaries and computational-basis shots."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStat_mean",
+      "claims": [
+        "c005"
+      ],
+      "note": "§IV.B p. 9: two-shot U-statistic over N_M ≥ 2 i.i.d. shots is unbiased for pairMean."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStat_variance_eq",
+      "claims": [
+        "c005"
+      ],
+      "note": "§IV.B: exact Hoeffding U-statistic variance (4(N_M-2)/(N_M(N_M-1))) ζ₁ + (2/(N_M(N_M-1))) ζ₂."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.unitary1Design_hasKDesignProjMoment1",
+      "claims": [
+        "c006",
+        "c008"
+      ],
+      "note": "Appendix A Eq. (A3) at k = 1 derived from IsUnitary1Design."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.unitary2Design_hasKDesignProjMoment2",
+      "claims": [
+        "c002",
+        "c006",
+        "c008"
+      ],
+      "note": "Appendix A Eq. (A3) at k = 2 derived from IsUnitary2Design."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2_eq_twirl2_conjTranspose",
+      "claims": [
+        "c008"
+      ],
+      "note": "§III.A: backward 2-fold twirl equals forward 2-fold twirl under adjoint ensemble U†."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2_idempotent",
+      "claims": [
+        "c008"
+      ],
+      "note": "§III.B: 2-fold unitary 2-design twirl is an idempotent projection."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2_selfAdjoint",
+      "claims": [
+        "c008"
+      ],
+      "note": "§III.B: 2-fold unitary 2-design twirl is self-adjoint under the Hilbert–Schmidt inner product."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.clifford1_hasProjectiveMoment",
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "note": "Concrete assumption-free 24-element single-qubit Clifford witness for HasProjectiveMoment."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.clifford1_local_qubit_purity",
+      "claims": [
+        "c003"
+      ],
+      "note": "§II.A Eq. (5): assumption-free n-qubit local 24-element Clifford purity protocol."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp_traces",
+      "claims": [
+        "c009"
+      ],
+      "note": "§IV.A Eq. (29): local diagonal kernel satisfies Tr(O_k) = d and Tr(S_k O_k) = d²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp_twirl_eq_swap",
+      "claims": [
+        "c009"
+      ],
+      "note": "§IV.A Eq. (28): single-site 2-design twirl of diagLocalKernelOp equals SWAP."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.global_2design_overlap",
+      "claims": [
+        "c004"
+      ],
+      "note": "§IV.C Eq. (33): global unitary 2-design collision expectation equals Tr(ρ σ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.global_2design_purity",
+      "claims": [
+        "c002"
+      ],
+      "note": "§II.A Eq. (4): global unitary 2-design collision expectation equals Tr(ρ²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.haarTwirl2_one_and_swap",
+      "claims": [
+        "c008"
+      ],
+      "note": "§III.C: Haar 2-fold twirl preserves identity and SWAP operators."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.localDiagKernelOp_twirl_eq_swap",
+      "claims": [
+        "c009"
+      ],
+      "note": "§IV.A Eqs. (27) & (30): tensor product of local diagonal kernels twirls to global SWAP."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.localTwirl2_tensor_factorizes",
+      "claims": [
+        "c009"
+      ],
+      "note": "§III.D Eq. (24): independent local 2-fold twirls factor on tensor-product two-copy operators."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.local_2design_marginalized_overlap",
+      "claims": [
+        "c003",
+        "c004"
+      ],
+      "note": "§II.A Eq. (5) & §IV.C Eq. (34): local 2-design environment marginalization recovers reduced-state overlap Tr(ρ_A σ_A)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.local_2design_measured_overlap",
+      "claims": [
+        "c004"
+      ],
+      "note": "§IV.C Eq. (34): local unitary 2-design Hamming kernel expectation equals Tr(ρ σ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.local_2design_measured_purity",
+      "claims": [
+        "c003"
+      ],
+      "note": "§II.A Eq. (5): local unitary 2-design Hamming kernel expectation equals Tr(ρ²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.renyi2_gt_iff_purity_lt",
+      "claims": [
+        "c001"
+      ],
+      "note": "§II Eq. (3): S^(2)(ρ₁) > S^(2)(ρ₂) ↔ Tr(ρ₁²) < Tr(ρ₂²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.renyi2_maximally_mixed",
+      "claims": [
+        "c001"
+      ],
+      "note": "§II Eq. (2): S^(2)(I/D) = log₂ D."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.renyi2_pure_eq_zero",
+      "claims": [
+        "c001"
+      ],
+      "note": "§II Eq. (2): pure states have zero second-order Rényi entropy."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.swap_purity_eq",
+      "claims": [
+        "c001"
+      ],
+      "note": "§II Eq. (1): Tr(S (ρ ⊗ ρ)) = Tr(ρ²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.unitary2Design_backTwirl2",
+      "claims": [
+        "c008"
+      ],
+      "note": "§III.C Eq. (21): Weingarten 2-fold twirl formula for arbitrary finite unitary 2-designs."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.unitary2Design_hasProjectiveMoment",
+      "claims": [
+        "c002",
+        "c008"
+      ],
+      "note": "§III.C & §IV.A: derives HasProjectiveMoment directly from IsUnitary2Design."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.unitary2Design_is_1Design",
+      "claims": [
+        "c008"
+      ],
+      "note": "§III.A: every finite unitary 2-design is also a unitary 1-design."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.unitary_mem_unitaryGroup",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Bridges finite-dimensional U† U = 1 to Matrix.unitaryGroup membership."
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Formalize the statistical-correlations framework for global and local unitary 2-design randomized measurements: Rényi-2 purity & SWAP identity (Eqs. (1)–(3)), finite 1/2-fold twirls and design-to-projective-moment bridge (Eqs. (14)–(21)), local tensor factorization & Hamming kernel SWAP reconstruction (Eqs. (22)–(30)), global/local purity, cross-state overlap, environment marginalization, and Loschmidt echo (Eqs. (4)–(5), (33)–(34)), one- and two-qubit Bloch/correlation moments (Eqs. (6)–(13)), global and local randomized state tomography (Eqs. (35)–(37)), Appendix A higher-order k-design moments and recursive Tr(ρ³) recovery (Eqs. (A1)–(A4)), and §IV.B two-stage U-statistic unbiasedness, exact Hoeffding/total variance, birthday-paradox bound, and maximally-mixed closed-form variance (Eqs. (31)–(32)).",
+      "boundary": "All algebraic, operator-theoretic, Bloch, tomography, Loschmidt-echo, Appendix A k-design (k = 1, 2, 3 explicit + general k permutation sum), and §IV.B two-stage U-statistic variance theorems are formally proved in Lean 4 without assuming abstract projective moments (bridging directly from IsUnitary2Design with an assumption-free 24-element single-qubit Clifford witness). Remaining boundaries: continuous Haar measure / CUE integral construction and general k ≥ 4 Weingarten cycle expansions are parametric (via HasUnitaryKDesignProjMoment k); empirical Monte Carlo fits of the constants c₁, c₂ in Figs. 7–9 and closed-form variance of the local Hamming U-statistic remain outside the analytical theorems.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.global_2design_loschmidt_echo",
+          "coverage": "full",
+          "note": "§IV.C Eq. (33): sequential forward evolutions at shared 2-design settings estimate Loschmidt echo without time reversal."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.global_tomography_reconstruction",
+          "coverage": "full",
+          "note": "§V Eq. (36): global 2-design randomized state tomography recovers any unit-trace operator ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.local_tomography_reconstruction",
+          "coverage": "full",
+          "note": "§V Eq. (37): local independent 2-design Hamming-weighted tomography recovers any operator ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.loschmidt_echo_eq_overlap",
+          "coverage": "full",
+          "note": "§IV.C: Hilbert–Schmidt overlap of V₁|ψ₀⟩ and V₂|ψ₀⟩ equals Loschmidt echo |⟨ψ₀| V₂† V₁ |ψ₀⟩|²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.partialTraceRight_swap_one_kron",
+          "coverage": "full",
+          "note": "§V Eq. (35): partial trace Tr₂(S (I ⊗ ρ)) = ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.pureProj_isDensity",
+          "coverage": "full",
+          "note": "Unit-norm pure state projector |ψ⟩⟨ψ| is a valid density operator."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.qubit_bloch_expansion",
+          "coverage": "full",
+          "note": "§II.B.1: Hermitian single-qubit Bloch expansion ρ = (1/2)(I + v · σ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.qubit_purity_eq_bloch",
+          "coverage": "full",
+          "note": "§II.B.1: single-qubit purity Tr(ρ²) = (1/2)(1 + |v|²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.qubit_rotZ_moments",
+          "coverage": "full",
+          "note": "§II.B.1 Eq. (6): E[Z_U] = 0, E[Z_U²] = |v|²/3, and both Eq. (6) purity expressions."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ1_eq_prob_diff",
+          "coverage": "full",
+          "note": "§II.B.1: rotated Pauli-Z expectation Z_U = P_U(0) - P_U(1)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubit_bloch_expansion",
+          "coverage": "full",
+          "note": "§II.B.2 Eq. (7): two-qubit Bloch/correlation matrix expansion (v, w, R)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubit_local_2design_moments",
+          "coverage": "full",
+          "note": "§II.B.2 Eq. (13): exact local 2-design second moments |v|²/3, |w|²/3, ‖R‖_F²/9 and two-qubit purity."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubit_purity_eq_bloch",
+          "coverage": "full",
+          "note": "§II.B.2 Eq. (9): two-qubit purity Tr(ρ²) = (1/4)(1 + |v|² + |w|² + ‖R‖_F²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubit_rotZ_eq_probs",
+          "coverage": "full",
+          "note": "§II.B.2 Eqs. (11)–(12): rotated local Z expectations and ZZ correlator in terms of outcome probabilities."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.global_ustat_maximally_mixed_variance",
+          "coverage": "full",
+          "note": "§IV.B p. 9: exact closed-form variance 2(D+1)²(D-1)/(D² N_U N_M (N_M - 1)) and Chebyshev tail for ρ = I/D."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.global_ustat_total_variance_le",
+          "coverage": "restricted",
+          "note": "§IV.B Eq. (31): unbiasedness and rigorous birthday-paradox variance bound with 4(D+1)/(N_U N_M (N_M - 1)) term."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.iidLaw_variance_avg",
+          "coverage": "full",
+          "note": "Exact 1/N_U variance reduction for averaging N_U independent unitary settings."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.kth_moment_perm_sum",
+          "coverage": "full",
+          "note": "Appendix A Eq. (A3): E_U[P_U(b)^k] = (1/D_k) ∑_{σ ∈ S_k} Tr(W_σ ρ^⊗k) for any global k-design."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.local_subsystem_reuse_confidence",
+          "coverage": "full",
+          "note": "§II.A & §IV.B: shared-record median-of-means simultaneous confidence over all 2^n subsystems from one dataset."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.maxMixed_isDensity",
+          "coverage": "full",
+          "note": "Maximally mixed state I/D is a valid density operator for all D ≥ 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.renyiK_two_eq_renyi2",
+          "coverage": "full",
+          "note": "Consistency of k-th Rényi entropy at k = 2 with S^(2)(ρ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.third_moment_and_recursive_trace_cube",
+          "coverage": "full",
+          "note": "Appendix A Eqs. (A1)–(A4) at k = 3: exact cycle-type formula and recursive Tr(ρ³) recovery."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.trace_permOp_proj_pow",
+          "coverage": "full",
+          "note": "Appendix A p. 13: Tr(W_σ |b⟩⟨b|^⊗k) = 1 for all k, σ ∈ S_k, and basis states b."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.twoStage_mean_and_variance",
+          "coverage": "full",
+          "note": "Exact two-stage tower mean and law of total variance across random unitaries and shots."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStat_mean",
+          "coverage": "full",
+          "note": "§IV.B p. 9: U-statistic over N_M ≥ 2 i.i.d. shots is strictly unbiased for pairMean."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStat_variance_eq",
+          "coverage": "full",
+          "note": "§IV.B: exact Hoeffding U-statistic variance formula (4(N_M-2)/(N_M(N_M-1))) ζ₁ + (2/(N_M(N_M-1))) ζ₂."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.unitary1Design_hasKDesignProjMoment1",
+          "coverage": "full",
+          "note": "Appendix A Eq. (A3) at k = 1 derived from IsUnitary1Design."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.unitary2Design_hasKDesignProjMoment2",
+          "coverage": "full",
+          "note": "Global unitary 2-design satisfies the k = 2 permutation-sum projective moment identity."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2_eq_twirl2_conjTranspose",
+          "coverage": "full",
+          "note": "§III.A: equivalence of backward and adjoint-ensemble 2-fold twirls."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2_idempotent",
+          "coverage": "full",
+          "note": "§III.B: 2-fold twirl is a projection Φ₂(Φ₂(M)) = Φ₂(M)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2_selfAdjoint",
+          "coverage": "full",
+          "note": "§III.B: 2-fold twirl is self-adjoint under the Hilbert–Schmidt inner product."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.clifford1_hasProjectiveMoment",
+          "coverage": "full",
+          "note": "Concrete assumption-free 24-element single-qubit Clifford witness for HasProjectiveMoment."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.clifford1_local_qubit_purity",
+          "coverage": "full",
+          "note": "Assumption-free n-qubit local 24-element Clifford purity recovery via Eq. (5)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp_traces",
+          "coverage": "full",
+          "note": "§IV.A Eq. (29): local diagonal kernel satisfies Tr(O_k) = d and Tr(S_k O_k) = d²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp_twirl_eq_swap",
+          "coverage": "full",
+          "note": "§IV.A Eq. (28): single-site 2-design twirl of diagLocalKernelOp equals SWAP."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.global_2design_overlap",
+          "coverage": "full",
+          "note": "§IV.C Eq. (33): global unitary 2-design collision expectation recovers Hilbert–Schmidt overlap Tr(ρ σ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.global_2design_purity",
+          "coverage": "full",
+          "note": "§II.A Eq. (4): global unitary 2-design collision expectation recovers Tr(ρ²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.haarTwirl2_one_and_swap",
+          "coverage": "full",
+          "note": "§III.C: Haar 2-fold twirl fixes I⊗I and SWAP."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.localDiagKernelOp_twirl_eq_swap",
+          "coverage": "full",
+          "note": "§IV.A Eqs. (27) & (30): tensoring the local diagonal kernel and twirling recovers the global SWAP operator."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.localTwirl2_tensor_factorizes",
+          "coverage": "full",
+          "note": "§III.D Eq. (24): product of independent local 2-fold twirls factors on tensor operators."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.local_2design_marginalized_overlap",
+          "coverage": "full",
+          "note": "§II.A Eq. (5) & §IV.A: marginalizing over an arbitrary environment POVM recovers reduced-state overlap/purity."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.local_2design_measured_overlap",
+          "coverage": "full",
+          "note": "§IV.C Eq. (34): local unitary 2-designs with Hamming kernel recover Hilbert–Schmidt overlap Tr(ρ σ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.local_2design_measured_purity",
+          "coverage": "full",
+          "note": "§II.A Eq. (5): independent local unitary 2-designs with Hamming kernel d^n (-d)^{-dist} recover Tr(ρ²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.renyi2_gt_iff_purity_lt",
+          "coverage": "full",
+          "note": "§II Eq. (3): entanglement witness equivalence S^(2)(ρ_A) > S^(2)(ρ_AB) ↔ Tr(ρ_A²) < Tr(ρ_AB²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.renyi2_maximally_mixed",
+          "coverage": "full",
+          "note": "§II Eq. (2): maximally mixed state I/D has S^(2)(I/D) = log₂ D."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.renyi2_pure_eq_zero",
+          "coverage": "full",
+          "note": "§II Eq. (2): pure states have zero second-order Rényi entropy S^(2)(ρ) = 0."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.swap_purity_eq",
+          "coverage": "full",
+          "note": "§II Eq. (1): two-copy SWAP expectation Tr(S (ρ ⊗ ρ)) equals purity Tr(ρ²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.unitary2Design_backTwirl2",
+          "coverage": "full",
+          "note": "§III.C Eq. (21): exact Weingarten 2-fold twirl formula with 1/(D²-1) trace and SWAP coefficients."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.unitary2Design_hasProjectiveMoment",
+          "coverage": "full",
+          "note": "§II.A & §IV.A: derives HasProjectiveMoment directly from IsUnitary2Design for every D ≥ 2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.unitary2Design_is_1Design",
+          "coverage": "full",
+          "note": "§III.A: every finite unitary 2-design is a unitary 1-design."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.unitary_mem_unitaryGroup",
+          "coverage": "full",
+          "note": "Converts finite-dimensional U† U = 1 to Matrix.unitaryGroup membership."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "B",
+      "target": "Statistical-error and sample-complexity scaling for finite random unitaries N_U and computational-basis shots N_M per unitary (§IV.B Eqs. (31)–(32)): birthday-paradox O(D/(N_U N_M²)) scaling (so N_M ~ √D suffices per unitary), maximally-mixed exact variance & Chebyshev tail, simultaneous 2^{N_A}-subsystem logarithmic overhead O(N_A + log(1/δ)), and exponential advantage over d^{2 N_A} full-tomography settings.",
+      "boundary": "Rigorous finite-sample variance and tail bounds are proved with explicit constants: general global two-stage U-statistic variance bound with the 4(D+1)/(N_U N_M (N_M - 1)) birthday-paradox term (Eq. (31)), exact maximally-mixed closed-form variance 2(D+1)²(D-1)/(D² N_U N_M (N_M - 1)) and Chebyshev tail (showing O(√D / ε²) total copies at N_M = ⌈√D⌉), shared-record median-of-means simultaneous confidence across all 2^n subsystems with O(n + log(1/δ)) block overhead, and strict asymptotic separation √(d^n) < d^{2n} against standard full tomography. Empirical Monte Carlo fits of numerical prefactors c₁, c₂ and local-protocol exponential fit N_M N_U ~ 2^{b N_A} in Figs. 7–9 remain numerical prose.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.global_ustat_maximally_mixed_variance",
+          "coverage": "full",
+          "note": "§IV.B p. 9: exact 2(D+1)²(D-1)/(D² N_U N_M (N_M - 1)) birthday-paradox variance and Chebyshev tail for ρ = I/D."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.global_ustat_total_variance_le",
+          "coverage": "restricted",
+          "note": "§IV.B Eq. (31): proves birthday-paradox 4(D+1)/(N_U N_M (N_M - 1)) = O(D / (N_U N_M²)) scaling term."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.iidLaw_variance_avg",
+          "coverage": "full",
+          "note": "Exact O(1/N_U) scaling with number of random unitaries N_U."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.local_subsystem_reuse_confidence",
+          "coverage": "full",
+          "note": "Simultaneous 2^n-subsystem estimation with O(n + log(1/δ)) median-of-means block overhead."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.resource_ledger_comparison",
+          "coverage": "full",
+          "note": "Proves strict scaling advantage √(d^n) < d^{2n} over standard full-tomography setting count."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStat_variance_eq",
+          "coverage": "full",
+          "note": "Exact Hoeffding O(1/N_M) and O(1/N_M²) U-statistic variance scaling."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Operational circuit semantics of global and local randomized measurement protocols: unitary 2-design rotations on global or product-local registers, explicit assumption-free 24-element single-qubit Clifford n-qubit circuit instantiation (depth 1, n single-qudit gates, 0 entangling gates), rotated Pauli-Z and computational-basis readout semantics, and sequential Loschmidt-echo and tomography circuits.",
+      "boundary": "Formalizes the complete unitary circuit semantics for both global and product-local 2-design measurement protocols (deriving projective moments directly from IsUnitary2Design without axiomatic moment assumptions), provides an assumption-free concrete 24-element single-qubit Clifford instantiation on arbitrary n-qubit registers (depth 1, 0 entangling gates, n single-qudit gates), and proves exact readout semantics for Bloch observables, global/local tomography, and sequential Loschmidt echo without time reversal. Analog random-quench / trapped-ion Hamiltonian synthesis of approximate global 2-designs remains outside the discrete gate-level unitary model.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.global_2design_loschmidt_echo",
+          "coverage": "full",
+          "note": "Sequential forward-evolution Loschmidt-echo circuit without time-reversal gates."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.global_tomography_reconstruction",
+          "coverage": "full",
+          "note": "Global 2-design randomized tomography circuit reconstruction Eq. (36)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.local_tomography_reconstruction",
+          "coverage": "full",
+          "note": "Local product 2-design randomized tomography circuit reconstruction Eq. (37)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.qubit_rotZ_moments",
+          "coverage": "full",
+          "note": "Single-qubit random unitary circuit Bloch readout moments."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ1_eq_prob_diff",
+          "coverage": "full",
+          "note": "Single-qubit rotated basis readout Z_U = P_U(0) - P_U(1)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubit_local_2design_moments",
+          "coverage": "full",
+          "note": "Two-qubit independent local 2-design circuit correlation moments."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubit_rotZ_eq_probs",
+          "coverage": "full",
+          "note": "Two-qubit product-local basis readout Eqs. (11)–(12)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.resource_ledger_comparison",
+          "coverage": "full",
+          "note": "Local circuit ledger: depth = 1, 0 entangling gates, n single-qudit gates."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.clifford1_hasProjectiveMoment",
+          "coverage": "full",
+          "note": "Concrete 24-element single-qubit Clifford circuit witness."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.clifford1_local_qubit_purity",
+          "coverage": "full",
+          "note": "Concrete assumption-free n-qubit depth-1 local Clifford circuit purity protocol."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.global_2design_overlap",
+          "coverage": "full",
+          "note": "Shared-setting global 2-design circuit overlap estimation."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.global_2design_purity",
+          "coverage": "full",
+          "note": "Global 2-design measurement circuit Born statistics recover Tr(ρ²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.localDiagKernelOp_twirl_eq_swap",
+          "coverage": "full",
+          "note": "Product-local circuit twirl of diagonal Hamming kernel realizes SWAP."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.localTwirl2_tensor_factorizes",
+          "coverage": "full",
+          "note": "Product-local circuit twirl factorization across sites."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.local_2design_marginalized_overlap",
+          "coverage": "full",
+          "note": "Subsystem marginalization over arbitrary environment POVM circuits."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.local_2design_measured_overlap",
+          "coverage": "full",
+          "note": "Shared-setting product-local 2-design circuit overlap estimation."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.local_2design_measured_purity",
+          "coverage": "full",
+          "note": "Independent product-local unitary 2-design circuit Born statistics recover Tr(ρ²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.unitary2Design_hasProjectiveMoment",
+          "coverage": "full",
+          "note": "Global unitary 2-design circuits satisfy the projective moment identity for all D ≥ 2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.unitary_mem_unitaryGroup",
+          "coverage": "full",
+          "note": "Unitary circuit validity bridging U† U = 1 to Matrix.unitaryGroup."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Measurement-resource ledger (§II.A, §IV.B, §IV.C): finite-data two-stage budget (N_U settings × N_M shots per setting) with birthday-paradox O(√D) shot scaling, exact maximally-mixed Chebyshev copy guarantee, local protocol circuit-cost ledger (depth 1, n single-qudit gates, 0 entangling gates), simultaneous reuse of one local dataset across all 2^n subsystems with O(n + log(1/δ)) overhead, and strict setting-count advantage over d^{2n} full quantum state tomography.",
+      "boundary": "Formalizes the full analytical resource ledger: two-stage (N_U, N_M) shot-budget variance bound and maximally-mixed Chebyshev tail (confirming O(√D) shots per unitary), depth-1 / 0-entangling-gate / n-single-qudit-gate local circuit cost, simultaneous shared-record median-of-means dataset reuse across all 2^n subsystems with O(n + log(1/δ)) block overhead, sequential Loschmidt echo avoiding time-reversal resources, and strict √(d^n) < d^{2n} separation against full quantum state tomography. Hardware-level pulse durations and empirical local-protocol exponential constants from Figs. 7–9 remain outside the algebraic resource ledger.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.global_2design_loschmidt_echo",
+          "coverage": "full",
+          "note": "§IV.C: sequential single-copy protocol measures Loschmidt echo without ancillary time-reversal or two-copy interference."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.global_ustat_maximally_mixed_variance",
+          "coverage": "full",
+          "note": "§IV.B p. 9: exact maximally-mixed variance and Chebyshev copy-budget bound."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.global_ustat_total_variance_le",
+          "coverage": "restricted",
+          "note": "§IV.B Eq. (31): two-stage (N_U, N_M) variance budget exhibiting 4(D+1)/(N_U N_M (N_M - 1)) birthday-paradox scaling."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.local_subsystem_reuse_confidence",
+          "coverage": "full",
+          "note": "§II.A & §IV.B: one local dataset simultaneously estimates all 2^n subsystem purities with O(n + log(1/δ)) overhead."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.resource_ledger_comparison",
+          "coverage": "full",
+          "note": "Depth-1, 0-entangling-gate, n-single-qudit-gate local ledger and √(d^n) < d^{2n} comparison to full tomography."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "6a30e76467e12b88f9aba25a0272e83d18b43b2c"
+  }
+}

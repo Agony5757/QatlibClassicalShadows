@@ -3025,6 +3025,848 @@
     "statement": "theorem zeroCompState_trace : ∀ (n : ℕ), (QatlibClassicalShadows.Papers.BrickShad23.VarianceAndCopies.zeroCompState n).trace = 1",
     "statement_sha256": "f8f6e70294eded079175c4f2f3395d0438282e4252747184ec2c8403dcc9ab05"
   },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.global_2design_loschmidt_echo": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/BlochAndTomography.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography",
+    "note": "Global 2-design Loschmidt-echo estimator (§IV.C Eq. (33)): sequential forward evolutions `V₁, V₂`\npaired at a shared 2-design setting estimate `|⟨ψ₀| V₂† V₁ |ψ₀⟩|²` unbiasedly without time reversal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem global_2design_loschmidt_echo : ∀ {S : Type} [inst : Fintype S] {D : ℕ},\n  2 ≤ D →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S) (U : S → Qatlib.Foundations.PureStateMath.Operator D)\n      (h2 : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U)\n      (V₁ V₂ : Qatlib.Foundations.PureStateMath.Operator D) (ψ₀ : Fin D → ℂ) (h1 : ∑ i, ‖Matrix.mulVec V₁ ψ₀ i‖ ^ 2 = 1)\n      (h2n : ∑ i, ‖Matrix.mulVec V₂ ψ₀ i‖ ^ 2 = 1),\n      ((Qatlib.Concepts.MonteCarloMean.FinDistBounds.sharedSettingPair μ\n              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw U ⋯\n                (QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.pureProj (Matrix.mulVec V₁ ψ₀)) ⋯)\n              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw U ⋯\n                (QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.pureProj (Matrix.mulVec V₂ ψ₀))\n                ⋯)).expect\n          fun z => if z.2.1 = z.2.2 then ↑D else -1) =\n        ‖star ψ₀ ⬝ᵥ (Matrix.conjTranspose V₂ * V₁).mulVec ψ₀‖ ^ 2",
+    "statement_sha256": "2c211e4638a96362d49a566db7674f135a4d325a6924beb868a3d20ddf3c8bc9"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.global_tomography_reconstruction": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/BlochAndTomography.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography",
+    "note": "§V Eq. (36): global randomized quantum state tomography under ANY finite unitary 2-design\n`(μ, U)` on `Fin D` (`2 ≤ D`) recovers any unit-trace operator `ρ` from its actual Born\nprobabilities `P_U(s)` and known projectors `U† |s⟩⟨s| U`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem global_tomography_reconstruction : ∀ {S : Type} [inst : Fintype S] {D : ℕ},\n  2 ≤ D →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n      (U : S → Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n          Matrix.trace ρ = 1 →\n            (↑D + 1) •\n                    ∑ s,\n                      ∑ b,\n                        (↑(μ.prob s) *\n                            (ρ * Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U (s, b)).trace) •\n                          Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U (s, b) -\n                  1 =\n                ρ ∧\n              ∑ s,\n                  ↑(μ.prob s) •\n                    ∑ b,\n                      ∑ b',\n                        (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.symbolScore b b' *\n                            (ρ * Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U (s, b)).trace) •\n                          Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U (s, b') =\n                ρ",
+    "statement_sha256": "833fa4be2958cf2b75e7bc2a11f63a18b801f0ba7928d1b65663a254a3f52e86"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.local_tomography_reconstruction": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/BlochAndTomography.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography",
+    "note": "§V Eq. (37): local randomized quantum state tomography under independent local unitary\n2-designs `(μ i, U i)` recovers ANY operator `ρ` on `I → Fin d` (`2 ≤ d`) via the Hamming-weighted\nproduct-basis snapshot average.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem local_tomography_reconstruction : ∀ {I S : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype S] {d : ℕ},\n  2 ≤ d →\n    ∀ (μ : I → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n      (U : I → S → Qatlib.Foundations.PureStateMath.Operator d),\n      (∀ (i : I), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ i) (U i)) →\n        ∀ (ρ : Matrix (I → Fin d) (I → Fin d) ℂ),\n          (∑ z,\n              ((∏ i, ↑((μ i).prob (z i).1)) *\n                    (↑d ^ Fintype.card I /\n                      (-↑d) ^\n                        Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount (fun i => (z i).2.1)\n                          fun i => (z i).2.2) *\n                  (ρ *\n                      Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun i =>\n                        Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector (U i)\n                          ((z i).1, (z i).2.1)).trace) •\n                Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun i =>\n                  Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector (U i) ((z i).1, (z i).2.2)) =\n            ρ",
+    "statement_sha256": "e697e6d205e30b102cc6f02e4d72773914d474447808ce4c49609719573a0556"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.loschmidt_echo_eq_overlap": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/BlochAndTomography.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography",
+    "note": "§IV.C Loschmidt echo: for pure evolved states `|ψ₁⟩ = V₁ |ψ₀⟩` and `|ψ₂⟩ = V₂ |ψ₀⟩`, the\nHilbert–Schmidt overlap `Re Tr(|ψ₁⟩⟨ψ₁| |ψ₂⟩⟨ψ₂|)` equals `|⟨ψ₀| V₂† V₁ |ψ₀⟩|²`, estimated directly\nby both global (Eq. (33)) and local (Eq. (34)) randomized overlap protocols without implementing\ntime-reversed evolution.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem loschmidt_echo_eq_overlap : ∀ {D : ℕ} (V₁ V₂ : Qatlib.Foundations.PureStateMath.Operator D) (ψ₀ : Fin D → ℂ),\n  (QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.pureProj (Matrix.mulVec V₁ ψ₀) *\n          QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.pureProj (Matrix.mulVec V₂ ψ₀)).trace.re =\n    ‖star ψ₀ ⬝ᵥ (Matrix.conjTranspose V₂ * V₁).mulVec ψ₀‖ ^ 2",
+    "statement_sha256": "5f92dc4a3fc0d59ffd3a935a91670e8b902be118941ddeec52ab40a432932bdc"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.partialTraceRight_swap_one_kron": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/BlochAndTomography.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography",
+    "note": "§V Eq. (35): partial trace over the second register of `F (1 ⊗ ρ)` recovers `ρ` identically.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem partialTraceRight_swap_one_kron : ∀ {D : ℕ} (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n  (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp (Fin D) *\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 ρ).traceRight =\n    ρ",
+    "statement_sha256": "db6f73c19744eec904f9df81218a3f7a0b68cb874e84eaf50463f44ed9667fe3"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.pureProj_isDensity": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/BlochAndTomography.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography",
+    "note": "theorem pureProj_isDensity : ∀ {D : ℕ} (ψ : Fin D → ℂ),\n  ∑ i, ‖ψ i‖ ^ 2 = 1 →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator\n      (QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.pureProj ψ)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem pureProj_isDensity : ∀ {D : ℕ} (ψ : Fin D → ℂ),\n  ∑ i, ‖ψ i‖ ^ 2 = 1 →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator\n      (QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.pureProj ψ)",
+    "statement_sha256": "090ed1f09e706af1acbb35929a6cf6dc0df0a4c91869594264e30b2503fed37d"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.qubit_bloch_expansion": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/BlochAndTomography.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography",
+    "note": "Single-qubit Pauli expansion `ρ = (1/2) ∑_p r_p σ_p` for any Hermitian `ρ : Operator 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem qubit_bloch_expansion : ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator 2),\n  Matrix.conjTranspose ρ = ρ →\n    ρ =\n      (1 / 2) •\n        ∑ p,\n          ↑(QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.blochCoord ρ p) •\n            QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 p",
+    "statement_sha256": "d349a9d0578888ae075cce6f19a4949f74572487b5752c25b5a985f3c24f7123"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.qubit_purity_eq_bloch": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/BlochAndTomography.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography",
+    "note": "Single-qubit purity in Bloch coordinates: `Tr(ρ²) = (1/2)(1 + |v|²)` (§II.B.1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem qubit_purity_eq_bloch : ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator 2),\n  Matrix.conjTranspose ρ = ρ →\n    Matrix.trace ρ = 1 →\n      (ρ * ρ).trace.re = 1 / 2 * (1 + QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.blochNormSq ρ)",
+    "statement_sha256": "a837063791347242840bd9827c8219350ddacf0e53770133e4b0423211ee3edb"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.qubit_rotZ_moments": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/BlochAndTomography.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography",
+    "note": "§II.B.1 Eq. (6): under ANY single-qubit unitary 2-design `(μ, U)`, the rotated Pauli-Z\nexpectation `Z_U` has zero mean, second moment `E[Z_U²] = |v|² / 3`, and reproduces the purity\n`Tr(ρ²) = (1/2)(1 + 3 E[Z_U²]) = 2 E[P_U(0)² + P_U(1)² - P_U(0) P_U(1)]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem qubit_rotZ_moments : ∀ {S : Type} [inst : Fintype S] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : S → Qatlib.Foundations.PureStateMath.Operator 2),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator 2),\n      Matrix.conjTranspose ρ = ρ →\n        Matrix.trace ρ = 1 →\n          ∑ s, μ.prob s * QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ1 (U s) ρ = 0 ∧\n            ∑ s, μ.prob s * QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ1 (U s) ρ ^ 2 =\n                QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.blochNormSq ρ / 3 ∧\n              (ρ * ρ).trace.re =\n                  1 / 2 *\n                    (1 +\n                      3 *\n                        ∑ s,\n                          μ.prob s *\n                            QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ1 (U s) ρ ^ 2) ∧\n                (ρ * ρ).trace.re =\n                  2 *\n                    ∑ s,\n                      μ.prob s *\n                        ((ρ * Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U (s, 0)).trace.re ^ 2 +\n                            (ρ * Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U (s, 1)).trace.re ^ 2 -\n                          (ρ * Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U (s, 0)).trace.re *\n                            (ρ * Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U (s, 1)).trace.re)",
+    "statement_sha256": "d850a2d26279bc79c0ed719487b7e9f3fb31d7a2e13875c4ef4244d22a4013bb"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ1_eq_prob_diff": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/BlochAndTomography.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography",
+    "note": "`Z_U(ρ)` equals the difference of computational-basis outcome probabilities `P_U(0) - P_U(1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem rotZ1_eq_prob_diff : ∀ (U ρ : Qatlib.Foundations.PureStateMath.Operator 2),\n  QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ1 U ρ =\n    (ρ * (Matrix.conjTranspose U * Qatlib.Foundations.InstrumentCore.Measurement.Projector {0} * U)).trace.re -\n      (ρ * (Matrix.conjTranspose U * Qatlib.Foundations.InstrumentCore.Measurement.Projector {1} * U)).trace.re",
+    "statement_sha256": "654cf8337651eba4f6f9c87d94c4f1fb4f39f03ed0fe02ca4fee87d5f1175043"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubit_bloch_expansion": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/BlochAndTomography.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography",
+    "note": "§II.B.2 Eq. (7): exact Pauli-string expansion of any two-qubit Hermitian matrix `ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem twoQubit_bloch_expansion : ∀ (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n  ρ.conjTranspose = ρ →\n    ρ =\n      (1 / 4) •\n        ∑ p,\n          ∑ q,\n            ↑(QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubitBloch ρ p q) •\n              Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 p)\n                (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 q)",
+    "statement_sha256": "0499efccfe420b547a9d75490f6d98784bbe4b486f8d4123ace612e2bc9454e3"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubit_local_2design_moments": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/BlochAndTomography.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography",
+    "note": "§II.B.2 Eqs. (11)–(13): under independent local single-qubit unitary 2-designs `(μ₁, U₁)` and\n`(μ₂, U₂)`:\n- `E[(Z^{(1)})²] = |v|² / 3`,\n- `E[(Z^{(2)})²] = |w|² / 3`,\n- `E[(Z^{(1,2)})²] = ‖R‖_F² / 9`,\n- `Tr(ρ²) = (1/4)(1 + 3 E[(Z^{(1)})²] + 3 E[(Z^{(2)})²] + 9 E[(Z^{(1,2)})²])`, and\n- this equals `4 E[∑_{s, s'} (-2)^{-D[s, s']} P_U(s) P_U(s')]` (Eq. (13)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem twoQubit_local_2design_moments : ∀ {S₁ S₂ : Type} [inst : Fintype S₁] [inst_1 : Fintype S₂]\n  (μ₁ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S₁)\n  (U₁ : S₁ → Qatlib.Foundations.PureStateMath.Operator 2),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ₁ U₁ →\n    ∀ (μ₂ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S₂)\n      (U₂ : S₂ → Qatlib.Foundations.PureStateMath.Operator 2),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ₂ U₂ →\n        ∀ (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n          ρ.conjTranspose = ρ →\n            ρ.trace = 1 →\n              ∑ s₁,\n                    ∑ s₂,\n                      μ₁.prob s₁ * μ₂.prob s₂ *\n                        QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ2_1 (U₁ s₁) (U₂ s₂) ρ ^ 2 =\n                  QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.bloch1NormSq ρ / 3 ∧\n                ∑ s₁,\n                      ∑ s₂,\n                        μ₁.prob s₁ * μ₂.prob s₂ *\n                          QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ2_2 (U₁ s₁) (U₂ s₂) ρ ^\n                            2 =\n                    QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.bloch2NormSq ρ / 3 ∧\n                  ∑ s₁,\n                        ∑ s₂,\n                          μ₁.prob s₁ * μ₂.prob s₂ *\n                            QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ2_12 (U₁ s₁) (U₂ s₂)\n                                ρ ^\n                              2 =\n                      QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.corrFrobSq ρ / 9 ∧\n                    (ρ * ρ).trace.re =\n                      1 / 4 *\n                        (1 +\n                              3 *\n                                ∑ s₁,\n                                  ∑ s₂,\n                                    μ₁.prob s₁ * μ₂.prob s₂ *\n                                      QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ2_1 (U₁ s₁)\n                                          (U₂ s₂) ρ ^\n                                        2 +\n                            3 *\n                              ∑ s₁,\n                                ∑ s₂,\n                                  μ₁.prob s₁ * μ₂.prob s₂ *\n                                    QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ2_2 (U₁ s₁)\n                                        (U₂ s₂) ρ ^\n                                      2 +\n                          9 *\n                            ∑ s₁,\n                              ∑ s₂,\n                                μ₁.prob s₁ * μ₂.prob s₂ *\n                                  QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ2_12 (U₁ s₁)\n                                      (U₂ s₂) ρ ^\n                                    2)",
+    "statement_sha256": "c25f4f21a95b907f4995fc5034585b336a3c77a89d73337e0addae2b4603f6e4"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubit_purity_eq_bloch": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/BlochAndTomography.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography",
+    "note": "§II.B.2 Eq. (9): two-qubit purity in Bloch & correlation coordinates:\n`Tr(ρ²) = (1/4)(1 + |v|² + |w|² + ‖R‖_F²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem twoQubit_purity_eq_bloch : ∀ (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n  ρ.conjTranspose = ρ →\n    ρ.trace = 1 →\n      (ρ * ρ).trace.re =\n        1 / 4 *\n          (1 + QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.bloch1NormSq ρ +\n              QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.bloch2NormSq ρ +\n            QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.corrFrobSq ρ)",
+    "statement_sha256": "063c4a4b0a42db44d1ce485ee93d261b6547b0e1cff0a148bf6ed54c504160b2"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubit_rotZ_eq_probs": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/BlochAndTomography.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography",
+    "note": "§II.B.2 Eqs. (11)–(12): exact expression of `Z_U^{(1)}`, `Z_U^{(2)}`, `Z_U^{(1,2)}` in terms\nof computational-basis probabilities `P_U(↑↑), P_U(↑↓), P_U(↓↑), P_U(↓↓)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem twoQubit_rotZ_eq_probs : ∀ (U₁ U₂ : Qatlib.Foundations.PureStateMath.Operator 2),\n  Matrix.conjTranspose U₁ * U₁ = 1 →\n    Matrix.conjTranspose U₂ * U₂ = 1 →\n      ∀ (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n        QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ2_1 U₁ U₂ ρ =\n            QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubitProb U₁ U₂ ρ 0 0 +\n                  QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubitProb U₁ U₂ ρ 0 1 -\n                QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubitProb U₁ U₂ ρ 1 0 -\n              QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubitProb U₁ U₂ ρ 1 1 ∧\n          QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ2_2 U₁ U₂ ρ =\n              QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubitProb U₁ U₂ ρ 0 0 -\n                    QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubitProb U₁ U₂ ρ 0 1 +\n                  QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubitProb U₁ U₂ ρ 1 0 -\n                QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubitProb U₁ U₂ ρ 1 1 ∧\n            QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.rotZ2_12 U₁ U₂ ρ =\n              QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubitProb U₁ U₂ ρ 0 0 -\n                    QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubitProb U₁ U₂ ρ 0 1 -\n                  QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubitProb U₁ U₂ ρ 1 0 +\n                QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography.twoQubitProb U₁ U₂ ρ 1 1",
+    "statement_sha256": "0ea03449fbdfb899df22b490665a463d73a4a61310d1a4f600cc2c1f9e46c6c3"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.global_ustat_maximally_mixed_variance": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/HigherMomentsAndError.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError",
+    "note": "§IV.B p. 9 exact closed-form variance and Chebyshev tail bound for the maximally mixed state\n`ρ = I / D`: for ANY finite ensemble of unitaries `U` (even without a 2-design!), unitary\nfluctuations and first-order shot fluctuations `ζ₁` vanish identically, leaving the pure\nbirthday-paradox variance `2(D+1)²(D-1) / (D² N_U N_M (N_M - 1))` and Chebyshev tail bound.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem global_ustat_maximally_mixed_variance : ∀ {S : Type} [inst : Fintype S] [DecidableEq S] {D : ℕ} (hD : 2 ≤ D)\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S) (U : S → Qatlib.Foundations.PureStateMath.Operator D)\n  (hU : ∀ (s : S), U s ∈ 𝐔[Fin D]) {N_U N_M : ℕ},\n  1 ≤ N_U →\n    2 ≤ N_M →\n      have hρ := ⋯;\n      have born :=\n        Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw U hU\n          (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.maxMixed D) hρ;\n      have q := fun s => QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.iidLaw (born s) N_M;\n      have law := QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.twoStageLaw μ q;\n      have est := fun x =>\n        QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStat\n          (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.globalCollisionKernel D) x.2;\n      law.expect est = 1 / ↑D ∧\n        (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.iidLaw law N_U).variance\n              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg est) =\n            2 * (↑D + 1) ^ 2 * (↑D - 1) / (↑D ^ 2 * ↑N_U * ↑N_M * (↑N_M - 1)) ∧\n          ∀ (ε : ℝ),\n            0 < ε →\n              (law.probEvent fun ω => ε < |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg est ω - 1 / ↑D|) ≤\n                2 * (↑D + 1) ^ 2 * (↑D - 1) / (↑D ^ 2 * ↑N_U * ↑N_M * (↑N_M - 1) * ε ^ 2)",
+    "statement_sha256": "78ae6cd4bf8db06162777746bb54a4642a7ef763d95e9b16da021a117a56465e"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.global_ustat_total_variance_le": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/HigherMomentsAndError.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError",
+    "note": "§IV.B Eq. (31) rigorous two-stage variance bound for global 2-design purity estimation with\n`N_U ≥ 1` independent random unitaries and `N_M ≥ 2` independent computational-basis shots per\nunitary:\n- Strictly unbiased for `Tr(ρ²)`.\n- Exact two-stage variance decomposition bounded by\n  `(1 / N_U) · (Var_U(m_U) + (4 / N_M) E_U[ζ₁(U)] + 4 (D + 1) / (N_M (N_M - 1)))`,\n  exhibiting the `O(D / (N_U N_M²))` birthday-paradox scaling of Eq. (31).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem global_ustat_total_variance_le : ∀ {S : Type} [inst : Fintype S] [DecidableEq S] {D : ℕ},\n  2 ≤ D →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S) (U : S → Qatlib.Foundations.PureStateMath.Operator D)\n      (h2 : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U)\n      (ρ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n      {N_U N_M : ℕ},\n      1 ≤ N_U →\n        2 ≤ N_M →\n          have q := fun s =>\n            QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.iidLaw\n              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw U ⋯ ρ hρ s) N_M;\n          have law := QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.twoStageLaw μ q;\n          have est := fun x =>\n            QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStat\n              (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.globalCollisionKernel D) x.2;\n          law.expect est = (Matrix.trace (ρ ^ 2)).re ∧\n            (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.iidLaw law N_U).variance\n                (Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg est) ≤\n              1 / ↑N_U *\n                (((μ.variance fun s =>\n                      QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.pairMean\n                        (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw U ⋯ ρ hρ s)\n                        (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.globalCollisionKernel D)) +\n                    4 / ↑N_M *\n                      μ.expect fun s =>\n                        QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStatZeta1\n                          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw U ⋯ ρ hρ s)\n                          (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.globalCollisionKernel\n                            D)) +\n                  4 * (↑D + 1) / (↑N_M * (↑N_M - 1)))",
+    "statement_sha256": "5a704516ea53278e8e45a5b260836b321d4b83ea1e20182dd5914766583af6ed"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.iidLaw_variance_avg": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/HigherMomentsAndError.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError",
+    "note": "theorem iidLaw_variance_avg : ∀ {α : Type} [inst : Fintype α] [DecidableEq α] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α) (f : α → ℝ)\n  {L : ℕ},\n  0 < L →\n    (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.iidLaw p L).variance\n        (Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg f) =\n      p.variance f / ↑L",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem iidLaw_variance_avg : ∀ {α : Type} [inst : Fintype α] [DecidableEq α] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α) (f : α → ℝ)\n  {L : ℕ},\n  0 < L →\n    (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.iidLaw p L).variance\n        (Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg f) =\n      p.variance f / ↑L",
+    "statement_sha256": "ec3c0063685d78645f37c3d618e23a5c81fa8454c0abbd54e16ab00d48fc46fd"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.kth_moment_perm_sum": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/HigherMomentsAndError.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError",
+    "note": "Appendix A Eq. (A3): under any global unitary `k`-design, the `k`-th moment of the Born\nprobability `P_U(b) = Tr(ρ U† |b⟩⟨b| U)` equals `(1 / D_k) ∑_{σ ∈ S_k} Tr(W_σ ρ^⊗k)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem kth_moment_perm_sum : ∀ {S : Type} [inst : Fintype S] {D k : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : S → Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.HasUnitaryKDesignProjMoment k μ U →\n    ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D) (b : Fin D),\n      ∑ s, ↑(μ.prob s) * (ρ * Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U (s, b)).trace ^ k =\n        1 / QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.risingDim D k *\n          ∑ σ,\n            (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.permOp σ *\n                QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.tensorPow ρ).trace",
+    "statement_sha256": "d03c7daeadf8f6f12fb2970421a7fec699157da47ce5ea0a3fb824b85fdf6f18"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.local_subsystem_reuse_confidence": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/HigherMomentsAndError.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError",
+    "note": "Simultaneous shared-record median-of-means confidence guarantee across ALL `2^n` subsystems\n`A' : Finset (Fin n)`: ONE single local-protocol dataset of `2r + 1` blocks of `m` rounds\nsimultaneously estimates every subsystem purity `μ_sub A'` to additive error `ε` with failure\nprobability at most `δ` (logarithmic `O(n + log(1/δ))` overhead over all `2^n` subsystems).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem local_subsystem_reuse_confidence : ∀ {n d N_M : ℕ} {S : Type} [inst : Fintype S] [inst_1 : DecidableEq S]\n  (law : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (S × (Fin N_M → Fin n → Fin d)))\n  (μ_sub : Finset (Fin n) → ℝ) (vMax ε δ : ℝ),\n  0 < ε →\n    0 < δ →\n      (∀ (A' : Finset (Fin n)),\n          (law.expect fun x =>\n              QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStat\n                (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.subsysHammingKernel A') x.2) =\n            μ_sub A') →\n        (∀ (A' : Finset (Fin n)),\n            (law.variance fun x =>\n                QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStat\n                  (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.subsysHammingKernel A') x.2) ≤\n              vMax) →\n          have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize vMax ε;\n          have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (2 ^ n) δ;\n          ∑ record with\n              ∃ A',\n                ε <\n                  |Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotMedian\n                        (fun x =>\n                          QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStat\n                            (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.subsysHammingKernel A')\n                            x.2)\n                        r m record -\n                      μ_sub A'|,\n              (Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotLaw law r m).prob record ≤\n            δ",
+    "statement_sha256": "eaf0feb6e979d511fd40fee88b77dd21b913f53f635bce3ae8bdb3b6267abbd0"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.maxMixed_isDensity": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/HigherMomentsAndError.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError",
+    "note": "theorem maxMixed_isDensity : ∀ {D : ℕ},\n  1 ≤ D →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator\n      (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.maxMixed D)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c005"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem maxMixed_isDensity : ∀ {D : ℕ},\n  1 ≤ D →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator\n      (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.maxMixed D)",
+    "statement_sha256": "2918f836d114213bba5fb9443d4f70940427842dab493611f37f4257e14415de"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.renyiK_two_eq_renyi2": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/HigherMomentsAndError.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError",
+    "note": "theorem renyiK_two_eq_renyi2 : ∀ {D : ℕ} (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.renyiK 2 ρ =\n    QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.renyi2 ρ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c006"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem renyiK_two_eq_renyi2 : ∀ {D : ℕ} (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.renyiK 2 ρ =\n    QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.renyi2 ρ",
+    "statement_sha256": "c3b5e1c9ef546400f390ca3d1a5550cf13cba8619b7cd7e5f8a15c04efcc9e63"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.resource_ledger_comparison": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/HigherMomentsAndError.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError",
+    "note": "theorem resource_ledger_comparison : ∀ (d n : ℕ),\n  2 ≤ d →\n    1 ≤ n →\n      QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.localCircuitDepth = 1 ∧\n        QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.localEntanglingGates = 0 ∧\n          QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.localSingleQuditGates n = n ∧\n            Fintype.card (Finset (Fin n)) = 2 ^ n ∧\n              √(↑d ^ n) <\n                ↑(QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.standardTomographySettings d n)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c005"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem resource_ledger_comparison : ∀ (d n : ℕ),\n  2 ≤ d →\n    1 ≤ n →\n      QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.localCircuitDepth = 1 ∧\n        QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.localEntanglingGates = 0 ∧\n          QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.localSingleQuditGates n = n ∧\n            Fintype.card (Finset (Fin n)) = 2 ^ n ∧\n              √(↑d ^ n) <\n                ↑(QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.standardTomographySettings d n)",
+    "statement_sha256": "6c130481c6f69c24bebdb3622657f25aba88ec4cd478b9510b12a67a487a4704"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.third_moment_and_recursive_trace_cube": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/HigherMomentsAndError.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError",
+    "note": "Appendix A Eqs. (A1)–(A4) for `k = 3`: under any global unitary 3-design,\n`E_U[P_U(b)³] = (Tr(ρ)³ + 3 Tr(ρ) Tr(ρ²) + 2 Tr(ρ³)) / (D(D+1)(D+2))`, and for any unit-trace\nstate `ρ` (`Tr(ρ) = 1`), `Tr(ρ³)` is reconstructed recursively from `E_U[P_U(b)³]` and `Tr(ρ²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem third_moment_and_recursive_trace_cube : ∀ {S : Type} [inst : Fintype S] {D : ℕ},\n  1 ≤ D →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n      (U : S → Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.HasUnitaryKDesignProjMoment 3 μ U →\n        ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D) (b : Fin D),\n          ∑ s, ↑(μ.prob s) * (ρ * Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U (s, b)).trace ^ 3 =\n              (Matrix.trace ρ ^ 3 + 3 * Matrix.trace ρ * Matrix.trace (ρ ^ 2) + 2 * Matrix.trace (ρ ^ 3)) /\n                (↑D * (↑D + 1) * (↑D + 2)) ∧\n            (Matrix.trace ρ = 1 →\n              Matrix.trace (ρ ^ 3) =\n                1 / 2 *\n                  (↑D * (↑D + 1) * (↑D + 2) *\n                        ∑ s,\n                          ↑(μ.prob s) *\n                            (ρ * Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U (s, b)).trace ^ 3 -\n                      3 * Matrix.trace (ρ ^ 2) -\n                    1))",
+    "statement_sha256": "cb98085e9fd3274c0eabfb12210e57502f3d887efc52e3e7aac86a9b17779f7e"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.trace_permOp_proj_pow": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/HigherMomentsAndError.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError",
+    "note": "Appendix A p. 13: for EVERY `k`, EVERY `σ ∈ S_k`, and EVERY computational basis state `b`,\n`Tr(W_σ |b⟩⟨b|^⊗k) = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem trace_permOp_proj_pow : ∀ {k D : ℕ} (σ : Equiv.Perm (Fin k)) (b : Fin D),\n  (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.permOp σ *\n        QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.tensorPow\n          (Qatlib.Foundations.InstrumentCore.Measurement.Projector {b})).trace =\n    1",
+    "statement_sha256": "9f3f8138c1625408e8d887780989549c3bf4f677043f0dd80074b56e36923dfc"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.twoStage_mean_and_variance": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/HigherMomentsAndError.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError",
+    "note": "Exact tower expectation & law of total variance for any two-stage randomized measurement\n`twoStageLaw μ q`: `Var(f) = Var_s(E[f | s]) + E_s[Var(f | s)]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem twoStage_mean_and_variance : ∀ {S β : Type} [inst : Fintype S] [inst_1 : Fintype β] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (q : S → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist β) (f : S × β → ℝ),\n  ((QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.twoStageLaw μ q).expect f =\n      μ.expect fun s => (q s).expect fun y => f (s, y)) ∧\n    (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.twoStageLaw μ q).variance f =\n      (μ.variance fun s => (q s).expect fun y => f (s, y)) + μ.expect fun s => (q s).variance fun y => f (s, y)",
+    "statement_sha256": "abc103f9562651cf7a827ddb4aa34d84aad70f1066b61f81983f36aa883091f2"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStat_mean": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/HigherMomentsAndError.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError",
+    "note": "§IV.B p. 9: for EVERY fixed outcome law `p`, EVERY kernel `K`, and EVERY `N_M ≥ 2`, the\nU-statistic `uStat K` is strictly unbiased for `pairMean p K = ∑_{a,b} p(a) p(b) K(a, b)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem uStat_mean : ∀ {α : Type} [inst : Fintype α] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α) {N_M : ℕ},\n  2 ≤ N_M →\n    ∀ (K : α → α → ℝ),\n      (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.iidLaw p N_M).expect\n          (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStat K) =\n        QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.pairMean p K",
+    "statement_sha256": "8faf6e29278279cdfb2c7ac3e25e9f5caf2461b0621135903cb1ed713cbbc035"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStat_variance_eq": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/HigherMomentsAndError.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError",
+    "note": "Exact Hoeffding U-statistic variance formula for ANY symmetric kernel `K` and ANY `N_M ≥ 2`:\n`Var(uStat K) = (4(N_M - 2) / (N_M(N_M - 1))) ζ₁ + (2 / (N_M(N_M - 1))) ζ₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem uStat_variance_eq : ∀ {α : Type} [inst : Fintype α] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist α) {N_M : ℕ},\n  2 ≤ N_M →\n    ∀ (K : α → α → ℝ),\n      (∀ (a b : α), K a b = K b a) →\n        (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.iidLaw p N_M).variance\n            (QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStat K) =\n          4 * (↑N_M - 2) / (↑N_M * (↑N_M - 1)) *\n              QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStatZeta1 p K +\n            2 / (↑N_M * (↑N_M - 1)) * QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.uStatZeta2 p K",
+    "statement_sha256": "7d49eae0f8df6e9cdbba9347977a05e6d8687b1f79fc9e5dc02cbfd491bdcd5c"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.unitary1Design_hasKDesignProjMoment1": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/HigherMomentsAndError.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError",
+    "note": "Any unitary 1-design satisfies `HasUnitaryKDesignProjMoment 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006",
+          "c008"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem unitary1Design_hasKDesignProjMoment1 : ∀ {S : Type} [inst : Fintype S] {D : ℕ},\n  1 ≤ D →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n      (U : S → Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.IsUnitary1Design μ U →\n        QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.HasUnitaryKDesignProjMoment 1 μ U",
+    "statement_sha256": "3d3e8c7590cef640bb33fde40d7d3362107b1aa03d8fb41332b27f3d2827a78a"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.unitary2Design_hasKDesignProjMoment2": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/HigherMomentsAndError.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError",
+    "note": "Any unitary 2-design (`2 ≤ D`) satisfies `HasUnitaryKDesignProjMoment 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c006",
+          "c008"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem unitary2Design_hasKDesignProjMoment2 : ∀ {S : Type} [inst : Fintype S] {D : ℕ},\n  2 ≤ D →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n      (U : S → Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError.HasUnitaryKDesignProjMoment 2 μ U",
+    "statement_sha256": "cef4b6194ac1b34ee587470a64a1c9d4b6d3800c99ddda9f284c81e5ab1d9f15"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2_eq_twirl2_conjTranspose": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "theorem backTwirl2_eq_twirl2_conjTranspose : ∀ {J G : Type} [inst : Fintype J] [inst_1 : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → Matrix J J ℂ) (O : Matrix (J × J) (J × J) ℂ),\n  QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2 μ U O =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.twirl2 μ (fun g => (U g).conjTranspose) O",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem backTwirl2_eq_twirl2_conjTranspose : ∀ {J G : Type} [inst : Fintype J] [inst_1 : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → Matrix J J ℂ) (O : Matrix (J × J) (J × J) ℂ),\n  QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2 μ U O =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.twirl2 μ (fun g => (U g).conjTranspose) O",
+    "statement_sha256": "55348196e3bfa63a951e6bc2bd00ec6951c19b0647d2280f1e8bcd1695b487f3"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2_idempotent": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§III.A (projector property after Eq. (15)): `backTwirl2` is idempotent for any 2-design.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem backTwirl2_idempotent : ∀ {J G : Type} [inst : Fintype J] [inst_1 : DecidableEq J] [inst_2 : Fintype G],\n  2 ≤ Fintype.card J →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (U : G → Matrix J J ℂ),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ (O : Matrix (J × J) (J × J) ℂ),\n          QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2 μ U\n              (QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2 μ U O) =\n            QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2 μ U O",
+    "statement_sha256": "011650620a59227f0b4c35eb9253a26035d8275af94d43d04fbab337babd4d8b"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2_selfAdjoint": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§IV.A Eq. (25) self-duality of `backTwirl2`: `Tr(A · Φ^(2)(B)) = Tr(Φ^(2)(A) · B)` for any\nunitary 2-design.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem backTwirl2_selfAdjoint : ∀ {J G : Type} [inst : Fintype J] [inst_1 : DecidableEq J] [inst_2 : Fintype G]\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (U : G → Matrix J J ℂ),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (A B : Matrix (J × J) (J × J) ℂ),\n      (A * QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2 μ U B).trace =\n        (QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2 μ U A * B).trace",
+    "statement_sha256": "4ecfd1a7f1f3b5f55dfc580b511413d784b7813bb0c661310aef8dcf862ee616"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.clifford1_hasProjectiveMoment": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "Concrete, assumption-free finite 2-design witness: the 24-element single-qubit Clifford group\n(`BrickShad23.PauliFrame.clifford1Dist`, `clifford1Op`) satisfies `HasProjectiveMoment` for both\ncomputational-basis outcomes on `Fin 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem clifford1_hasProjectiveMoment : ∀ (b : Fin 2),\n  Qatlib.Concepts.MonteCarloMean.FinDistBounds.HasProjectiveMoment\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist fun g =>\n    Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op (g, b)",
+    "statement_sha256": "948e01c196b92299afd1d0ee4c210b8972ea6d0581660c3e051f910f290ce6ef"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.clifford1_local_qubit_purity": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "Concrete assumption-free `n`-qubit local Clifford purity protocol: independent single-qubit\n24-element Clifford rotations on `n` qubits recover `Tr(ρ²)` via the exact Hamming kernel Eq. (5).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem clifford1_local_qubit_purity : ∀ {n D : ℕ} (e : Fin D ≃ (Fin n → Fin 2)) (ρ : Qatlib.Foundations.PureStateMath.Operator D)\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  ((Qatlib.Concepts.MonteCarloMean.FinDistBounds.sharedSettingPair\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw fun x =>\n            QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist)\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw\n            (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.localUnitary e fun x =>\n              QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op)\n            ⋯ ρ hρ)\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw\n            (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.localUnitary e fun x =>\n              QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op)\n            ⋯ ρ hρ)).expect\n      fun t =>\n      2 ^ n * (-2) ^ (-↑(Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount (e t.2.1) (e t.2.2)))) =\n    (Matrix.trace (ρ ^ 2)).re",
+    "statement_sha256": "d39e8ce0e26c3fb49e567e466b889dec3cc3c1e87126b518d9d6ee189f84c949"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp_traces": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§IV.A Eq. (29): the diagonal single-qudit kernel `o` satisfies both Weingarten trace equations\n`Tr(W_(1,2) o) = d` and `Tr(W_(2,1) o) = d²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem diagLocalKernelOp_traces : ∀ (d : ℕ),\n  (QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp d).trace = ↑d ∧\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapTrace\n        (QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp d) =\n      ↑d ^ 2",
+    "statement_sha256": "28606d1c10aa1758b9652cbaaa224aa56d0b13c8caf4abb7e462f64b2f5468f9"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp_twirl_eq_swap": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§IV.A Eq. (28): twirling the single-qudit diagonal kernel `o` under ANY unitary 2-design\nyields the exact swap operator `Φ^(2)(o) = W_(2,1) = swapOp (Fin d)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem diagLocalKernelOp_twirl_eq_swap : ∀ {S : Type} [inst : Fintype S] {d : ℕ},\n  2 ≤ d →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n      (U : S → Qatlib.Foundations.PureStateMath.Operator d),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2 μ U\n            (QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp d) =\n          QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp (Fin d)",
+    "statement_sha256": "92ec7830ea17367b1ecc366ef64c3a51c6ddd36892088c009ca80acd7ec0c826"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.global_2design_overlap": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§IV.C Eq. (33) driven directly by `IsUnitary2Design` (invoking upstream `global_born_overlap`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem global_2design_overlap : ∀ {S : Type} [inst : Fintype S] {D : ℕ},\n  2 ≤ D →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S) (U : S → Qatlib.Foundations.PureStateMath.Operator D)\n      (h2 : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U)\n      (ρ σ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n      (hσ : Qatlib.Foundations.PureStateMath.IsDensityOperator σ),\n      ((Qatlib.Concepts.MonteCarloMean.FinDistBounds.sharedSettingPair μ\n              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw U ⋯ ρ hρ)\n              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw U ⋯ σ hσ)).expect\n          fun z => if z.2.1 = z.2.2 then ↑D else -1) =\n        (ρ * σ).trace.re",
+    "statement_sha256": "3592a7b23637287f79d3fc0d11f5227aac6f7f8e2e2e2af49b6b5d8be3bd5c7d"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.global_2design_purity": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§II.A Eq. (4) driven directly by `IsUnitary2Design` (invoking upstream `global_born_purity`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem global_2design_purity : ∀ {S : Type} [inst : Fintype S] {D : ℕ},\n  2 ≤ D →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S) (U : S → Qatlib.Foundations.PureStateMath.Operator D)\n      (h2 : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U)\n      (ρ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n      ((Qatlib.Concepts.MonteCarloMean.FinDistBounds.sharedSettingPair μ\n              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw U ⋯ ρ hρ)\n              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw U ⋯ ρ hρ)).expect\n          fun z => if z.2.1 = z.2.2 then ↑D else -1) =\n        (Matrix.trace (ρ ^ 2)).re",
+    "statement_sha256": "05d3c1fd694b05f72f8718e01f110755467678d1aa20f9385ce69da991fe7e44"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.haarTwirl2_one_and_swap": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§III.A: `haarTwirl2` fixes both permutation operators `1 = W_(1,2)` and `swapOp = W_(2,1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem haarTwirl2_one_and_swap : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J],\n  2 ≤ Fintype.card J →\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.haarTwirl2 1 = 1 ∧\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.haarTwirl2\n          (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp J) =\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp J",
+    "statement_sha256": "90dfdf6ecaaaa8374a0aa099cf32916904e03c55cd9b670fe19051af12a7fe4f"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.localDiagKernelOp_twirl_eq_swap": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§IV.A Eqs. (27) & (30): twirling the tensor product of local diagonal kernels `o^⊗N` under\nindependent local unitary 2-designs produces the exact global swap operator `swapOp (I → Fin d)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem localDiagKernelOp_twirl_eq_swap : ∀ {I S : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype S] {d : ℕ},\n  2 ≤ d →\n    ∀ (μ : I → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n      (U : I → S → Qatlib.Foundations.PureStateMath.Operator d),\n      (∀ (i : I), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ i) (U i)) →\n        QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.localTwirl2 μ U\n            (QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.productTwoCopy fun x =>\n              QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp d) =\n          QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp (I → Fin d)",
+    "statement_sha256": "7270b94980bd80436fdc3ec73055ef32a1b97fe20e37a01ee36d2927280b2d9d"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.localTwirl2_tensor_factorizes": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§III.D Eq. (24): the local 2-fold twirling channel factorizes site-by-site on any product of\ntwo-copy operators `productTwoCopy O`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem localTwirl2_tensor_factorizes : ∀ {I S : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype S] {d : ℕ}\n  (μ : I → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : I → S → Qatlib.Foundations.PureStateMath.Operator d) (O : I → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ),\n  QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.localTwirl2 μ U\n      (QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.productTwoCopy O) =\n    QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.productTwoCopy fun i =>\n      QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2 (μ i) (U i) (O i)",
+    "statement_sha256": "686cef26a932d94eb7b4d08b08b0143a2f350852e5695ad5e67316443e8990bb"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.local_2design_marginalized_overlap": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§II.A Eq. (5) & §IV.C Eq. (34) subsystem marginalization driven directly by local 2-designs\n(invoking upstream `LocalKernel.marginalized_hamming_overlap`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c004"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem local_2design_marginalized_overlap : ∀ {I S Y : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype S] [inst_3 : Fintype Y] {d e : ℕ},\n  2 ≤ d →\n    ∀ (μ : I → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n      (U : I → S → Qatlib.Foundations.PureStateMath.Operator d),\n      (∀ (i : I), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ i) (U i)) →\n        ∀ (F G : (I → S) → Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM Y e)\n          (A B : Matrix ((I → Fin d) × Fin e) ((I → Fin d) × Fin e) ℂ),\n          ∑ z,\n              ((∏ i, ↑((μ i).prob (z i).1)) *\n                    (↑d ^ Fintype.card I /\n                      (-↑d) ^\n                        Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount (fun i => (z i).2.1)\n                          fun i => (z i).2.2) *\n                  ∑ t,\n                    (A *\n                        Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                          (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun i =>\n                            Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector (U i) ((z i).1, (z i).2.1))\n                          ((F fun i => (z i).1).effect t)).trace) *\n                ∑ t,\n                  (B *\n                      Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                        (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun i =>\n                          Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector (U i) ((z i).1, (z i).2.2))\n                        ((G fun i => (z i).1).effect t)).trace =\n            (A.traceRight * B.traceRight).trace",
+    "statement_sha256": "d3c7133ab750ec84ad40f56af55020cbbb7abf385d8a198129a141b2c99843ab"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.local_2design_measured_overlap": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§IV.C Eq. (34) driven directly by independent local `IsUnitary2Design`s (invoking upstream\n`LocalKernel.measured_hamming_overlap`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem local_2design_measured_overlap : ∀ {S : Type} [inst : Fintype S] [inst_1 : DecidableEq S] {n d D : ℕ} (e : Fin D ≃ (Fin n → Fin d)),\n  2 ≤ d →\n    ∀ (μ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n      (U : Fin n → S → Qatlib.Foundations.PureStateMath.Operator d)\n      (h2 : ∀ (i : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ i) (U i))\n      (ρ σ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n      (hσ : Qatlib.Foundations.PureStateMath.IsDensityOperator σ),\n      ((Qatlib.Concepts.MonteCarloMean.FinDistBounds.sharedSettingPair\n              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw μ)\n              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw\n                (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.localUnitary e U) ⋯ ρ hρ)\n              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw\n                (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.localUnitary e U) ⋯ σ hσ)).expect\n          fun t =>\n          ↑d ^ n *\n            (-↑d) ^ (-↑(Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount (e t.2.1) (e t.2.2)))) =\n        (ρ * σ).trace.re",
+    "statement_sha256": "14ee287f046a8cf246f1666ee6d382d4260703f22316058bbb23e41d73a55d16"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.local_2design_measured_purity": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§II.A Eq. (5) driven directly by independent local `IsUnitary2Design`s.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem local_2design_measured_purity : ∀ {S : Type} [inst : Fintype S] [inst_1 : DecidableEq S] {n d D : ℕ} (e : Fin D ≃ (Fin n → Fin d)),\n  2 ≤ d →\n    ∀ (μ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n      (U : Fin n → S → Qatlib.Foundations.PureStateMath.Operator d)\n      (h2 : ∀ (i : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ i) (U i))\n      (ρ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n      ((Qatlib.Concepts.MonteCarloMean.FinDistBounds.sharedSettingPair\n              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw μ)\n              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw\n                (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.localUnitary e U) ⋯ ρ hρ)\n              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw\n                (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.localUnitary e U) ⋯ ρ hρ)).expect\n          fun t =>\n          ↑d ^ n *\n            (-↑d) ^ (-↑(Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount (e t.2.1) (e t.2.2)))) =\n        (Matrix.trace (ρ ^ 2)).re",
+    "statement_sha256": "c5b06a63de6b337ea6846d5e4384085baed400a22a1e40e0f961215af5534e6a"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.renyi2_gt_iff_purity_lt": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§II Eq. (2): for positive purities, the bipartite entanglement criterion\n`S₂(ρ_A) > S₂(ρ_{AB})` is equivalent to `Tr(ρ_A²) < Tr(ρ_{AB}²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem renyi2_gt_iff_purity_lt : ∀ {D₁ D₂ : ℕ} (ρ₁ : Qatlib.Foundations.PureStateMath.Operator D₁) (ρ₂ : Qatlib.Foundations.PureStateMath.Operator D₂),\n  0 < (ρ₁ * ρ₁).trace.re →\n    0 < (ρ₂ * ρ₂).trace.re →\n      (QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.renyi2 ρ₂ <\n          QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.renyi2 ρ₁ ↔\n        (ρ₁ * ρ₁).trace.re < (ρ₂ * ρ₂).trace.re)",
+    "statement_sha256": "65160de259d6146e9444cc8153886e4d8258e5882a0952c528777ff62e09cf46"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.renyi2_maximally_mixed": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§II Eq. (1): the maximally mixed state `I / D` has second Rényi entropy `log₂ D`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem renyi2_maximally_mixed : ∀ {D : ℕ},\n  0 < D → QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.renyi2 ((1 / ↑D) • 1) = Real.logb 2 ↑D",
+    "statement_sha256": "bd8410a9c7867fe84a18015dedd910664f51730575b170d1d1840cd568fbc422"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.renyi2_pure_eq_zero": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§II Eq. (1): pure states (`Tr(ρ²) = 1`) have zero second Rényi entropy.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem renyi2_pure_eq_zero : ∀ {D : ℕ} (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n  (ρ * ρ).trace.re = 1 → QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.renyi2 ρ = 0",
+    "statement_sha256": "a7f50151a4973958775d411b1257666ee55b6ab25251c7a768dc801b6f3a93e2"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.swap_purity_eq": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§II Eq. (3): purity equals the two-copy swap expectation `Tr(ρ²) = Tr(F (ρ ⊗ ρ))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem swap_purity_eq : ∀ {D : ℕ} (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n  (ρ * ρ).trace =\n    (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp (Fin D) *\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ρ ρ).trace",
+    "statement_sha256": "5e7075561acf954ce02737373ecfe8e09e8b1ca45e0b3ff704c9863fc730bbff"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.unitary2Design_backTwirl2": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§III.A Eq. (19) & §III.C Eq. (21): any finite unitary 2-design satisfies the backward twirl\nidentity `Φ^(2)(O) = haarTwirl2 O`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem unitary2Design_backTwirl2 : ∀ {J G : Type} [inst : Fintype J] [inst_1 : DecidableEq J] [inst_2 : Fintype G]\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (U : G → Matrix J J ℂ),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (O : Matrix (J × J) (J × J) ℂ),\n      QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2 μ U O =\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.haarTwirl2 O",
+    "statement_sha256": "66e673425931c56d7b2bef8ba75aab2030fc192673b5ed43b6fe7d9b5833d3e6"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.unitary2Design_hasProjectiveMoment": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "Bridge theorem (§III.C & §IV.A): ANY finite unitary 2-design `(μ, U)` on `Fin D` (`2 ≤ D`)\nsatisfies upstream `Qatlib.Concepts.MonteCarloMean.FinDistBounds.HasProjectiveMoment` for EVERY\ncomputational-basis projector `b : Fin D`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem unitary2Design_hasProjectiveMoment : ∀ {S : Type} [inst : Fintype S] {D : ℕ},\n  2 ≤ D →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n      (U : S → Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ (b : Fin D),\n          Qatlib.Concepts.MonteCarloMean.FinDistBounds.HasProjectiveMoment μ fun s =>\n            Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U (s, b)",
+    "statement_sha256": "f5051950b0756260d0464a598c29e575c2dd642afa74598aa753105b56cd1be5"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.unitary2Design_is_1Design": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "§III.C (`k`-design implies `k'`-design for `k' < k`): any finite unitary 2-design on dimension\n`d ≥ 2` is automatically a unitary 1-design satisfying Eq. (18).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem unitary2Design_is_1Design : ∀ {J G : Type} [inst : Fintype J] [inst_1 : DecidableEq J] [inst_2 : Fintype G],\n  2 ≤ Fintype.card J →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (U : G → Matrix J J ℂ),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.IsUnitary1Design μ U",
+    "statement_sha256": "dbf168a098da2d68014976e024c440644cb0eda5f8a0cc9a564c3c545a1595cf"
+  },
+  "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.unitary_mem_unitaryGroup": {
+    "file": "QatlibClassicalShadows/Papers/ElbenRandMeas19/UnitaryDesignsAndTwirls.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls",
+    "note": "theorem unitary_mem_unitaryGroup : ∀ {D : ℕ} (U : Qatlib.Foundations.PureStateMath.Operator D), Matrix.conjTranspose U * U = 1 → U ∈ 𝐔[Fin D]",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "ElbenRandMeas19"
+      }
+    ],
+    "statement": "theorem unitary_mem_unitaryGroup : ∀ {D : ℕ} (U : Qatlib.Foundations.PureStateMath.Operator D), Matrix.conjTranspose U * U = 1 → U ∈ 𝐔[Fin D]",
+    "statement_sha256": "f4c92782188661ee14c39feb6620633f2e6e13555e84e1e84476d4de67cfee88"
+  },
   "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.complex_row_schedule": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/CZSchedule.lean",
     "module": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule",
