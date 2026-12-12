@@ -52,6 +52,9 @@ import all QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal
 import all QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples
 import all QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals
 import all QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds
+import all QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction
+import all QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear
+import all QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors
 import all QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram
 import all QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases
 import all QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField
