@@ -1734,6 +1734,569 @@
     "statement": "theorem score_common_sign : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (A : Matrix (I → Bool) (I → Bool) ℝ)\n  (target : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (b : Bool)\n  (p : I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore A\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase target b, p) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore A\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase target true, p)",
     "statement_sha256": "57756256cf0e94f10e50d704ea8c0c43bfacd983952ace9e6cbdff61638692e9"
   },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign.first_moment": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem first_moment : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (self : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (a b : J),\n  ∑ s, ↑(self.law.prob s) * (self.vec s a * (starRingEnd ℂ) (self.vec s b)) = if a = b then (↑(Fintype.card J))⁻¹ else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem first_moment : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (self : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (a b : J),\n  ∑ s, ↑(self.law.prob s) * (self.vec s a * (starRingEnd ℂ) (self.vec s b)) = if a = b then (↑(Fintype.card J))⁻¹ else 0",
+    "statement_sha256": "9931f0328004007a9ce9d04744cf3a4ee1429e583be70724cb4751d693ee6013"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign.second_moment": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem second_moment : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (self : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (a b c e : J),\n  ∑ s,\n      ↑(self.law.prob s) *\n        (self.vec s a * (starRingEnd ℂ) (self.vec s b) * (self.vec s c * (starRingEnd ℂ) (self.vec s e))) =\n    (↑(Fintype.card J) * (↑(Fintype.card J) + 1))⁻¹ *\n      ((if a = b ∧ c = e then 1 else 0) + if a = e ∧ c = b then 1 else 0)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem second_moment : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (self : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (a b c e : J),\n  ∑ s,\n      ↑(self.law.prob s) *\n        (self.vec s a * (starRingEnd ℂ) (self.vec s b) * (self.vec s c * (starRingEnd ℂ) (self.vec s e))) =\n    (↑(Fintype.card J) * (↑(Fintype.card J) + 1))⁻¹ *\n      ((if a = b ∧ c = e then 1 else 0) + if a = e ∧ c = b then 1 else 0)",
+    "statement_sha256": "1a43fbbef2ee016fae90efbffa578657aa9b256622d4f9cc6bdbc526acec40d2"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign.state_apply": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem state_apply : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (s : S) (x y : J),\n  D.state s x y = D.vec s x * (starRingEnd ℂ) (D.vec s y)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem state_apply : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (s : S) (x y : J),\n  D.state s x y = D.vec s x * (starRingEnd ℂ) (D.vec s y)",
+    "statement_sha256": "f9715fe627f7cd2d9901433e25cb491668a6fc157883b68c69d28a9bc2fd7045"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign.state_hermitian": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem state_hermitian : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (s : S),\n  (D.state s).IsHermitian",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem state_hermitian : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (s : S),\n  (D.state s).IsHermitian",
+    "statement_sha256": "ac2ab5226451ef91bd5865d7945670042bb3ef6a166636584147efe4589eb1c9"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign.state_psd": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem state_psd : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (s : S),\n  (D.state s).PosSemidef",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem state_psd : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (s : S),\n  (D.state s).PosSemidef",
+    "statement_sha256": "58e18470fe8aaa3fb1d738d57fc28ea973ca08c81a4a7b9416c4ec9ef908dd87"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign.state_sq_trace": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem state_sq_trace : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (s : S),\n  (D.state s * D.state s).trace = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem state_sq_trace : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (s : S),\n  (D.state s * D.state s).trace = 1",
+    "statement_sha256": "648991d1143bc4965989866a8ec0abb8f567eaea2f31c0cea307e9bd5d3b98f8"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign.state_trace": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem state_trace : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (s : S),\n  (D.state s).trace = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem state_trace : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (s : S),\n  (D.state s).trace = 1",
+    "statement_sha256": "0255989039b20e35cee59f612c9b97354946d21ba58e27db300820dd49f88bdb"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign.unit": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem unit : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (self : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (s : S),\n  ∑ x, ‖self.vec s x‖ ^ 2 = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem unit : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (self : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S) (s : S),\n  ∑ x, ‖self.vec s x‖ ^ 2 = 1",
+    "statement_sha256": "eb499da7ae169cb76429aa17d5ecea7684ad6b136ba0ba5d846977bace2cfb5b"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign.first_moment": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem first_moment : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (self : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S) (a b : J),\n  ∑ s, self.law.prob s * (self.vec s a * self.vec s b) = if a = b then (↑(Fintype.card J))⁻¹ else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem first_moment : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (self : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S) (a b : J),\n  ∑ s, self.law.prob s * (self.vec s a * self.vec s b) = if a = b then (↑(Fintype.card J))⁻¹ else 0",
+    "statement_sha256": "dc87ddea516eb909f4e3c1c8aaccf1170b0bfe8ac54a992b8f4b50ae82f6bf04"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign.second_moment": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem second_moment : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (self : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S) (a b c e : J),\n  ∑ s, self.law.prob s * (self.vec s a * self.vec s b * self.vec s c * self.vec s e) =\n    (↑(Fintype.card J) * (↑(Fintype.card J) + 2))⁻¹ *\n      (((if a = b ∧ c = e then 1 else 0) + if a = c ∧ b = e then 1 else 0) + if a = e ∧ b = c then 1 else 0)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem second_moment : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (self : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S) (a b c e : J),\n  ∑ s, self.law.prob s * (self.vec s a * self.vec s b * self.vec s c * self.vec s e) =\n    (↑(Fintype.card J) * (↑(Fintype.card J) + 2))⁻¹ *\n      (((if a = b ∧ c = e then 1 else 0) + if a = c ∧ b = e then 1 else 0) + if a = e ∧ b = c then 1 else 0)",
+    "statement_sha256": "19282e01e39827349c2c61d2f5ac866729db145e3628ad8c56229a90063261d2"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign.state_apply": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem state_apply : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S) (s : S) (x y : J),\n  D.state s x y = D.vec s x * D.vec s y",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem state_apply : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S) (s : S) (x y : J),\n  D.state s x y = D.vec s x * D.vec s y",
+    "statement_sha256": "6f28ea493ef58d20df28ef3546e2e34e2ed47cad39cb3e6c9c8095f80046abd2"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign.state_sq_trace": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem state_sq_trace : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S) (s : S),\n  (D.state s * D.state s).trace = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem state_sq_trace : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S) (s : S),\n  (D.state s * D.state s).trace = 1",
+    "statement_sha256": "d4612fe8c679fdd8cceec18e3d412631fe1fe7561bc1dff8d261026a151052f2"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign.state_symm": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem state_symm : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S) (s : S) (i j : J),\n  D.state s j i = D.state s i j",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem state_symm : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S) (s : S) (i j : J),\n  D.state s j i = D.state s i j",
+    "statement_sha256": "a11817ef46c877fbc00fe3568ed2e56f6152e18c6d548952c4ff62797dadb580"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign.state_trace": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem state_trace : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S) (s : S), (D.state s).trace = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem state_trace : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S) (s : S), (D.state s).trace = 1",
+    "statement_sha256": "2e49d56a4fe43bad4db91ee27689597a88206c2d134e168c03618cd42d0c7783"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign.unit": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem unit : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (self : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S) (s : S),\n  ∑ x, self.vec s x ^ 2 = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem unit : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S]\n  (self : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S) (s : S),\n  ∑ x, self.vec s x ^ 2 = 1",
+    "statement_sha256": "228a139b0bb7825bacbf5ba0a488018001461699b10b8a8c38abd86dc1b9fcfa"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.clifford_avg_over_input": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Appendix E.3, Eq. (E57): averaging the randomized-Clifford variance over a complex\npure-state 2-design input yields `(d - 1)(d + 2) / (d(d + 1))`, independently of the\npure target state `σ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem clifford_avg_over_input : ∀ {Sρ : Type} [inst : Fintype Sρ] {J : Type} [inst_1 : Fintype J] [inst_2 : DecidableEq J] [Nonempty J]\n  (Dρ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J Sρ) (σ : Matrix J J ℂ),\n  σ.IsHermitian →\n    σ.trace = 1 →\n      (σ * σ).trace = 1 →\n        have d := ↑(Fintype.card J);\n        (Dρ.law.expect fun s =>\n            QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.cliffordVariance (Dρ.state s) σ) =\n          (d - 1) * (d + 2) / (d * (d + 1))",
+    "statement_sha256": "736e451814306acba8d851e420566f901249e21a4be20e0337b73d682f0a0d0d"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.clifford_joint_average_variance": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Appendix E.3, Eq. (E57): joint average variance of randomized-Clifford shadows over\ncomplex 2-design inputs and targets equals `cliffordAvgVar d = (d - 1)(d + 2) / (d(d + 1))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem clifford_joint_average_variance : ∀ {I Sρ Sσ : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [inst_2 : Fintype Sρ] [inst_3 : Fintype Sσ]\n  (Dρ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign (I → Bool) Sρ)\n  (Dσ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign (I → Bool) Sσ),\n  (Dσ.law.expect fun t =>\n      Dρ.law.expect fun s =>\n        QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.cliffordVariance (Dρ.state s) (Dσ.state t)) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.cliffordAvgVar ↑(Fintype.card (I → Bool))",
+    "statement_sha256": "97b06d77fc25cb416ee2ba7c635992ce3104038a13e3df15e6dcde1da37ce933"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.comp_variance_avg_over_input": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Appendix E.3, Eq. (E54): averaging the computational-basis variance over a complex\npure-state 2-design input yields `(d · ∑_x σ_{xx}² - 1) / (d(d + 1))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem comp_variance_avg_over_input : ∀ {I Sρ : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [inst_2 : Fintype Sρ]\n  (Dρ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign (I → Bool) Sρ)\n  (σ : Matrix (I → Bool) (I → Bool) ℂ),\n  σ.IsHermitian →\n    σ.trace = 1 →\n      have d := ↑(Fintype.card (I → Bool));\n      (Dρ.law.expect fun s =>\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.diagLaw\n                (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart (Dρ.state s)) ⋯ ⋯).variance\n            fun x => (σ x x).re) =\n        (d * QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.diagSq σ - 1) / (d * (d + 1))",
+    "statement_sha256": "19116381857d2ff5f8de2c7e15b4e9363840d05a1485a91e80d3111b8f3fc9ea"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.complex_design_diag_purity_expect": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem complex_design_diag_purity_expect : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S] [Nonempty J]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S),\n  (D.law.expect fun s => ∑ x, (D.state s x x).re ^ 2) = 2 / (↑(Fintype.card J) + 1)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_design_diag_purity_expect : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S] [Nonempty J]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign J S),\n  (D.law.expect fun s => ∑ x, (D.state s x x).re ^ 2) = 2 / (↑(Fintype.card J) + 1)",
+    "statement_sha256": "b033d8ddaba63e24daa5f52b419c1f632663d3ca476eb9427fb64f9c1c800014"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.esPovm_avg_over_input": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Appendix E.3, Eqs. (E52)–(E55): exact input-averaged ESPOVM paired variance over a\ncomplex pure-state 2-design for any fixed pure target state `σ` (`tr(σ) = tr(σ²) = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem esPovm_avg_over_input : ∀ {I Sρ : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [inst_2 : Fintype Sρ]\n  (Dρ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign (I → Bool) Sρ)\n  (σ : Matrix (I → Bool) (I → Bool) ℂ),\n  σ.IsHermitian →\n    σ.trace = 1 →\n      (σ * σ).trace = 1 →\n        have d := ↑(Fintype.card (I → Bool));\n        (Dρ.law.expect fun s =>\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair (Dρ.state s) ⋯ ⋯).variance\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore σ)) =\n          1 - (d - 1) / d * QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.diagSq σ - 2 / (d * (d + 1))",
+    "statement_sha256": "7a3068ddd93707a705147b5eaf7206ef3b3dfc01740871affc7f9711a462f8e9"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.esPovm_complex_joint_average_mse": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Appendix E.3, averaged MSE of ESPOVM over `k` paired trials (`N = 2k` state copies):\n`E_{ρ,σ}[MSE_k] = 2 * esPovmComplexAvgVar d / (2k)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem esPovm_complex_joint_average_mse : ∀ {I Sρ Sσ : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [inst_2 : Fintype Sρ] [inst_3 : Fintype Sσ]\n  (Dρ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign (I → Bool) Sρ)\n  (Dσ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign (I → Bool) Sσ) {k : ℕ},\n  0 < k →\n    (Dσ.law.expect fun t =>\n        Dρ.law.expect fun s =>\n          QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.pairedSampleMSE\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair (Dρ.state s) ⋯ ⋯)\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore (Dσ.state t))\n            (Dρ.state s * Dσ.state t).trace.re k) =\n      2 * QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.esPovmComplexAvgVar ↑(Fintype.card (I → Bool)) /\n        (2 * ↑k)",
+    "statement_sha256": "71fc8e0da1bc67fd70ab85a86435de2cf209419c35c7a9fe8464eff1a0363a08"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.esPovm_complex_joint_average_variance": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Appendix E.3, Lemma 4(ii) (ESPOVM on complex targets, finite-dimensional exact identity):\naveraging the paired ESPOVM variance over complex 2-design inputs `ρ` and targets `σ`\nequals `esPovmComplexAvgVar d = (d - 1) / (d + 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem esPovm_complex_joint_average_variance : ∀ {I Sρ Sσ : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [inst_2 : Fintype Sρ] [inst_3 : Fintype Sσ]\n  (Dρ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign (I → Bool) Sρ)\n  (Dσ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign (I → Bool) Sσ),\n  (Dσ.law.expect fun t =>\n      Dρ.law.expect fun s =>\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair (Dρ.state s) ⋯ ⋯).variance\n          (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore (Dσ.state t))) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.esPovmComplexAvgVar ↑(Fintype.card (I → Bool))",
+    "statement_sha256": "53a7971e5c613979f5860d7df548fb9dcb2e17dc7d428505185e8f20a477cee0"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.esPovm_real_joint_average_variance": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Appendix E.3, Lemma 4(i) (ESPOVM on real targets, finite-dimensional exact identity):\naveraging the paired ESPOVM variance over a complex 2-design input `ρ` and a real\n2-design target `σ` equals `esPovmRealAvgVar d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem esPovm_real_joint_average_variance : ∀ {I Sρ Sσ : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [inst_2 : Fintype Sρ] [inst_3 : Fintype Sσ]\n  (Dρ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign (I → Bool) Sρ)\n  (Dσ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign (I → Bool) Sσ),\n  (Dσ.law.expect fun t =>\n      Dρ.law.expect fun s =>\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair (Dρ.state s) ⋯ ⋯).variance\n          (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complexify (Dσ.state t)))) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.esPovmRealAvgVar ↑(Fintype.card (I → Bool))",
+    "statement_sha256": "e07c430418b95e45b475feb68b6720a3c8a602a4e80fa05d28b69c544866d984"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.lemma4_clifford_tendsto": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Appendix E.3, Eq. (E57) (randomized-Clifford baseline): as `n → ∞`, the joint\npure-state average variance converges to `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lemma4_clifford_tendsto : Filter.Tendsto (fun n => QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.cliffordAvgVar (2 ^ n))\n  Filter.atTop (nhds 1)",
+    "statement_sha256": "031960ef5fb152ca54e7cdcc3d2d8ceadc8ce3e245752095300eb76b54350e29"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.lemma4_esPovm_complex_tendsto": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Appendix E.3, Lemma 4(ii) (ESPOVM on complex targets): as `n → ∞`, the joint pure-state\naverage variance `(2ⁿ - 1) / (2ⁿ + 1)` converges to `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lemma4_esPovm_complex_tendsto : Filter.Tendsto (fun n => QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.esPovmComplexAvgVar (2 ^ n))\n  Filter.atTop (nhds 1)",
+    "statement_sha256": "687a3329ee2abfe4dc62bb83dd14500603327c592add315ed014f9530dc81e1a"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.lemma4_esPovm_real_tendsto": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Appendix E.3, Lemma 4(i) (ESPOVM on real targets): as `n → ∞`, the joint pure-state\naverage variance of ESPOVM converges to `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lemma4_esPovm_real_tendsto : Filter.Tendsto (fun n => QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.esPovmRealAvgVar (2 ^ n))\n  Filter.atTop (nhds 1)",
+    "statement_sha256": "4921270ca421a9d457e4bf770374fac278cf1015cb1a2ce04fd42398e7f7d3d5"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.lemma4_finite_ordering": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Strict finite-size inequalities for every qubit count `n ≥ 1` (`d = 2ⁿ ≥ 2`):\n`resPovmAvgVar d < 1/2`, `esPovmComplexAvgVar d < 1`, and `resPovmAvgVar d < cliffordAvgVar d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lemma4_finite_ordering : ∀ {n : ℕ},\n  1 ≤ n →\n    QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.resPovmAvgVar (2 ^ n) < 1 / 2 ∧\n      QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.esPovmComplexAvgVar (2 ^ n) < 1 ∧\n        QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.resPovmAvgVar (2 ^ n) <\n          QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.cliffordAvgVar (2 ^ n)",
+    "statement_sha256": "a0b473f16a76b5288a27e33e59fbc3ce23d082964bb3dda5f576969a80ac293c"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.lemma4_resPovm_half_ratio": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Appendix E.3, Lemma 4 comparative statement: asymptotically as `n → ∞`, the RESPOVM\naverage variance is exactly half that of both ESPOVM and randomized-Clifford shadows.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lemma4_resPovm_half_ratio : Filter.Tendsto\n    (fun n =>\n      QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.resPovmAvgVar (2 ^ n) /\n        QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.esPovmRealAvgVar (2 ^ n))\n    Filter.atTop (nhds (1 / 2)) ∧\n  Filter.Tendsto\n    (fun n =>\n      QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.resPovmAvgVar (2 ^ n) /\n        QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.cliffordAvgVar (2 ^ n))\n    Filter.atTop (nhds (1 / 2))",
+    "statement_sha256": "65b02e360fcc0a0c00415b0e76ad95ffc91884f53d123fbd7f3701505234a62c"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.lemma4_resPovm_tendsto": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Appendix E.3, Lemma 4(i) (RESPOVM, Eq. (E51)): as the qubit count `n → ∞` (`d = 2ⁿ`),\nthe joint pure-state average variance of RESPOVM converges to `1 / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lemma4_resPovm_tendsto : Filter.Tendsto (fun n => QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.resPovmAvgVar (2 ^ n))\n  Filter.atTop (nhds (1 / 2))",
+    "statement_sha256": "096d7b2b4ad224c5031b715da033f9431523f55809fcd2dac86b26a960f08879"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.real_design_diag_purity_expect": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "theorem real_design_diag_purity_expect : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S] [Nonempty J]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S),\n  (D.law.expect fun s => ∑ x, D.state s x x ^ 2) = 3 / (↑(Fintype.card J) + 2)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem real_design_diag_purity_expect : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S] [Nonempty J]\n  (D : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign J S),\n  (D.law.expect fun s => ∑ x, D.state s x x ^ 2) = 3 / (↑(Fintype.card J) + 2)",
+    "statement_sha256": "1b6c88f19996aeaf1b7aa093d9529894a7912cb8d7eaa12e146d3c0433da8dea"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.resPovm_avg_over_input": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Appendix E.3, Eqs. (E36)–(E43) & (E51): exact input-averaged RESPOVM paired variance\nover a complex pure-state 2-design for any fixed real symmetric pure target state `σ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem resPovm_avg_over_input : ∀ {I Sρ : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [inst_2 : Fintype Sρ]\n  (Dρ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign (I → Bool) Sρ)\n  (σ : Matrix (I → Bool) (I → Bool) ℝ),\n  (∀ (i j : I → Bool), σ j i = σ i j) →\n    σ.trace = 1 →\n      (σ * σ).trace = 1 →\n        have d := ↑(Fintype.card (I → Bool));\n        (Dρ.law.expect fun s =>\n            ((QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.equatLaw\n                      (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart (Dρ.state s)) ⋯\n                      ⋯).independentPair\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.diagLaw\n                    (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart (Dρ.state s)) ⋯\n                    ⋯)).variance\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore σ)) =\n          1 / 2 - (d - 2) / (2 * d) * QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.realDiagSq σ -\n            2 / (d * (d + 1))",
+    "statement_sha256": "2ed32c9eacbe064a57f27d592365d3720f6966f61ebafd62dbbf1a50e152cacc"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.resPovm_joint_average_mse": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Appendix E.3, averaged MSE of RESPOVM over `k` paired trials (`N = 2k` state copies):\n`E_{ρ,σ}[MSE_k] = 2 * resPovmAvgVar d / (2k)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem resPovm_joint_average_mse : ∀ {I Sρ Sσ : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [inst_2 : Fintype Sρ] [inst_3 : Fintype Sσ]\n  (Dρ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign (I → Bool) Sρ)\n  (Dσ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign (I → Bool) Sσ) {k : ℕ},\n  0 < k →\n    (Dσ.law.expect fun t =>\n        Dρ.law.expect fun s =>\n          QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.pairedSampleMSE\n            ((QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.equatLaw\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart (Dρ.state s)) ⋯\n                  ⋯).independentPair\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.diagLaw\n                (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart (Dρ.state s)) ⋯ ⋯))\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore (Dσ.state t))\n            (Dρ.state s *\n                  QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complexify (Dσ.state t)).trace.re\n            k) =\n      2 * QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.resPovmAvgVar ↑(Fintype.card (I → Bool)) /\n        (2 * ↑k)",
+    "statement_sha256": "6e357b74162f446f75b2f95cb2d74c968c9a61b1459e2f9baa9a1786a871a874"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.resPovm_joint_average_variance": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Appendix E.3, Lemma 4(i) (RESPOVM, finite-dimensional exact identity):\naveraging the paired RESPOVM variance over a complex 2-design input `ρ` and a real\n2-design target `σ` equals `resPovmAvgVar d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem resPovm_joint_average_variance : ∀ {I Sρ Sσ : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [inst_2 : Fintype Sρ] [inst_3 : Fintype Sσ]\n  (Dρ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.ComplexPureDesign (I → Bool) Sρ)\n  (Dσ : QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.RealPureDesign (I → Bool) Sσ),\n  (Dσ.law.expect fun t =>\n      Dρ.law.expect fun s =>\n        ((QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.equatLaw\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart (Dρ.state s)) ⋯\n                  ⋯).independentPair\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.diagLaw\n                (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart (Dρ.state s)) ⋯ ⋯)).variance\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore (Dσ.state t))) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.resPovmAvgVar ↑(Fintype.card (I → Bool))",
+    "statement_sha256": "7aae33fe1d844261f01429f1932f794b395b5fac64058cf8f0683023e5c11c1c"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.theorem2_ii_iii_asymptotics": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PureStateAverage.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage",
+    "note": "Theorem 2(ii)–(iii) and Appendix E.3 MSE asymptotic constants:\nwith two state copies per paired trial and the median-of-means prefactor `68`,\nthe ESPOVM copy prefactor converges to `136` (Thm. 2(ii)), the RESPOVM copy prefactor\nconverges to `68` (Thm. 2(iii)), and the scaled average MSE constants `2 * Var_avg`\nconverge to `2` (ESPOVM) and `1` (RESPOVM, Fig. 2(a–c)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem theorem2_ii_iii_asymptotics : Filter.Tendsto\n    (fun n => 2 * 68 * QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.esPovmComplexAvgVar (2 ^ n))\n    Filter.atTop (nhds 136) ∧\n  Filter.Tendsto\n      (fun n => 2 * 68 * QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.esPovmRealAvgVar (2 ^ n))\n      Filter.atTop (nhds 136) ∧\n    Filter.Tendsto\n        (fun n => 2 * 68 * QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.resPovmAvgVar (2 ^ n))\n        Filter.atTop (nhds 68) ∧\n      Filter.Tendsto\n          (fun n => 2 * QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.esPovmComplexAvgVar (2 ^ n))\n          Filter.atTop (nhds 2) ∧\n        Filter.Tendsto (fun n => 2 * QatlibClassicalShadows.Papers.EquatStabSh25.PureStateAverage.resPovmAvgVar (2 ^ n))\n          Filter.atTop (nhds 1)",
+    "statement_sha256": "d60996b0d15d69b904e8bc9b168c09e370bc2fc325070afcda8ab7b66127f2f6"
+  },
   "QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.frob_eq_trace_sq": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/QuadraticMatrix.lean",
     "module": "QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix",
@@ -2628,6 +3191,176 @@
     "statement": "theorem real_tensor_entry : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (x y : Fin 3 → I → Bool),\n  (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun s =>\n      (∏ i,\n          QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) (x i)) *\n        ∏ i,\n          QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) (y i)) =\n    if QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.oddWords (Fin.append x y) = ∅ then\n      (↑(Fintype.card (I → Bool)) ^ 3)⁻¹\n    else 0",
     "statement_sha256": "fca834755c2899d83fe3b6b8c8f139f53e01545c3bfaebfa1a6400135333b705"
   },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.complex_density_purity_le_one": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/SampleMeanError.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError",
+    "note": "Purity bound `tr(σ²) ≤ 1` for every complex density matrix `σ ≽ 0, tr(σ) = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_density_purity_le_one : ∀ {J : Type} [inst : Fintype J] [DecidableEq J] (σ : Matrix J J ℂ), σ.PosSemidef → σ.trace = 1 → (σ * σ).trace.re ≤ 1",
+    "statement_sha256": "2e9402c31106a3215887a3eda222b30dfe9f0b107a3dc50875bc0ae1505cb4f7"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.complex_sample_mean_mse": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/SampleMeanError.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError",
+    "note": "Eqs. (14)–(15) for the physical complex ESPOVM + computational-basis paired estimator\non `N = 2k` copies (`k` independent pairs).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_sample_mean_mse : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ O : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1),\n  O.IsHermitian →\n    ∀ {k : ℕ},\n      0 < k →\n        QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.pairedSampleExpect\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair ρ hρ ht)\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore O) k =\n            (ρ * O).trace.re ∧\n          QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.pairedSampleVar\n                (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair ρ hρ ht)\n                (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore O) k =\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair ρ hρ ht).variance\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore O) /\n                ↑k ∧\n            QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.pairedSampleMSE\n                (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair ρ hρ ht)\n                (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore O) (ρ * O).trace.re k =\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair ρ hρ ht).variance\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore O) /\n                ↑k",
+    "statement_sha256": "f37c48292e56f2c8094f3e2082f035d65a91739787401807eed73cd854ba61b6"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.real_sample_mean_mse": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/SampleMeanError.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError",
+    "note": "Eqs. (14)–(15) for the physical real RESPOVM + computational-basis paired estimator\non `N = 2k` copies (`k` independent pairs).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem real_sample_mean_mse : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1) (O : Matrix (I → Bool) (I → Bool) ℝ),\n  (∀ (i j : I → Bool), O j i = O i j) →\n    ∀ {k : ℕ},\n      0 < k →\n        have pairLaw :=\n          (QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.physicalReadoutLaw ρ hρ ht).independentPair\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.diagLaw\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart ρ) ⋯ ⋯);\n        QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.pairedSampleExpect pairLaw\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore O) k =\n            (ρ * QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complexify O).trace.re ∧\n          QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.pairedSampleVar pairLaw\n                (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore O) k =\n              pairLaw.variance (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore O) / ↑k ∧\n            QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.pairedSampleMSE pairLaw\n                (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore O)\n                (ρ * QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complexify O).trace.re k =\n              pairLaw.variance (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore O) / ↑k",
+    "statement_sha256": "8acf8fb4594759ed4530b3c93fd97bbfc5d8c714f02fba6f5e2268f65dbc1421"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.real_state_centered_energy_le_one": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/SampleMeanError.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError",
+    "note": "Real symmetric density-matrix counterpart of the dimension-independent energy bound:\n`tr((σ - I/d)²) = tr(σ²) - 1/d ≤ 1 - 1/d ≤ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem real_state_centered_energy_le_one : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] [Nonempty J] (σ : Matrix J J ℝ),\n  σ.PosSemidef →\n    σ.trace = 1 →\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.centered σ *\n              QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.centered σ).trace =\n          (σ * σ).trace - (↑(Fintype.card J))⁻¹ ∧\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.centered σ *\n                QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.centered σ).trace ≤\n            1 - (↑(Fintype.card J))⁻¹ ∧\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.centered σ *\n                QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.centered σ).trace ≤\n            1",
+    "statement_sha256": "31c6e4dd44e163cdea1cd3c158ef0c2f9588b88e9eff57db710a1d91c2d38bd2"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.sample_mean_chebyshev": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/SampleMeanError.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError",
+    "note": "§IV Chebyshev tail bound for the sample mean over `k` independent trials.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem sample_mean_chebyshev : ∀ {X : Type} [inst : Fintype X] [inst_1 : DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ) {μ ε : ℝ} {k : ℕ},\n  0 < k →\n    0 < ε →\n      p.expect f = μ →\n        ∑ ω with ε < |QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.sampleMean f k ω - μ|,\n            (QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.pairedSampleLaw p k).prob ω ≤\n          p.variance f / (↑k * ε ^ 2)",
+    "statement_sha256": "117c6856fd8532737c9c7ed04854a91e54dec0201b0ac2d1974f48d1c75ed986"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.sample_mean_chebyshev_copies": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/SampleMeanError.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError",
+    "note": "§IV Chebyshev sample-copy guarantee: `N = 2k` copies with `k ≥ Var / (ε² δ)` suffice\nfor additive accuracy `ε` at failure probability at most `δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem sample_mean_chebyshev_copies : ∀ {X : Type} [inst : Fintype X] [inst_1 : DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ) {μ ε δ : ℝ} {k : ℕ},\n  0 < k →\n    0 < ε →\n      0 < δ →\n        p.expect f = μ →\n          p.variance f / (ε ^ 2 * δ) ≤ ↑k →\n            ∑ ω with ε < |QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.sampleMean f k ω - μ|,\n                (QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.pairedSampleLaw p k).prob ω ≤\n              δ",
+    "statement_sha256": "b6dfe8c57332b238f57cffd450e74b080f46834680643333f4e7cb1a1776cbe1"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.sample_mean_mse_eq_variance": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/SampleMeanError.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError",
+    "note": "Eq. (15): for an unbiased estimator (`E[f] = μ`), the mean-squared error of the\nsample mean equals its variance `Var(f) / k`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem sample_mean_mse_eq_variance : ∀ {X : Type} [inst : Fintype X] [inst_1 : DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ) {μ : ℝ} {k : ℕ},\n  0 < k →\n    p.expect f = μ →\n      QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.pairedSampleMSE p f μ k = p.variance f / ↑k",
+    "statement_sha256": "8e87eef37f22a06c2f6779bf6b2829bd0b6ab71c04642127aa348bdc738260c0"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.sample_mean_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/SampleMeanError.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError",
+    "note": "The sample mean of `k ≥ 1` independent trials is unbiased.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem sample_mean_unbiased : ∀ {X : Type} [inst : Fintype X] [inst_1 : DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ) {k : ℕ},\n  0 < k → QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.pairedSampleExpect p f k = p.expect f",
+    "statement_sha256": "4599820a4296f96df5b882a0db7ca663a6bb5bdddf5f90ca3e86eb7168cacf59"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.sample_mean_variance": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/SampleMeanError.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError",
+    "note": "Eq. (14): the sample-mean variance over `k = N / 2` independent trials equals `Var(Ô) / k`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem sample_mean_variance : ∀ {X : Type} [inst : Fintype X] [inst_1 : DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ) {k : ℕ},\n  0 < k → QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.pairedSampleVar p f k = p.variance f / ↑k",
+    "statement_sha256": "f614b909b7ac13d693dc438bd241469f4893f91f6856c63d190be09e628efc08"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError.state_centered_energy_le_one": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/SampleMeanError.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.SampleMeanError",
+    "note": "Appendix B (below Eq. (B18)): for any complex quantum state `σ` (`σ ≽ 0, tr(σ) = 1`),\n`tr((σ - I/d)²) = tr(σ²) - 1/d ≤ 1 - 1/d ≤ 1`, giving dimension-independent complexity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem state_centered_energy_le_one : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] [Nonempty J] (σ : Matrix J J ℂ),\n  σ.PosSemidef →\n    σ.trace = 1 →\n      (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter σ *\n                QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter σ).trace.re =\n          (σ * σ).trace.re - (↑(Fintype.card J))⁻¹ ∧\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter σ *\n                  QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter σ).trace.re ≤\n            1 - (↑(Fintype.card J))⁻¹ ∧\n          (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter σ *\n                  QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter σ).trace.re ≤\n            1",
+    "statement_sha256": "b351518d62722620e73ebc008243c776e76189eb87e4da5e996dd64ae8f54f2b"
+  },
   "QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.complex_phase_injective": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ScheduledReadout.lean",
     "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout",
@@ -2941,6 +3674,296 @@
     ],
     "statement": "theorem target_score_flip : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (v : (I → Bool) → ℂ)\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I) (p e q : I → Bool),\n  (∀ (z : I → Bool), v z ≠ 0 → Even (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.overlap e z).card) →\n    QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore (Matrix.vecMulVec v (star v))\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.foldComplex s\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flipped p e),\n          q) =\n      QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore (Matrix.vecMulVec v (star v))\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.foldComplex s p, q)",
     "statement_sha256": "457e5fa4b41fb7dce62efcdfe72d9fdf4376e7d2e3af042ae6c39e7832423309"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.comp_second_moment_le": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Appendix B, Eq. (B18): the computational-basis second moment is at most `tr(O₀²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem comp_second_moment_le : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ O : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1),\n  O.IsHermitian →\n    ((QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.diagLaw\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart ρ) ⋯ ⋯).variance\n        fun x => (O x x).re) ≤\n      (O * O).trace.re",
+    "statement_sha256": "ac83e37a09b0a24ffd5681f5df33b8e3e3aac50d76395f0575543a093593caaf"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.complex_confidence_15": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Theorem 2(i) for ESPOVM with the sharpened Appendix B variance constant `15`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_confidence_15 : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] {Z : Type} [inst_2 : Fintype Z] [inst_3 : DecidableEq Z]\n  [Nonempty Z] (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n  (obs : Z → Matrix (I → Bool) (I → Bool) ℂ),\n  (∀ (z : Z), (obs z).IsHermitian) →\n    ∀ {energy ε δ : ℝ},\n      0 < ε →\n        0 < δ →\n          (∀ (z : Z),\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter (obs z) *\n                      QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter (obs z)).trace.re ≤\n                energy) →\n            have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize (15 * energy) ε;\n            have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n            QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.medianFailure\n                (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair ρ hρ ht)\n                (fun z => QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore (obs z))\n                (fun z => (ρ * obs z).trace.re) r m ε ≤\n              δ",
+    "statement_sha256": "d442f419f293302d01462e8452ead226966ee04185e5d22ac5238dcc4f1df705"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.complex_copy_bound_15": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Sharpened ESPOVM simultaneous confidence and rounded two-copy budget at variance factor `15`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_copy_bound_15 : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] {Z : Type} [inst_2 : Fintype Z] [inst_3 : Nonempty Z]\n  [inst_4 : DecidableEq Z] (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n  (obs : Z → Matrix (I → Bool) (I → Bool) ℂ),\n  (∀ (z : Z), (obs z).IsHermitian) →\n    ∀ {ε δ : ℝ},\n      0 < ε →\n        0 < δ →\n          δ ≤ 1 →\n            have v := 15 * QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.maxEnergy obs;\n            have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize v ε;\n            have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n            QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.medianFailure\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair ρ hρ ht)\n                  (fun z => QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore (obs z))\n                  (fun z => (ρ * obs z).trace.re) r m ε ≤\n                δ ∧\n              ↑(QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.pairedCopyBudget (Fintype.card Z) v ε δ) ≤\n                12 * Real.logb 4 (2 * ↑(Fintype.card Z) / δ) * (1 + 16 * v / ε ^ 2)",
+    "statement_sha256": "f0dee12f4bca32cc75e1556a5a85c48eac4f125e4c3a4a280f6f223efe72b087"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.complex_eq_second_moment_le_14": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Appendix B, Eq. (B17) (complex): for every density matrix `ρ` and traceless Hermitian `O₀`,\nthe complex equatorial second moment is at most `14 tr(O₀²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_eq_second_moment_le_14 : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ O : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1),\n  O.IsHermitian →\n    O.trace = 0 →\n      ((QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexLabelLaw ρ hρ ht).expect fun s =>\n          QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.phaseScore O s ^ 2) ≤\n        14 * (O * O).trace.re",
+    "statement_sha256": "f817d0ff8bf30aa92db2f05b340b8457fccf6a9dd0e5328773431e4d1b210dfa"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.complex_eq_second_moment_trace": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Appendix B, Eq. (B10): exact three-copy contraction formula for the complex equatorial\nsecond moment `E[(Ô₀^eq)²] = tr((4 C⁽ⁱ⁾ - C⁽ⁱⁱ⁾ + C⁽ⁱᵛ⁾)(ρ ⊗ O₀ ⊗ O₀))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_eq_second_moment_trace : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ O : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1),\n  O.IsHermitian →\n    ↑((QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexLabelLaw ρ hρ ht).expect fun s =>\n          QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.phaseScore O s ^ 2) =\n      ((4 • QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC1 (I → Bool) -\n              QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC2 (I → Bool) +\n            QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC4 (I → Bool)) *\n          QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.tensor3 ρ O O).trace",
+    "statement_sha256": "b2b1323c12f9b51b177d865032867d2e2b97dc5535d87fe40bab38dbe20f1e0a"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.complex_third_moment_decomp": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Appendix B, Eq. (B7): exact inclusion-exclusion decomposition of the complex third\nequatorial projector moment as `(4 C⁽ⁱ⁾ - C⁽ⁱⁱ⁾ + C⁽ⁱᵛ⁾) / 8ⁿ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_third_moment_decomp : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  (↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I)))⁻¹ •\n      ∑ s,\n        Matrix.vecMulVec\n          (QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.cubeVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s))\n          (star\n            (QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.cubeVector\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s))) =\n    (↑(Fintype.card (I → Bool)) ^ 3)⁻¹ •\n      (4 • QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC1 (I → Bool) -\n          QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC2 (I → Bool) +\n        QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC4 (I → Bool))",
+    "statement_sha256": "47e45ad4aa739db6196b9f5d652cc2ab288042041422187e3f9674ea178a6605"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.complex_third_moment_maxmixed": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Appendix E.3, Eq. (E53) & Eq. (E55): substituting the maximally mixed state `I / d`\ninto the complex third-moment operator yields `tr(σ)² + tr(σ²) - ∑_x σ_{xx}²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_third_moment_maxmixed : ∀ {J : Type} [inst : Fintype J] [Nonempty J] (σ : Matrix J J ℂ),\n  ((4 • QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC1 J -\n            QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC2 J +\n          QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC4 J) *\n        QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.tensor3 ((↑(Fintype.card J))⁻¹ • 1) σ σ).trace =\n    σ.trace ^ 2 + (σ * σ).trace - ∑ x, σ x x ^ 2",
+    "statement_sha256": "3a360da0f2f915b63055c079f2c1fd4c3b45a9c487eaa0f3cf08c6933568b0e8"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.complex_variance_le_15": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Appendix B, Eqs. (B17)–(B18): refined complex paired variance bound `Var(Ô) ≤ 15 tr(O₀²)`,\nsharpening `ComplexProtocol.complex_variance_le`'s constant `19` to `15`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007",
+          "c008"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_variance_le_15 : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ O : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1),\n  O.IsHermitian →\n    (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexPair ρ hρ ht).variance\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore O) ≤\n      15 *\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter O *\n              QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter O).trace.re",
+    "statement_sha256": "94ba22338a4bf524c81c20546971a9be1b24f81088cee157adf7d05bffd2ffc2"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.lemma3_bound_C1": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Appendix B, Lemma 3 Eq. (B12): `‖tr(C⁽ⁱ⁾ (ρ ⊗ O₀ ⊗ O₀))‖ ≤ tr(O₀²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lemma3_bound_C1 : ∀ {J : Type} [inst : Fintype J] (ρ O : Matrix J J ℂ),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      O.IsHermitian →\n        ‖(QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC1 J *\n                QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.tensor3 ρ O O).trace‖ ≤\n          (O * O).trace.re",
+    "statement_sha256": "cc1779ee0fbb0d19c544d7ea5d434c6711edd509bcea6af0ca33a80cd7ffe7b1"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.lemma3_bound_C2": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Appendix B, Lemma 3 Eq. (B13): `‖tr(C⁽ⁱⁱ⁾ (ρ ⊗ O₀ ⊗ O₀))‖ ≤ 7 tr(O₀²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lemma3_bound_C2 : ∀ {J : Type} [inst : Fintype J] [DecidableEq J] (ρ O : Matrix J J ℂ),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      O.IsHermitian →\n        O.trace = 0 →\n          ‖(QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC2 J *\n                  QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.tensor3 ρ O O).trace‖ ≤\n            7 * (O * O).trace.re",
+    "statement_sha256": "7188c216bcf15d187fc809d4aa12a121c78593ccf50812c22a6d443fd1bf0afe"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.lemma3_bound_C3": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Appendix B, Lemma 3 Eq. (B14): `‖tr(C⁽ⁱⁱⁱ⁾ (ρ ⊗ O₀ ⊗ O₀))‖ ≤ 6 tr(O₀²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lemma3_bound_C3 : ∀ {J : Type} [inst : Fintype J] [DecidableEq J] (ρ O : Matrix J J ℂ),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      O.IsHermitian →\n        ‖(QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC3 J *\n                QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.tensor3 ρ O O).trace‖ ≤\n          6 * (O * O).trace.re",
+    "statement_sha256": "be52101f722374063e0154e3797e82e0b965a076caaca4f6af82eef8ba7257f9"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.lemma3_bound_C4": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Appendix B, Lemma 3 Eq. (B15): `‖tr(C⁽ⁱᵛ⁾ (ρ ⊗ O₀ ⊗ O₀))‖ ≤ 3 tr(O₀²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lemma3_bound_C4 : ∀ {J : Type} [inst : Fintype J] [DecidableEq J] (ρ O : Matrix J J ℂ),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      O.IsHermitian →\n        O.trace = 0 →\n          ‖(QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC4 J *\n                  QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.tensor3 ρ O O).trace‖ ≤\n            3 * (O * O).trace.re",
+    "statement_sha256": "0bc998e25aeb9caf64d902eab0ee976c91d7f8ceb2ebd9499cdcb588b4b65b71"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.lemma3_bound_C5": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Appendix B, Lemma 3 Eq. (B16): `‖tr(C⁽ᵛ⁾ (ρ ⊗ O₀ ⊗ O₀))‖ ≤ 7 tr(O₀²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lemma3_bound_C5 : ∀ {J : Type} [inst : Fintype J] [DecidableEq J] (ρ O : Matrix J J ℂ),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      O.IsHermitian →\n        O.trace = 0 →\n          ‖(QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC5 J *\n                  QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.tensor3 ρ O O).trace‖ ≤\n            7 * (O * O).trace.re",
+    "statement_sha256": "0b27e43fc061a07a409fdfefbf05d173642a9cf7fa922234bcac6a8588fd2b08"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.real_eq_second_moment_le_13": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Appendix B, Eq. (B11) & Eq. (B17) (real): the RESPOVM equatorial second moment equals\n`(1/4) tr((16 C⁽ⁱ⁾ - 2 C⁽ⁱⁱ⁾ - 2 C⁽ⁱⁱⁱ⁾ + C⁽ⁱᵛ⁾ + C⁽ᵛ⁾)(ρ ⊗ O₀ ⊗ O₀))` and is at most\n`13 tr(O₀²)` for every density matrix `ρ` and traceless real symmetric `O₀`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem real_eq_second_moment_le_13 : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1) (O : Matrix (I → Bool) (I → Bool) ℝ),\n  (∀ (i j : I → Bool), O j i = O i j) →\n    O.trace = 0 →\n      ↑((QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.equatLaw\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart ρ) ⋯ ⋯).expect\n              fun s =>\n              (QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad O\n                    (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits s) /\n                  2) ^\n                2) =\n          1 / 4 *\n            ((16 • QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC1 (I → Bool) -\n                        2 • QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC2 (I → Bool) -\n                      2 • QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC3 (I → Bool) +\n                    QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC4 (I → Bool) +\n                  QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC5 (I → Bool)) *\n                QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.tensor3 ρ\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complexify O)\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complexify O)).trace ∧\n        ((QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.equatLaw\n                (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart ρ) ⋯ ⋯).expect\n            fun s =>\n            (QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad O\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits s) /\n                2) ^\n              2) ≤\n          13 * (O * O).trace",
+    "statement_sha256": "d92b7915ea0920cee9825b780ef69f0eacef7f89b46762c2b15fc93eb4470d7f"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.real_eq_second_moment_trace": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Appendix B, Eq. (B11): exact three-copy contraction formula for the RESPOVM equatorial\nsecond moment `E[(Ô^req)²] = (1/4) tr((16 C⁽ⁱ⁾ - 2 C⁽ⁱⁱ⁾ - 2 C⁽ⁱⁱⁱ⁾ + C⁽ⁱᵛ⁾ + C⁽ᵛ⁾)(ρ ⊗ O ⊗ O))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem real_eq_second_moment_trace : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1) (O : Matrix (I → Bool) (I → Bool) ℝ),\n  ↑((QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.equatLaw\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart ρ) ⋯ ⋯).expect\n        fun s =>\n        (QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad O\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits s) /\n            2) ^\n          2) =\n    1 / 4 *\n      ((16 • QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC1 (I → Bool) -\n                  2 • QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC2 (I → Bool) -\n                2 • QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC3 (I → Bool) +\n              QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC4 (I → Bool) +\n            QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC5 (I → Bool)) *\n          QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.tensor3 ρ\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complexify O)\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complexify O)).trace",
+    "statement_sha256": "57f89e171a4e10b5e2fc2f76a6c8d5174dfaf099feb3edd2c1326fcddfc7ffd7"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.real_third_moment_decomp": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Appendix B, Eq. (B8): exact inclusion-exclusion decomposition of the real third\nequatorial projector moment as `(16 C⁽ⁱ⁾ - 2 C⁽ⁱⁱ⁾ - 2 C⁽ⁱⁱⁱ⁾ + C⁽ⁱᵛ⁾ + C⁽ᵛ⁾) / 8ⁿ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem real_third_moment_decomp : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  (↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool)))⁻¹ •\n      ∑ s,\n        Matrix.vecMulVec\n          (QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.cubeVector fun z =>\n            ↑(QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n                (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) z))\n          (QatlibClassicalShadows.Papers.EquatStabSh25.OperatorMoment.cubeVector fun z =>\n            ↑(QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n                (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) z)) =\n    (↑(Fintype.card (I → Bool)) ^ 3)⁻¹ •\n      (16 • QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC1 (I → Bool) -\n              2 • QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC2 (I → Bool) -\n            2 • QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC3 (I → Bool) +\n          QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC4 (I → Bool) +\n        QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC5 (I → Bool))",
+    "statement_sha256": "dd13b5bf46351b7280c572de1cad88502dfc139d77c8d0ac18fe7466984cd3c9"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.real_third_moment_maxmixed": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds",
+    "note": "Appendix E.3, Eqs. (E41)–(E42): substituting the maximally mixed state `I / d`\ninto the real third-moment operator yields\n`(1/4)(tr(σ)² + tr(σ²) + tr(σ σᵀ) - 2 ∑_x σ_{xx}²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem real_third_moment_maxmixed : ∀ {J : Type} [inst : Fintype J] [Nonempty J] (σ : Matrix J J ℂ),\n  1 / 4 *\n      ((16 • QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC1 J -\n                  2 • QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC2 J -\n                2 • QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC3 J +\n              QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC4 J +\n            QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.opC5 J) *\n          QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentBounds.tensor3 ((↑(Fintype.card J))⁻¹ • 1) σ σ).trace =\n    1 / 4 * (σ.trace ^ 2 + (σ * σ).trace + (σ * σ.transpose).trace - 2 * ∑ x, σ x x ^ 2)",
+    "statement_sha256": "052ea15e20e1b8513d89ab54f2e9798c3292b15f648e6090f5664f81039f0ff6"
   },
   "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.contract_three": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentContract.lean",
