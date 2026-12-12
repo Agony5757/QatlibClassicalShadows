@@ -1,16 +1,21 @@
 {
   "paper_id": "BrickShad23",
   "source_sha256": "160f1c95a811bea7c7c2b55c348a6e048f981616e3e66edf577e1e40857c5b2f",
-  "library_commit": "4f7fa4fd845b0774ac59af290705a89e7cca1b77",
+  "library_commit": "8f765029ecf85de767a4a01e31e9ef3726bba176",
   "dimensions": {
     "math": {
       "target": "Pauli-diagonal frame operator of one brickwork round: periodic and open scalar trace recurrences, their base data, the balance relation t2 = t1 + (5/2)t3, and the radical closed forms of Theorem 1.",
-      "boundary": "Derives the two-state transfer entries from the local swap traces and proves its trace recurrence and positivity. The equality between the physical circuit frame and the two-copy periodic contraction remains open.",
+      "boundary": "For full periodic shifted-brick support, the finite two-layer expectation contracts to Eq. (10) at every positive brick count. The local identity/swap range from Lemma 6 is an explicit ensemble hypothesis. A proof of that range for Haar measure or concrete Clifford gates, off-diagonal Pauli elements and the open-boundary circuit remain outside this result.",
       "claims": {
         "c001": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal": {
+              "coverage": "restricted",
+              "note": "Eqs. (15), (20)–(24): independent gate draws on the two staggered matchings give the exact Eq. (10) frame diagonal for trace-normalized measurement seeds and full-support Pauli factors, under a local two-copy Schur–Weyl range condition."
+            }
+          }
         },
         "c002": {
           "core": true,
@@ -23,6 +28,14 @@
             "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.factor_from_transfer": {
               "coverage": "restricted",
               "note": "The normalization of the transfer trace agrees with Eq. (10)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal": {
+              "coverage": "restricted",
+              "note": "Eqs. (15), (20)–(24): independent gate draws on the two staggered matchings give the exact Eq. (10) frame diagonal for trace-normalized measurement seeds and full-support Pauli factors, under a local two-copy Schur–Weyl range condition."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.normalized_operator_trace": {
+              "coverage": "restricted",
+              "note": "Dividing the operator contraction by the local 20 and 15 factors yields the already verified Eq. (10) scalar."
             }
           }
         },
@@ -37,6 +50,18 @@
             "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer_trace": {
               "coverage": "restricted",
               "note": "The periodic matrix trace of each power matches the scalar recurrence of Eqs. (31)–(38)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal": {
+              "coverage": "restricted",
+              "note": "Eqs. (15), (20)–(24): independent gate draws on the two staggered matchings give the exact Eq. (10) frame diagonal for trace-normalized measurement seeds and full-support Pauli factors, under a local two-copy Schur–Weyl range condition."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.measurement_moment": {
+              "coverage": "restricted",
+              "note": "Eq. (21): trace and flip trace fix the two-copy measurement-seed moment to (I+F)/20 for a finite unitary ensemble with local Schur–Weyl range."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.active_moment": {
+              "coverage": "restricted",
+              "note": "Eqs. (22)–(23): a traceless input of trace-square four has second moment (4F−I)/15 under the same local commutant condition."
             }
           }
         },
@@ -52,8 +77,17 @@
         },
         "c007": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal": {
+              "coverage": "restricted",
+              "note": "Eqs. (15), (20)–(24): independent gate draws on the two staggered matchings give the exact Eq. (10) frame diagonal for trace-normalized measurement seeds and full-support Pauli factors, under a local two-copy Schur–Weyl range condition."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.periodic_operator_trace": {
+              "coverage": "restricted",
+              "note": "Eq. (15): the actual two-layer operator trace in the doubled-qubit computational basis is the transfer power trace, including the periodic seam, at every positive brick count."
+            }
+          }
         },
         "c008": {
           "core": false,
@@ -74,6 +108,10 @@
             "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer_trace": {
               "coverage": "restricted",
               "note": "The periodic matrix trace of each power matches the scalar recurrence of Eqs. (31)–(38)."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.periodic_operator_trace": {
+              "coverage": "restricted",
+              "note": "Eq. (15): the actual two-layer operator trace in the doubled-qubit computational basis is the transfer power trace, including the periodic seam, at every positive brick count."
             }
           }
         },
@@ -84,8 +122,17 @@
         },
         "c010": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.measurement_moment": {
+              "coverage": "restricted",
+              "note": "Eq. (21): trace and flip trace fix the two-copy measurement-seed moment to (I+F)/20 for a finite unitary ensemble with local Schur–Weyl range."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.active_moment": {
+              "coverage": "restricted",
+              "note": "Eqs. (22)–(23): a traceless input of trace-square four has second moment (4F−I)/15 under the same local commutant condition."
+            }
+          }
         },
         "c011": {
           "core": false,
@@ -122,17 +169,31 @@
     },
     "circuit": {
       "target": "One round of a brickwork circuit with two shifted two-local layers, open or periodic boundary conditions, and replacement of Haar randomness by a unitary two-design.",
-      "boundary": "No new circuit-law, random-unitary or design proof.",
+      "boundary": "The two independent finite gate draws per brick use the distinct unshifted and shifted two-site matchings. The periodic seam and normalization are explicit. The local design range is assumed. Off-diagonal characters, open boundaries and the physical synthesis of a specific gate ensemble remain open.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal": {
+              "coverage": "restricted",
+              "note": "Eqs. (15), (20)–(24): independent gate draws on the two staggered matchings give the exact Eq. (10) frame diagonal for trace-normalized measurement seeds and full-support Pauli factors, under a local two-copy Schur–Weyl range condition."
+            }
+          }
         },
         "c007": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal": {
+              "coverage": "restricted",
+              "note": "Eqs. (15), (20)–(24): independent gate draws on the two staggered matchings give the exact Eq. (10) frame diagonal for trace-normalized measurement seeds and full-support Pauli factors, under a local two-copy Schur–Weyl range condition."
+            },
+            "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.periodic_operator_trace": {
+              "coverage": "restricted",
+              "note": "Eq. (15): the actual two-layer operator trace in the doubled-qubit computational basis is the transfer power trace, including the periodic seam, at every positive brick count."
+            }
+          }
         }
       }
     },
