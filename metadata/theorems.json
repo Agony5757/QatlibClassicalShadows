@@ -208,6 +208,71 @@
     "statement": "theorem transfer_trace : ∀ (k : ℕ),\n  (QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer ^ (k + 1)).trace =\n    Qatlib.Papers.BrickShad23.TraceRecurrence.periodicTrace k",
     "statement_sha256": "d14c1f2e6e36218c532a7b3762d5fd0f4ce4baf0bc1474a27ae896c8e2de239a"
   },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.complex_support_iff": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexMomentSupport.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport",
+    "note": "The parity and fourth-root diagonal tests have precisely the equal-multiset support.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_support_iff : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ket bra : Fin 3 → I → Bool),\n  (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.oddWords (Fin.append ket bra) = ∅ ∧\n      ∀ (i : I), 4 ∣ QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.diagDiff ket bra i) ↔\n    QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.wordCount ket =\n      QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.wordCount bra",
+    "statement_sha256": "fd38d4a0e0779ab12dbb0d0583a4e99b218b0dd60adb4fdf1703797b90996ff5"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.diag_diff_even": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexMomentSupport.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport",
+    "note": "Even word multiplicities leave only even signed diagonal frequencies.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem diag_diff_even : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ket bra : Fin 3 → I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.oddWords (Fin.append ket bra) = ∅ →\n    ∀ (i : I), Even (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.diagDiff ket bra i)",
+    "statement_sha256": "fbc669140efb982f0b14b616c895850ecfb511223b091e908f225005c8727fa7"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_phase_unit": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexTensorMoment.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment",
+    "note": "Every complex equatorial phase vector has unit squared norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_phase_unit : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (s : (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) × (I → Bool)),\n  ∑ w, ‖QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s w‖ ^ 2 = 1",
+    "statement_sha256": "984407df29b82b07225f5cb020d7bdfe61db38b86498988db3e17040e67a7047"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_tensor_entry": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ComplexTensorMoment.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment",
+    "note": "The complex ensemble's third projector moment at any ket and bra from Lemma 1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem complex_tensor_entry : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (x y : Fin 3 → I → Bool),\n  (∑ s,\n        (∏ k, QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s (x k)) *\n          ∏ k,\n            (starRingEnd ℂ)\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector s (y k))) /\n      ↑(Fintype.card\n          ((QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) × (I → Bool))) =\n    if\n        QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.wordCount x =\n          QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.wordCount y then\n      (↑(Fintype.card (I → Bool)) ^ 3)⁻¹\n    else 0",
+    "statement_sha256": "2069fa9a9955b771a37306ebf2ba2dc3deb2b572d069876e069d12240762aec9"
+  },
   "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.diagonal_variance_le": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PairedConfidence.lean",
     "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence",
@@ -616,6 +681,22 @@
     "statement": "theorem phase_sixwise : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I],\n  Qatlib.Foundations.BooleanFourier.KwiseMoments.KWiseIndependent\n    QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits 6",
     "statement_sha256": "b72039523bf74cad3acb5e7aefa51ac418e48d4f08e29ee3ccf04c4f0ffbc7b7"
   },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.sign_bits": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseLaw.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw",
+    "note": "The sign of the induced bit is the original phase sign.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem sign_bits : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (seed :\n    Qatlib.Foundations.BooleanFourier.CubeExpansion.SignCube\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.PhaseTerm I))\n  (z : I → Bool),\n  Qatlib.Foundations.BooleanFourier.CubeExpansion.boolSign\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseBits seed z) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign seed z",
+    "statement_sha256": "0a355bdf4bc3aaf1fdf82ddf84a5fc6ed50136a08b68cdbeff91f0d5fa9da04f"
+  },
   "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.tuple_phase_mean": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseLaw.lean",
     "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw",
@@ -1018,6 +1099,39 @@
     ],
     "statement": "theorem real_vector_quadratic : ∀ {J : Type} [inst : Fintype J] (ρ : Matrix J J ℂ) (x : J → ℝ),\n  ((star fun i => ↑(x i)) ⬝ᵥ ρ.mulVec fun i => ↑(x i)).re =\n    x ⬝ᵥ (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart ρ).mulVec x",
     "statement_sha256": "96c1270e7b612ad63ab2ffc24017789aaf4d937207c9181a52a7e52a88a7b574"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment.physical_tuple_mean": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealTensorMoment.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment",
+    "note": "The uniform sign moment is unchanged when the auxiliary common bit is removed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem physical_tuple_mean : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (word : Fin 6 → I → Bool),\n  (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun s =>\n      ∏ i,\n        QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) (word i)) =\n    if QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.oddWords word = ∅ then 1 else 0",
+    "statement_sha256": "7b92060040d390360e4ed00ba3acbdc9bc936ac055316c065b3d1fc7264bb5f2"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment.real_tensor_entry": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealTensorMoment.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment",
+    "note": "The normalized third projector moment of the physical real ensemble, at any ket and bra.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c007"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem real_tensor_entry : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (x y : Fin 3 → I → Bool),\n  (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun s =>\n      (∏ i,\n          QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) (x i)) *\n        ∏ i,\n          QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPhaseVector\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) (y i)) =\n    if QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.oddWords (Fin.append x y) = ∅ then\n      (↑(Fintype.card (I → Bool)) ^ 3)⁻¹\n    else 0",
+    "statement_sha256": "fca834755c2899d83fe3b6b8c8f139f53e01545c3bfaebfa1a6400135333b705"
   },
   "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.aligned_fidelity_variance": {
     "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MatrixMoments.lean",

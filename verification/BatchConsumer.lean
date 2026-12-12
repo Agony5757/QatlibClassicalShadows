@@ -2,6 +2,7 @@ module
 
 import QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 import QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
+import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment
 import QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence
 import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
 import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout
@@ -18,6 +19,7 @@ open scoped BigOperators ComplexOrder
 open Matrix
 open Qatlib.Concepts.MonteCarloMean.FinDistBounds
 open Qatlib.Papers.ShadowTomog26.EnergyEstimate
+open Qatlib.Foundations.BooleanFourier.CubeExpansion
 open QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 open QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
 open QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence
@@ -25,6 +27,9 @@ open QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 open QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol
 open QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction
 open QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout
+open QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport
+open QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment
+open QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment
 
 namespace BatchConsumer
 
@@ -95,6 +100,22 @@ theorem one_qubit_circuit_confidence
       (diagLaw (realPart ρ) (real_part_psd ρ hρ) (real_part_trace ρ htrace))
     medianFailure p (fun _ : Unit => matrixScore A) (fun _ => (ρ * complexify A).trace.re) r m ε ≤ δ :=
   circuit_confidence ρ hρ htrace (fun _ : Unit => A) (fun _ => hA) hε hδ (fun _ => le_rfl)
+
+/-- On the diagonal, the real third projector moment has the stated word normalization. -/
+theorem one_qubit_real_third_diagonal (x : Fin 3 → Fin 1 → Bool) :
+    uniformMean (fun s : PhaseCoefficients (Fin 1) → Bool =>
+      (∏ i, realPhaseVector (liftPhase s true) (x i)) *
+        ∏ i, realPhaseVector (liftPhase s true) (x i)) =
+      ((Fintype.card (Fin 1 → Bool) : ℝ) ^ 3)⁻¹ := by
+  rw [real_tensor_entry, ite_eq_left ((complex_support_iff x x).mpr rfl).1]
+
+/-- On the diagonal, complex conjugation yields the same normalized third moment. -/
+theorem one_qubit_complex_third_diagonal (x : Fin 3 → Fin 1 → Bool) :
+    (∑ s : (PhaseCoefficients (Fin 1) → Bool) × (Fin 1 → Bool),
+      (∏ k, complexPhaseVector s (x k)) * (∏ k, (starRingEnd ℂ) (complexPhaseVector s (x k)))) /
+          (Fintype.card ((PhaseCoefficients (Fin 1) → Bool) × (Fin 1 → Bool)) : ℂ) =
+      ((Fintype.card (Fin 1 → Bool) : ℂ) ^ 3)⁻¹ := by
+  rw [complex_tensor_entry, ite_eq_left rfl]
 
 #check @paired_median_confidence
 #check @paired_variance_centered

@@ -69,19 +69,11 @@ theorem lifted_card (I : Type) [Fintype I] [LinearOrder I] :
     Fintype.card (PhaseTerm I → Bool) = 2 * Fintype.card (PhaseCoefficients I → Bool) := by
   rw [Fintype.card_congr (liftPhaseEquiv I), Fintype.card_prod, Fintype.card_bool]
 
-private theorem phase_bits_sign {I : Type} [Fintype I] [LinearOrder I]
-    (seed : SignCube (PhaseTerm I)) (z : I → Bool) :
-    boolSign (phaseBits seed z) = phaseSign seed z := by
-  have hs : phaseSign seed z ^ 2 = 1 := by
-    rw [phaseSign, character, ← Finset.prod_pow]
-    exact Finset.prod_eq_one fun p _ => by cases seed p <;> norm_num [boolSign]
-  rcases sq_eq_one_iff.mp hs with h | h <;> norm_num [phaseBits, boolSign, h]
-
 /-- A real phase quadratic depends only on the original coefficient label. -/
 theorem quad_global_sign {I : Type} [Fintype I] [LinearOrder I]
     (ρ : Matrix (I → Bool) (I → Bool) ℝ) (seed : PhaseCoefficients I → Bool) (b : Bool) :
     quad ρ (phaseBits (liftPhase seed b)) = quad ρ (phaseBits (liftPhase seed true)) := by
-  simp only [quad_eq_dot, dotProduct, Matrix.mulVec, Finset.mul_sum, phase_bits_sign]
+  simp only [quad_eq_dot, dotProduct, Matrix.mulVec, Finset.mul_sum, sign_bits]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   calc
     _ = ρ i j * (phaseSign (liftPhase seed b) i * phaseSign (liftPhase seed b) j) := by ring
@@ -199,7 +191,7 @@ theorem readout_prob_fold (ρ : Matrix (I → Bool) (I → Bool) ℝ)
   have hroot : Real.sqrt (Fintype.card (I → Bool) : ℝ) ^ 2 = (Fintype.card (I → Bool) : ℝ) :=
     Real.sq_sqrt (le_of_lt words_pos)
   simp only [readoutProb, quad_eq_dot, dotProduct, Matrix.mulVec, Finset.mul_sum, readout_amplitude,
-    phase_bits_sign, Finset.sum_div]
+    sign_bits, Finset.sum_div]
   refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
   calc
     _ = (phaseSign (liftPhase (foldPhase seed p) true) x *
@@ -216,7 +208,7 @@ theorem readout_prob_complex (ρ : Matrix (I → Bool) (I → Bool) ℂ)
 
 private theorem phase_sign_sq (seed : PhaseTerm I → Bool) (z : I → Bool) :
     phaseSign seed z ^ 2 = 1 := by
-  rw [← phase_bits_sign]
+  rw [← sign_bits]
   cases phaseBits seed z <;> norm_num [boolSign]
 
 private theorem sum_fold_signs (seed : PhaseCoefficients I → Bool) (x y : I → Bool) :
@@ -240,7 +232,7 @@ theorem readout_sum (ρ : Matrix (I → Bool) (I → Bool) ℝ)
     (seed : PhaseCoefficients I → Bool) :
     (∑ p, readoutProb ρ seed p) = ρ.trace := by
   simp only [readout_prob_fold, ← Finset.sum_div, quad_eq_dot, dotProduct, Matrix.mulVec,
-    Finset.mul_sum, phase_bits_sign]
+    Finset.mul_sum, sign_bits]
   rw [Finset.sum_comm]
   have h (x : I → Bool) : (∑ p, ∑ y, phaseSign (liftPhase (foldPhase seed p) true) x *
       (ρ x y * phaseSign (liftPhase (foldPhase seed p) true) y)) =

@@ -130,11 +130,40 @@
       "statement": "A terminal XOR error contributes a sign determined by its binary dot product with each support word. If all such dot products vanish modulo two the phases are preserved. For the GHZ score, even parity preserves the equatorial term with the computational sample held fixed."
     }
   ],
-  "summary": "The source studies equatorial stabilizer tomography. This implementation proves the real equatorial circuit readout law, real phase moments, normalized Born weights, and unbiased real-observable scores with finite simultaneous confidence for the paired circuit and computational acquisitions.",
+  "summary": "The source studies equatorial stabilizer tomography. This implementation proves the real and complex third projector moments and establishes real equatorial circuit readout and paired-observable confidence.",
   "relations": [],
   "supplemental_results": [],
   "errata": [],
   "theorem_bindings": [
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.complex_support_iff",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (20) and Appendix E.1: even total multiplicities and the modulo-four diagonal tests force matching ket and bra multiplicities."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.diag_diff_even",
+      "claims": [
+        "c007"
+      ],
+      "note": "The real parity test implies that each signed complex diagonal frequency is even."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_phase_unit",
+      "claims": [
+        "c005"
+      ],
+      "note": "The modulo-four phase vector has unit squared norm."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_tensor_entry",
+      "claims": [
+        "c002",
+        "c007"
+      ],
+      "note": "Eq. (19): the uniform complex ensemble's third normalized projector moment is d⁻³ for matching ket and bra multisets and zero otherwise."
+    },
     {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.diagonal_variance_le",
       "claims": [
@@ -319,6 +348,13 @@
       "note": "Real equatorial phases with a common random sign are six-wise independent."
     },
     {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.sign_bits",
+      "claims": [
+        "c005"
+      ],
+      "note": "Relates the Boolean sign representation to the actual phase amplitude."
+    },
+    {
       "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.tuple_phase_mean",
       "claims": [
         "c007"
@@ -495,14 +531,39 @@
         "c001"
       ],
       "note": "Taking the real part of the input preserves real-vector Born quadratics."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment.physical_tuple_mean",
+      "claims": [
+        "c007"
+      ],
+      "note": "The uniform real six-factor sign moment is invariant under removing the auxiliary common bit."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment.real_tensor_entry",
+      "claims": [
+        "c002",
+        "c007"
+      ],
+      "note": "Eq. (18): the physical uniform real ensemble's third normalized projector moment is d⁻³ for even word multiplicities and zero otherwise."
     }
   ],
   "coverage_claims": {
     "math": {
       "rank": "C",
       "target": "Derive unbiased physical paired measurement scores, their moments and the fixed-state and averaged variance bounds for real and complex equatorial measurements.",
-      "boundary": "Proves the real branch's circuit readout law, unbiased paired scores and a centered squared Frobenius variance bound, and transports finite paired confidence to the real readout on complex input states. The complex ESPOVM branch and average-case constants remain open.",
+      "boundary": "Proves the normalized real and complex third projector moments in Lemma 1. The real branch also has a circuit readout law, unbiased paired scores, and finite simultaneous confidence controlled by the centered squared Frobenius norm. Complex circuit readout, complex score variance, and average-state constants remain open.",
       "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport.complex_support_iff",
+          "coverage": "restricted",
+          "note": "Eq. (20) and Appendix E.1: even total multiplicities and the modulo-four diagonal tests force matching ket and bra multiplicities."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complex_tensor_entry",
+          "coverage": "restricted",
+          "note": "Eq. (19): the uniform complex ensemble's third normalized projector moment is d⁻³ for matching ket and bra multisets and zero otherwise."
+        },
         {
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence",
           "coverage": "restricted",
@@ -587,6 +648,11 @@
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.normalized_phase_probability",
           "coverage": "restricted",
           "note": "With a unit phase vector the Born factor is multiplied by the dimension and divided by the seed count, as in the RESPOVM model."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealTensorMoment.real_tensor_entry",
+          "coverage": "restricted",
+          "note": "Eq. (18): the physical uniform real ensemble's third normalized projector moment is d⁻³ for even word multiplicities and zero otherwise."
         }
       ]
     },
@@ -684,6 +750,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "9f8f8fe42b85a87ebe7f62066c3da74f4f9a8a7a"
+    "library_commit": "5a7c650981cb475484bbcec20029c667a50016fb"
   }
 }
