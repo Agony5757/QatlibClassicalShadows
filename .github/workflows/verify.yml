@@ -71,3 +71,14 @@ jobs:
           "$RUNNER_TEMP/shadows-meta/bin/python" -B scripts/check_work_identities.py --reference .lake/reference-metadata
           git diff --exit-code -- metadata
           test -z "$(git ls-files --others --exclude-standard metadata)"
+      - name: Upload compiled declaration registry
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: declaration-registry
+          path: |
+            .lake/metadata/declarations.jsonl
+            .lake/metadata/declarations.manifest.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1

@@ -5,7 +5,7 @@ An independent Lean 4 repository for the first C03 batch of the Qatlib 10,000-pa
 | Paper | Scope |
 | --- | --- |
 | MinCliffMUB24 | Finite-field S/CZ/H circuits and the separate Z setting give a complete MUB measurement. The source three-qubit circuit gives trace overlap 1/8 and aligned fidelity variance 49/8. Uniform Born moments and the mixed-state identity are also proved. |
-| EquatStabSh25 | Born label laws for the real and complex equatorial circuits and normalized third projector operators for both ensembles. Paired measurements give simultaneous confidence for Hermitian observables in the complex scheme and real symmetric observables in the real scheme. The copy bounds include both acquisitions and integer rounding. |
+| EquatStabSh25 | All-to-all CZ schedules with local Pauli readout realize the real and complex Born label laws. Both ensembles have exact distinct projector counts and normalized third projector operators. Paired measurements give simultaneous confidence for Hermitian observables in the complex scheme and real symmetric observables in the real scheme. The copy bounds include both acquisitions and integer rounding. |
 | BrickShad23 | The periodic two-copy operator contraction and full-support frame diagonal for independent finite gate draws satisfying the local identity/swap range condition, together with two-sided inverse-frame bounds. |
 
 The fixed editions, digests, source locators, and public baseline are recorded in [the batch manifest](workflow/batch.json).
