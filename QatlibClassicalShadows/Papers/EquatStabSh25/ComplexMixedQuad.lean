@@ -15,8 +15,9 @@ open scoped BigOperators ComplexOrder
 open Finset Matrix
 
 namespace QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad
-open QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout
 
+open QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix
+open QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout
 open Qatlib.Foundations.BooleanFourier.CubeExpansion
 open QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
 open QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport
