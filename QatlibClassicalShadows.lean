@@ -1,6 +1,9 @@
 module
 
+public import QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame
+public import QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl
 public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
+public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
 public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity

@@ -41,14 +41,49 @@
           "fqn": "QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.factor_from_transfer",
           "note": "The normalization of the transfer trace agrees with Eq. (10).",
           "statement": "theorem factor_from_transfer (k : ℕ) :\n    (transfer ^ (k + 1)).trace / (300 : ℝ) ^ (k + 1) = periodicFactor k"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.unshifted_entry",
+          "note": "Eq. (15): the unshifted brick matrix entries are the sum of identity and simultaneous two-site copy exchange.",
+          "statement": "theorem unshifted_entry : ∀ (x y : QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.Bond),\n  QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.unshifted x y =\n    QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.feature x 0 *\n        QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.feature y 0 +\n      QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.feature x 1 *\n        QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.feature y 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.shifted_entry",
+          "note": "Eq. (15): the shifted full-support brick gives four times simultaneous exchange minus the identity.",
+          "statement": "theorem shifted_entry : ∀ (x y : QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.Bond),\n  QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.shifted x y =\n    4 * QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.feature x 1 *\n        QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.feature y 1 -\n      QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.feature x 0 *\n        QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.feature y 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.periodic_operator_trace",
+          "note": "Eq. (15): the actual two-layer operator trace in the doubled-qubit computational basis is the transfer power trace, including the periodic seam, at every positive brick count.",
+          "statement": "theorem periodic_operator_trace : ∀ (n : ℕ),\n  (QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.firstLayer n *\n        QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.secondLayer n).trace =\n    (QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer ^ (n + 1)).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.normalized_operator_trace",
+          "note": "Dividing the operator contraction by the local 20 and 15 factors yields the already verified Eq. (10) scalar.",
+          "statement": "theorem normalized_operator_trace : ∀ (n : ℕ),\n  (QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.firstLayer n *\n          QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.secondLayer n).trace /\n      300 ^ (n + 1) =\n    QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodicFactor n"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.measurement_moment",
+          "note": "Eq. (21): trace and flip trace fix the two-copy measurement-seed moment to (I+F)/20 for a finite unitary ensemble with local Schur–Weyl range.",
+          "statement": "theorem measurement_moment : ∀ {G : Type} [inst : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n    QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.SwapRange μ U →\n      ∀ (P : QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n        Matrix.trace P = 1 →\n          (P * P).trace = 1 →\n            QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.moment μ U P =\n              (1 / 20) • (1 + QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.flip)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.active_moment",
+          "note": "Eqs. (22)–(23): a traceless input of trace-square four has second moment (4F−I)/15 under the same local commutant condition.",
+          "statement": "theorem active_moment : ∀ {G : Type} [inst : Fintype G] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n    QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.SwapRange μ U →\n      ∀ (W : QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n        Matrix.trace W = 0 →\n          (W * W).trace = 4 →\n            QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.moment μ U W =\n              (1 / 15) • (4 • QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.flip - 1)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.periodic_frame_diagonal",
+          "note": "Eqs. (15), (20)–(24): independent gate draws on the two staggered matchings give the exact Eq. (10) frame diagonal for trace-normalized measurement seeds and full-support Pauli factors, under a local two-copy Schur–Weyl range condition.",
+          "statement": "theorem periodic_frame_diagonal : ∀ {G H : Type} [inst : Fintype G] [inst_1 : Fintype H] (n : ℕ)\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n  (U : G → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op)\n  (V : H → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n  (∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) →\n    (∀ (h : H), Matrix.conjTranspose (V h) * V h = 1) →\n      QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.SwapRange μ U →\n        QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.SwapRange ν V →\n          ∀ (P W : Fin (n + 1) → QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl.Op),\n            (∀ (i : Fin (n + 1)), Matrix.trace (P i) = 1) →\n              (∀ (i : Fin (n + 1)), (P i * P i).trace = 1) →\n                (∀ (i : Fin (n + 1)), Matrix.trace (W i) = 0) →\n                  (∀ (i : Fin (n + 1)), (W i * W i).trace = 4) →\n                    QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame.frameDiagonal n μ ν U V P W =\n                      ↑(QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds.periodicFactor n)"
         }
       ],
       "dimensions": {
         "math": {
           "published_rank": "C",
           "proposed_rank": "C",
-          "source_location": "Eq. (10); §3.1, Eq. (38)",
-          "reason": "Derives the two-state transfer entries from the local swap traces and proves its trace recurrence and positivity. The equality between the physical circuit frame and the two-copy periodic contraction remains open."
+          "source_location": "§3.1 Lemma 3, Eqs. (15), (20)–(24); Appendix A Lemma 6",
+          "reason": "For full periodic shifted-brick support, the finite two-layer expectation contracts to Eq. (10) at every positive brick count. The local identity/swap range from Lemma 6 is an explicit ensemble hypothesis. A proof of that range for Haar measure or concrete Clifford gates, off-diagonal Pauli elements and the open-boundary circuit remain outside this result."
         },
         "asymptotic": {
           "published_rank": "D",
@@ -58,9 +93,9 @@
         },
         "circuit": {
           "published_rank": "D",
-          "proposed_rank": "D",
-          "source_location": "Theorem 1; §3.1",
-          "reason": "No new circuit-law, random-unitary or design proof."
+          "proposed_rank": "C",
+          "source_location": "§3.1 Lemma 3, Eqs. (15), (20)–(24); Appendix A Lemma 6",
+          "reason": "The two independent finite gate draws per brick use the distinct unshifted and shifted two-site matchings. The periodic seam and normalization are explicit. The local design range is assumed. Off-diagonal characters, open boundaries and the physical synthesis of a specific gate ensemble remain open."
         },
         "resource": {
           "published_rank": "D",
@@ -73,6 +108,18 @@
         {
           "path": "QatlibClassicalShadows/Papers/BrickShad23/PeriodicTransfer.lean",
           "sha256": "fc0d6cf4beae5832df1f23e547727523ba6060745ebc833c6b93773589260ce7"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/BrickShad23/PeriodicOperator.lean",
+          "sha256": "c77445ff5c70e322625463892db12c2afbc4283e1d89ecb5ec9cf07311e764a8"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/BrickShad23/LocalTwirl.lean",
+          "sha256": "9ce0b0fd9fbf20abf6d9b61ced78fdbd3d6f1a09ab1a0b84feabc92b51dc45be"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/BrickShad23/IndependentFrame.lean",
+          "sha256": "8da962054170ca27a7bdcce39847bf7b3f6b959896bc8ddb946f8aab38ce2ae2"
         }
       ]
     },
