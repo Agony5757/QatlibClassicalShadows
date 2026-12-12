@@ -12,6 +12,9 @@ import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
 import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
 import all QatlibClassicalShadows.Papers.BrickShad23.ThreeDesignVariance
 import all QatlibClassicalShadows.Papers.BrickShad23.VarianceAndCopies
+import all QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography
+import all QatlibClassicalShadows.Papers.ElbenRandMeas19.HigherMomentsAndError
+import all QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls
 import all QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport
 import all QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad
