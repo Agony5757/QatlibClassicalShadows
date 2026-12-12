@@ -9,6 +9,10 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 ARXIV = r"(?:[0-9]{4}\.[0-9]{4,5}|[A-Za-z][A-Za-z0-9.-]*/[0-9]{7})"
+XMP_METADATA_DATE = re.compile(
+    rb'xmp:MetadataDate="[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{6}\+00:00"'
+)
+PDF_TRAILER_ID = re.compile(rb'/ID \[<[0-9a-f]{32}><[0-9a-f]{32}>\]')
 
 
 def load(path):
@@ -39,6 +43,11 @@ def roster():
             raise ValueError(f"{pid}: expected the exact arXiv edition of {work}")
         if source["url"] != f"https://arxiv.org/pdf/{edition}" or not re.fullmatch(r"[0-9a-f]{64}", source["sha256"]):
             raise ValueError(f"{pid}: invalid fixed PDF URL or SHA-256")
+        if "canonical_pdf_sha256" in source or "canonical_pdf_bytes" in source:
+            csha = source.get("canonical_pdf_sha256")
+            cbytes = source.get("canonical_pdf_bytes")
+            if not isinstance(csha, str) or not re.fullmatch(r"[0-9a-f]{64}", csha) or not isinstance(cbytes, int) or cbytes <= 0:
+                raise ValueError(f"{pid}: invalid canonical PDF digest or byte length")
         if pid in ids or work in works or qa in atlas_ids:
             raise ValueError(f"{pid}: duplicate paper identity")
         ids.add(pid)
@@ -57,14 +66,32 @@ def roster():
     return papers
 
 
-def matches(path, expected):
+def canonical_pdf_digest(data):
+    masked, xmp_count = XMP_METADATA_DATE.subn(
+        rb'xmp:MetadataDate="0000-00-00T00:00:00.000000+00:00"', data
+    )
+    masked, id_count = PDF_TRAILER_ID.subn(
+        rb'/ID [<00000000000000000000000000000000><00000000000000000000000000000000>]', masked
+    )
+    if xmp_count != 1 or id_count != 1:
+        return None
+    return hashlib.sha256(masked).hexdigest()
+
+
+def match_pdf(path, source):
     if not path.is_file():
-        return False
-    with path.open("rb") as stream:
-        if stream.read(5) != b"%PDF-":
-            return False
-        stream.seek(0)
-        return hashlib.file_digest(stream, "sha256").hexdigest() == expected
+        return None, None
+    data = path.read_bytes()
+    if not data.startswith(b"%PDF-"):
+        return None, None
+    raw = hashlib.sha256(data).hexdigest()
+    if raw == source["sha256"]:
+        return "exact", raw
+    csha = source.get("canonical_pdf_sha256")
+    cbytes = source.get("canonical_pdf_bytes")
+    if csha and cbytes and len(data) == cbytes and canonical_pdf_digest(data) == csha:
+        return "canonical_restamp", raw
+    return None, raw
 
 
 def fetch(paper, directory):
@@ -72,16 +99,30 @@ def fetch(paper, directory):
     edition, expected = source["versioned_arxiv_id"], source["sha256"]
     filename = edition.replace("/", "__") + ".pdf"
     target = directory / filename
-    if matches(target, expected):
+    mode, actual = match_pdf(target, source)
+    if mode == "exact":
         print(f"verified existing {edition} {expected}")
+        return
+    if mode == "canonical_restamp":
+        print(
+            f"verified existing {edition} raw={actual} canonical={source['canonical_pdf_sha256']} "
+            f"(arXiv pikepdf XMP/ID restamp of frozen {expected})"
+        )
         return
     with TemporaryDirectory(dir=directory) as tmp:
         subprocess.run(["qatlas", "parser", edition, "-o", tmp], check=True)
         pdf = Path(tmp) / filename
-        if not matches(pdf, expected):
-            raise ValueError(f"{edition}: downloaded PDF differs from the frozen SHA-256 {expected}")
+        mode, actual = match_pdf(pdf, source)
+        if mode is None:
+            raise ValueError(f"{edition}: downloaded PDF differs from the frozen SHA-256 {expected} (got {actual})")
         pdf.replace(target)
-    print(f"verified {edition} {expected}")
+    if mode == "exact":
+        print(f"verified {edition} {expected}")
+    else:
+        print(
+            f"verified {edition} raw={actual} canonical={source['canonical_pdf_sha256']} "
+            f"(arXiv pikepdf XMP/ID restamp of frozen {expected})"
+        )
 
 
 def main():
