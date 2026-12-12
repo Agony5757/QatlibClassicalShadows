@@ -30,13 +30,13 @@ def entry (M : Twin) (z : Bond × Bond) : ℂ :=
 private theorem id_entry (z : Bond × Bond) :
     entry 1 z = (feature z.1 0 : ℂ) * (feature z.2 0 : ℂ) := by
   rcases z with ⟨⟨⟨a,b⟩,⟨c,d⟩⟩,⟨⟨u,v⟩,⟨w,s⟩⟩⟩
-  simp only [entry, Matrix.one_apply, feature, if_pos, Prod.mk.injEq]
+  simp only [entry, Matrix.one_apply, feature, ite_eq_left, Prod.mk.injEq]
   split_ifs <;> simp_all
 
 private theorem flip_entry (z : Bond × Bond) :
     entry flip z = (feature z.1 1 : ℂ) * (feature z.2 1 : ℂ) := by
   rcases z with ⟨⟨⟨a,b⟩,⟨c,d⟩⟩,⟨⟨u,v⟩,⟨w,s⟩⟩⟩
-  simp only [entry, flip, feature, one_ne_zero, if_false, Prod.swap_prod_mk, Prod.mk.injEq]
+  simp only [entry, LocalTwirl.flip, feature, one_ne_zero, ite_false, Prod.swap_prod_mk, Prod.mk.injEq]
   split_ifs <;> simp_all
 
 private theorem first_entry {G : Type} [Fintype G] (μ : FinDist G) (U : G → Op)
@@ -149,15 +149,21 @@ theorem periodic_frame_diagonal {G H : Type} [Fintype G] [Fintype H] (n : ℕ)
   have htrace : frameDiagonal n μ ν U V P W =
       ((∑ g, weight μ g • sampledLayer n (firstSites n) U P g) *
         (∑ h, weight ν h • sampledLayer n (lastSites n) V W h)).trace := by
-    simp only [frameDiagonal, Matrix.sum_mul, Matrix.mul_sum, Matrix.smul_mul, Matrix.mul_smul,
-      Matrix.trace_sum, Matrix.trace_smul, smul_eq_mul, smul_smul, mul_assoc, Finset.mul_sum]
+    simp only [frameDiagonal, Matrix.sum_mul, Matrix.smul_mul, Matrix.mul_smul,
+      Matrix.trace_sum, Matrix.trace_smul, smul_eq_mul, mul_assoc, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro h _
+    apply Finset.sum_congr rfl
+    intro g _
+    ring
   rw [htrace, upperMean, lowerMean, Matrix.smul_mul, Matrix.mul_smul, ← Matrix.map_mul,
     Matrix.trace_smul, Matrix.trace_smul, ← AddMonoidHom.map_trace]
   simp only [smul_eq_mul, Complex.ofRealHom_eq_coe]
   rw [← normalized_operator_trace n]
   push_cast
   rw [← mul_assoc, ← mul_pow]
-  norm_num
-  ring
+  rw [show (1/20 : ℂ) * (1/15 : ℂ) = (300 : ℂ)⁻¹ by norm_num,
+    inv_pow, div_eq_mul_inv, mul_comm]
 
 end QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame

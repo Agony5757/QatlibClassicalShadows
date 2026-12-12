@@ -17,6 +17,14 @@ example : (firstLayer 0 * secondLayer 0).trace = 60 := by
   norm_num [Qatlib.Papers.BrickShad23.TraceRecurrence.periodicTrace,
     Qatlib.Papers.BrickShad23.TraceRecurrence.periodicAux]
 
+-- Two bricks have distinct matchings. Closing the periodic seam gives
+-- 4752, the four-wire value before division by the two local normalizations.
+example : (firstLayer 1 * secondLayer 1).trace = 4752 := by
+  rw [periodic_operator_trace,
+    QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.transfer_trace]
+  norm_num [Qatlib.Papers.BrickShad23.TraceRecurrence.periodicTrace,
+    Qatlib.Papers.BrickShad23.TraceRecurrence.periodicAux]
+
 -- The one-brick measurement has diagonal frame coefficient one fifth.
 example {G H : Type} [Fintype G] [Fintype H]
     (μ : FinDist G) (ν : FinDist H) (U : G → Op) (V : H → Op)
