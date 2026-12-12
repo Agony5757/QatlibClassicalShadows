@@ -1,7 +1,10 @@
 module
 
+public import QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame
 public import QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame
 public import QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl
+public import QatlibClassicalShadows.Papers.BrickShad23.OpenTransfer
+public import QatlibClassicalShadows.Papers.BrickShad23.PauliFrame
 public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
 public import QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
