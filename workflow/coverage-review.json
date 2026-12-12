@@ -3360,6 +3360,942 @@
         }
       ]
     },
+    "HuHamShad21": {
+      "source": {
+        "url": "https://arxiv.org/pdf/2102.10132v2",
+        "versioned_arxiv_id": "2102.10132v2",
+        "sha256": "ba45d801a55992bd2b05db271661a41b29b082b59f01264c5c320cf16703705b"
+      },
+      "source_file": "QatlibClassicalShadows/Papers/HuHamShad21/ChannelAndReconstruction.lean",
+      "source_file_sha256": "d395dbba587ade4e93d1a28c712970a2807f30911c797f34bacbfd53df0b3ff8",
+      "candidate_bindings": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.alphaD_long_time",
+          "note": "Eq. (10): α_D(0, 0) = D + 1 in the long-time limit.",
+          "statement": "theorem alphaD_long_time : ∀ (D : ℕ), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.alphaD D 0 0 = ↑D + 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.basisProj_mul_trace",
+          "note": "Computational-basis projector trace identity Tr(|b⟩⟨b| A) = A_{bb}.",
+          "statement": "theorem basisProj_mul_trace : ∀ {D : ℕ} (b : Fin D) (A : Qatlib.Foundations.PureStateMath.Operator D),\n  (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.basisProj b * A).trace = A b b"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.betaD_long_time",
+          "note": "Eq. (10): β_D(0, 0) = D + 1 in the long-time limit.",
+          "statement": "theorem betaD_long_time : ∀ (D : ℕ), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.betaD D 0 0 = ↑D + 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.bornProb_eq_complex",
+          "note": "Eq. (1): Born probability equals complex diagonal entry (U ρ U†)_{bb} for Hermitian ρ.",
+          "statement": "theorem bornProb_eq_complex : ∀ {D : ℕ} (U : Qatlib.Foundations.PureStateMath.Operator D) {ρ : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian ρ →\n    ∀ (b : Fin D),\n      ↑(QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.bornProb U ρ b) =\n        (U * ρ * Matrix.conjTranspose U) b b"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.bornProb_hamiltonianEvolution_eq_record",
+          "note": "Definitional bridge between bornProb (HamiltonianEvolution H t) and locked Qatlib ZeroTimeReadout.record.",
+          "statement": "theorem bornProb_hamiltonianEvolution_eq_record : ∀ {D : ℕ} (H ρ : Qatlib.Foundations.PureStateMath.Operator D) (t : ℝ) (b : Fin D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.bornProb\n      (Qatlib.Foundations.PureStateMath.HamiltonianEvolution H t) ρ b =\n    Qatlib.Papers.HuHamShad21.ZeroTimeReadout.record H t ρ b"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.bornProb_nonneg",
+          "note": "Eq. (1): nonnegativity of Born measurement probabilities on density operators.",
+          "statement": "theorem bornProb_nonneg : ∀ {D : ℕ} (U : Qatlib.Foundations.PureStateMath.Operator D) {ρ : Qatlib.Foundations.PureStateMath.Operator D},\n  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n    ∀ (b : Fin D), 0 ≤ QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.bornProb U ρ b"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.classicalShadow_unbiased",
+          "note": "Eq. (2): applying any ℂ-linear inverse M⁻¹ of shadowChannel to snapshots yields E[ρ̂] = ρ.",
+          "statement": "theorem classicalShadow_unbiased : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n  (Minv : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D)\n  {ρ : Qatlib.Foundations.PureStateMath.Operator D},\n  Minv (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U ρ) = ρ →\n    ∑ i,\n        ↑(μ.prob i) •\n          ∑ b,\n            (U i * ρ * Matrix.conjTranspose (U i)) b b •\n              Minv (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot (U i) b) =\n      ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.coherenceWitnessState_density",
+          "note": "Eq. (9): opposite-coherence D-dimensional pure states used in the zero-time witness are density operators.",
+          "statement": "theorem coherenceWitnessState_density : ∀ {D : ℕ} (hD : 2 ≤ D) (sign : Bool),\n  Qatlib.Foundations.PureStateMath.IsDensityOperator\n    (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.coherenceWitnessState hD sign)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart_add",
+          "note": "Additivity of the computational-basis diagonal projection diagPart.",
+          "statement": "theorem diagPart_add : ∀ {D : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart (A + B) =\n    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart A +\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart_add_offDiagPart",
+          "note": "Orthogonal splitting diag(A) + P_o(A) = A.",
+          "statement": "theorem diagPart_add_offDiagPart : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart A +\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart A =\n    A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart_apply",
+          "note": "Entrywise formula for diagPart.",
+          "statement": "theorem diagPart_apply : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D) (i j : Fin D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart A i j = if i = j then A i i else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart_diagPart",
+          "note": "Idempotency of diagPart.",
+          "statement": "theorem diagPart_diagPart : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart\n      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart A) =\n    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart_hermitian",
+          "note": "diagPart preserves Hermiticity.",
+          "statement": "theorem diagPart_hermitian : ∀ {D : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian A →\n    Matrix.IsHermitian (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart A)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart_offDiagPart",
+          "note": "Orthogonality diagPart ∘ offDiagPart = 0.",
+          "statement": "theorem diagPart_offDiagPart : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart\n      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart A) =\n    0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart_one",
+          "note": "diagPart fixes the identity operator.",
+          "statement": "theorem diagPart_one : ∀ {D : ℕ}, QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart 1 = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart_smul",
+          "note": "Scalar homogeneity of diagPart.",
+          "statement": "theorem diagPart_smul : ∀ {D : ℕ} (c : ℂ) (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart (c • A) =\n    c • QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD_add_mul_offRateD",
+          "note": "Eqs. (7)–(8): exact rate identity β_D(t)⁻¹ + D α_D(t)⁻¹ = 1.",
+          "statement": "theorem diagRateD_add_mul_offRateD : ∀ (D : ℕ) (r1 r2 : ℝ),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD D r1 r2 +\n      ↑D * QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offRateD D r1 r2 =\n    1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD_long_time",
+          "note": "Eq. (10): β_D(0, 0)⁻¹ = 1 / (D + 1) at long times.",
+          "statement": "theorem diagRateD_long_time : ∀ (D : ℕ), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD D 0 0 = 1 / (↑D + 1)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD_pos_of_ge_three",
+          "note": "Eq. (8): strict positivity β_D(t)⁻¹ > 0 for all 3 ≤ D and |r₁| < 1.",
+          "statement": "theorem diagRateD_pos_of_ge_three : ∀ {D : ℕ},\n  3 ≤ D →\n    ∀ {r1 : ℝ},\n      |r1| < 1 → ∀ (r2 : ℝ), 0 < QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD D r1 r2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD_pos_of_jensen",
+          "note": "Eq. (8): strict positivity β_D(t)⁻¹ > 0 for ALL 2 ≤ D under the real-spectrum Cauchy–Schwarz bound r(2t) ≥ 2 r(t)² - 1.",
+          "statement": "theorem diagRateD_pos_of_jensen : ∀ {D : ℕ},\n  2 ≤ D →\n    ∀ {r1 r2 : ℝ},\n      |r1| ≤ 1 →\n        2 * r1 ^ 2 - 1 ≤ r2 → 0 < QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD D r1 r2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD_zero_time",
+          "note": "Eq. (9): traceless-diagonal transmission rate equals β_D(0)⁻¹ = 1.",
+          "statement": "theorem diagRateD_zero_time : ∀ {D : ℕ}, 2 ≤ D → QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD D 1 1 = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.empiricalTwoCopyUStat_unbiased",
+          "note": "Eq. (4): exact finite-sample U-statistic (1/(M(M-1))) ∑_{i≠j} Tr(O (ρ̂_i ⊗ ρ̂_j)) is unbiased for Tr(O (ρ ⊗ ρ)).",
+          "statement": "theorem empiricalTwoCopyUStat_unbiased : ∀ {ι : Type} [inst : Fintype ι] {D M : ℕ},\n  2 ≤ M →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι) (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n      (hU : ∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i))\n      (Minv : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D)\n      {ρ : Qatlib.Foundations.PureStateMath.Operator D} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n      Minv (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U ρ) = ρ →\n        ∀ (O : Matrix (Fin D × Fin D) (Fin D × Fin D) ℂ),\n          have law := QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU hρ;\n          ((QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.iidFinDist law M).expect fun ω =>\n              QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.empiricalTwoCopyUStat O fun k =>\n                Minv\n                  (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot (U (ω k).1) (ω k).2)) =\n            (O * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ρ ρ).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.ensembleOffDiagOverlap_self",
+          "note": "Diagonal fourth-moment overlap identity for finite unitary ensembles.",
+          "statement": "theorem ensembleOffDiagOverlap_self : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D) (a : Fin D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.ensembleOffDiagOverlap μ U a a =\n    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.ensembleDiagFourthMoment μ U a"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.gram4_mul_wg4_eq_delta",
+          "note": "Appendix A: exact symbolic proof of the 24×24 S₄ Weingarten inverse G · Wg = I for all D ≠ 0, ±1, ±2, ±3.",
+          "statement": "theorem gram4_mul_wg4_eq_delta : ∀ (D : ℂ),\n  D ≠ 0 →\n    D ^ 2 - 1 ≠ 0 →\n      D ^ 2 - 4 ≠ 0 →\n        D ^ 2 - 9 ≠ 0 →\n          ∀ (σ τ : Equiv.Perm (Fin 4)),\n            ∑ π,\n                QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.gram4 D σ π *\n                  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.wg4 D (π⁻¹ * τ) =\n              if σ = τ then 1 else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamChannel_and_recon_long_time_twoDesign",
+          "note": "Eq. (10): at r₁ = r₂ = 0, hamChannel equals the unitary 2-design channel (ρ + Tr(ρ) I)/(D + 1) and hamRecon equals (D + 1) σ - Tr(σ) I.",
+          "statement": "theorem hamChannel_and_recon_long_time_twoDesign : ∀ {D : ℕ},\n  0 < D →\n    ∀ (ρ σ : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamChannel D 0 0 ρ =\n          QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoDesignShadowChannel D ρ ∧\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoDesignShadowChannel D ρ =\n            (1 / (↑D + 1)) • (ρ + Matrix.trace ρ • 1) ∧\n          QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamRecon D 0 0 σ =\n            (↑↑D + 1) • σ - Matrix.trace σ • 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamChannel_hamRecon",
+          "note": "Eq. (11): exact right inverse M(M⁻¹(σ)) = σ.",
+          "statement": "theorem hamChannel_hamRecon : ∀ {D : ℕ},\n  0 < D →\n    ∀ {r1 r2 : ℝ},\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offRateD D r1 r2 ≠ 0 →\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD D r1 r2 ≠ 0 →\n          ∀ (σ : Qatlib.Foundations.PureStateMath.Operator D),\n            QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamChannel D r1 r2\n                (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamRecon D r1 r2 σ) =\n              σ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamChannel_zero_time",
+          "note": "Eq. (9): at t = 0, hamChannel D 1 1 ρ = diagPart ρ = (1/D) I + ρ_d.",
+          "statement": "theorem hamChannel_zero_time : ∀ {D : ℕ},\n  2 ≤ D →\n    ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamChannel D 1 1 ρ =\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamRecon_eq_eleven",
+          "note": "Eq. (11): explicit unit-trace snapshot reconstruction ρ̂ = (1/D) I + α_D σ̂_o + β_D σ̂_d.",
+          "statement": "theorem hamRecon_eq_eleven : ∀ {D : ℕ} (r1 r2 : ℝ) {σ : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.trace σ = 1 →\n    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamRecon D r1 r2 σ =\n      (1 / ↑D) • 1 +\n          ↑(QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.alphaD D r1 r2) •\n            QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart σ +\n        ↑(QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.betaD D r1 r2) •\n          QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart σ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamRecon_hamChannel",
+          "note": "Eq. (11): exact left inverse M⁻¹(M(ρ)) = ρ whenever offRateD ≠ 0 and diagRateD ≠ 0.",
+          "statement": "theorem hamRecon_hamChannel : ∀ {D : ℕ},\n  0 < D →\n    ∀ {r1 r2 : ℝ},\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offRateD D r1 r2 ≠ 0 →\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD D r1 r2 ≠ 0 →\n          ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n            QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamRecon D r1 r2\n                (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamChannel D r1 r2 ρ) =\n              ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.lambdaD_long_time",
+          "note": "Eq. (10): λ_D(0, 0) = 0 in the long-time limit.",
+          "statement": "theorem lambdaD_long_time : ∀ (D : ℕ), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.lambdaD D 0 0 = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.lambdaD_zero_time",
+          "note": "Eq. (9): λ_D(1, 1) = 1 / (D + 1) at t = 0.",
+          "statement": "theorem lambdaD_zero_time : ∀ {D : ℕ}, 2 ≤ D → QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.lambdaD D 1 1 = 1 / (↑D + 1)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.linear_estimator_unbiased",
+          "note": "Eq. (3): single-shot classical shadow observable estimator ô = Re Tr(O ρ̂) is unbiased under shadowShotLaw.",
+          "statement": "theorem linear_estimator_unbiased : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n  (hU : ∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i))\n  (Minv : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D)\n  {ρ : Qatlib.Foundations.PureStateMath.Operator D} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  Minv (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U ρ) = ρ →\n    ∀ (O : Qatlib.Foundations.PureStateMath.Operator D),\n      ((QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU hρ).expect fun p =>\n          (O *\n                Minv\n                  (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot (U p.1) p.2)).trace.re) =\n        (O * ρ).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.nonlinear_twoCopy_product_unbiased",
+          "note": "Eq. (4): independent two-copy shadow product Tr(O (ρ̂₁ ⊗ ρ̂₂)) is unbiased for Tr(O (ρ ⊗ ρ)).",
+          "statement": "theorem nonlinear_twoCopy_product_unbiased : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n  (hU : ∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i))\n  (Minv : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D)\n  {ρ : Qatlib.Foundations.PureStateMath.Operator D} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  Minv (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U ρ) = ρ →\n    ∀ (O : Matrix (Fin D × Fin D) (Fin D × Fin D) ℂ),\n      have law := QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU hρ;\n      ∑ p₁,\n          ∑ p₂,\n            law.prob p₁ * law.prob p₂ *\n              (O *\n                    Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                      (Minv (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot (U p₁.1) p₁.2))\n                      (Minv\n                        (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot (U p₂.1)\n                          p₂.2))).trace.re =\n        (O * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ρ ρ).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart_add",
+          "note": "Additivity of off-diagonal projection P_o.",
+          "statement": "theorem offDiagPart_add : ∀ {D : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart (A + B) =\n    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart A +\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart_apply",
+          "note": "Entrywise formula for offDiagPart.",
+          "statement": "theorem offDiagPart_apply : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D) (i j : Fin D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart A i j = if i = j then 0 else A i j"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart_diagPart",
+          "note": "Orthogonality offDiagPart ∘ diagPart = 0.",
+          "statement": "theorem offDiagPart_diagPart : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart\n      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart A) =\n    0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart_hermitian",
+          "note": "offDiagPart preserves Hermiticity.",
+          "statement": "theorem offDiagPart_hermitian : ∀ {D : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian A →\n    Matrix.IsHermitian (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart A)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart_offDiagPart",
+          "note": "Idempotency of offDiagPart.",
+          "statement": "theorem offDiagPart_offDiagPart : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart\n      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart A) =\n    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart_one",
+          "note": "offDiagPart annihilates the identity operator.",
+          "statement": "theorem offDiagPart_one : ∀ {D : ℕ}, QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart 1 = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart_scalarPart",
+          "note": "Orthogonality offDiagPart ∘ scalarPart = 0.",
+          "statement": "theorem offDiagPart_scalarPart : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart\n      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart A) =\n    0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart_smul",
+          "note": "Scalar homogeneity of offDiagPart.",
+          "statement": "theorem offDiagPart_smul : ∀ {D : ℕ} (c : ℂ) (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart (c • A) =\n    c • QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart_tracelessDiagPart",
+          "note": "Orthogonality offDiagPart ∘ tracelessDiagPart = 0.",
+          "statement": "theorem offDiagPart_tracelessDiagPart : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart\n      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart A) =\n    0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offRateD_long_time",
+          "note": "Eq. (10): α_D(0, 0)⁻¹ = 1 / (D + 1) at long times.",
+          "statement": "theorem offRateD_long_time : ∀ (D : ℕ), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offRateD D 0 0 = 1 / (↑D + 1)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offRateD_pos",
+          "note": "Eq. (8): strict positivity α_D(t)⁻¹ > 0 for all 2 ≤ D, |r₁| < 1, |r₂| ≤ 1.",
+          "statement": "theorem offRateD_pos : ∀ {D : ℕ},\n  2 ≤ D →\n    ∀ {r1 r2 : ℝ},\n      |r1| < 1 → |r2| ≤ 1 → 0 < QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offRateD D r1 r2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offRateD_zero_time",
+          "note": "Eq. (9): off-diagonal transmission rate vanishes identically α_D(0)⁻¹ = 0.",
+          "statement": "theorem offRateD_zero_time : ∀ {D : ℕ}, 2 ≤ D → QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offRateD D 1 1 = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.operator_three_sector_decomp",
+          "note": "Exact orthogonal three-sector decomposition A = (Tr(A)/D) I + A_o + A_d (Eqs. (7), (A5)).",
+          "statement": "theorem operator_three_sector_decomp : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart A +\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart A +\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart A =\n    A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.phase_perm_equivariant_shadowChannel",
+          "note": "Eqs. (5)–(7): any finite unitary ensemble equivariant under quarter-turn diagonal phase gates and coordinate permutations satisfies M(ρ) = (Tr ρ / D) I + c_o ρ_o + c_d ρ_d with c_d + D c_o = 1.",
+          "statement": "theorem phase_perm_equivariant_shadowChannel : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (hD : 2 ≤ D) (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D),\n  (∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i)) →\n    (∀ (a : Fin D) (A : Qatlib.Foundations.PureStateMath.Operator D),\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U\n            (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.phaseGate a * A *\n              Matrix.conjTranspose (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.phaseGate a)) =\n          QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.phaseGate a *\n              QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U A *\n            Matrix.conjTranspose (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.phaseGate a)) →\n      (∀ (π : Equiv.Perm (Fin D)) (A : Qatlib.Foundations.PureStateMath.Operator D),\n          QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U\n              (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.coordPermMat π * A *\n                Matrix.conjTranspose\n                  (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.coordPermMat π)) =\n            QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.coordPermMat π *\n                QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U A *\n              Matrix.conjTranspose\n                (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.coordPermMat π)) →\n        have a0 := ⟨0, ⋯⟩;\n        have a1 := ⟨1, ⋯⟩;\n        have c_o := QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.ensembleOffDiagOverlap μ U a0 a1;\n        have c_d := 1 - ↑D * c_o;\n        have lam := 1 / (↑D + 1) - c_o;\n        (∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n            QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U ρ =\n              QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel c_o c_d ρ) ∧\n          0 ≤ c_o ∧\n            0 ≤ c_d ∧\n              c_d + ↑D * c_o = 1 ∧\n                c_o = 1 / (↑D + 1) - lam ∧\n                  c_d = 1 / (↑D + 1) + ↑D * lam ∧\n                    -(1 / (↑D * (↑D + 1))) ≤ lam ∧\n                      lam ≤ 1 / (↑D + 1) ∧\n                        ∀ (a : Fin D),\n                          QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.ensembleDiagFourthMoment μ\n                              U a =\n                            2 / (↑D + 1) + (↑D - 1) * lam"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart_add",
+          "note": "Additivity of scalarPart.",
+          "statement": "theorem scalarPart_add : ∀ {D : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart (A + B) =\n    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart A +\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart_hermitian",
+          "note": "scalarPart preserves Hermiticity.",
+          "statement": "theorem scalarPart_hermitian : ∀ {D : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian A →\n    Matrix.IsHermitian (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart A)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart_offDiagPart",
+          "note": "Orthogonality scalarPart ∘ offDiagPart = 0.",
+          "statement": "theorem scalarPart_offDiagPart : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart\n      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart A) =\n    0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart_one",
+          "note": "scalarPart fixes the identity operator for D > 0.",
+          "statement": "theorem scalarPart_one : ∀ {D : ℕ}, 0 < D → QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart 1 = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart_scalarPart",
+          "note": "Idempotency of scalarPart for D > 0.",
+          "statement": "theorem scalarPart_scalarPart : ∀ {D : ℕ},\n  0 < D →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart\n          (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart A) =\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart_smul",
+          "note": "Scalar homogeneity of scalarPart.",
+          "statement": "theorem scalarPart_smul : ∀ {D : ℕ} (c : ℂ) (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart (c • A) =\n    c • QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart_tracelessDiagPart",
+          "note": "Orthogonality scalarPart ∘ tracelessDiagPart = 0 for D > 0.",
+          "statement": "theorem scalarPart_tracelessDiagPart : ∀ {D : ℕ},\n  0 < D →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart\n          (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart A) =\n        0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel_add",
+          "note": "Additivity of the measure-and-prepare shadow channel M.",
+          "statement": "theorem shadowChannel_add : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D) (A B : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U (A + B) =\n    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U A +\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel_matUnit_entry",
+          "note": "Matrix-unit channel entry formula used in the phase-and-permutation equivariance reduction.",
+          "statement": "theorem shadowChannel_matUnit_entry : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D) (p q : Fin D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U\n      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.matUnit p q) p q =\n    ↑(QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.ensembleOffDiagOverlap μ U p q)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel_one",
+          "note": "Eq. (1): unitality M(I) = I of every random-unitary shadow channel.",
+          "statement": "theorem shadowChannel_one : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D),\n  (∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i)) →\n    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U 1 = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel_smul",
+          "note": "ℂ-linearity of the shadow channel M.",
+          "statement": "theorem shadowChannel_smul : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D) (c : ℂ) (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U (c • A) =\n    c • QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot_hermitian",
+          "note": "Eq. (1): classical snapshots U† |b⟩⟨b| U are Hermitian.",
+          "statement": "theorem snapshot_hermitian : ∀ {D : ℕ} (U : Qatlib.Foundations.PureStateMath.Operator D) (b : Fin D),\n  Matrix.IsHermitian (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot U b)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot_mul_self",
+          "note": "Eq. (1): classical snapshots U† |b⟩⟨b| U are rank-1 projectors.",
+          "statement": "theorem snapshot_mul_self : ∀ {D : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator D},\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp U →\n    ∀ (b : Fin D),\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot U b *\n          QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot U b =\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot U b"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot_posSemidef",
+          "note": "Eq. (1): classical snapshots U† |b⟩⟨b| U are positive semidefinite.",
+          "statement": "theorem snapshot_posSemidef : ∀ {D : ℕ} (U : Qatlib.Foundations.PureStateMath.Operator D) (b : Fin D),\n  Matrix.PosSemidef (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot U b)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot_trace",
+          "note": "Eq. (1): classical snapshots U† |b⟩⟨b| U have unit trace.",
+          "statement": "theorem snapshot_trace : ∀ {D : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator D},\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp U →\n    ∀ (b : Fin D), Matrix.trace (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot U b) = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.spectralTensorSum_eq_evalSpecMon4",
+          "note": "Appendix A Eq. (A2): exact evaluation of the 4-fold unitary spectral contraction P_Λ(τ) across all 15 orbit partitions of S₄.",
+          "statement": "theorem spectralTensorSum_eq_evalSpecMon4 : ∀ {D : ℕ} (z : Fin D → ℂ),\n  (∀ (n : Fin D), z n * star (z n) = 1) →\n    ∀ (τ : Equiv.Perm (Fin 4)),\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.spectralTensorSum z τ =\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.evalSpecMon4 (↑D) (∑ n, z n)\n          (∑ n, star (z n)) (∑ n, z n ^ 2) (∑ n, star (z n) ^ 2)\n          (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.specMon4 τ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.sum_bornProb_eq_one",
+          "note": "Eq. (1): Born outcome probabilities sum to 1 for every unitary U and density operator ρ.",
+          "statement": "theorem sum_bornProb_eq_one : ∀ {D : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator D},\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp U →\n    ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator D},\n      Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n        ∑ b, QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.bornProb U ρ b = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.sum_ensembleOffDiagOverlap_eq_one",
+          "note": "Ensemble completeness identity ∑_b overlap(a, b) = 1 yielding c_d + D c_o = 1.",
+          "statement": "theorem sum_ensembleOffDiagOverlap_eq_one : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D),\n  (∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i)) →\n    ∀ (a : Fin D),\n      ∑ q, QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.ensembleOffDiagOverlap μ U a q = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.sum_snapshot_eq_one",
+          "note": "Completeness ∑_b snapshot(U, b) = I for unitary U.",
+          "statement": "theorem sum_snapshot_eq_one : ∀ {D : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator D},\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp U →\n    ∑ b, QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot U b = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.sum_wg4_eq",
+          "note": "Appendix A: exact closed-form sum ∑_{σ ∈ S₄} Wg_D(σ) = 1 / (D(D+1)(D+2)(D+3)).",
+          "statement": "theorem sum_wg4_eq : ∀ (D : ℂ),\n  D ≠ 0 →\n    D ^ 2 - 1 ≠ 0 →\n      D ^ 2 - 4 ≠ 0 →\n        D ^ 2 - 9 ≠ 0 →\n          ∑ π, QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.wg4 D π =\n            1 / (D * (D + 1) * (D + 2) * (D + 3))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tendsto_hamChannel_twoDesign",
+          "note": "Eq. (10): rigorous Filter.Tendsto convergence of λ_D, offRateD, diagRateD, and every matrix entry of hamChannel to twoDesignShadowChannel for any r(t) → 0.",
+          "statement": "theorem tendsto_hamChannel_twoDesign : ∀ {D : ℕ} {r : ℝ → ℝ},\n  Filter.Tendsto r Filter.atTop (nhds 0) →\n    ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n      Filter.Tendsto\n          (fun t => QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.lambdaD D (r t) (r (2 * t)))\n          Filter.atTop (nhds 0) ∧\n        Filter.Tendsto\n            (fun t => QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offRateD D (r t) (r (2 * t)))\n            Filter.atTop (nhds (1 / (↑D + 1))) ∧\n          Filter.Tendsto\n              (fun t =>\n                QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD D (r t) (r (2 * t)))\n              Filter.atTop (nhds (1 / (↑D + 1))) ∧\n            ∀ (i j : Fin D),\n              Filter.Tendsto\n                (fun t =>\n                  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamChannel D (r t) (r (2 * t)) ρ i\n                    j)\n                Filter.atTop\n                (nhds\n                  (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoDesignShadowChannel D ρ i j))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_diagPart",
+          "note": "Trace preservation Tr(diag(A)) = Tr(A).",
+          "statement": "theorem trace_diagPart : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  Matrix.trace (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart A) = Matrix.trace A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_hamRecon",
+          "note": "Eq. (11): reconstruction channel M⁻¹ preserves trace Tr(M⁻¹(σ̂)) = Tr(σ̂).",
+          "statement": "theorem trace_hamRecon : ∀ {D : ℕ},\n  0 < D →\n    ∀ (r1 r2 : ℝ) (σ : Qatlib.Foundations.PureStateMath.Operator D),\n      Matrix.trace (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamRecon D r1 r2 σ) =\n        Matrix.trace σ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_mul_diagPart_offDiagPart",
+          "note": "Hilbert–Schmidt orthogonality Tr(diag(A) B_o) = 0.",
+          "statement": "theorem trace_mul_diagPart_offDiagPart : ∀ {D : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator D),\n  (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart A *\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart B).trace =\n    0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_mul_offDiagPart_diagPart",
+          "note": "Hilbert–Schmidt orthogonality Tr(A_o diag(B)) = 0.",
+          "statement": "theorem trace_mul_offDiagPart_diagPart : ∀ {D : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator D),\n  (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart A *\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart B).trace =\n    0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_mul_scalarPart_tracelessDiagPart",
+          "note": "Hilbert–Schmidt orthogonality Tr(scalarPart(A) B_d) = 0.",
+          "statement": "theorem trace_mul_scalarPart_tracelessDiagPart : ∀ {D : ℕ},\n  0 < D →\n    ∀ (A B : Qatlib.Foundations.PureStateMath.Operator D),\n      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart A *\n            QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart B).trace =\n        0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_mul_shadowChannel",
+          "note": "Trace self-adjointness Tr(A M(B)) = Tr(M(A) B) of every random-unitary shadow channel.",
+          "statement": "theorem trace_mul_shadowChannel : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D) (A B : Qatlib.Foundations.PureStateMath.Operator D),\n  (A * QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U B).trace =\n    (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U A * B).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_mul_three_sector",
+          "note": "Exact Hilbert–Schmidt trace orthogonality Tr(AB) = Tr(A)Tr(B)/D + Tr(A_o B_o) + Tr(A_d B_d).",
+          "statement": "theorem trace_mul_three_sector : ∀ {D : ℕ},\n  0 < D →\n    ∀ (A B : Qatlib.Foundations.PureStateMath.Operator D),\n      (A * B).trace =\n        Matrix.trace A * Matrix.trace B / ↑D +\n            (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart A *\n                QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart B).trace +\n          (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart A *\n              QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart B).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_mul_tracelessDiagPart_offDiagPart",
+          "note": "Hilbert–Schmidt orthogonality Tr(A_d B_o) = 0.",
+          "statement": "theorem trace_mul_tracelessDiagPart_offDiagPart : ∀ {D : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator D),\n  (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart A *\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart B).trace =\n    0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_offDiagPart",
+          "note": "Off-diagonal part is traceless Tr(A_o) = 0.",
+          "statement": "theorem trace_offDiagPart : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  Matrix.trace (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart A) = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_scalarPart",
+          "note": "Trace preservation Tr(scalarPart(A)) = Tr(A) for D > 0.",
+          "statement": "theorem trace_scalarPart : ∀ {D : ℕ},\n  0 < D →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator D),\n      Matrix.trace (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart A) = Matrix.trace A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_shadowChannel",
+          "note": "Eq. (1): trace preservation Tr(M(A)) = Tr(A) of the finite-ensemble measure-and-prepare shadow channel.",
+          "statement": "theorem trace_shadowChannel : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D),\n  (∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i)) →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator D),\n      Matrix.trace (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U A) =\n        Matrix.trace A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_snapshot_mul",
+          "note": "Snapshot cyclic trace identity Tr(snapshot(U, b) A) = (U A U†)_{bb}.",
+          "statement": "theorem trace_snapshot_mul : ∀ {D : ℕ} (U : Qatlib.Foundations.PureStateMath.Operator D) (b : Fin D)\n  (A : Qatlib.Foundations.PureStateMath.Operator D),\n  (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot U b * A).trace =\n    (U * A * Matrix.conjTranspose U) b b"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_tracelessDiagPart",
+          "note": "Traceless diagonal part satisfies Tr(A_d) = 0 for D > 0.",
+          "statement": "theorem trace_tracelessDiagPart : ∀ {D : ℕ},\n  0 < D →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator D),\n      Matrix.trace (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart A) = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_twoRateChannel",
+          "note": "Every two-rate channel preserves trace for D > 0.",
+          "statement": "theorem trace_twoRateChannel : ∀ {D : ℕ},\n  0 < D →\n    ∀ (c_o c_d : ℝ) (A : Qatlib.Foundations.PureStateMath.Operator D),\n      Matrix.trace (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel c_o c_d A) =\n        Matrix.trace A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart_add",
+          "note": "Additivity of traceless diagonal projection P_d.",
+          "statement": "theorem tracelessDiagPart_add : ∀ {D : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart (A + B) =\n    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart A +\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart_hermitian",
+          "note": "tracelessDiagPart preserves Hermiticity.",
+          "statement": "theorem tracelessDiagPart_hermitian : ∀ {D : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian A →\n    Matrix.IsHermitian (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart A)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart_offDiagPart",
+          "note": "Orthogonality tracelessDiagPart ∘ offDiagPart = 0.",
+          "statement": "theorem tracelessDiagPart_offDiagPart : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart\n      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart A) =\n    0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart_one",
+          "note": "tracelessDiagPart annihilates the identity operator.",
+          "statement": "theorem tracelessDiagPart_one : ∀ {D : ℕ}, 0 < D → QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart 1 = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart_scalarPart",
+          "note": "Orthogonality tracelessDiagPart ∘ scalarPart = 0.",
+          "statement": "theorem tracelessDiagPart_scalarPart : ∀ {D : ℕ},\n  0 < D →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart\n          (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.scalarPart A) =\n        0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart_smul",
+          "note": "Scalar homogeneity of tracelessDiagPart.",
+          "statement": "theorem tracelessDiagPart_smul : ∀ {D : ℕ} (c : ℂ) (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart (c • A) =\n    c • QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart_tracelessDiagPart",
+          "note": "Idempotency of tracelessDiagPart.",
+          "statement": "theorem tracelessDiagPart_tracelessDiagPart : ∀ {D : ℕ},\n  0 < D →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart\n          (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart A) =\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel_add",
+          "note": "Additivity of twoRateChannel.",
+          "statement": "theorem twoRateChannel_add : ∀ {D : ℕ} (c_o c_d : ℝ) (A B : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel c_o c_d (A + B) =\n    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel c_o c_d A +\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel c_o c_d B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel_comp",
+          "note": "Composition law twoRateChannel a₁ b₁ ∘ twoRateChannel a₂ b₂ = twoRateChannel (a₁ a₂) (b₁ b₂).",
+          "statement": "theorem twoRateChannel_comp : ∀ {D : ℕ},\n  0 < D →\n    ∀ (a₁ b₁ a₂ b₂ : ℝ) (A : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel a₁ b₁\n          (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel a₂ b₂ A) =\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel (a₁ * a₂) (b₁ * b₂) A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel_one_one",
+          "note": "Identity law twoRateChannel 1 1 A = A.",
+          "statement": "theorem twoRateChannel_one_one : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel 1 1 A = A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel_smul",
+          "note": "ℂ-linearity of twoRateChannel.",
+          "statement": "theorem twoRateChannel_smul : ∀ {D : ℕ} (c_o c_d : ℝ) (z : ℂ) (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel c_o c_d (z • A) =\n    z • QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel c_o c_d A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.unit_trace_three_sector_decomp",
+          "note": "Eq. (7): unit-trace specialization ρ = (1/D) I + ρ_o + ρ_d.",
+          "statement": "theorem unit_trace_three_sector_decomp : ∀ {D : ℕ} {ρ : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.trace ρ = 1 →\n    (1 / ↑D) • 1 + QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart ρ +\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart ρ =\n      ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.upstream_zero_time_no_inverse_bridge",
+          "note": "Direct reuse bridge recovering locked upstream Qatlib.Papers.HuHamShad21.SourceStatements.ZeroTimeNoInverse.",
+          "statement": "theorem upstream_zero_time_no_inverse_bridge : Qatlib.Papers.HuHamShad21.SourceStatements.ZeroTimeNoInverse"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.weingarten_fourth_moment_exact",
+          "note": "Appendix A Eqs. (A2)–(A6): exact closed-form 4th-moment Weingarten contraction for arbitrary unitary spectrum sums S₁, S₁*, S₂, S₂*.",
+          "statement": "theorem weingarten_fourth_moment_exact : ∀ (D S1 S1c S2 S2c : ℂ),\n  D ≠ 0 →\n    D ^ 2 - 1 ≠ 0 →\n      D ^ 2 - 4 ≠ 0 →\n        D ^ 2 - 9 ≠ 0 →\n          ∑ τ,\n              (∑ σ, QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.wg4 D (σ⁻¹ * τ) +\n                  (D - 1) *\n                    ∑ σ ∈ QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagRowPerms4,\n                      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.wg4 D (σ⁻¹ * τ)) *\n                QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.evalSpecMon4 D S1 S1c S2 S2c\n                  (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.specMon4 τ) =\n            2 / (D + 1) + (D - 1) / (D ^ 2 * (D + 3) * (D ^ 2 - 1)) * ((S1 ^ 2 + S2) * (S1c ^ 2 + S2c) - 4 * S1 * S1c)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.weingarten_fourth_moment_spectrum",
+          "note": "Appendix A: exact spectral fourth-moment evaluation for any diagonal unitary phase spectrum Λ = diag(z_1, …, z_D); continuous U(D) Haar measure is represented by its exact Weingarten formula.",
+          "statement": "theorem weingarten_fourth_moment_spectrum : ∀ {D : ℕ},\n  4 ≤ D →\n    ∀ (z : Fin D → ℂ),\n      (∀ (n : Fin D), z n * star (z n) = 1) →\n        have S1 := ∑ n, z n;\n        have S1c := ∑ n, star (z n);\n        have S2 := ∑ n, z n ^ 2;\n        have S2c := ∑ n, star (z n) ^ 2;\n        ∑ τ,\n            (∑ σ, QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.wg4 (↑D) (σ⁻¹ * τ) +\n                (↑D - 1) *\n                  ∑ σ ∈ QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagRowPerms4,\n                    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.wg4 (↑D) (σ⁻¹ * τ)) *\n              QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.spectralTensorSum z τ =\n          2 / (↑D + 1) +\n            (↑D - 1) / (↑D ^ 2 * (↑D + 3) * (↑D ^ 2 - 1)) * ((S1 ^ 2 + S2) * (S1c ^ 2 + S2c) - 4 * S1 * S1c)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.weingarten_gue_factorized_lambda",
+          "note": "Eq. (8) & App. A: exact S₄ Weingarten evaluation under leading-D GUE spectral form factor Tr Λ(t) = D r(t), Tr Λ(2t) = D r(2t) reproduces λ_D(t) = ((D r(t)² + r(2t))² - 4 r(t)²)/((D+3)(D²-1)); continuous GUE eigenvalue measure deriving r(t) = J₁(2t)/t is parametrized via r.",
+          "statement": "theorem weingarten_gue_factorized_lambda : ∀ {D : ℕ},\n  4 ≤ D →\n    ∀ (r1 r2 : ℝ),\n      ∑ τ,\n          (∑ σ, QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.wg4 (↑D) (σ⁻¹ * τ) +\n              (↑D - 1) *\n                ∑ σ ∈ QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagRowPerms4,\n                  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.wg4 (↑D) (σ⁻¹ * τ)) *\n            QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.evalSpecMon4 (↑D) (↑D * ↑r1) (↑D * ↑r1)\n              (↑D * ↑r2) (↑D * ↑r2) (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.specMon4 τ) =\n        ↑(2 / (↑D + 1) + (↑D - 1) * QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.lambdaD D r1 r2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.zero_time_channel_and_record_no_inverse",
+          "note": "Eq. (9): non-invertibility of both hamChannel D 1 1 and ZeroTimeReadout.record H 0 in EVERY finite dimension 2 ≤ D.",
+          "statement": "theorem zero_time_channel_and_record_no_inverse : ∀ {D : ℕ},\n  2 ≤ D →\n    (¬∃ decode,\n          ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n            Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n              decode (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamChannel D 1 1 ρ) = ρ) ∧\n      ∀ (H : Qatlib.Foundations.PureStateMath.Operator D),\n        ¬∃ decode,\n            ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n              Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n                decode (Qatlib.Papers.HuHamShad21.ZeroTimeReadout.record H 0 ρ) = ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.appendixE_eqE1_general_kCopy_factorization",
+          "note": "Appendix E Eq. (E1): exact tensor factorization of E[Tr(O ρ̂⊗k)²] through the single-copy second-moment kernel for arbitrary (possibly entangled) k-copy observables O.",
+          "statement": "theorem appendixE_eqE1_general_kCopy_factorization : ∀ {ι : Type} [inst : Fintype ι] {k D : ℕ} (law : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (ι × Fin D))\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n  (Minv : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D)\n  (O : Matrix (Fin k → Fin D) (Fin k → Fin D) ℂ),\n  ∑ ω,\n      ↑(law.probOf ω) *\n        (O *\n              QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kTensor fun j =>\n                Minv\n                  (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot (U (ω j).1)\n                    (ω j).2)).trace ^\n          2 =\n    ∑ r₁,\n      ∑ c₁,\n        ∑ r₂,\n          ∑ c₂,\n            O r₁ c₁ * O r₂ c₂ *\n              ∏ j,\n                QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.singleCopySecondMomentKernel law\n                  U Minv (c₁ j) (r₁ j) (c₂ j) (r₂ j)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.chebyshev_avg_ge",
+          "note": "Main Text p. 3: non-strict Chebyshev deviation bound Pr(|avg f - E[f]| ≥ δ) ≤ Var(f)/(M δ²).",
+          "statement": "theorem chebyshev_avg_ge : ∀ {X : Type u_1} [inst : Fintype X] [DecidableEq X] {M : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ),\n  0 < M →\n    ∀ {δ : ℝ},\n      0 < δ →\n        (p.probEvent fun ω => δ ≤ |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg f ω - p.expect f|) ≤\n          p.variance f / (↑M * δ ^ 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.chebyshev_sample_complexity",
+          "note": "Eqs. (12)–(13): M ≥ V / (ε δ²) implies Pr(|o_avg - o| ≥ δ) ≤ ε.",
+          "statement": "theorem chebyshev_sample_complexity : ∀ {X : Type u_1} [inst : Fintype X] [DecidableEq X] {M : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ),\n  0 < M →\n    ∀ {V δ ε : ℝ},\n      p.variance f ≤ V →\n        0 < δ →\n          0 < ε →\n            V / (ε * δ ^ 2) ≤ ↑M →\n              (p.probEvent fun ω => δ ≤ |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg f ω - p.expect f|) ≤\n                  ε ∧\n                (p.probEvent fun ω => δ < |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg f ω - p.expect f|) ≤\n                  ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.eq19_general_kCopy_batch_complexity",
+          "note": "Eq. (19) & Appendix E Eq. (E5): general k-copy batch Chebyshev copy complexity under the Eq. (E5) sector sum bound.",
+          "statement": "theorem eq19_general_kCopy_batch_complexity : ∀ {ι : Type} [inst : Fintype ι] [DecidableEq ι] {k D : ℕ},\n  0 < D →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι) (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n      (hU : ∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i))\n      (Minv : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D)\n      {ρ : Qatlib.Foundations.PureStateMath.Operator D} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n      Minv (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U ρ) = ρ →\n        ∀ (O : Matrix (Fin k → Fin D) (Fin k → Fin D) ℂ) {r δ ε : ℝ},\n          |r| < 1 →\n            0 < δ →\n              0 < ε →\n                ∀\n                  (sectorBound :\n                    (Fin k → QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.SectorPair) → ℝ),\n                  ∑ ω,\n                        (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU\n                                hρ).probOf\n                            ω *\n                          QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kCopyEstimate U Minv O\n                              ω ^\n                            2 ≤\n                      ∑ α,\n                        sectorBound α *\n                          ∏ j,\n                            QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor (↑D)\n                              r (α j) →\n                    ∀ {Mbatch : ℕ},\n                      0 < Mbatch →\n                        (∑ α,\n                                sectorBound α *\n                                  ∏ j,\n                                    QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor\n                                      (↑D) r (α j)) /\n                              (ε * δ ^ 2) ≤\n                            ↑Mbatch →\n                          have batchLaw :=\n                            {\n                              prob :=\n                                (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU\n                                    hρ).probOf,\n                              nonneg := ⋯, sum_one := ⋯ };\n                          (batchLaw.probEvent fun batches =>\n                              δ ≤\n                                |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg\n                                      (QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kCopyEstimate\n                                        U Minv O)\n                                      batches -\n                                    (O *\n                                          QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kTensor\n                                            fun x => ρ).trace.re|) ≤\n                            ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.eq19_nonlinear_kCopy_product_variance_bound",
+          "note": "Eq. (19) & Appendix E Eq. (E5): k-copy product variance bound E[ô_k²] ≤ Tr(O²) ∏_j F_{α_j}(t) under legwise diagrammatic bounds.",
+          "statement": "theorem eq19_nonlinear_kCopy_product_variance_bound : ∀ {ι : Type} [inst : Fintype ι] {k D : ℕ},\n  0 < D →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι) (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n      (hU : ∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i))\n      (Minv : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D),\n      (∀ (A : Qatlib.Foundations.PureStateMath.Operator D), Matrix.IsHermitian A → Matrix.IsHermitian (Minv A)) →\n        ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator D} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n          {r : ℝ},\n          |r| < 1 →\n            ∀ (O : Fin k → Qatlib.Foundations.PureStateMath.Operator D),\n              (∀ (j : Fin k), Matrix.IsHermitian (O j)) →\n                ∀ (isOff : Fin k → Bool),\n                  (∀ (j : Fin k),\n                      if isOff j = true then\n                        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart (O j) = O j\n                      else\n                        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart (O j) =\n                          O j) →\n                    (∀ (j : Fin k),\n                        ((QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU\n                                hρ).expect\n                            fun p =>\n                            QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore U Minv\n                                (O j) p ^\n                              2) ≤\n                          if isOff j = true then\n                            QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.correctedOffDiagVar D r (O j)\n                              ρ\n                          else QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.diagVar D r (O j) ρ) →\n                      have law :=\n                        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU hρ;\n                      have sec := fun j =>\n                        if isOff j = true then\n                          QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.SectorPair.oo\n                        else QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.SectorPair.dd;\n                      ∑ ω,\n                          law.probOf ω *\n                            QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kCopyEstimate U Minv\n                                (QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kTensor O) ω ^\n                              2 ≤\n                        (∏ j, (O j * O j).trace.re) *\n                          ∏ j,\n                            QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor (↑D)\n                              r (sec j)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.expect_add_const",
+          "note": "Constant shift linearity E[f + c] = E[f] + c.",
+          "statement": "theorem expect_add_const : ∀ {X : Type u_1} [inst : Fintype X] [DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ) (c : ℝ), (p.expect fun x => f x + c) = p.expect f + c"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore_add_scalar",
+          "note": "Main Text p. 3 & App. C: adding c I shifts ô by c and leaves Var(ô) invariant.",
+          "statement": "theorem hamShadowScore_add_scalar : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n  (hU : ∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i))\n  (Minv : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D),\n  (∀ (σ : Qatlib.Foundations.PureStateMath.Operator D), Matrix.trace (Minv σ) = Matrix.trace σ) →\n    ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator D} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n      (O : Qatlib.Foundations.PureStateMath.Operator D) (c : ℝ),\n      (∀ (p : ι × Fin D),\n          QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore U Minv (O + ↑c • 1) p =\n            QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore U Minv O p + c) ∧\n        (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU hρ).variance\n            (QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore U Minv\n              (O + ↑c • 1)) =\n          (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU hρ).variance\n            (QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore U Minv O)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadow_shared_median_confidence",
+          "note": "Simultaneous multi-observable shared-record median-of-means copy budget medianShotBudget |Z| v δ ε.",
+          "statement": "theorem hamShadow_shared_median_confidence : ∀ {ι Z : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype Z] [DecidableEq Z] [Nonempty Z] {D : ℕ}\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι) (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n  (hU : ∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i))\n  (Minv : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D)\n  {ρ : Qatlib.Foundations.PureStateMath.Operator D} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  Minv (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U ρ) = ρ →\n    ∀ (O : Z → Qatlib.Foundations.PureStateMath.Operator D) {v δ ε : ℝ},\n      0 < δ →\n        0 < ε →\n          (∀ (z : Z),\n              (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU hρ).variance\n                  (QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore U Minv (O z)) ≤\n                v) →\n            have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize v δ;\n            have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) ε;\n            ∑ record with\n                ∃ z,\n                  δ <\n                    |Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotMedian\n                          (QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore U Minv\n                            (O z))\n                          r m record -\n                        (O z * ρ).trace.re|,\n                (Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotLaw\n                      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU hρ) r\n                      m).prob\n                  record ≤\n              ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.intermediate_window_pauli_constant_diag_copies",
+          "note": "Main Text pp. 4–5: in the intermediate band, diagonal Pauli variance Tr(O_d²) F_d ≤ 7/c₁⁴ + 1/c₁² + 2/c₁⁸ = O(1) independent of D = 2^N (factor-D speedup over 2-design) while off-diagonal Pauli variance stays O(D).",
+          "statement": "theorem intermediate_window_pauli_constant_diag_copies : ∀ {D : ℕ},\n  0 < D →\n    ∀ {c1 c2 r : ℝ},\n      0 < c1 →\n        c2 < 1 →\n          c1 ≤ |r| →\n            |r| ≤ c2 →\n              ∀ {Oo Od ρ : Qatlib.Foundations.PureStateMath.Operator D},\n                Oo * Oo = 1 →\n                  Od * Od = 1 →\n                    Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n                      (Oo * Oo).trace.re * QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo D r Oo ρ ≤\n                          ↑D * (1 / (1 - c2 ^ 4)) + 2 ∧\n                        (Od * Od).trace.re * QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fd D r Od ρ ≤\n                          7 / c1 ^ 4 + 1 / c1 ^ 2 + 2 / c1 ^ 8"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kCopyEstimate_unbiased",
+          "note": "Appendix E: exact k-copy nonlinear shadow unbiasedness E[Tr(O (ρ̂₁ ⊗ ⋯ ⊗ ρ̂_k))] = Re Tr(O ρ⊗k) for EVERY k : ℕ.",
+          "statement": "theorem kCopyEstimate_unbiased : ∀ {ι : Type} [inst : Fintype ι] {k D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n  (hU : ∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i))\n  (Minv : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D)\n  {ρ : Qatlib.Foundations.PureStateMath.Operator D} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  Minv (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U ρ) = ρ →\n    ∀ (O : Matrix (Fin k → Fin D) (Fin k → Fin D) ℂ),\n      have law := QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU hρ;\n      ∑ ω,\n          law.probOf ω *\n            QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kCopyEstimate U Minv O ω =\n        (O * QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kTensor fun x => ρ).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kCopy_product_secondMoment_factorizes",
+          "note": "Appendix E Eq. (E1): exact factorization E[kCopyEstimate(⊗_j O_j)²] = ∏_j E[hamShadowScore(O_j)²] for arbitrary k-copy Hermitian product observables.",
+          "statement": "theorem kCopy_product_secondMoment_factorizes : ∀ {ι : Type} [inst : Fintype ι] {k D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n  (hU : ∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i))\n  (Minv : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D),\n  (∀ (A : Qatlib.Foundations.PureStateMath.Operator D), Matrix.IsHermitian A → Matrix.IsHermitian (Minv A)) →\n    ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator D} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n      (O : Fin k → Qatlib.Foundations.PureStateMath.Operator D),\n      (∀ (j : Fin k), Matrix.IsHermitian (O j)) →\n        have law := QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU hρ;\n        ∑ ω,\n            law.probOf ω *\n              QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kCopyEstimate U Minv\n                  (QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kTensor O) ω ^\n                2 =\n          ∏ j,\n            law.expect fun p =>\n              QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore U Minv (O j) p ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kTensor_mul",
+          "note": "Multiplicativity of k-fold tensor product kTensor A * kTensor B = kTensor (fun j => A j * B j).",
+          "statement": "theorem kTensor_mul : ∀ {k D : ℕ} (A B : Fin k → Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kTensor A *\n      QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kTensor B =\n    QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kTensor fun j => A j * B j"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kTensor_trace",
+          "note": "Trace factorization Tr(kTensor A) = ∏_j Tr(A j).",
+          "statement": "theorem kTensor_trace : ∀ {k D : ℕ} (A : Fin k → Qatlib.Foundations.PureStateMath.Operator D),\n  (QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kTensor A).trace = ∏ j, Matrix.trace (A j)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor_long_time",
+          "note": "Appendix E Eq. (E4): long-time values of all eight sector form factors F_{(o,o)} = F_{(d,d)} = 3, F_{(o,d)} = F_{(d,o)} = 2, scalar cross factors = 0.",
+          "statement": "theorem sectorFormFactor_long_time : ∀ (D : ℝ),\n  QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor D 0\n        QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.SectorPair.oo =\n      3 ∧\n    QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor D 0\n          QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.SectorPair.dd =\n        3 ∧\n      QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor D 0\n            QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.SectorPair.Io =\n          0 ∧\n        QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor D 0\n              QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.SectorPair.oI =\n            0 ∧\n          QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor D 0\n                QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.SectorPair.Id =\n              0 ∧\n            QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor D 0\n                  QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.SectorPair.dI =\n                0 ∧\n              QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor D 0\n                    QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.SectorPair.od =\n                  2 ∧\n                QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor D 0\n                    QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.SectorPair.do_ =\n                  2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor_nonneg",
+          "note": "Appendix E Eq. (E4): nonnegativity of all eight sector form factors F_α(t) ≥ 0 for D > 0, |r| < 1.",
+          "statement": "theorem sectorFormFactor_nonneg : ∀ {D r : ℝ},\n  0 < D →\n    |r| < 1 →\n      ∀ (α : QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.SectorPair),\n        0 ≤ QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor D r α"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.single_leg_sector_upper_bounds",
+          "note": "Appendix E Eq. (E5): proves the Tr(A² ρ) ≤ Tr(A²) leg contraction step giving V[O_o⊗²] ≤ Tr(O_o²) F_{(o,o)} and V[O_d⊗²] ≤ Tr(O_d²) F_{(d,d)}.",
+          "statement": "theorem single_leg_sector_upper_bounds : ∀ {D : ℕ},\n  0 < D →\n    ∀ {r : ℝ},\n      |r| < 1 →\n        ∀ {Oo Od ρ : Qatlib.Foundations.PureStateMath.Operator D},\n          Matrix.IsHermitian Oo →\n            QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart Oo = Oo →\n              Matrix.IsHermitian Od →\n                QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart Od = Od →\n                  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n                    QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.correctedOffDiagVar D r Oo ρ ≤\n                        (Oo * Oo).trace.re *\n                          QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor (↑D) r\n                            QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.SectorPair.oo ∧\n                      QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.diagVar D r Od ρ ≤\n                        (Od * Od).trace.re *\n                          QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor (↑D) r\n                            QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.SectorPair.dd"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.swap_purity_unbiased",
+          "note": "Eq. (4) & Appendix E: exact SWAP purity estimator E[Tr(S (ρ̂₁ ⊗ ρ̂₂))] = Re Tr(ρ²).",
+          "statement": "theorem swap_purity_unbiased : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n  (hU : ∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i))\n  (Minv : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D)\n  {ρ : Qatlib.Foundations.PureStateMath.Operator D} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  Minv (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U ρ) = ρ →\n    have law := QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU hρ;\n    ∑ ω,\n        law.probOf ω *\n          QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kCopyEstimate U Minv\n            (QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.swapOp D) ω =\n      (ρ * ρ).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.theorem1_offDiag_sample_complexity",
+          "note": "Theorem 1: off-diagonal observable copy complexity M ≥ Tr(O_o²) F_o / (ε δ²), assuming single-shot second-moment upper bound (unconditionally discharged on ρ = I/D).",
+          "statement": "theorem theorem1_offDiag_sample_complexity : ∀ {ι : Type} [inst : Fintype ι] [DecidableEq ι] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n  (hU : ∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i))\n  (Minv : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D)\n  {ρ : Qatlib.Foundations.PureStateMath.Operator D} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  Minv (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U ρ) = ρ →\n    ∀ {Oo : Qatlib.Foundations.PureStateMath.Operator D},\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart Oo = Oo →\n        ∀ {FoBound δ ε : ℝ},\n          ((QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU hρ).expect fun p =>\n                QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore U Minv Oo p ^ 2) ≤\n              (Oo * Oo).trace.re * FoBound →\n            ∀ {M : ℕ},\n              0 < M →\n                0 < δ →\n                  0 < ε →\n                    (Oo * Oo).trace.re * FoBound / (ε * δ ^ 2) ≤ ↑M →\n                      ((QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU\n                              hρ).probEvent\n                          fun ω =>\n                          δ ≤\n                            |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg\n                                  (QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore\n                                    U Minv Oo)\n                                  ω -\n                                (Oo * ρ).trace.re|) ≤\n                        ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.theorem2_diag_sample_complexity",
+          "note": "Theorem 2: traceless-diagonal observable copy complexity M ≥ Tr(O_d²) F_d / (ε δ²), assuming single-shot second-moment upper bound (unconditionally discharged on ρ = I/D).",
+          "statement": "theorem theorem2_diag_sample_complexity : ∀ {ι : Type} [inst : Fintype ι] [DecidableEq ι] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n  (hU : ∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i))\n  (Minv : Qatlib.Foundations.PureStateMath.Operator D →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator D)\n  {ρ : Qatlib.Foundations.PureStateMath.Operator D} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  Minv (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U ρ) = ρ →\n    ∀ {Od : Qatlib.Foundations.PureStateMath.Operator D},\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart Od = Od →\n        ∀ {FdBound δ ε : ℝ},\n          ((QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU hρ).expect fun p =>\n                QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore U Minv Od p ^ 2) ≤\n              (Od * Od).trace.re * FdBound →\n            ∀ {M : ℕ},\n              0 < M →\n                0 < δ →\n                  0 < ε →\n                    (Od * Od).trace.re * FdBound / (ε * δ ^ 2) ≤ ↑M →\n                      ((QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU\n                              hρ).probEvent\n                          fun ω =>\n                          δ ≤\n                            |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg\n                                  (QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore\n                                    U Minv Od)\n                                  ω -\n                                (Od * ρ).trace.re|) ≤\n                        ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.trace_swapOp_mul_kTensor",
+          "note": "Eq. (4): SWAP trace identity Tr(S (A ⊗ B)) = Tr(A B).",
+          "statement": "theorem trace_swapOp_mul_kTensor : ∀ {D : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator D),\n  (QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.swapOp D *\n        QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kTensor fun j =>\n          if j = 0 then A else B).trace =\n    (A * B).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.unconditional_maxMixed_theorems_one_and_two",
+          "note": "Unconditional end-to-end Theorems 1 & 2 on ρ = I/D directly from shadowShotLaw without diagrammatic assumptions.",
+          "statement": "theorem unconditional_maxMixed_theorems_one_and_two : ∀ {ι : Type} [inst : Fintype ι] [DecidableEq ι] {D : ℕ} (hD : 0 < D)\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι) (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n  (hU : ∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i)) {r1 r2 : ℝ},\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offRateD D r1 r2 ≠ 0 →\n    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD D r1 r2 ≠ 0 →\n      (∀ (X : Qatlib.Foundations.PureStateMath.Operator D),\n          QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U X =\n            QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamChannel D r1 r2 X) →\n        ∀ {Oo Od : Qatlib.Foundations.PureStateMath.Operator D},\n          Matrix.IsHermitian Oo →\n            QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart Oo = Oo →\n              Matrix.IsHermitian Od →\n                QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart Od = Od →\n                  ∀ {δ ε : ℝ},\n                    0 < δ →\n                      0 < ε →\n                        ∀ {Mo Md : ℕ},\n                          0 < Mo →\n                            0 < Md →\n                              (Oo * Oo).trace.re *\n                                      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.alphaD D r1\n                                          r2 /\n                                        ↑D) /\n                                    (ε * δ ^ 2) ≤\n                                  ↑Mo →\n                                (Od * Od).trace.re *\n                                        (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.betaD D r1\n                                            r2 /\n                                          ↑D) /\n                                      (ε * δ ^ 2) ≤\n                                    ↑Md →\n                                  have Minv :=\n                                    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateLinearMap\n                                      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.alphaD D r1\n                                        r2)\n                                      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.betaD D r1\n                                        r2);\n                                  have law :=\n                                    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U\n                                      hU ⋯;\n                                  (law.probEvent fun ω =>\n                                        δ ≤\n                                          |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg\n                                                (QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore\n                                                  U Minv Oo)\n                                                ω -\n                                              (Oo *\n                                                    QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.maxMixedState\n                                                      D).trace.re|) ≤\n                                      ε ∧\n                                    (law.probEvent fun ω =>\n                                        δ ≤\n                                          |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg\n                                                (QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore\n                                                  U Minv Od)\n                                                ω -\n                                              (Od *\n                                                    QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.maxMixedState\n                                                      D).trace.re|) ≤\n                                      ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.variance_add_const",
+          "note": "Shift invariance Var(f + c) = Var(f) justifying traceless observables Tr(O) = 0.",
+          "statement": "theorem variance_add_const : ∀ {X : Type u_1} [inst : Fintype X] [DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ) (c : ℝ), (p.variance fun x => f x + c) = p.variance f"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.variance_eq_secondMoment_sub_sq",
+          "note": "Eq. (14): exact variance identity Var(f) = E[f²] - (E[f])².",
+          "statement": "theorem variance_eq_secondMoment_sub_sq : ∀ {X : Type u_1} [inst : Fintype X] [DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ), p.variance f = (p.expect fun x => f x ^ 2) - p.expect f ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.variance_le_secondMoment",
+          "note": "Eq. (14): Var(ô) = E[ô²] - (E[ô])² ≤ E[ô²].",
+          "statement": "theorem variance_le_secondMoment : ∀ {X : Type u_1} [inst : Fintype X] [DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ), p.variance f ≤ p.expect fun x => f x ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo_and_Fd_long_time_le_three",
+          "note": "Eq. (17) & Appendix C: at t → ∞ (r = 0), F_o(∞) = F_d(∞) = 1 + 2 Tr(O² ρ) / Tr(O²) ≤ 3 for every nonzero Hermitian observable and density operator.",
+          "statement": "theorem Fo_and_Fd_long_time_le_three : ∀ {D : ℕ} {Oo Od ρ : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian Oo →\n    Oo ≠ 0 →\n      Matrix.IsHermitian Od →\n        Od ≠ 0 →\n          Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n            QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo D 0 Oo ρ =\n                1 + 2 * ((Oo * Oo * ρ).trace.re / (Oo * Oo).trace.re) ∧\n              QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo D 0 Oo ρ ≤ 3 ∧\n                QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fd D 0 Od ρ =\n                    1 + 2 * ((Od * Od * ρ).trace.re / (Od * Od).trace.re) ∧\n                  QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fd D 0 Od ρ ≤ 3"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo_sub_literalFo",
+          "note": "Erratum e001 exact algebraic gap: F_o(corrected) - F_o(literal) = f₃(D, r) / D.",
+          "statement": "theorem Fo_sub_literalFo : ∀ {D : ℕ},\n  0 < D →\n    ∀ (r : ℝ) {Oo ρ : Qatlib.Foundations.PureStateMath.Operator D},\n      (Oo * Oo).trace.re ≠ 0 →\n        Matrix.trace ρ = 1 →\n          QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo D r Oo ρ -\n              QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.literalFo D r Oo ρ =\n            QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f3 (↑D) r / ↑D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.appendixD_case3_projector_ratio",
+          "note": "Appendix D Case 3: for ρ = |b⟩⟨b| and O_d = |b⟩⟨b| - I/D, Tr(O_d² ρ)/Tr(O_d²) = (D - 1)/D, explaining why the f₅ ~ √D peak dominates.",
+          "statement": "theorem appendixD_case3_projector_ratio : ∀ {D : ℕ},\n  2 ≤ D →\n    ∀ (b : Fin D) (r : ℝ),\n      have Od :=\n        QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart\n          (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.basisProj b);\n      (Od * Od * QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.basisProj b).trace.re /\n            (Od * Od).trace.re =\n          (↑D - 1) / ↑D ∧\n        QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fd D r Od\n            (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.basisProj b) =\n          QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4 (↑D) r +\n            (↑D - 1) / ↑D * QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5 (↑D) r"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.bornProb_maxMixedState",
+          "note": "Uniform Born probabilities bornProb U (I/D) b = 1/D for every unitary U.",
+          "statement": "theorem bornProb_maxMixedState : ∀ {D : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator D},\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp U →\n    ∀ (b : Fin D),\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.bornProb U\n          (QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.maxMixedState D) b =\n        1 / ↑D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.characteristic_decay_time_eq",
+          "note": "Main Text p. 5: exact scale equation D · (t_d^{-3/2})⁴ = 1 at t_d = D^{1/6}.",
+          "statement": "theorem characteristic_decay_time_eq : ∀ {D : ℝ},\n  0 < D →\n    have td := D ^ (1 / 6);\n    D * (td ^ (-3 / 2)) ^ 4 = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.correctedOffDiagVar_eq_mul_Fo",
+          "note": "Appendix C Eq. (C4): V[O_o⊗²] = Tr(O_o²) F_o(t).",
+          "statement": "theorem correctedOffDiagVar_eq_mul_Fo : ∀ {D : ℕ} (r : ℝ) {O ρ : Qatlib.Foundations.PureStateMath.Operator D},\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart O = O →\n    (O * O).trace.re ≠ 0 →\n      QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.correctedOffDiagVar D r O ρ =\n        (O * O).trace.re * QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo D r O ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.density_one_sub_posSemidef",
+          "note": "Operator inequality ρ ≤ I, i.e., (I - ρ).PosSemidef for every density operator ρ.",
+          "statement": "theorem density_one_sub_posSemidef : ∀ {D : ℕ} {ρ : Qatlib.Foundations.PureStateMath.Operator D},\n  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ → Matrix.PosSemidef (1 - ρ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.diagPart_density",
+          "note": "Computational-basis diagonal diag(ρ) of any density operator ρ is a density operator.",
+          "statement": "theorem diagPart_density : ∀ {D : ℕ} {ρ : Qatlib.Foundations.PureStateMath.Operator D},\n  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator\n      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagPart ρ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.diagVar_eq_mul_Fd",
+          "note": "Appendix C Eq. (C6): V[O_d⊗²] = Tr(O_d²) F_d(t).",
+          "statement": "theorem diagVar_eq_mul_Fd : ∀ {D : ℕ} (r : ℝ) {O ρ : Qatlib.Foundations.PureStateMath.Operator D},\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart O = O →\n    (O * O).trace.re ≠ 0 →\n      QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.diagVar D r O ρ =\n        (O * O).trace.re * QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fd D r O ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.erratum_e001_maxMixed_contradiction",
+          "note": "Erratum e001 on ρ = I/D: literal Eq. (16)/(B9) stays bounded by 1 + 2/D while corrected diag(ρ) matches the exact shadowShotLaw second moment α_D/D → 1/(1 - r⁴).",
+          "statement": "theorem erratum_e001_maxMixed_contradiction : ∀ {D : ℕ},\n  2 ≤ D →\n    ∀ {Oo : Qatlib.Foundations.PureStateMath.Operator D},\n      Matrix.IsHermitian Oo →\n        Oo ≠ 0 →\n          ∀ {r : ℝ},\n            |r| < 1 →\n              QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart\n                    (QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.maxMixedState D) =\n                  0 ∧\n                QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.literalFo D r Oo\n                      (QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.maxMixedState D) =\n                    QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1 r +\n                      QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f2 r / ↑D ∧\n                  QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.literalFo D r Oo\n                        (QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.maxMixedState D) ≤\n                      1 + 2 / ↑D ∧\n                    QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo D r Oo\n                        (QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.maxMixedState D) =\n                      1 / (1 - r ^ 4) + QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f2 r / ↑D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.erratum_e001_pauli_contradiction",
+          "note": "Erratum e001: proves printed Eq. (16)/(B9)/(D1) traceless Tr(O_o² ρ_d) = 0 on every off-diagonal Pauli operator gives F_o^{lit} ≤ 1 + 2/D, contradicting Eqs. (C5) & (18), while full diag(ρ) restores 1/(1 - r⁴) + f₂/D; leading-D 6th-order diagrammatic weights f₁..f₈ are analyzed rather than derived from continuous 6th-order Haar integration.",
+          "statement": "theorem erratum_e001_pauli_contradiction : ∀ {D : ℕ},\n  2 ≤ D →\n    ∀ {Oo ρ : Qatlib.Foundations.PureStateMath.Operator D},\n      Oo * Oo = 1 →\n        Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n          ∀ {r : ℝ},\n            |r| < 1 →\n              (Oo * Oo * QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart ρ).trace =\n                  0 ∧\n                QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.literalFo D r Oo ρ =\n                    QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1 r +\n                      QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f2 r / ↑D ∧\n                  QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.literalFo D r Oo ρ ≤ 1 + 2 / ↑D ∧\n                    QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo D r Oo ρ =\n                        1 / (1 - r ^ 4) + QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f2 r / ↑D ∧\n                      (r ≠ 0 →\n                        QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.literalFo D r Oo ρ <\n                          QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo D r Oo ρ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.erratum_e001_qubit_pauliX_witness",
+          "note": "Concrete single-qubit Pauli-X Erratum e001 separation witness at D = 2, r = 9/10: literalFo ≤ 2 < 3.5 < Fo.",
+          "statement": "theorem erratum_e001_qubit_pauliX_witness : QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart\n      QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.pauliX2 =\n    QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.pauliX2 ∧\n  QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.pauliX2 *\n        QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.pauliX2 =\n      1 ∧\n    QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.literalFo 2 (9 / 10)\n          QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.pauliX2\n          (QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.maxMixedState 2) ≤\n        2 ∧\n      35 / 10 <\n        QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo 2 (9 / 10)\n          QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.pauliX2\n          (QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.maxMixedState 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1_add_f3_div_D",
+          "note": "Appendix B/C exact unification identity f₁(r) + f₃(D, r) / D = 1 / (1 - r⁴).",
+          "statement": "theorem f1_add_f3_div_D : ∀ {D r : ℝ},\n  D ≠ 0 →\n    r ^ 2 ≠ 1 →\n      QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1 r +\n          QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f3 D r / D =\n        1 / (1 - r ^ 4)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1_bounds",
+          "note": "Appendix B Eq. (B11) & Fig. 3: global range 3/4 < f₁(r) ≤ 1 for |r| < 1.",
+          "statement": "theorem f1_bounds : ∀ {r : ℝ},\n  |r| < 1 →\n    3 / 4 < QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1 r ∧\n      QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1 r ≤ 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1_eq_simplified",
+          "note": "Appendix B Eq. (B7): exact rational simplification f₁(r) = (1 + 2 r²) / (1 + r²)².",
+          "statement": "theorem f1_eq_simplified : ∀ {r : ℝ},\n  r ^ 2 ≠ 1 → QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1 r = (1 + 2 * r ^ 2) / (1 + r ^ 2) ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1_zero",
+          "note": "Appendix B Eq. (B7): f₁(0) = 1.",
+          "statement": "theorem f1_zero : QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1 0 = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f2_bounds",
+          "note": "Appendix B Eq. (B11) & Fig. 3: global range 3/2 < f₂(r) ≤ 2 for |r| < 1.",
+          "statement": "theorem f2_bounds : ∀ {r : ℝ},\n  |r| < 1 →\n    3 / 2 < QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f2 r ∧\n      QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f2 r ≤ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f2_zero",
+          "note": "Appendix B Eq. (B7): f₂(0) = 2.",
+          "statement": "theorem f2_zero : QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f2 0 = 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f3_eq_simplified",
+          "note": "Appendix B Eq. (B7): exact rational simplification f₃(D, r) = 2 D r⁴ / ((1 - r²)(1 + r²)²).",
+          "statement": "theorem f3_eq_simplified : ∀ (D : ℝ) {r : ℝ},\n  r ^ 2 ≠ 1 →\n    QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f3 D r =\n      2 * D * r ^ 4 / ((1 - r ^ 2) * (1 + r ^ 2) ^ 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f3_nonneg",
+          "note": "Appendix B Eq. (B7): nonnegativity f₃(D, r) ≥ 0 for D ≥ 0, |r| < 1.",
+          "statement": "theorem f3_nonneg : ∀ {D r : ℝ}, 0 ≤ D → |r| < 1 → 0 ≤ QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f3 D r"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f3_zero",
+          "note": "Appendix B Eq. (B7): f₃(D, 0) = 0.",
+          "statement": "theorem f3_zero : ∀ (D : ℝ), QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f3 D 0 = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4_bounds",
+          "note": "Appendix B Eq. (B7): global bounds 0 < f₄(D, r) ≤ 1 for D > 0.",
+          "statement": "theorem f4_bounds : ∀ {D : ℝ},\n  0 < D →\n    ∀ (r : ℝ),\n      0 < QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4 D r ∧\n        QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4 D r ≤ 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4_eq_one_iff",
+          "note": "Exact characterization f₄(D, r) = 1 ↔ r = 0 for all D > 0.",
+          "statement": "theorem f4_eq_one_iff : ∀ {D : ℝ}, 0 < D → ∀ (r : ℝ), QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4 D r = 1 ↔ r = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4_le_inv_D_r4",
+          "note": "Appendix B: f₄(D, r) ≤ 1/(D r⁴) between scrambling beats.",
+          "statement": "theorem f4_le_inv_D_r4 : ∀ {D r : ℝ}, 0 < D → r ≠ 0 → QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4 D r ≤ 1 / (D * r ^ 4)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4_zero",
+          "note": "Appendix B Eq. (B7): f₄(D, 0) = 1.",
+          "statement": "theorem f4_zero : ∀ (D : ℝ), QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4 D 0 = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4_zero_time",
+          "note": "Eq. (18): zero-time diagonal form factor f₄(D, 1) = 1 / (1 + D) ~ 1/D.",
+          "statement": "theorem f4_zero_time : ∀ (D : ℝ), QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4 D 1 = 1 / (1 + D)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5_at_peak_eq",
+          "note": "Appendix B Eq. (B16): exact peak f₅(D, r) = 5/4 + (3√3/16) √D at D r⁴ = 3.",
+          "statement": "theorem f5_at_peak_eq : ∀ {D : ℝ},\n  0 < D →\n    ∀ {r : ℝ},\n      D * r ^ 4 = 3 → QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5 D r = 5 / 4 + 3 * √3 / 16 * √D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5_div_D_le",
+          "note": "Appendix C Eq. (C7): uniform bound f₅(D, r)/D ≤ 9/(4D) + (3√3/16)/√D.",
+          "statement": "theorem f5_div_D_le : ∀ {D : ℝ},\n  0 < D →\n    ∀ (r : ℝ), QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5 D r / D ≤ 9 / (4 * D) + 3 * √3 / 16 / √D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5_div_D_le_inv_D_of_lower",
+          "note": "Stronger O(1/D) bound on f₅(D, r)/D whenever |r| ≥ c > 0 in the intermediate time window.",
+          "statement": "theorem f5_div_D_le_inv_D_of_lower : ∀ {D c r : ℝ},\n  0 < D →\n    0 < c →\n      c ≤ |r| →\n        QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5 D r / D ≤\n          (2 / (D ^ 2 * c ^ 8) + 6 / (D * c ^ 4) + 1 / c ^ 2) / D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5_le_global",
+          "note": "Appendix B Eq. (B16) & Eq. (C7): purely algebraic global bound f₅(D, r) ≤ 9/4 + (3√3/16) √D for all r ∈ ℝ, D > 0.",
+          "statement": "theorem f5_le_global : ∀ {D : ℝ},\n  0 < D → ∀ (r : ℝ), QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5 D r ≤ 9 / 4 + 3 * √3 / 16 * √D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5_pos",
+          "note": "Appendix B Eq. (B7): strict positivity f₅(D, r) > 0 for D > 0.",
+          "statement": "theorem f5_pos : ∀ {D : ℝ}, 0 < D → ∀ (r : ℝ), 0 < QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5 D r"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5_sub_two_exact",
+          "note": "Appendix B Eq. (B15): exact expansion f₅(D, r) - 2 = (2 D r⁴ + D² r⁶ - 2 D² r⁸) / (1 + D r⁴)².",
+          "statement": "theorem f5_sub_two_exact : ∀ {D : ℝ},\n  0 ≤ D →\n    ∀ (r : ℝ),\n      QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5 D r - 2 =\n        (2 * D * r ^ 4 + D ^ 2 * r ^ 6 - 2 * D ^ 2 * r ^ 8) / (1 + D * r ^ 4) ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5_zero",
+          "note": "Appendix B Eq. (B7): f₅(D, 0) = 2.",
+          "statement": "theorem f5_zero : ∀ (D : ℝ), QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5 D 0 = 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f6_eq_r_sq_div_D",
+          "note": "Appendix B Eq. (B7): exact simplification f₆(D, r) = r² / D.",
+          "statement": "theorem f6_eq_r_sq_div_D : ∀ {D r : ℝ}, D ≠ 0 → r ^ 4 ≠ 1 → QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f6 D r = r ^ 2 / D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f6_zero",
+          "note": "Appendix B Eq. (B7): f₆(D, 0) = 0.",
+          "statement": "theorem f6_zero : ∀ (D : ℝ), QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f6 D 0 = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f7_bounds",
+          "note": "Appendix B Eq. (B7): global bounds 0 ≤ f₇(D, r) ≤ 1/(1 + D) for |r| ≤ 1.",
+          "statement": "theorem f7_bounds : ∀ {D r : ℝ},\n  0 ≤ D →\n    |r| ≤ 1 →\n      0 ≤ QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f7 D r ∧\n        QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f7 D r ≤ 1 / (1 + D)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f7_zero",
+          "note": "Appendix B Eq. (B7): f₇(D, 0) = 0.",
+          "statement": "theorem f7_zero : ∀ (D : ℝ), QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f7 D 0 = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f8_pos",
+          "note": "Appendix B Eq. (B7): strict positivity f₈(D, r) > 0 for D > 0, |r| < 1.",
+          "statement": "theorem f8_pos : ∀ {D r : ℝ}, 0 < D → |r| < 1 → 0 < QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f8 D r"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f8_zero",
+          "note": "Appendix B Eq. (B7): f₈(D, 0) = 2.",
+          "statement": "theorem f8_zero : ∀ (D : ℝ), QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f8 D 0 = 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.intermediate_window_simultaneous_advantage",
+          "note": "Main Text pp. 4–5: for c₁ ≤ |r(t)| ≤ c₂ < 1, simultaneously F_o ≤ (1 - c₂⁴)⁻¹ + 2/D = O(1) and F_d = O(1/D) (analytic Bessel J₁(2t)/t zero locations entered via band hypothesis on r).",
+          "statement": "theorem intermediate_window_simultaneous_advantage : ∀ {D : ℕ},\n  0 < D →\n    ∀ {c1 c2 r : ℝ},\n      0 < c1 →\n        c2 < 1 →\n          c1 ≤ |r| →\n            |r| ≤ c2 →\n              ∀ {Oo Od ρ : Qatlib.Foundations.PureStateMath.Operator D},\n                Oo * Oo = 1 →\n                  Od * Od = 1 →\n                    Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n                      QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo D r Oo ρ ≤\n                          1 / (1 - c2 ^ 4) + 2 / ↑D ∧\n                        QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fd D r Od ρ ≤\n                          (1 / c1 ^ 4 + 1 / c1 ^ 2 + 6 / (↑D * c1 ^ 4) + 2 / (↑D ^ 2 * c1 ^ 8)) / ↑D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.maxMixedState_density",
+          "note": "Maximally mixed state (1/D) I is a valid density operator for D > 0.",
+          "statement": "theorem maxMixedState_density : ∀ {D : ℕ},\n  0 < D →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator\n      (QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.maxMixedState D)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.maxMixed_secondMoment_hamChannel",
+          "note": "Exact zero-approximation finite-D second moment on ρ = I/D: E[ô²] = (α_D/D) Tr(O_o²) + (β_D/D) Tr(O_d²).",
+          "statement": "theorem maxMixed_secondMoment_hamChannel : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (hD : 0 < D) (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n  (hU : ∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i)) {r1 r2 : ℝ},\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offRateD D r1 r2 ≠ 0 →\n    QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD D r1 r2 ≠ 0 →\n      (∀ (X : Qatlib.Foundations.PureStateMath.Operator D),\n          QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U X =\n            QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamChannel D r1 r2 X) →\n        ∀ {O : Qatlib.Foundations.PureStateMath.Operator D},\n          Matrix.IsHermitian O →\n            Matrix.trace O = 0 →\n              ((QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU ⋯).expect\n                  fun p =>\n                  (O *\n                          (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateLinearMap\n                              (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.alphaD D r1 r2)\n                              (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.betaD D r1 r2))\n                            (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot (U p.1)\n                              p.2)).trace.re ^\n                    2) =\n                QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.alphaD D r1 r2 / ↑D *\n                    (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart O *\n                          QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart O).trace.re +\n                  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.betaD D r1 r2 / ↑D *\n                    (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart O *\n                          QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart\n                            O).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.maxMixed_secondMoment_twoRate",
+          "note": "Exact finite-D second moment E_{ρ=I/D}[ô²] = (c_o⁻¹/D) Tr(O_o²) + (c_d⁻¹/D) Tr(O_d²) for any two-rate shadow channel.",
+          "statement": "theorem maxMixed_secondMoment_twoRate : ∀ {ι : Type} [inst : Fintype ι] {D : ℕ} (hD : 0 < D) (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist ι)\n  (U : ι → Qatlib.Foundations.PureStateMath.Operator D)\n  (hU : ∀ (i : ι), QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.IsUnitaryOp (U i)) {co cd : ℝ},\n  co ≠ 0 →\n    cd ≠ 0 →\n      (∀ (X : Qatlib.Foundations.PureStateMath.Operator D),\n          QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel μ U X =\n            QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel co cd X) →\n        ∀ {O : Qatlib.Foundations.PureStateMath.Operator D},\n          Matrix.IsHermitian O →\n            Matrix.trace O = 0 →\n              ((QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowShotLaw μ U hU ⋯).expect\n                  fun p =>\n                  (O *\n                          (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateLinearMap co⁻¹\n                              cd⁻¹)\n                            (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.snapshot (U p.1)\n                              p.2)).trace.re ^\n                    2) =\n                co⁻¹ / ↑D *\n                    (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart O *\n                          QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart O).trace.re +\n                  cd⁻¹ / ↑D *\n                    (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart O *\n                          QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart\n                            O).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.offDiagPart_twoRateChannel",
+          "note": "Action of twoRateChannel on the off-diagonal sector P_o(M(A)) = c_o A_o.",
+          "statement": "theorem offDiagPart_twoRateChannel : ∀ {D : ℕ} (co cd : ℝ) (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart\n      (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel co cd A) =\n    ↑co • QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offDiagPart A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.pauli_formFactors_exact_and_error",
+          "note": "Eq. (18), Eq. (C5), Eq. (C7): exact finite-D Pauli form factors F_o = 1/(1 - r⁴) + f₂/D and F_d = 1/(1 + D r⁴) + f₅/D with explicit error bounds ≤ 2/D and ≤ 9/(4D) + (3√3/16)/√D.",
+          "statement": "theorem pauli_formFactors_exact_and_error : ∀ {D : ℕ},\n  0 < D →\n    ∀ {Oo Od ρ : Qatlib.Foundations.PureStateMath.Operator D},\n      Oo * Oo = 1 →\n        Od * Od = 1 →\n          Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n            ∀ {r : ℝ},\n              |r| < 1 →\n                QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo D r Oo ρ =\n                    1 / (1 - r ^ 4) + QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f2 r / ↑D ∧\n                  |QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo D r Oo ρ - 1 / (1 - r ^ 4)| ≤\n                      2 / ↑D ∧\n                    QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fd D r Od ρ =\n                        1 / (1 + ↑D * r ^ 4) +\n                          QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5 (↑D) r / ↑D ∧\n                      |QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fd D r Od ρ -\n                            1 / (1 + ↑D * r ^ 4)| ≤\n                        9 / (4 * ↑D) + 3 * √3 / 16 / √↑D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.powerLaw_intermediate_window_advantage",
+          "note": "Main Text pp. 4–5: for c₁ D^{-α} ≤ |r(t)| ≤ c₂ < 1 (0 ≤ α < 1/4, corresponding to 1 ≲ t ≪ D^{1/6}), F_o = O(1) while F_d ≤ c₁⁻⁴ D^{4α - 1} + O(D^{-1/2}) → 0.",
+          "statement": "theorem powerLaw_intermediate_window_advantage : ∀ {D : ℕ},\n  0 < D →\n    ∀ {α c1 c2 r : ℝ},\n      0 ≤ α →\n        α < 1 / 4 →\n          0 < c1 →\n            c2 < 1 →\n              c1 * ↑D ^ (-α) ≤ |r| →\n                |r| ≤ c2 →\n                  ∀ {Oo Od ρ : Qatlib.Foundations.PureStateMath.Operator D},\n                    Oo * Oo = 1 →\n                      Od * Od = 1 →\n                        Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n                          QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo D r Oo ρ ≤\n                              1 / (1 - c2 ^ 4) + 2 / ↑D ∧\n                            QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fd D r Od ρ ≤\n                              1 / c1 ^ 4 * ↑D ^ (4 * α - 1) + 9 / (4 * ↑D) + 3 * √3 / 16 / √↑D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.scrambling_beat_peak",
+          "note": "Main Text p. 4 & Eq. (18): exact scrambling-beat peak f₄(D, r(t_k)) = 1 (global maximum) and F_d = 1 + 2/D at every zero r(t_k) = 0; zeros of J₁(2t)/t are parametrized via r(t_k) = 0.",
+          "statement": "theorem scrambling_beat_peak : ∀ {D : ℕ},\n  0 < D →\n    ∀ {Od ρ : Qatlib.Foundations.PureStateMath.Operator D},\n      Od * Od = 1 →\n        Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n          ∀ {r : ℝ → ℝ} {tk : ℝ},\n            r tk = 0 →\n              QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4 (↑D) (r tk) = 1 ∧\n                (∀ (t : ℝ),\n                    QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4 (↑D) (r t) ≤\n                      QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4 (↑D) (r tk)) ∧\n                  QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fd D (r tk) Od ρ = 1 + 2 / ↑D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_alphaD_div_D_eq_inv_one_sub_r4",
+          "note": "Eq. (18): exact large-D limit of the maximally mixed off-diagonal second moment α_D(r, r₂)/D → 1/(1 - r⁴).",
+          "statement": "theorem tendsto_alphaD_div_D_eq_inv_one_sub_r4 : ∀ {r : ℝ},\n  |r| < 1 →\n    ∀ (r2 : ℝ),\n      Filter.Tendsto (fun D => QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.alphaD D r r2 / ↑D)\n        Filter.atTop (nhds (1 / (1 - r ^ 4)))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_betaD_div_D_ratio_eq_one",
+          "note": "Eq. (18): exact large-D ratio equivalence (1 + D r⁴)(β_D(r, r₂)/D) → 1 for the maximally mixed diagonal second moment.",
+          "statement": "theorem tendsto_betaD_div_D_ratio_eq_one : ∀ {r : ℝ},\n  r ≠ 0 →\n    ∀ (r2 : ℝ),\n      Filter.Tendsto\n        (fun D =>\n          (1 + ↑D * r ^ 4) * (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.betaD D r r2 / ↑D))\n        Filter.atTop (nhds 1)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_f1_f2_early_time",
+          "note": "Appendix B Eq. (B11): f₁(r(t)) → 3/4 and f₂(r(t)) → 3/2 as r(t) → 1.",
+          "statement": "theorem tendsto_f1_f2_early_time : ∀ {ι : Type u_1} {l : Filter ι} {r : ι → ℝ},\n  Filter.Tendsto r l (nhds 1) →\n    (∀ᶠ (t : ι) in l, r t ^ 2 ≠ 1) →\n      Filter.Tendsto (fun t => QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1 (r t)) l\n          (nhds (3 / 4)) ∧\n        Filter.Tendsto (fun t => QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f2 (r t)) l\n          (nhds (3 / 2))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_f3_early_time_asymptotic",
+          "note": "Appendix B Eq. (B12) & Appendix D Eq. (D2): exact early-time limit t² f₃(D, r(t)) → D / 2 under Eq. (B10) quadratic expansion (1 - r(t))/t² → 1/2.",
+          "statement": "theorem tendsto_f3_early_time_asymptotic : ∀ {r : ℝ → ℝ} (D : ℝ),\n  Filter.Tendsto (fun t => (1 - r t) / t ^ 2) (nhdsWithin 0 {0}ᶜ) (nhds (1 / 2)) →\n    Filter.Tendsto (fun t => t ^ 2 * QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f3 D (r t))\n      (nhdsWithin 0 {0}ᶜ) (nhds (D / 2))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_f3_f4_long_time_ratios",
+          "note": "Appendix B Eqs. (B13)–(B14): leading long-time ratios f₃ / (2 D r⁴) → 1 and (1 - f₄) / (D r⁴) → 1.",
+          "statement": "theorem tendsto_f3_f4_long_time_ratios : ∀ {ι : Type u_1} {l : Filter ι} {r : ι → ℝ},\n  Filter.Tendsto r l (nhds 0) →\n    (∀ᶠ (t : ι) in l, r t ≠ 0) →\n      ∀ {D : ℝ},\n        D ≠ 0 →\n          Filter.Tendsto\n              (fun t => QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f3 D (r t) / (2 * D * r t ^ 4)) l\n              (nhds 1) ∧\n            Filter.Tendsto\n              (fun t => (1 - QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4 D (r t)) / (D * r t ^ 4))\n              l (nhds 1)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_f5_div_D_bound_zero",
+          "note": "Appendix C Eq. (C7): uniform O(D^{-1/2}) vanishing of f₅(D, r)/D → 0 as D → ∞.",
+          "statement": "theorem tendsto_f5_div_D_bound_zero : Filter.Tendsto (fun D => 9 / (4 * ↑D) + 3 * √3 / 16 / √↑D) Filter.atTop (nhds 0)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_formFactors_long_time",
+          "note": "Appendix B/C: rigorous Filter.Tendsto long-time limits of all form factors as r(t) → 0.",
+          "statement": "theorem tendsto_formFactors_long_time : ∀ {ι : Type u_1} {l : Filter ι} {r : ι → ℝ},\n  Filter.Tendsto r l (nhds 0) →\n    ∀ (D : ℝ),\n      Filter.Tendsto (fun t => QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1 (r t)) l (nhds 1) ∧\n        Filter.Tendsto (fun t => QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f2 (r t)) l (nhds 2) ∧\n          Filter.Tendsto (fun t => QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f3 D (r t)) l\n              (nhds 0) ∧\n            Filter.Tendsto (fun t => QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4 D (r t)) l\n                (nhds 1) ∧\n              Filter.Tendsto (fun t => QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5 D (r t)) l\n                  (nhds 2) ∧\n                Filter.Tendsto (fun t => QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f7 D (r t)) l\n                    (nhds 0) ∧\n                  Filter.Tendsto (fun t => QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f8 D (r t)) l\n                    (nhds 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.trace_mul_density_bounds",
+          "note": "Universal trace contraction bounds 0 ≤ Re Tr(P ρ) ≤ Re Tr(P) for PSD P and density ρ.",
+          "statement": "theorem trace_mul_density_bounds : ∀ {D : ℕ} {P ρ : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.PosSemidef P →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator ρ → 0 ≤ (P * ρ).trace.re ∧ (P * ρ).trace.re ≤ (Matrix.trace P).re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.trace_mul_posSemidef_re_nonneg",
+          "note": "Nonnegativity Re Tr(P Q) ≥ 0 for positive semidefinite operators P, Q.",
+          "statement": "theorem trace_mul_posSemidef_re_nonneg : ∀ {D : ℕ} {P Q : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.PosSemidef P → Matrix.PosSemidef Q → 0 ≤ (P * Q).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.trace_mul_twoRateChannel",
+          "note": "Trace self-adjointness Tr(A M(B)) = Tr(M(A) B) of every two-rate channel.",
+          "statement": "theorem trace_mul_twoRateChannel : ∀ {D : ℕ},\n  0 < D →\n    ∀ (co cd : ℝ) (A B : Qatlib.Foundations.PureStateMath.Operator D),\n      (A * QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel co cd B).trace =\n        (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel co cd A * B).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.trace_sq_pos_of_hermitian_ne_zero",
+          "note": "Strict positivity Tr(A²) > 0 for every nonzero Hermitian operator A.",
+          "statement": "theorem trace_sq_pos_of_hermitian_ne_zero : ∀ {D : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator D}, Matrix.IsHermitian A → A ≠ 0 → 0 < (A * A).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.trace_sq_re_eq_sum_normSq",
+          "note": "Hilbert–Schmidt identity Tr(A²) = ∑_{i,j} |A_{ij}|² for Hermitian A.",
+          "statement": "theorem trace_sq_re_eq_sum_normSq : ∀ {D : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian A → (A * A).trace.re = ∑ i, ∑ j, Complex.normSq (A i j)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tracelessDiagPart_twoRateChannel",
+          "note": "Action of twoRateChannel on the traceless diagonal sector P_d(M(A)) = c_d A_d.",
+          "statement": "theorem tracelessDiagPart_twoRateChannel : ∀ {D : ℕ},\n  0 < D →\n    ∀ (co cd : ℝ) (A : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart\n          (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel co cd A) =\n        ↑cd • QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tracelessDiagPart A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.twoRateChannel_hermitian",
+          "note": "Every real-parameter two-rate channel preserves Hermiticity.",
+          "statement": "theorem twoRateChannel_hermitian : ∀ {D : ℕ} (co cd : ℝ) {A : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian A →\n    Matrix.IsHermitian (QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.twoRateChannel co cd A)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.varianceKernel_traceless",
+          "note": "Eq. (15) & Eq. (C3): for traceless O, V[O⊗²] = V[O_o⊗²] + V[O_d⊗²] + V[O_o ⊗ O_d].",
+          "statement": "theorem varianceKernel_traceless : ∀ {D : ℕ} (r : ℝ) {O : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.trace O = 0 →\n    ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.varianceKernel D r O ρ =\n        QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.correctedOffDiagVar D r O ρ +\n            QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.diagVar D r O ρ +\n          QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.offDiagCrossVar D r O ρ"
+        }
+      ]
+    },
     "MinCliffMUB24": {
       "source": {
         "url": "https://arxiv.org/pdf/2310.18749v2",
