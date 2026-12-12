@@ -9015,6 +9015,1478 @@
     "statement": "theorem uniform_amplitude_diagonal : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ψ : (I → Bool) → ℂ),\n  (∀ (w : I → Bool), ‖ψ w‖ ^ 2 = (↑(Fintype.card (I → Bool)))⁻¹) →\n    have O := Matrix.vecMulVec ψ (star ψ);\n    O.IsHermitian ∧ O.trace = 1 ∧ ∀ (w : I → Bool), (O w w).re = (↑(Fintype.card (I → Bool)))⁻¹",
     "statement_sha256": "7900bb5e8a8e41dfdd43ff8759521f2c8f785f2554d1fbf555077ea933955d69"
   },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.clifford1_covariant_isWeighted3Design": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/CovariantShadowsAndSamples.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples",
+    "note": "Concrete 24-element single-qubit Clifford covariant shadow (`clifford1Dist`, `clifford1Op`):\nsimultaneously a weighted complex projective 3-design, tight rank-1 IC-POVM, and HKP classical\nshadow with exact non-averaged variance Eq. (36) and `Var[ô | ρ] ≤ 3 Tr(O²)` Eq. (37).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem clifford1_covariant_isWeighted3Design : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design\n  (QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariantRankOneDecomp\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op_unitary ⋯)",
+    "statement_sha256": "e022661e77baeafb491ff4a1ae6502272998dd4c5e297a6b60ba7259f57458fa"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariant_canonFrame_eq_smul_hkpChannel": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/CovariantShadowsAndSamples.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples",
+    "note": "Section VI Eq. (44): For ANY finite unitary ensemble `(μ, U)` with `μ_s > 0`, the canonical\nframe superoperator of the covariant POVM equals `d` times the HKP channel:\n`F_{I/d} = d • M`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem covariant_canonFrame_eq_smul_hkpChannel : ∀ {S : Type} [inst : Fintype S] {d : ℕ},\n  1 ≤ d →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S) (U : S → Qatlib.Foundations.PureStateMath.Operator d)\n      (hU : ∀ (s : S), Matrix.conjTranspose (U s) * U s = 1),\n      (∀ (s : S), 0 < μ.prob s) →\n        QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.canonFrame\n            (QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariantPOVM μ U hU) =\n          ↑d • QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.hkpChannel μ U",
+    "statement_sha256": "4a001d36a7b9b9c74d353356c2250ae37afd40e0118bbe0e000ce0b4b12332ad"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariant_resource_ledger": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/CovariantShadowsAndSamples.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples",
+    "note": "theorem covariant_resource_ledger : ∀ (M : ℕ) {B₁ B₂ ε δ : ℝ},\n  B₁ ≤ B₂ →\n    QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariantAncillas = 0 ∧\n      QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBOutcomes =\n          2 * QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBSettings ∧\n        QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBDepth = 1 ∧\n          QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBEntanglingGates = 0 ∧\n            QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.clifford1CovariantOutcomes =\n                Fintype.card (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Clifford1 × Fin 2) ∧\n              Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianShotBudget M (3 * B₁) ε δ ≤\n                Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianShotBudget M (3 * B₂) ε δ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem covariant_resource_ledger : ∀ (M : ℕ) {B₁ B₂ ε δ : ℝ},\n  B₁ ≤ B₂ →\n    QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariantAncillas = 0 ∧\n      QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBOutcomes =\n          2 * QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBSettings ∧\n        QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBDepth = 1 ∧\n          QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBEntanglingGates = 0 ∧\n            QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.clifford1CovariantOutcomes =\n                Fintype.card (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.Clifford1 × Fin 2) ∧\n              Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianShotBudget M (3 * B₁) ε δ ≤\n                Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianShotBudget M (3 * B₂) ε δ",
+    "statement_sha256": "2d68e2dc6d9721620ad4b7d67da9f9a1fa6e4d8648a70b837e70e9d97beff0b4"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariant_unitary2Design_hkp_equivalence": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/CovariantShadowsAndSamples.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples",
+    "note": "Section VI Eqs. (38)–(45): When `(μ, U)` is a finite unitary 2-design (`2 ≤ d`, `μ_s > 0`),\nthe covariant POVM is a weighted complex projective 2-design (tight rank-1 IC-POVM) with:\n1. `IsWeighted2Design` and `IsTightCanonFrame`;\n2. HKP depolarizing channel `M(X) = (1 / (d + 1)) • (X + Tr(X) • I)` and its inverse\n   `M⁻¹(X) = (d + 1) • X - Tr(X) • I`;\n3. Canonical dual equals HKP classical shadow: `μ̃^can_{s,b} = M⁻¹(U_s† |b⟩⟨b| U_s) = (d + 1) U_s† |b⟩⟨b| U_s - I`;\n4. Eq. (45): `⟪U_s† |b⟩⟨b| U_s, M⁻¹(O)⟫ = ⟪O, μ̃^can_{s,b}⟫`;\n5. Eqs. (42)–(43): HKP shadow-norm quadratic form equals `⟪varOp E D_can O, σ⟫` for every state `σ`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem covariant_unitary2Design_hkp_equivalence : ∀ {S : Type} [inst : Fintype S] {d : ℕ} (hd : 2 ≤ d) (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : S → Qatlib.Foundations.PureStateMath.Operator d)\n  (h2 : QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U) (hμpos : ∀ (s : S), 0 < μ.prob s),\n  let E := QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariantPOVM μ U ⋯;\n  have R := QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariantRankOneDecomp μ U ⋯ hμpos;\n  have hkpInv :=\n    (↑d + 1) • LinearMap.id -\n      QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap\n        (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d);\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted2Design R ∧\n    QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsTightCanonFrame E ∧\n      (∀ (X : HermitianMat (Fin d) ℂ),\n          (QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.hkpChannel μ U) X =\n            (↑d + 1)⁻¹ • (X + X.trace • QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d)) ∧\n        (∀ (X : HermitianMat (Fin d) ℂ),\n            hkpInv ((QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.hkpChannel μ U) X) = X) ∧\n          ∀\n            (hic :\n              ∀ (x : HermitianMat (Fin d) ℂ),\n                (∀ (sb : S × Fin d),\n                    inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E sb) x = 0) →\n                  x = 0),\n            let p_can := fun sb =>\n              (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E sb).trace / ↑d;\n            have hp := ⋯;\n            have D_can :=\n              Qatlib.Papers.GenFrameShad23.MainResults.weightedDual p_can\n                (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic;\n            (∀ (s : S) (b : Fin d),\n                D_can (s, b) =\n                  hkpInv\n                    (QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj (U s)\n                      b)) ∧\n              (∀ (O : HermitianMat (Fin d) ℂ) (s : S) (b : Fin d),\n                  inner ℝ\n                      (QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj (U s) b)\n                      (hkpInv O) =\n                    inner ℝ O (D_can (s, b))) ∧\n                ∀ (O σ : HermitianMat (Fin d) ℂ),\n                  ∑ s,\n                      μ.prob s *\n                        ∑ b,\n                          inner ℝ\n                              (QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj\n                                (U s) b)\n                              σ *\n                            inner ℝ\n                                (QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj\n                                  (U s) b)\n                                (hkpInv O) ^\n                              2 =\n                    inner ℝ (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.varOp E D_can O) σ",
+    "statement_sha256": "4b3e2c53c11814d13a324362739fe8e866251c27109139a67b33e7825f36bb3d"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povmRecordLaw_expect_eq": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/CovariantShadowsAndSamples.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples",
+    "note": "Mean of the single-shot observable score `i ↦ ⟪O, D i⟫_ℝ` under `povmRecordLaw E ρ hρ`\nequals `⟪O, ρ⟫_ℝ` for every dual frame `D`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem povmRecordLaw_expect_eq : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (D : J → HermitianMat (Fin d) ℂ),\n  QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.IsDualFrame\n      (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) D →\n    ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator d} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n      (O : HermitianMat (Fin d) ℂ),\n      ((Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).expect fun i =>\n          inner ℝ O (D i)) =\n        inner ℝ O (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ)",
+    "statement_sha256": "21131d0971c5b4c5b006bf3db8a794da471e1e87c15002260b7d1cd7fe6f1092"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povmRecordLaw_variance_eq": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/CovariantShadowsAndSamples.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples",
+    "note": "Variance of the single-shot observable score `i ↦ ⟪O, D i⟫_ℝ` under `povmRecordLaw E ρ hρ`\nequals `obsVariance E D (densityHerm ρ hρ) O` for every dual frame `D`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem povmRecordLaw_variance_eq : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (D : J → HermitianMat (Fin d) ℂ),\n  QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.IsDualFrame\n      (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) D →\n    ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator d} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n      (O : HermitianMat (Fin d) ℂ),\n      ((Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).variance fun i =>\n          inner ℝ O (D i)) =\n        QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance E D\n          (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) O",
+    "statement_sha256": "b111d003b9acecaeb245f594e0a8f0123e9a85c15afbf833444bf63aa02a3fc5"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povm_chebyshev_sample_guarantee": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/CovariantShadowsAndSamples.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples",
+    "note": "Single-observable Chebyshev sample-mean copy guarantee for any IC-POVM `E` and dual frame `D`:\nfor `L ≥ ⌈v / (ε² δ)⌉` independent measurement shots (`obsVariance ≤ v`), the sample mean\nachieves additive accuracy `ε` with failure probability at most `δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem povm_chebyshev_sample_guarantee : ∀ {J : Type} [inst : Fintype J] [DecidableEq J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (D : J → HermitianMat (Fin d) ℂ),\n  QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.IsDualFrame\n      (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) D →\n    ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator d} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n      (O : HermitianMat (Fin d) ℂ) {v ε δ : ℝ},\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance E D\n            (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) O ≤\n          v →\n        0 < ε →\n          0 < δ →\n            ∀ {L : ℕ},\n              0 < L →\n                v / (ε ^ 2 * δ) ≤ ↑L →\n                  ((Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).probEvent\n                      fun ω =>\n                      ε <\n                        |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg (fun i => inner ℝ O (D i)) ω -\n                            inner ℝ O\n                              (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ)|) ≤\n                    δ",
+    "statement_sha256": "0c2c39d1ef0e7d6c6bf0af2290075cc2f98992c5dd03375ed9d1ed98bdb0f43d"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.povm_shared_median_of_means_guarantee": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/CovariantShadowsAndSamples.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples",
+    "note": "Multi-observable shared-record median-of-means guarantee for any IC-POVM `E` and dual frame\n`D`: ONE shared stream of `medianShotBudget |Z| v ε δ = (2 * r + 1) * m` independent copies\nsimultaneously estimates every `O_z` (`z ∈ Z`) to accuracy `ε` with total failure probability `≤ δ`,\nwhenever `obsVariance E D ρ (O_z) ≤ v` for all `z`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem povm_shared_median_of_means_guarantee : ∀ {J Z : Type} [inst : Fintype J] [inst_1 : DecidableEq J] [inst_2 : Fintype Z] [DecidableEq Z] [Nonempty Z] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (D : J → HermitianMat (Fin d) ℂ),\n  QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.IsDualFrame\n      (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) D →\n    ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator d} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n      (Os : Z → HermitianMat (Fin d) ℂ) {v ε δ : ℝ},\n      0 < ε →\n        0 < δ →\n          (∀ (z : Z),\n              QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance E D\n                  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) (Os z) ≤\n                v) →\n            have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize v ε;\n            have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n            ∑ record with\n                ∃ z,\n                  ε <\n                    |Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotMedian (fun i => inner ℝ (Os z) (D i)) r m\n                          record -\n                        inner ℝ (Os z)\n                          (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ)|,\n                (Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotLaw\n                      (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ) r m).prob\n                  record ≤\n              δ",
+    "statement_sha256": "fd9ce1edd59e501ba13d1206aa13fa87d7b2979cba0d2ac6a1d9934333336485"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubit3Design_covariant_isWeighted3Design": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/CovariantShadowsAndSamples.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples",
+    "note": "Any `n`-qubit unitary 3-design (`IsQubit3Design μ U`, `μ_s > 0`), transported to `Fin (2^n)`\nalong any bijection `e : Fin (2 ^ n) ≃ QubitWord n`, yields a covariant weighted complex projective\n3-design (`IsWeighted3Design`), hence satisfies exact Eq. (36) and worst-case `3 Tr(O²)` Eq. (37).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem qubit3Design_covariant_isWeighted3Design : ∀ {n : ℕ} {S : Type} [inst : Fintype S]\n  (e : Fin (2 ^ n) ≃ QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U :\n    S →\n      Matrix (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n)\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.QubitWord n) ℂ)\n  (h3 : QatlibClassicalShadows.Papers.BrickShad23.ThreeDesignVariance.IsQubit3Design μ U)\n  (hμpos : ∀ (s : S), 0 < μ.prob s),\n  let U' := fun s => QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.reindexMatrix e (U s);\n  have hU' := ⋯;\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design\n    (QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.covariantRankOneDecomp μ U' hU' hμpos)",
+    "statement_sha256": "038a071729206107563f6b299a8c41a956ab4333a414bdca04c6ba2573505235"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUB_isWeighted3Design_and_tight": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/CovariantShadowsAndSamples.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples",
+    "note": "Section V p. 9 concrete verification: the 6-outcome single-qubit MUB IC-POVM is a genuine\nweighted complex projective 3-design (`IsWeighted3Design`), hence a tight rank-1 IC-POVM with\n`Tr(F_{I/2}⁻¹) = 5`, optimal state MSE `5 - Tr(ρ²)`, and worst-case variance `≤ 3 Tr(O²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem qubitMUB_isWeighted3Design_and_tight : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design\n    QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBRankOneDecomp ∧\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsTightCanonFrame\n      QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM ∧\n    ∀\n      (hic :\n        ∀ (x : HermitianMat (Fin 2) ℂ),\n          (∀ (i : Fin 6),\n              inner ℝ\n                  (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector\n                    QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM i)\n                  x =\n                0) →\n            x = 0),\n      let p := fun i =>\n        (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector\n              QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM i).trace /\n          2;\n      have hp := ⋯;\n      (LinearMap.trace ℝ (HermitianMat (Fin 2) ℂ))\n          ↑(Qatlib.Papers.GenFrameShad23.MainResults.weightedFrameInverse p\n              (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector\n                QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM)\n              hp hic) =\n        5",
+    "statement_sha256": "fbc42553884c77463b76860a8eb13cf5bc1df929e22edf8a42f604dfe6adaac5"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj_idemp": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/CovariantShadowsAndSamples.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples",
+    "note": "theorem rotatedBasisProj_idemp : ∀ {d : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose U * U = 1 →\n    ∀ (b : Fin d),\n      ↑(QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj U b) *\n          ↑(QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj U b) =\n        ↑(QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj U b)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem rotatedBasisProj_idemp : ∀ {d : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose U * U = 1 →\n    ∀ (b : Fin d),\n      ↑(QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj U b) *\n          ↑(QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj U b) =\n        ↑(QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj U b)",
+    "statement_sha256": "759446aa4d6a8bf7225866c75f6be33e9f05d96288b4af3ec311a1861d5da513"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj_trace": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/CovariantShadowsAndSamples.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples",
+    "note": "theorem rotatedBasisProj_trace : ∀ {d : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose U * U = 1 →\n    ∀ (b : Fin d),\n      (QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj U b).trace = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem rotatedBasisProj_trace : ∀ {d : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose U * U = 1 →\n    ∀ (b : Fin d),\n      (QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.rotatedBasisProj U b).trace = 1",
+    "statement_sha256": "4ce934e16e2b008bdb852e8a422e44489cb0a8c3a910c8e793ad5b9bb4bf05ee"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.single_shot_boundedness_and_frame_norm": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/CovariantShadowsAndSamples.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples",
+    "note": "Section II Eqs. (6)–(8): Single-shot estimator boundedness for ANY IC-POVM `E`, rescaled\nframe `F_α`, and observable `O`:\n1. `‖F_α⁻¹(μ_i)‖² = ⟪μ_i, (F_α⁻¹ ∘ F_α⁻¹)(μ_i)⟫_ℝ` (Eq. (7));\n2. `|⟪O, F_α⁻¹(μ_i)⟫_ℝ| ≤ ‖O‖ * Real.sqrt ⟪μ_i, (F_α⁻¹ ∘ F_α⁻¹)(μ_i)⟫_ℝ` (Eq. (6));\n3. For any operator-norm bound `C ≥ 0` on `F_α⁻²`, `⟪μ_i, F_α⁻²(μ_i)⟫_ℝ ≤ ‖μ_i‖² * C` (Eq. (8a));\n4. For any rank-1 POVM decomposition `R` (`μ_i = w_i P_i`), `w_i ≤ 1`, hence `‖μ_i‖² ≤ 1` and\n   `|⟪O, F_α⁻¹(μ_i)⟫_ℝ| ≤ ‖O‖ * Real.sqrt C` (Eq. (8b)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem single_shot_boundedness_and_frame_norm : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (α : J → ℝ)\n  (hα : ∀ (i : J), 0 < α i)\n  (hic :\n    ∀ (x : HermitianMat (Fin d) ℂ),\n      (∀ (i : J), inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) x = 0) → x = 0)\n  (O : HermitianMat (Fin d) ℂ) (i : J),\n  have Finv :=\n    ↑(Qatlib.Papers.GenFrameShad23.MainResults.weightedFrameInverse α\n        (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hα hic);\n  have Finv2 := Finv ∘ₗ Finv;\n  ‖Finv (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i)‖ ^ 2 =\n      inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i)\n        (Finv2 (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i)) ∧\n    |inner ℝ O (Finv (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i))| ≤\n        ‖O‖ *\n          √(inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i)\n              (Finv2 (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i))) ∧\n      ∀ (C : ℝ),\n        0 ≤ C →\n          (∀ (X : HermitianMat (Fin d) ℂ), inner ℝ X (Finv2 X) ≤ C * ‖X‖ ^ 2) →\n            inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i)\n                  (Finv2 (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i)) ≤\n                ‖Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i‖ ^ 2 * C ∧\n              ∀ (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n                R.weight i ≤ 1 ∧\n                  ‖Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i‖ ^ 2 ≤ 1 ∧\n                    inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i)\n                          (Finv2 (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i)) ≤\n                        C ∧\n                      |inner ℝ O (Finv (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i))| ≤\n                        ‖O‖ * √C",
+    "statement_sha256": "890c5b6d679e4b3f761230adca0b3ecef5d9af5037d3319359b7796e6454ec88"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.weighted3Design_dim_independent_sample_complexity": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/CovariantShadowsAndSamples.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples",
+    "note": "Dimension-independent simultaneous multi-observable fresh-copy complexity for ANY weighted\ncomplex projective 3-design (`IsWeighted3Design R`) in ANY Hilbert space dimension `d ≥ 1`\n(including `qubitMUBPOVM`, `clifford1`, and arbitrary `n`-qubit unitary 3-designs):\nfor EVERY density state `ρ` and EVERY finite family `{O_z}_{z ∈ Z}` of traceless observables\nwith `‖O_z‖² ≤ B`, the shared median-of-means budget `medianShotBudget |Z| (3 * B) ε δ` —\n**completely independent of the Hilbert space dimension `d`** — guarantees simultaneous error `≤ ε`\nwith total failure probability `≤ δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem weighted3Design_dim_independent_sample_complexity : ∀ {J Z : Type} [inst : Fintype J] [inst_1 : DecidableEq J] [inst_2 : Fintype Z] [DecidableEq Z] [Nonempty Z] {d : ℕ}\n  (hd : 1 ≤ d) {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E)\n  (h3 : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R)\n  {ρ : Qatlib.Foundations.PureStateMath.Operator d} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (Os : Z → HermitianMat (Fin d) ℂ),\n  (∀ (z : Z), (Os z).trace = 0) →\n    ∀ {B ε δ : ℝ},\n      (∀ (z : Z), ‖Os z‖ ^ 2 ≤ B) →\n        0 < ε →\n          0 < δ →\n            have h2d := ⋯;\n            have htight := ⋯;\n            have hic := ⋯;\n            let p_can := fun i => (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace / ↑d;\n            have hp := ⋯;\n            have D_can :=\n              Qatlib.Papers.GenFrameShad23.MainResults.weightedDual p_can\n                (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic;\n            have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize (3 * B) ε;\n            have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n            ∑ record with\n                ∃ z,\n                  ε <\n                    |Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotMedian (fun i => inner ℝ (Os z) (D_can i)) r m\n                          record -\n                        inner ℝ (Os z)\n                          (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ)|,\n                (Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotLaw\n                      (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ) r m).prob\n                  record ≤\n              δ",
+    "statement_sha256": "2bba4469743dd965afa810214ceef2ba7404f88aa99738adc31792aff6d7f20c"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.appendixH_toy_icpovm_verification": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Machine-checked verification of Appendix H.3 Eqs. (H5), (H8)–(H12):\n- `∑_i μ_i = I`, `Tr(μ_i) = 1/3` for `i < 3` and `Tr(μ_3) = 1`;\n- Exact biorthogonality `Tr(μ_i μ̃_j) = δ_{ij}` (unique dual frame of a minimal IC-POVM);\n- `Z`-estimator values `ô(0) = 5`, `ô(1) = ô(2) = ô(3) = -1` (Eq. (H9));\n- Exact variances `Var[Z | P₀] = 8` (Eq. (H10)), `Var[Z | P₁] = 0`, `Var[X | P₁] = Var[Y | P₁] = 5` (Eq. (H11));\n- Exact `A`-operator for `O = X`: `A_X = ∑_i Tr(X μ̃_i)² μ_i = [[5, 4], [4, 5]]` (Eq. (H12)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem appendixH_toy_icpovm_verification : ∑ i, QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.toyEffect i = 1 ∧\n  (∀ (i j : Fin 4),\n      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.toyEffect i *\n            QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.toyDual j).trace =\n        if i = j then 1 else 0) ∧\n    ((QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 (true, false) *\n              QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.toyDual 0).trace =\n          5 ∧\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 (true, false) *\n                QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.toyDual 1).trace =\n            -1 ∧\n          (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 (true, false) *\n                  QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.toyDual 2).trace =\n              -1 ∧\n            (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 (true, false) *\n                  QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.toyDual 3).trace =\n              -1) ∧\n      (have P0 :=\n          (1 / 2) •\n            (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 (false, false) +\n              QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 (true, false));\n        have P1 :=\n          (1 / 2) •\n            (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 (false, false) -\n              QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 (true, false));\n        have varOf := fun ρ O =>\n          ∑ i,\n              (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.toyEffect i * ρ).trace *\n                (O * QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.toyDual i).trace ^ 2 -\n            (O * ρ).trace ^ 2;\n        varOf P0 (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 (true, false)) = 8 ∧\n          varOf P1 (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 (true, false)) = 0 ∧\n            varOf P1 (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 (false, true)) = 5 ∧\n              varOf P1 (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 (true, true)) = 5) ∧\n        ∑ i,\n            (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.pauli1 (false, true) *\n                    QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.toyDual i).trace ^\n                2 •\n              QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.toyEffect i =\n          !![5, 4; 4, 5]",
+    "statement_sha256": "82bb10db41304e63f5a77438e5b6ecd3ee3e40c7f96e24e3e855db8cf857e6ac"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.canonFrame_orthogonal_decomposition": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Eqs. (14)–(15), (23)–(24), and Appendix A Eqs. (A8)–(A11):\nFor ANY physical POVM `E` (`1 ≤ d`, strictly positive effect traces `0 < Tr(μ_i)`):\n1. `F_{I/d}(I) = d • I`;\n2. `F_{I/d} = d • Π_I + F̃_{I/d}` (orthogonal identity/traceless block splitting);\n3. When `E` is IC, `F_{I/d}⁻¹(I) = (1/d) • I`, `F_{I/d}⁻¹` preserves the traceless subspace,\n   `⟪O, F_{I/d}⁻¹(O)⟫ = Tr(O)² / d² + ⟪Π_{H₀} O, F_{I/d}⁻¹(Π_{H₀} O)⟫`, and\n   `Tr(F_{I/d}⁻¹) = 1/d + Tr(Π_{H₀} F_{I/d}⁻¹ Π_{H₀})`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem canonFrame_orthogonal_decomposition : ∀ {J : Type} [inst : Fintype J] {d : ℕ} (hd : 1 ≤ d)\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (htr : ∀ (i : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace),\n  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.canonFrame E)\n        (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) =\n      ↑d • QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d ∧\n    QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.canonFrame E =\n        ↑d • QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projId d +\n          QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.tracelessCanonFrame E ∧\n      ∀\n        (hic :\n          ∀ (x : HermitianMat (Fin d) ℂ),\n            (∀ (i : J), inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) x = 0) →\n              x = 0),\n        have hp := ⋯;\n        have Finv :=\n          ↑(Qatlib.Papers.GenFrameShad23.MainResults.weightedFrameInverse\n              (fun i => (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace / ↑d)\n              (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic);\n        Finv (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) =\n            (↑d)⁻¹ • QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d ∧\n          (∀ (O : HermitianMat (Fin d) ℂ),\n              inner ℝ O (Finv O) =\n                O.trace ^ 2 / ↑d ^ 2 +\n                  inner ℝ ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) O)\n                    (Finv ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) O))) ∧\n            (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ)) Finv =\n              1 / ↑d +\n                (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ))\n                  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d ∘ₗ\n                    Finv ∘ₗ QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d)",
+    "statement_sha256": "e6fa98b47d7fa1817abfd3fa6f3cec69fad073d7749ea8c6ea7bf535c6184d0e"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.finrank_hermitianMat": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "The real vector space of `d × d` Hermitian matrices has dimension `d²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem finrank_hermitianMat : ∀ (d : ℕ), Module.finrank ℝ (HermitianMat (Fin d) ℂ) = d ^ 2",
+    "statement_sha256": "6b020c477b7e0e1e4146d4b67bcf7e0c5e1f483af527852d0e9ca934fd3bfc34"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.frame_superTrace": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Appendix A Eq. (A3): the superoperator trace of the weighted frame `F_α = ∑ P(e_i) / α_i`\nequals `∑ ‖e_i‖² / α_i`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem frame_superTrace : ∀ {V : Type u_1} {I : Type u_2} [inst : Fintype I] [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℝ V]\n  [FiniteDimensional ℝ V] (α : I → ℝ) (e : I → V),\n  (LinearMap.trace ℝ V) (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.frame α e) = ∑ i, ‖e i‖ ^ 2 / α i",
+    "statement_sha256": "fb7c5d93f5270637f6ba94aba9e83d2579d23e8697ae4cbfc6661719ad8c876b"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.hermBasisMat_isHermitian": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "theorem hermBasisMat_isHermitian : ∀ (d : ℕ) (p : Fin d × Fin d),\n  Matrix.IsHermitian (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.hermBasisMat d p)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem hermBasisMat_isHermitian : ∀ (d : ℕ) (p : Fin d × Fin d),\n  Matrix.IsHermitian (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.hermBasisMat d p)",
+    "statement_sha256": "45af4a50e3e88db5dcce47a30c74a9c766b6f37c9695bea0ca8215ec6cc2e2d0"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.hermitian_eq_of_density_inner": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Helper: every Hermitian matrix is uniquely determined by its trace pairings with all physical\ndensity operators (spectral decomposition into rank-one projectors `|v_k⟩⟨v_k|`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem hermitian_eq_of_density_inner : ∀ {d : ℕ} (A B : HermitianMat (Fin d) ℂ),\n  (∀ (ρ : Qatlib.Foundations.PureStateMath.Operator d) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n      inner ℝ A (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) =\n        inner ℝ B (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ)) →\n    A = B",
+    "statement_sha256": "337b79abd5d22403a32dccfd0fe834ce5eab6b0e544395885da91069827f17e3"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm_inner": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "theorem idHerm_inner : ∀ {d : ℕ} (X : HermitianMat (Fin d) ℂ),\n  inner ℝ (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) X = X.trace",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem idHerm_inner : ∀ {d : ℕ} (X : HermitianMat (Fin d) ℂ),\n  inner ℝ (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) X = X.trace",
+    "statement_sha256": "197b428dc623854e25b26d89fa6cacee792b71e36d1b6f26e9002f721f0f84dd"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm_norm_sq": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "theorem idHerm_norm_sq : ∀ (d : ℕ), ‖QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d‖ ^ 2 = ↑d",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem idHerm_norm_sq : ∀ (d : ℕ), ‖QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d‖ ^ 2 = ↑d",
+    "statement_sha256": "23b947206d2ebc415a1ae347192e1d3a4b88b05e8c5cc7c15a7b2a9819f9c62e"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.isDualFrame_iff_adjoint": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Dual-frame symmetry: `∑ i, ⟪e_i, x⟫ D_i = x` for all `x` iff `∑ i, ⟪D_i, y⟫ e_i = y` for all `y`\n(Eq. (1)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem isDualFrame_iff_adjoint : ∀ {V : Type u_1} {I : Type u_2} [inst : Fintype I] [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℝ V]\n  (e D : I → V),\n  QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.IsDualFrame e D ↔\n    ∀ (y : V), ∑ i, inner ℝ (D i) y • e i = y",
+    "statement_sha256": "6049e205ef2a7b21202c8a7a5cb891fb7e6f9cb715b37b3d18e7022751727896"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap_optimal_loewner": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Appendix A Eq. (A13), Eq. (12), and Appendix B Loewner optimality:\nfor a faithful reference `p_i > 0` (`p_i = ⟪e_i, ρ⟫`), the optimal dual `D_opt = weightedDual p e`\nsatisfies:\n1. `C_ρ^opt = F_ρ⁻¹ - P(ρ)` (Eq. (A13));\n2. Loewner dominance `⟪O, C_ρ^opt(O)⟫ ≤ ⟪O, C_ρ(O)⟫` for EVERY dual frame `D` and EVERY `O`;\n3. Optimal Hilbert–Schmidt state error `E_ρ^opt = Tr(F_ρ⁻¹) - ‖ρ‖² ≤ E_ρ` (Eq. (12)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem mseMap_optimal_loewner : ∀ {V : Type u_1} {I : Type u_2} [inst : Fintype I] [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℝ V]\n  [inst_3 : FiniteDimensional ℝ V] (p : I → ℝ) (e : I → V) (hp : ∀ (i : I), 0 < p i)\n  (hic : ∀ (x : V), (∀ (i : I), inner ℝ (e i) x = 0) → x = 0) (ρ : V),\n  have Dopt := Qatlib.Papers.GenFrameShad23.MainResults.weightedDual p e hp hic;\n  QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap p Dopt ρ =\n      ↑(Qatlib.Papers.GenFrameShad23.MainResults.weightedFrameInverse p e hp hic) -\n        QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap ρ ∧\n    (∀ (D : I → V),\n        QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.IsDualFrame e D →\n          ∀ (O : V),\n            inner ℝ O ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap p Dopt ρ) O) ≤\n              inner ℝ O ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap p D ρ) O)) ∧\n      (∑ i, p i = 1 →\n        (∀ (i : I), inner ℝ (e i) ρ = p i) →\n          QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.stateMSE p Dopt ρ =\n              (LinearMap.trace ℝ V) ↑(Qatlib.Papers.GenFrameShad23.MainResults.weightedFrameInverse p e hp hic) -\n                ‖ρ‖ ^ 2 ∧\n            ∀ (D : I → V),\n              QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.IsDualFrame e D →\n                QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.stateMSE p Dopt ρ ≤\n                  QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.stateMSE p D ρ)",
+    "statement_sha256": "094221a674200fda78b5f491187021425141afea86c73d84333ee279ee8f4ded"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap_quadratic_eq_variance": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Eqs. (20)–(21) & Eq. (C11): the quadratic form `⟪O, C_ρ(O)⟫` equals the single-shot observable\nvariance `∑ p_i ⟪O, D_i⟫² - ⟪O, ρ⟫²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem mseMap_quadratic_eq_variance : ∀ {V : Type u_1} {I : Type u_2} [inst : Fintype I] [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℝ V]\n  (p : I → ℝ) (D : I → V) (ρ O : V),\n  inner ℝ O ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap p D ρ) O) =\n    ∑ i, p i * inner ℝ O (D i) ^ 2 - inner ℝ O ρ ^ 2",
+    "statement_sha256": "21f22643ba369cafd3f99eff86eefb73d6f2b0116a13c53dbe202a50c7d57c65"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap_trace_eq_stateMSE": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Eq. (11): the superoperator trace of `mseMap p D ρ` equals `stateMSE p D ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem mseMap_trace_eq_stateMSE : ∀ {V : Type u_1} {I : Type u_2} [inst : Fintype I] [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℝ V]\n  [FiniteDimensional ℝ V] (p : I → ℝ) (D : I → V) (ρ : V),\n  ∑ i, p i = 1 →\n    ∑ i, p i • D i = ρ →\n      (LinearMap.trace ℝ V) (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap p D ρ) =\n        QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.stateMSE p D ρ",
+    "statement_sha256": "5c058ab9ddd5e9462137c3228e858ed87eee503d725978fd85f7316eea4b67dc"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap_apply": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "theorem outerMap_apply : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (Y X : V),\n  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap Y) X = inner ℝ Y X • Y",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem outerMap_apply : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (Y X : V),\n  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap Y) X = inner ℝ Y X • Y",
+    "statement_sha256": "0e08581f466b3599b861f50e3c42a512078c6fa9005fe66bb2b914441eb8650c"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap_symm": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "theorem outerMap_symm : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (Y X Z : V),\n  inner ℝ ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap Y) X) Z =\n    inner ℝ X ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap Y) Z)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem outerMap_symm : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (Y X Z : V),\n  inner ℝ ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap Y) X) Z =\n    inner ℝ X ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap Y) Z)",
+    "statement_sha256": "31973a72d76af0bd90e37fcec44f26ee86be3c57669ac78ce8e82fdd1344ec2c"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.povm_frame_rho_eq_id": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Appendix A Eq. (A4): for ANY physical POVM `E` and faithful density `ρ`,\n`F_ρ(ρ) = I` and `F_ρ⁻¹(I) = ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem povm_frame_rho_eq_id : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (ρ : Qatlib.Foundations.PureStateMath.Operator d) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (hp : ∀ (i : J), 0 < (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).prob i)\n  (hic :\n    ∀ (x : HermitianMat (Fin d) ℂ),\n      (∀ (i : J), inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) x = 0) → x = 0),\n  let p := (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).prob;\n  have ρH := ⟨ρ, ⋯⟩;\n  (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.frame p\n          (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E))\n        ρH =\n      QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d ∧\n    (Qatlib.Papers.GenFrameShad23.MainResults.weightedFrameInverse p\n          (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic)\n        (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) =\n      ρH",
+    "statement_sha256": "6b280963daece193266a130679b9be55e17574723d73dd185201c5132ca13dd9"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projId_apply": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "theorem projId_apply : ∀ {d : ℕ} (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projId d) X =\n    (X.trace / ↑d) • QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem projId_apply : ∀ {d : ℕ} (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projId d) X =\n    (X.trace / ↑d) • QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d",
+    "statement_sha256": "804ce8ddafb06f60ba450732b87fc337da0c235d38901a22cdc1e6bafec85a03"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projId_symm": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "theorem projId_symm : ∀ {d : ℕ} (X Y : HermitianMat (Fin d) ℂ),\n  inner ℝ ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projId d) X) Y =\n    inner ℝ X ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projId d) Y)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem projId_symm : ∀ {d : ℕ} (X Y : HermitianMat (Fin d) ℂ),\n  inner ℝ ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projId d) X) Y =\n    inner ℝ X ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projId d) Y)",
+    "statement_sha256": "bb3b59e5f4a74479d6f3a719ab418cbd3a853a846409561c35242d9d7507e97b"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless_apply": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "theorem projTraceless_apply : ∀ {d : ℕ} (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) X =\n    X - (X.trace / ↑d) • QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem projTraceless_apply : ∀ {d : ℕ} (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) X =\n    X - (X.trace / ↑d) • QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d",
+    "statement_sha256": "d70b22b31164efc82202bc76c6d407d5e1e3a59ef9abbdf75e80a0e84342528b"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless_idempotent": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "theorem projTraceless_idempotent : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ (X : HermitianMat (Fin d) ℂ),\n      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d)\n          ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) X) =\n        (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) X",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem projTraceless_idempotent : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ (X : HermitianMat (Fin d) ℂ),\n      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d)\n          ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) X) =\n        (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) X",
+    "statement_sha256": "ed2f90ab28a6ce13f7fd1df463fbf26a8cb00b409e5551ce9fe8c8524f72c667"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless_norm_sq": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "theorem projTraceless_norm_sq : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ (O : HermitianMat (Fin d) ℂ),\n      ‖(QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) O‖ ^ 2 =\n        ‖O‖ ^ 2 - O.trace ^ 2 / ↑d",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem projTraceless_norm_sq : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ (O : HermitianMat (Fin d) ℂ),\n      ‖(QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) O‖ ^ 2 =\n        ‖O‖ ^ 2 - O.trace ^ 2 / ↑d",
+    "statement_sha256": "ae9c9478c4ed67a669401ace2725bc5cc63506a96dbe6f4ffcecb31c02c573ba"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless_symm": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "theorem projTraceless_symm : ∀ {d : ℕ} (X Y : HermitianMat (Fin d) ℂ),\n  inner ℝ ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) X) Y =\n    inner ℝ X ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) Y)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem projTraceless_symm : ∀ {d : ℕ} (X Y : HermitianMat (Fin d) ℂ),\n  inner ℝ ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) X) Y =\n    inner ℝ X ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) Y)",
+    "statement_sha256": "4777313f658880b9d1cface80e6c244b4a67e3c4360f3ab26c40eb7c1eec8412"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless_trace": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "theorem projTraceless_trace : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ (X : HermitianMat (Fin d) ℂ),\n      ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) X).trace = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem projTraceless_trace : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ (X : HermitianMat (Fin d) ℂ),\n      ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) X).trace = 0",
+    "statement_sha256": "a4b41d84286cb4013d0be6751db3edf46a0af2d9ab9eb429627037a7bb27126a"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.rescaledDual_isDualFrame": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Appendix G Eqs. (G2)–(G4): for ANY strictly positive rescaling `α_i > 0` of a complete frame,\n`weightedDual α e hα hic` is a valid dual frame of `e`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem rescaledDual_isDualFrame : ∀ {V : Type u_1} {I : Type u_2} [inst : Fintype I] [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℝ V]\n  [inst_3 : FiniteDimensional ℝ V] (α : I → ℝ) (e : I → V) (hα : ∀ (i : I), 0 < α i)\n  (hic : ∀ (x : V), (∀ (i : I), inner ℝ (e i) x = 0) → x = 0),\n  QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.IsDualFrame e\n    (Qatlib.Papers.GenFrameShad23.MainResults.weightedDual α e hα hic)",
+    "statement_sha256": "57f0eee3f89cd86f6a89897bc3bf9a8f534ecb9c014b1407c8d7aafabf0783ad"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.scalar_optimal_variance_iff": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Appendix C Eqs. (C9)–(C10): on any faithful reference `ρ`, EVERY unbiased scalar estimator\n`ohat` for `O` satisfies `Var[ohat | ρ] ≥ ⟪O, C_ρ^opt(O)⟫_ℝ`, with equality iff\n`∀ i, ohat i = ⟪O, μ̃_i^(ρ)⟫_ℝ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem scalar_optimal_variance_iff : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (ρ : Qatlib.Foundations.PureStateMath.Operator d) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (hp : ∀ (i : J), 0 < (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).prob i)\n  (hic :\n    ∀ (x : HermitianMat (Fin d) ℂ),\n      (∀ (i : J), inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) x = 0) → x = 0)\n  (O : HermitianMat (Fin d) ℂ) (ohat : J → ℝ),\n  (∀ (σ : Qatlib.Foundations.PureStateMath.Operator d) (hσ : Qatlib.Foundations.PureStateMath.IsDensityOperator σ),\n      (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E σ hσ).expect ohat =\n        (↑O * σ).trace.re) →\n    let p := (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).prob;\n    have Dopt :=\n      Qatlib.Papers.GenFrameShad23.MainResults.weightedDual p\n        (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic;\n    have ρH := ⟨ρ, ⋯⟩;\n    inner ℝ O ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap p Dopt ρH) O) ≤\n        (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).variance ohat ∧\n      ((Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).variance ohat =\n          inner ℝ O ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap p Dopt ρH) O) ↔\n        ∀ (i : J), ohat i = inner ℝ O (Dopt i))",
+    "statement_sha256": "f255b0bb4ebf16851969aa5b5911272eecb53d9833ec3b32f89d29c1961edb46"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.scalar_unbiased_exists_dual_of_ne_zero": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Repaired Appendix C Eq. (C1): for EVERY IC-POVM `E`, EVERY **nonzero** Hermitian observable\n`O ≠ 0`, and EVERY unbiased scalar estimator `ohat`, there exists a valid dual frame `D` of `E`\nsuch that `ohat i = ⟪O, D i⟫_ℝ` for all outcomes `i`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem scalar_unbiased_exists_dual_of_ne_zero : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d),\n  (∀ (i : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace) →\n    (∀ (x : HermitianMat (Fin d) ℂ),\n        (∀ (i : J), inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) x = 0) → x = 0) →\n      ∀ (O : HermitianMat (Fin d) ℂ),\n        O ≠ 0 →\n          ∀ (ohat : J → ℝ),\n            (∀ (ρ : Qatlib.Foundations.PureStateMath.Operator d)\n                (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n                (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).expect ohat =\n                  (↑O * ρ).trace.re) →\n              ∃ D,\n                QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.IsDualFrame\n                    (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) D ∧\n                  ∀ (i : J), ohat i = inner ℝ O (D i)",
+    "statement_sha256": "3074ab2f6b33cf653de7221300290ff7e11300ec4dba17c651199b059c22f2f0"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.scalar_unbiased_iff_reconstruct": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Appendix C Eq. (C1): a scalar estimator `ô : J → ℝ` is unbiased for `O` on ALL physical\ndensity matrices iff `∑ i, ô i • μ_i = O`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem scalar_unbiased_iff_reconstruct : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (O : HermitianMat (Fin d) ℂ)\n  (ohat : J → ℝ),\n  (∀ (ρ : Qatlib.Foundations.PureStateMath.Operator d) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n      (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).expect ohat =\n        (↑O * ρ).trace.re) ↔\n    ∑ i, ohat i • Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i = O",
+    "statement_sha256": "8d530e0020e502fbe545e8e61172978993cc496a1452dd74d6ba50cd76b40fdd"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.scalar_zero_observable_erratum_e001": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Erratum `e001` (Appendix C zero-observable boundary): for `O = 0`, `splitScalarPOVM` is an\ninformationally complete 1D POVM with a nonzero unbiased scalar estimator `zeroObservableScore`\nthat cannot be written as `⟪0, G b⟫_ℝ` for any outcome frame `G` (directly invoking locked Qatlib\n`GenFrameShad23.MainResults.zero_observable_score_boundary`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem scalar_zero_observable_erratum_e001 : (∀ (A : HermitianMat (Fin 1) ℂ),\n    (∀ (i : Bool),\n        inner ℝ\n            (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector\n              Qatlib.Papers.GenFrameShad23.MainResults.splitScalarPOVM i)\n            A =\n          0) →\n      A = 0) ∧\n  Qatlib.Foundations.PureStateMath.IsDensityOperator 1 ∧\n    (∀ (ρ : Qatlib.Foundations.PureStateMath.Operator 1) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n        (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw\n                Qatlib.Papers.GenFrameShad23.MainResults.splitScalarPOVM ρ hρ).expect\n            Qatlib.Papers.GenFrameShad23.MainResults.zeroObservableScore =\n          (0 * ρ).trace.re) ∧\n      ¬∃ G, ∀ (b : Bool), Qatlib.Papers.GenFrameShad23.MainResults.zeroObservableScore b = inner ℝ (G b) 0",
+    "statement_sha256": "700ae8c0a01f7d03a517602e52df038acf309cb2cbf24f2f9be045de32197cd9"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.stateMSE_eq_second_sub_sq": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Eq. (B1) & Eq. (G5)–(G6): for ANY unbiased estimator (`∑ p_i D_i = ρ` and `∑ p_i = 1`),\n`E[‖D - ρ‖²] = ∑ p_i ‖D_i‖² - ‖ρ‖²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem stateMSE_eq_second_sub_sq : ∀ {V : Type u_1} {I : Type u_2} [inst : Fintype I] [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℝ V]\n  (p : I → ℝ) (D : I → V) (ρ : V),\n  ∑ i, p i = 1 →\n    ∑ i, p i • D i = ρ →\n      QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.stateMSE p D ρ =\n        ∑ i, p i * ‖D i‖ ^ 2 - ‖ρ‖ ^ 2",
+    "statement_sha256": "a101bca6485142b2263fd1d9a3c5f338d98315d0ae74e703dbb3fe7dde1eb57a"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.superTrace_eq_sum_orthonormal": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Superoperator trace computed in any finite orthonormal basis (Eq. (13), Eq. (A2)):\n`LinearMap.trace ℝ V Φ = ∑ i, ⟪b i, Φ (b i)⟫_ℝ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem superTrace_eq_sum_orthonormal : ∀ {V : Type u_1} {ι : Type u_2} [inst : Fintype ι] [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℝ V]\n  [FiniteDimensional ℝ V] (b : OrthonormalBasis ι ℝ V) (Φ : V →ₗ[ℝ] V),\n  (LinearMap.trace ℝ V) Φ = ∑ i, inner ℝ (b i) (Φ (b i))",
+    "statement_sha256": "c6cd474d4f9c24b2b311315aa85e80e63668fa0c2ca03ae7baa1e706d201df57"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.superTrace_outerMap": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Trace of the outer-product superoperator `Tr(P(Y)) = ‖Y‖²` (Appendix A Eq. (A3)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem superTrace_outerMap : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (Y : V),\n  (LinearMap.trace ℝ V) (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap Y) = ‖Y‖ ^ 2",
+    "statement_sha256": "c6d8553e78bd94fc7da9671eb9ec91e260b0e6cfc468eaea9c5c8e12892074c9"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.superTrace_rankOneMap": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Trace of a rank-one superoperator `Tr(X ↦ ⟪B, X⟫ A) = ⟪B, A⟫` (Appendix A p. 11).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem superTrace_rankOneMap : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (A B : V),\n  (LinearMap.trace ℝ V) (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.rankOneMap A B) =\n    inner ℝ B A",
+    "statement_sha256": "ded79e4aaf6a5ef4c47a7b757ff00d68290a2b99691002c6d2058f23e28dcc9c"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.weightedFrameInverse_superTrace": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals",
+    "note": "Appendix A Eq. (A7) & Appendix G Eq. (G7): the superoperator trace of the inverse weighted\nframe `F_α⁻¹` equals `∑ α_i ‖μ̃_i^(α)‖²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem weightedFrameInverse_superTrace : ∀ {V : Type u_1} {I : Type u_2} [inst : Fintype I] [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℝ V]\n  [inst_3 : FiniteDimensional ℝ V] (α : I → ℝ) (e : I → V) (hα : ∀ (i : I), 0 < α i)\n  (hic : ∀ (x : V), (∀ (i : I), inner ℝ (e i) x = 0) → x = 0),\n  (LinearMap.trace ℝ V) ↑(Qatlib.Papers.GenFrameShad23.MainResults.weightedFrameInverse α e hα hic) =\n    ∑ i, α i * ‖Qatlib.Papers.GenFrameShad23.MainResults.weightedDual α e hα hic i‖ ^ 2",
+    "statement_sha256": "43c40beb2cf129413f5cd7c839e13615ea4945a5558b9eb80207086e3ff136ae"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.effect_eq": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem effect_eq : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (self : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E) (i : J),\n  Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i = self.weight i • self.proj i",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem effect_eq : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (self : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E) (i : J),\n  Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i = self.weight i • self.proj i",
+    "statement_sha256": "eb8a0b478f7ee4ab8ef0fede6f53e1d205377d76b7c37ce22c5b1222b8496eb9"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.effect_trace": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem effect_trace : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E) (i : J),\n  (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace = R.weight i",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem effect_trace : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E) (i : J),\n  (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace = R.weight i",
+    "statement_sha256": "77d2dbe67d1fc51e2e49e2232ce676d9d1e556fed72bc89fa5f721ac78c77fdc"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.effect_trace_pos": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem effect_trace_pos : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E) (i : J),\n  0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem effect_trace_pos : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E) (i : J),\n  0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace",
+    "statement_sha256": "e36a2b14cea4607e452e31563a64808284f52b6f9c656879a0de38392ffdf75b"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.proj_idemp": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem proj_idemp : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (self : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E) (i : J),\n  ↑(self.proj i) * ↑(self.proj i) = ↑(self.proj i)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem proj_idemp : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (self : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E) (i : J),\n  ↑(self.proj i) * ↑(self.proj i) = ↑(self.proj i)",
+    "statement_sha256": "150cf5eb03c67ceeb4d0b8db002683f94e6f24a995fab150e46f78f73e76387f"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.proj_trace": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem proj_trace : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (self : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E) (i : J),\n  (self.proj i).trace = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem proj_trace : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (self : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E) (i : J),\n  (self.proj i).trace = 1",
+    "statement_sha256": "a41682e212d968844a8e45b4c656bfe87e5edcc3d59c80c3577c2c579a216b7a"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.weight_pos": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem weight_pos : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (self : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E) (i : J), 0 < self.weight i",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem weight_pos : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (self : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E) (i : J), 0 < self.weight i",
+    "statement_sha256": "8da73e1efd7122c16ed8fd255080a8b9c2f4c471306dccac7a7d4c23b6610a18"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp.weight_sum": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem weight_sum : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E), ∑ i, R.weight i = ↑d",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem weight_sum : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E), ∑ i, R.weight i = ↑d",
+    "statement_sha256": "0e3550c9b28031023d1f0e81558addfbe991aaa1c3f4e72d5ad4fffb390d4297"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrameComplex_on_hermitian": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem canonFrameComplex_on_hermitian : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrameComplex E) ↑X =\n    ↑((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.canonFrame E) X)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem canonFrameComplex_on_hermitian : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrameComplex E) ↑X =\n    ↑((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.canonFrame E) X)",
+    "statement_sha256": "b320173e089d89ecc8346050e30e6d990a1f2a387d15f8856f77fb2a4419e9bd"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrameOnTraceless_apply_eigenbasis": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem canonFrameOnTraceless_apply_eigenbasis : ∀ {J : Type} [inst : Fintype J] {d : ℕ} (hd : 1 ≤ d)\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (htr : ∀ (i : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace)\n  (k : Fin (d ^ 2 - 1)),\n  (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrameOnTraceless hd E htr)\n      ((QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessFrameEigenbasis hd E htr) k) =\n    QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessFrameEigenvalues hd E htr k •\n      (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessFrameEigenbasis hd E htr) k",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem canonFrameOnTraceless_apply_eigenbasis : ∀ {J : Type} [inst : Fintype J] {d : ℕ} (hd : 1 ≤ d)\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (htr : ∀ (i : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace)\n  (k : Fin (d ^ 2 - 1)),\n  (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrameOnTraceless hd E htr)\n      ((QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessFrameEigenbasis hd E htr) k) =\n    QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessFrameEigenvalues hd E htr k •\n      (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessFrameEigenbasis hd E htr) k",
+    "statement_sha256": "aa69cbb988b309ce22d0772fdf21c5ad14fb426bb211b8705d4d18062f0d29cd"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrameOnTraceless_pos": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem canonFrameOnTraceless_pos : ∀ {J : Type} [inst : Fintype J] {d : ℕ} (hd : 1 ≤ d)\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (htr : ∀ (i : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace),\n  (∀ (x : HermitianMat (Fin d) ℂ),\n      (∀ (i : J), inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) x = 0) → x = 0) →\n    ∀ (X : ↥(QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessSubspace d)),\n      X ≠ 0 →\n        0 <\n          inner ℝ X\n            ((QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrameOnTraceless hd E htr) X)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem canonFrameOnTraceless_pos : ∀ {J : Type} [inst : Fintype J] {d : ℕ} (hd : 1 ≤ d)\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (htr : ∀ (i : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace),\n  (∀ (x : HermitianMat (Fin d) ℂ),\n      (∀ (i : J), inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) x = 0) → x = 0) →\n    ∀ (X : ↥(QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessSubspace d)),\n      X ≠ 0 →\n        0 <\n          inner ℝ X\n            ((QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrameOnTraceless hd E htr) X)",
+    "statement_sha256": "a98ab539b3bc6c2e3eca9db4a2d5a28d64ba780f0101a9bda7ead9d98f0f0f06"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrame_inv_trace_lower_bound": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Appendix D Eqs. (D17)–(D19) & (D21): For ANY IC-POVM `E` (`2 ≤ d`, `0 < Tr(μ_i)`):\n1. `0 < Tr(F̃_{I/d})`;\n2. `Tr(F̃_{I/d}⁻¹) ≥ (d² - 1)² / Tr(F̃_{I/d}) ≥ (d² - 1)(d + 1) / d`;\n3. `Tr(F_{I/d}⁻¹) ≥ 1 / d + (d² - 1)² / (d² ℘ - d) ≥ d² + d - 1` (Eqs. (D19), (D21)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem canonFrame_inv_trace_lower_bound : ∀ {J : Type} [inst : Fintype J] {d : ℕ} (hd : 2 ≤ d)\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (htr : ∀ (i : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace)\n  (hic :\n    ∀ (x : HermitianMat (Fin d) ℂ),\n      (∀ (i : J), inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) x = 0) → x = 0),\n  let p := fun i => (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace / ↑d;\n  have hp := ⋯;\n  have Finv :=\n    ↑(Qatlib.Papers.GenFrameShad23.MainResults.weightedFrameInverse p\n        (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic);\n  have FtildeInv :=\n    QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d ∘ₗ\n      Finv ∘ₗ QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d;\n  0 <\n      (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ))\n        (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.tracelessCanonFrame E) ∧\n    (↑d ^ 2 - 1) ^ 2 /\n          (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ))\n            (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.tracelessCanonFrame E) ≤\n        (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ)) FtildeInv ∧\n      (↑d ^ 2 - 1) * (↑d + 1) / ↑d ≤ (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ)) FtildeInv ∧\n        1 / ↑d +\n              (↑d ^ 2 - 1) ^ 2 /\n                (↑d ^ 2 * QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.avgEffectPurity E - ↑d) ≤\n            (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ)) Finv ∧\n          ↑d ^ 2 + ↑d - 1 ≤ (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ)) Finv",
+    "statement_sha256": "f200e61d572c10aa1f7b724f4a3843b45316f1a68764253906f8bb90f49ac5c8"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.canonFrame_trace_and_avgEffectPurity": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Appendix D Eqs. (D16) & (D22): For any physical POVM `E` (`1 ≤ d`, `0 < Tr(μ_i)`):\n1. `Tr(F_{I/d}) = d² · ℘`;\n2. `1 / d ≤ ℘ ≤ 1`;\n3. `Tr(F_{I/d}) ≤ d²` and `Tr(F̃_{I/d}) = d² ℘ - d ≤ d (d - 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem canonFrame_trace_and_avgEffectPurity : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d),\n      (∀ (i : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace) →\n        (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ))\n              (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.canonFrame E) =\n            ↑d ^ 2 * QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.avgEffectPurity E ∧\n          1 / ↑d ≤ QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.avgEffectPurity E ∧\n            QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.avgEffectPurity E ≤ 1 ∧\n              (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ))\n                    (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.canonFrame E) ≤\n                  ↑d ^ 2 ∧\n                (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ))\n                      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.tracelessCanonFrame E) =\n                    ↑d ^ 2 * QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.avgEffectPurity E - ↑d ∧\n                  (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ))\n                      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.tracelessCanonFrame E) ≤\n                    ↑d * (↑d - 1)",
+    "statement_sha256": "9b8405c53e13611558c7d03303b32468f5e580c6b763b754358715198cf6dc71"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp_injective": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem choiOp_injective : ∀ {d : ℕ} {Φ Ψ : Qatlib.Foundations.PureStateMath.Operator d →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator d},\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp Φ =\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp Ψ →\n    Φ = Ψ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem choiOp_injective : ∀ {d : ℕ} {Φ Ψ : Qatlib.Foundations.PureStateMath.Operator d →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator d},\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp Φ =\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp Ψ →\n    Φ = Ψ",
+    "statement_sha256": "16f0e317c8fab32dd6db69f4a31450a7c03e3c37736e83c861a3b369aa9141c6"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp_partialTranspose_complexOuter": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem choiOp_partialTranspose_complexOuter : ∀ {d : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.partialTransposeRight\n      (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp\n        (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.complexOuter A B)) =\n    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) B A",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem choiOp_partialTranspose_complexOuter : ∀ {d : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.partialTransposeRight\n      (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp\n        (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.complexOuter A B)) =\n    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) B A",
+    "statement_sha256": "0b6ef4f49af910310f510462353b6feb43f02139da35835cbcd65a10aed6ae08"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp_partialTranspose_id": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem choiOp_partialTranspose_id : ∀ {d : ℕ},\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.partialTransposeRight\n      (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp LinearMap.id) =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp (Fin d)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem choiOp_partialTranspose_id : ∀ {d : ℕ},\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.partialTransposeRight\n      (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp LinearMap.id) =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp (Fin d)",
+    "statement_sha256": "c1c501cff131dd34660693a15d9d015e38a4779b04d996d0d195c04a212ca497"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp_partialTranspose_traceId": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem choiOp_partialTranspose_traceId : ∀ {d : ℕ},\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.partialTransposeRight\n      (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp\n        (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.complexOuter 1 1)) =\n    1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem choiOp_partialTranspose_traceId : ∀ {d : ℕ},\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.partialTransposeRight\n      (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.choiOp\n        (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.complexOuter 1 1)) =\n    1",
+    "statement_sha256": "ec653cab8c72d1f898d8bc717f303d8ea9ceed9b0627ed76f71c73022d30a4a9"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm_idHerm": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem conjHerm_idHerm : ∀ {d : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose U * U = 1 →\n    QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm U\n        (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) =\n      QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem conjHerm_idHerm : ∀ {d : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose U * U = 1 →\n    QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm U\n        (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) =\n      QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d",
+    "statement_sha256": "e8f18beb6b85257fc2465f270199c81fedf670522e95f6c094eeb1559eeaf389"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm_norm_sq": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem conjHerm_norm_sq : ∀ {d : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose U * U = 1 →\n    ∀ (X : HermitianMat (Fin d) ℂ),\n      ‖QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm U X‖ ^ 2 = ‖X‖ ^ 2",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem conjHerm_norm_sq : ∀ {d : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose U * U = 1 →\n    ∀ (X : HermitianMat (Fin d) ℂ),\n      ‖QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm U X‖ ^ 2 = ‖X‖ ^ 2",
+    "statement_sha256": "6d2a3efb9406cb1b0a2688f1d6753a6dc962b3379c82828c9c49e201a0f26c50"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm_projTraceless": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem conjHerm_projTraceless : ∀ {d : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose U * U = 1 →\n    ∀ (X : HermitianMat (Fin d) ℂ),\n      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d)\n          (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm U X) =\n        QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm U\n          ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) X)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem conjHerm_projTraceless : ∀ {d : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose U * U = 1 →\n    ∀ (X : HermitianMat (Fin d) ℂ),\n      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d)\n          (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm U X) =\n        QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm U\n          ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) X)",
+    "statement_sha256": "e6492a9f135f8f598789c0ba54bc336d8fbc42c372e0ffa1259f070e0085b4e4"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm_trace": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem conjHerm_trace : ∀ {d : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose U * U = 1 →\n    ∀ (X : HermitianMat (Fin d) ℂ),\n      (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm U X).trace = X.trace",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem conjHerm_trace : ∀ {d : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose U * U = 1 →\n    ∀ (X : HermitianMat (Fin d) ℂ),\n      (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm U X).trace = X.trace",
+    "statement_sha256": "01f3a13ae59d59ee1b5c634c105442f3e47630dd8d30ca4957b47e3b177c3190"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.doubly_averaged_obs_variance": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Appendix F Eqs. (F1)–(F10): Doubly-averaged observable variance over any pair of unitary\n2-designs `(μ, U)` (isospectral states) and `(ν, V)` (isospectral observables) for ANY IC-POVM `E`\n(`2 ≤ d`, `0 < Tr(μ_i)`):\n1. `E_V[E_U[Var[ô | U ρ U†, V O V†]]] = (V_d(O) / (d² - 1)) * (Tr(F_{I/d}⁻¹) - P)` (Eq. (F3));\n2. `Var[ô | O] ≥ V_d(O) * (d² + d - 1 - P) / (d² - 1)` (Eq. (F4));\n3. Projector bound `Var[ô | P_ψ] ≥ 1 - (1 + P) / (d (d + 1)) ≥ 2 / 3` (Eqs. (F5)–(F6));\n4. Pauli bound `Var[ô | O_n] ≥ d + 1 - (d P - 1) / (d² - 1)` (Eq. (F7));\n5. Exact Pauli-to-projector ratio `Var[ô | O_n] = (d² / (d - 1)) * Var[ô | P_ψ]` (Eq. (F10)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem doubly_averaged_obs_variance : ∀ {J G H : Type} [inst : Fintype J] [inst_1 : Fintype G] [inst_2 : Fintype H] {d : ℕ} (hd : 2 ≤ d)\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (htr : ∀ (i : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace)\n  (hic :\n    ∀ (x : HermitianMat (Fin d) ℂ),\n      (∀ (i : J), inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) x = 0) → x = 0)\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (U : G → Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ν : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist H)\n      (V : H → Qatlib.Foundations.PureStateMath.Operator d),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design ν V →\n        ∀ (ρ O : HermitianMat (Fin d) ℂ),\n          ρ.trace = 1 →\n            let p_can := fun i => (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace / ↑d;\n            have hp := ⋯;\n            have D_can :=\n              Qatlib.Papers.GenFrameShad23.MainResults.weightedDual p_can\n                (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic;\n            have Finv :=\n              ↑(Qatlib.Papers.GenFrameShad23.MainResults.weightedFrameInverse p_can\n                  (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic);\n            have doubleVar := fun A =>\n              ∑ h,\n                ν.prob h *\n                  ∑ g,\n                    μ.prob g *\n                      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance E D_can\n                        (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm (U g) ρ)\n                        (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm (V h) A);\n            doubleVar O =\n                QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread O / (↑d ^ 2 - 1) *\n                  ((LinearMap.trace ℝ (HermitianMat (Fin d) ℂ)) Finv - ‖ρ‖ ^ 2) ∧\n              QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread O *\n                      (↑d ^ 2 + ↑d - 1 - ‖ρ‖ ^ 2) /\n                    (↑d ^ 2 - 1) ≤\n                  doubleVar O ∧\n                (O.trace = 1 →\n                    ‖O‖ ^ 2 = 1 →\n                      1 - (1 + ‖ρ‖ ^ 2) / (↑d * (↑d + 1)) ≤ doubleVar O ∧ (‖ρ‖ ^ 2 ≤ 1 → 2 / 3 ≤ doubleVar O)) ∧\n                  (O.trace = 0 → ‖O‖ ^ 2 = ↑d → ↑d + 1 - (↑d * ‖ρ‖ ^ 2 - 1) / (↑d ^ 2 - 1) ≤ doubleVar O) ∧\n                    ∀ (O_proj O_pauli : HermitianMat (Fin d) ℂ),\n                      O_proj.trace = 1 →\n                        ‖O_proj‖ ^ 2 = 1 →\n                          O_pauli.trace = 0 →\n                            ‖O_pauli‖ ^ 2 = ↑d → doubleVar O_pauli = ↑d ^ 2 / (↑d - 1) * doubleVar O_proj",
+    "statement_sha256": "42fe07e8f2752ab9c9d1375cee4c36dc138347419e464b84c9825bc803b9878f"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.finrank_tracelessSubspace": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem finrank_tracelessSubspace : ∀ {d : ℕ},\n  1 ≤ d →\n    Module.finrank ℝ ↥(QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessSubspace d) =\n      d ^ 2 - 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem finrank_tracelessSubspace : ∀ {d : ℕ},\n  1 ≤ d →\n    Module.finrank ℝ ↥(QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessSubspace d) =\n      d ^ 2 - 1",
+    "statement_sha256": "974c6346e8739fbb0e0381f2b98d1540482e46e69e5b52db8784f500ba806fdd"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.hermitian_density_rayleigh_bounds": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Helper: Rayleigh spectral bounds for `⟪H, ρ⟫_ℝ` with Hermitian `H` and density `ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem hermitian_density_rayleigh_bounds : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ (H : HermitianMat (Fin d) ℂ) {ρ : Qatlib.Foundations.PureStateMath.Operator d}\n      (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (lo hi : ℝ),\n      (∀ (k : Fin d), lo ≤ ⋯.eigenvalues k) →\n        (∀ (k : Fin d), ⋯.eigenvalues k ≤ hi) →\n          lo ≤ inner ℝ H (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) ∧\n            inner ℝ H (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) ≤ hi",
+    "statement_sha256": "1f0bc0de025eab66279299aed63d902bd9d5ac8c201b20823a080bbe1b779e94"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.isospectral_obs_variance_eq": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Section IV Eqs. (22), (24) & Appendix E Eqs. (E3)–(E6): Isospectral state-averaged variance\nfor the canonical estimator `μ̃^can` over any finite unitary 2-design `(μ, U)` (`2 ≤ d`):\n`Var[ô | P, O] = ⟪O₀, F_{I/d}⁻¹ O₀⟫ - ((P - 1 / d) / (d² - 1)) * V_d(O)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem isospectral_obs_variance_eq : ∀ {J G : Type} [inst : Fintype J] [inst_1 : Fintype G] {d : ℕ} (hd : 2 ≤ d)\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (htr : ∀ (i : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace)\n  (hic :\n    ∀ (x : HermitianMat (Fin d) ℂ),\n      (∀ (i : J), inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) x = 0) → x = 0)\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (U : G → Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ρ O : HermitianMat (Fin d) ℂ),\n      ρ.trace = 1 →\n        let p_can := fun i => (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace / ↑d;\n        have hp := ⋯;\n        have D_can :=\n          Qatlib.Papers.GenFrameShad23.MainResults.weightedDual p_can\n            (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic;\n        have Finv :=\n          ↑(Qatlib.Papers.GenFrameShad23.MainResults.weightedFrameInverse p_can\n              (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic);\n        ∑ g,\n            μ.prob g *\n              QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance E D_can\n                (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm (U g) ρ) O =\n          inner ℝ ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) O)\n              (Finv ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d) O)) -\n            (‖ρ‖ ^ 2 - 1 / ↑d) / (↑d ^ 2 - 1) *\n              QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread O",
+    "statement_sha256": "11e81ed4e3a5f4e2bf1ba5dffd1b2f038d16670b1870820f095f85c8fa0eb14b"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.isospectral_obs_variance_rayleigh_bounds": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Section IV Eq. (25) & Appendix E Eqs. (E7)–(E9): Rayleigh eigenvalue bounds on the\nisospectral observable variance in terms of the positive spectrum `{λ_k}` of `F̃_{I/d}` on `H₀`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem isospectral_obs_variance_rayleigh_bounds : ∀ {J G : Type} [inst : Fintype J] [inst_1 : Fintype G] {d : ℕ} (hd : 2 ≤ d)\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (htr : ∀ (i : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace)\n  (hic :\n    ∀ (x : HermitianMat (Fin d) ℂ),\n      (∀ (i : J), inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) x = 0) → x = 0)\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (U : G → Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ρ O : HermitianMat (Fin d) ℂ),\n      ρ.trace = 1 →\n        have hd1 := ⋯;\n        have lam :=\n          QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessFrameEigenvalues hd1 E htr;\n        let p_can := fun i => (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace / ↑d;\n        have hp := ⋯;\n        have D_can :=\n          Qatlib.Papers.GenFrameShad23.MainResults.weightedDual p_can\n            (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic;\n        have varP :=\n          ∑ g,\n            μ.prob g *\n              QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance E D_can\n                (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm (U g) ρ) O;\n        ∀ (lamMin lamMax : ℝ),\n          0 < lamMin →\n            (∀ (k : Fin (d ^ 2 - 1)), lamMin ≤ lam k) →\n              (∀ (k : Fin (d ^ 2 - 1)), lam k ≤ lamMax) →\n                QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread O / lamMax -\n                      (‖ρ‖ ^ 2 - 1 / ↑d) / (↑d ^ 2 - 1) *\n                        QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread O ≤\n                    varP ∧\n                  varP ≤\n                    QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread O / lamMin -\n                      (‖ρ‖ ^ 2 - 1 / ↑d) / (↑d ^ 2 - 1) *\n                        QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread O",
+    "statement_sha256": "aa73bd8cf8347712fb96f3400bf21de7374ec7e24c593883a6a9d5bc68bfc34d"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.isospectral_stateMSE_lower_bound": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Appendix D Eqs. (16), (D13)–(D20): For ANY IC-POVM `E` (`2 ≤ d`, `0 < Tr(μ_i)`), ANY\nstate-independent dual frame `D`, ANY density state `ρ` with purity `P = ‖ρ‖²`, and ANY unitary\n2-design `(μ, U)`:\n1. `E_U[stateMSE (p_{U ρ U†}) D (U ρ U†)] = (∑_i (Tr(μ_i) / d) ‖D_i‖²) - P`;\n2. `E_U[stateMSE] ≥ Tr(F_{I/d}⁻¹) - P ≥ d² + d - 1 - P`, with equality in the first bound for\n   `D = μ̃^can` and equality in both bounds when `E` is tight rank-1!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem isospectral_stateMSE_lower_bound : ∀ {J G : Type} [inst : Fintype J] [inst_1 : Fintype G] {d : ℕ} (hd : 2 ≤ d)\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (htr : ∀ (i : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace)\n  (hic :\n    ∀ (x : HermitianMat (Fin d) ℂ),\n      (∀ (i : J), inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) x = 0) → x = 0)\n  (D : J → HermitianMat (Fin d) ℂ),\n  QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.IsDualFrame\n      (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) D →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n      (U : G → Qatlib.Foundations.PureStateMath.Operator d),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ (ρ : HermitianMat (Fin d) ℂ),\n          ρ.trace = 1 →\n            let p_can := fun i => (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace / ↑d;\n            have hp := ⋯;\n            have Finv :=\n              ↑(Qatlib.Papers.GenFrameShad23.MainResults.weightedFrameInverse p_can\n                  (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic);\n            ∑ g,\n                  μ.prob g *\n                    QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.stateMSE\n                      (fun i =>\n                        inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i)\n                          (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm (U g) ρ))\n                      D (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm (U g) ρ) =\n                ∑ i, p_can i * ‖D i‖ ^ 2 - ‖ρ‖ ^ 2 ∧\n              (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ)) Finv - ‖ρ‖ ^ 2 ≤\n                  ∑ g,\n                    μ.prob g *\n                      QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.stateMSE\n                        (fun i =>\n                          inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i)\n                            (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm (U g) ρ))\n                        D (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm (U g) ρ) ∧\n                ↑d ^ 2 + ↑d - 1 - ‖ρ‖ ^ 2 ≤\n                  ∑ g,\n                    μ.prob g *\n                      QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.stateMSE\n                        (fun i =>\n                          inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i)\n                            (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm (U g) ρ))\n                        D (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm (U g) ρ)",
+    "statement_sha256": "de12c6c507413c2e4f3fabf931def9a62089920c1eb4be95a6098b0f0035263f"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.mem_tracelessSubspace": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem mem_tracelessSubspace : ∀ {d : ℕ} {X : HermitianMat (Fin d) ℂ},\n  X ∈ QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessSubspace d ↔ X.trace = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem mem_tracelessSubspace : ∀ {d : ℕ} {X : HermitianMat (Fin d) ℂ},\n  X ∈ QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessSubspace d ↔ X.trace = 0",
+    "statement_sha256": "22078dd102e007c243ce26badcc87083a5345e311341f56e222c3e2bfbe363a4"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.min_eigenvalue_upper_bound_moments": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Section IV Eq. (26) & Appendix E Eq. (E15) (pure algebraic 5-line proof without calculus):\nFor ANY `m ≥ 2` real eigenvalues `λ : Fin m → ℝ` with `a = ∑ λ_k` and `b = ∑ λ_k²`:\n1. `a² ≤ m b` (Cauchy–Schwarz);\n2. Every lower bound `λ₁ ≤ λ_k` attained at some index `k₀` satisfies\n   `λ₁ ≤ a / m - √((m - 1) (m b - a²)) / (m (m - 1)) = λ₁*` (Eq. (E15)),\n   with equality achieved when `m - 1` eigenvalues equal `λ₁*` and one equals `a - (m - 1) λ₁*`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem min_eigenvalue_upper_bound_moments : ∀ {m : ℕ},\n  2 ≤ m →\n    ∀ (lam : Fin m → ℝ) (k0 : Fin m),\n      (∀ (k : Fin m), lam k0 ≤ lam k) →\n        have a := ∑ k, lam k;\n        have b := ∑ k, lam k ^ 2;\n        a ^ 2 ≤ ↑m * b ∧ lam k0 ≤ a / ↑m - √((↑m - 1) * (↑m * b - a ^ 2)) / (↑m * (↑m - 1))",
+    "statement_sha256": "8f25b6e93b72ca5c04f8125787c46a18e8ac406178754ecf0cadc67b93368862"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread_eq": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem obsSpread_eq : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ (O : HermitianMat (Fin d) ℂ),\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread O = ‖O‖ ^ 2 - O.trace ^ 2 / ↑d",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem obsSpread_eq : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ (O : HermitianMat (Fin d) ℂ),\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread O = ‖O‖ ^ 2 - O.trace ^ 2 / ↑d",
+    "statement_sha256": "5cbae6b8fb7dc37950b4fd0e66cb8645c2a4cf050ba192ad64ecf1f4f2d0dc82"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem obsSpread_nonneg : ∀ {d : ℕ} (O : HermitianMat (Fin d) ℂ),\n  0 ≤ QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread O",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem obsSpread_nonneg : ∀ {d : ℕ} (O : HermitianMat (Fin d) ℂ),\n  0 ≤ QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread O",
+    "statement_sha256": "d4b27b7c3bd002dddb210f802b46d021fa497d0e863ab70cba3b935d1b854b3c"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance_eq_mseMap": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem obsVariance_eq_mseMap : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (D : J → HermitianMat (Fin d) ℂ)\n  (ρ O : HermitianMat (Fin d) ℂ),\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance E D ρ O =\n    inner ℝ O\n      ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap\n          (fun i => inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) ρ) D ρ)\n        O)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem obsVariance_eq_mseMap : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (D : J → HermitianMat (Fin d) ℂ)\n  (ρ O : HermitianMat (Fin d) ℂ),\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance E D ρ O =\n    inner ℝ O\n      ((QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap\n          (fun i => inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) ρ) D ρ)\n        O)",
+    "statement_sha256": "a460ecda2cddb452f3494a3963a1b644de6cfa96707c9cceadad9890b16dd879"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.partialTransposeRight_involutive": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem partialTransposeRight_involutive : ∀ {d : ℕ} (M : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ),\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.partialTransposeRight\n      (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.partialTransposeRight M) =\n    M",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem partialTransposeRight_involutive : ∀ {d : ℕ} (M : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ),\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.partialTransposeRight\n      (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.partialTransposeRight M) =\n    M",
+    "statement_sha256": "658a54599fe26da4c04d2dbba5e2438c320279b6acca23eb695157b6d3b35638"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.posSemidef_trace_sq_bounds": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Spectral trace inequality for any PSD operator `A` (`1 ≤ d`):\n`Tr(A).re ^ 2 / d ≤ Tr(A²).re ≤ Tr(A).re ^ 2` (Appendix D, Eqs. (D16), (D22)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem posSemidef_trace_sq_bounds : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ {A : Qatlib.Foundations.PureStateMath.Operator d},\n      Matrix.PosSemidef A → (Matrix.trace A).re ^ 2 / ↑d ≤ (A * A).trace.re ∧ (A * A).trace.re ≤ (Matrix.trace A).re ^ 2",
+    "statement_sha256": "6124e9d81799c9f8cd1aeecc6130061651a43281c62de32f6553410105a4d5ff"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.state_dependent_variance_bounds": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Section V Eqs. (28)–(31): State-dependent variance identity `Var[ô | ρ] + ⟪O, ρ⟫² = ⟪A, ρ⟫`\nand spectral best/worst-case bounds `λ_min(A) ≤ ⟪A, ρ⟫ ≤ λ_max(A)` and `Var[ô | ρ] ≤ λ_max(A)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem state_dependent_variance_bounds : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n      (D : J → HermitianMat (Fin d) ℂ) (O : HermitianMat (Fin d) ℂ) {ρ : Qatlib.Foundations.PureStateMath.Operator d}\n      (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance E D\n              (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) O +\n            inner ℝ O (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) ^ 2 =\n          inner ℝ (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.varOp E D O)\n            (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) ∧\n        ∀ (lo hi : ℝ),\n          (∀ (k : Fin d), lo ≤ ⋯.eigenvalues k) →\n            (∀ (k : Fin d), ⋯.eigenvalues k ≤ hi) →\n              lo ≤\n                  inner ℝ (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.varOp E D O)\n                    (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) ∧\n                inner ℝ (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.varOp E D O)\n                      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) ≤\n                    hi ∧\n                  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance E D\n                      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) O ≤\n                    hi",
+    "statement_sha256": "8d175b3ff3ce0b53520c01c170a6e7af352032ef82f3d2f5bba21273141ec6c8"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tightRankOne_canonical_closed_form": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Appendix D Eqs. (18)–(19), (D9)–(D14): Closed-form structure of any tight rank-1 IC-POVM\n(`1 ≤ d`):\n1. `E` is automatically informationally complete;\n2. `F_{I/d}⁻¹ = ((d + 1) • Id - P(I)) / d` (Eq. (D10));\n3. `Tr(F̃_{I/d}) = d (d - 1)` (Eq. (D11)) and `Tr(F_{I/d}⁻¹) = d² + d - 1` (Eq. (D14));\n4. Canonical estimator `μ̃^can_b = (d + 1) • P_b - I` (Eq. (18), Eq. (D12));\n5. Canonical MSE map at `I/d` is `C_{I/d} = ((d + 1) / d) • Π_{H₀}` (Eq. (19)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem tightRankOne_canonical_closed_form : ∀ {J : Type} [inst : Fintype J] {d : ℕ} (hd : 1 ≤ d)\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsTightCanonFrame E →\n    (∀ (x : HermitianMat (Fin d) ℂ),\n        (∀ (i : J), inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) x = 0) → x = 0) ∧\n      ∀\n        (hic :\n          ∀ (x : HermitianMat (Fin d) ℂ),\n            (∀ (i : J), inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) x = 0) →\n              x = 0),\n        let p := fun i => (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace / ↑d;\n        have hp := ⋯;\n        have Finv :=\n          ↑(Qatlib.Papers.GenFrameShad23.MainResults.weightedFrameInverse p\n              (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic);\n        Finv =\n            (↑d)⁻¹ •\n              ((↑d + 1) • LinearMap.id -\n                QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.outerMap\n                  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d)) ∧\n          (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ))\n                (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.tracelessCanonFrame E) =\n              ↑d * (↑d - 1) ∧\n            (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ)) Finv = ↑d ^ 2 + ↑d - 1 ∧\n              (∀ (i : J),\n                  Qatlib.Papers.GenFrameShad23.MainResults.weightedDual p\n                      (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic i =\n                    (↑d + 1) • R.proj i -\n                      QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) ∧\n                QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.mseMap p\n                    (Qatlib.Papers.GenFrameShad23.MainResults.weightedDual p\n                      (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic)\n                    ((↑d)⁻¹ • QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) =\n                  ((↑d + 1) / ↑d) • QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.projTraceless d",
+    "statement_sha256": "871941ae7fde8eaaa33bb80146aefe8a1b4e9d4c5538ddf8194cc411fbc8645a"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tightRankOne_iff_weighted2Design": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Appendix D Eqs. (17), (D5)–(D8): A rank-1 POVM `μ_b = w_b P(ψ_b)` (`1 ≤ d`) has a tight\ncanonical frame superoperator `F_{I/d} = (d / (d + 1)) • (P(I) + Id)` IF AND ONLY IF its\nprojectors and weights form a weighted complex projective 2-design.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem tightRankOne_iff_weighted2Design : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n      (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsTightCanonFrame E ↔\n        QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted2Design R",
+    "statement_sha256": "d970168147bc111368725b4502309801875c1e97f0fe5c304cfaf5e580d1533c"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tightRankOne_isospectral_obs_variance": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Section IV Eq. (27) & Appendix E Eqs. (E17)–(E20): Exact isospectral observable variance for\nany tight rank-1 IC-POVM (`2 ≤ d`), plus specialization to:\n- rank-1 projectors `P_ψ` (`Tr(P_ψ) = 1, ‖P_ψ‖² = 1`): `Var = (d² + d - 1 - P) / (d(d + 1)) ≤ 1`;\n- normalized traceless observables (`Tr(O) = 0, ‖O‖² = 1`): `Var = (d² + d - 1 - P) / (d² - 1)`;\n- Pauli-type observables (`Tr(O) = 0, ‖O‖² = d`): `Var = d (d² + d - 1 - P) / (d² - 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem tightRankOne_isospectral_obs_variance : ∀ {J G : Type} [inst : Fintype J] [inst_1 : Fintype G] {d : ℕ} (hd : 2 ≤ d)\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E)\n  (htight : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsTightCanonFrame E)\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (U : G → Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ρ O : HermitianMat (Fin d) ℂ),\n      ρ.trace = 1 →\n        have hic := ⋯;\n        let p_can := fun i => (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace / ↑d;\n        have hp := ⋯;\n        have D_can :=\n          Qatlib.Papers.GenFrameShad23.MainResults.weightedDual p_can\n            (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic;\n        have varP :=\n          ∑ g,\n            μ.prob g *\n              QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance E D_can\n                (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm (U g) ρ) O;\n        varP =\n            QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread O *\n                (↑d ^ 2 + ↑d - 1 - ‖ρ‖ ^ 2) /\n              (↑d ^ 2 - 1) ∧\n          (O.trace = 1 →\n              ‖O‖ ^ 2 = 1 →\n                varP = (↑d ^ 2 + ↑d - 1 - ‖ρ‖ ^ 2) / (↑d * (↑d + 1)) ∧\n                  (1 / ↑d ≤ ‖ρ‖ ^ 2 → ‖ρ‖ ^ 2 ≤ 1 → 2 / 3 ≤ varP ∧ varP ≤ 1)) ∧\n            (O.trace = 0 → ‖O‖ ^ 2 = 1 → varP = (↑d ^ 2 + ↑d - 1 - ‖ρ‖ ^ 2) / (↑d ^ 2 - 1)) ∧\n              (O.trace = 0 → ‖O‖ ^ 2 = ↑d → varP = ↑d * (↑d ^ 2 + ↑d - 1 - ‖ρ‖ ^ 2) / (↑d ^ 2 - 1))",
+    "statement_sha256": "b6ac66ea01e4c562d62f08127cd2d6093ee7200320b5ce6f6765fefd39f8a730"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessFrameEucl_isSymmetric": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem tracelessFrameEucl_isSymmetric : ∀ {J : Type} [inst : Fintype J] {d : ℕ} (hd : 1 ≤ d)\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (htr : ∀ (i : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace),\n  (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessFrameEucl hd E htr).IsSymmetric",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem tracelessFrameEucl_isSymmetric : ∀ {J : Type} [inst : Fintype J] {d : ℕ} (hd : 1 ≤ d)\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (htr : ∀ (i : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace),\n  (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.tracelessFrameEucl hd E htr).IsSymmetric",
+    "statement_sha256": "1aaa7f6cc5816f179e408776cd39937adab73ffde8941882bac39ee09656e963"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.unitary2Design_forwardTwirl1": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "First-order forward twirl for any finite unitary 2-design (`2 ≤ d`):\n`∑_g μ_g • conjHerm (U_g) X = (Tr(X) / d) • I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem unitary2Design_forwardTwirl1 : ∀ {G : Type} [inst : Fintype G] {d : ℕ},\n  2 ≤ d →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n      (U : G → Qatlib.Foundations.PureStateMath.Operator d),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ (X : HermitianMat (Fin d) ℂ),\n          ∑ g, μ.prob g • QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm (U g) X =\n            (X.trace / ↑d) • QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d",
+    "statement_sha256": "7e36f84ac133cf52884956cf029bb794a9b6e8c1eb2fb24e850bbc4cede8aabd"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.unitary2Design_inner_sq_avg": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Exact second-moment inner-product average over any finite unitary 2-design (`2 ≤ d`)\n(Appendix E Eq. (E4) & Appendix F Eq. (F3) unified master identity):\n`E_U[⟪O, U X U†⟫²] = ((d Tr(X)² - ‖X‖²) Tr(O)² + (d ‖X‖² - Tr(X)²) ‖O‖²) / (d (d² - 1))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem unitary2Design_inner_sq_avg : ∀ {G : Type} [inst : Fintype G] {d : ℕ},\n  2 ≤ d →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n      (U : G → Qatlib.Foundations.PureStateMath.Operator d),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ (O X : HermitianMat (Fin d) ℂ),\n          ∑ g,\n              μ.prob g *\n                inner ℝ O (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm (U g) X) ^ 2 =\n            ((↑d * X.trace ^ 2 - ‖X‖ ^ 2) * O.trace ^ 2 + (↑d * ‖X‖ ^ 2 - X.trace ^ 2) * ‖O‖ ^ 2) / (↑d * (↑d ^ 2 - 1))",
+    "statement_sha256": "294f06fff2debc317616a6c5669a3170da60a00a0c1964db34d4b5a4f53445b0"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.unitary2Design_state_inner_sq_avg": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Appendix E Eq. (E4): Specialization of `unitary2Design_inner_sq_avg` to a unit-trace state\n`ρ` with purity `P = ‖ρ‖²`:\n`β = E_U[⟪O, U ρ U†⟫²] = Tr(O)² / d² + ((P - 1 / d) / (d² - 1)) * V_d(O)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem unitary2Design_state_inner_sq_avg : ∀ {G : Type} [inst : Fintype G] {d : ℕ},\n  2 ≤ d →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n      (U : G → Qatlib.Foundations.PureStateMath.Operator d),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ (O ρ : HermitianMat (Fin d) ℂ),\n          ρ.trace = 1 →\n            ∑ g,\n                μ.prob g *\n                  inner ℝ O (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm (U g) ρ) ^ 2 =\n              O.trace ^ 2 / ↑d ^ 2 +\n                (‖ρ‖ ^ 2 - 1 / ↑d) / (↑d ^ 2 - 1) *\n                  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread O",
+    "statement_sha256": "bc20aec6b48a55b64ce8628d203794e623717086351874644b8d5418d29e68f2"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.varOp_posSemidef": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "theorem varOp_posSemidef : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (D : J → HermitianMat (Fin d) ℂ)\n  (O : HermitianMat (Fin d) ℂ),\n  (↑(QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.varOp E D O)).PosSemidef",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem varOp_posSemidef : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (D : J → HermitianMat (Fin d) ℂ)\n  (O : HermitianMat (Fin d) ℂ),\n  (↑(QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.varOp E D O)).PosSemidef",
+    "statement_sha256": "124a5fcd628d21655d052595e2c36f692b99f0dc3f24e9d47ca0b11df1931722"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.weighted3Design_exact_variance": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Section V Eqs. (32)–(36): Exact non-averaged state- and observable-dependent variance for ANY\nrank-1 POVM forming a weighted complex projective 3-design (`1 ≤ d`):\n`Var[ô | ρ] = -(Tr(O)² + 2 Tr(O) Tr(ρ O)) / (d + 2) + ((d + 1) / (d + 2)) (Tr(O²) + 2 Tr(O² ρ)) - Tr(O ρ)²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem weighted3Design_exact_variance : ∀ {J : Type} [inst : Fintype J] {d : ℕ} (hd : 1 ≤ d)\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E)\n  (h3 : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R)\n  (ρ O : HermitianMat (Fin d) ℂ),\n  ρ.trace = 1 →\n    have h2d := ⋯;\n    have htight := ⋯;\n    have hic := ⋯;\n    let p_can := fun i => (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace / ↑d;\n    have hp := ⋯;\n    have D_can :=\n      Qatlib.Papers.GenFrameShad23.MainResults.weightedDual p_can\n        (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic;\n    QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance E D_can ρ O =\n      -(O.trace ^ 2 + 2 * O.trace * inner ℝ O ρ) / (↑d + 2) +\n          (↑d + 1) / (↑d + 2) * (‖O‖ ^ 2 + 2 * (↑O * ↑O * ↑ρ).trace.re) -\n        inner ℝ O ρ ^ 2",
+    "statement_sha256": "fdbf0a43c8ff5e4d4dbfb02592fe6ba69aa6c43adf305adee45f83fcf04aa3e7"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.weighted3Design_isWeighted2Design": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Every weighted complex projective 3-design is automatically a weighted 2-design (hence a tight\nrank-1 IC-POVM), obtained by taking the partial trace `partialTrace3` via `partialTrace3_sym3Proj`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem weighted3Design_isWeighted2Design : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n  QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R →\n    QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted2Design R",
+    "statement_sha256": "938c22a31f9881e1ea79e0f32c71c589b646d4f03d2a563266cf392198344394"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.weighted3Design_worst_case_variance_bound": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Section V Eq. (37): Worst-case dimension-independent variance upper bound for ANY weighted\ncomplex projective 3-design (`1 ≤ d`), ANY density state `ρ`, and ANY traceless Hermitian\nobservable `O` (`Tr(O) = 0`):\n`Var[ô | ρ] ≤ Tr(O²) + 2 λ_max(O²) ≤ 3 Tr(O²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem weighted3Design_worst_case_variance_bound : ∀ {J : Type} [inst : Fintype J] {d : ℕ} (hd : 1 ≤ d)\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E)\n  (h3 : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R)\n  {ρ : Qatlib.Foundations.PureStateMath.Operator d} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (O : HermitianMat (Fin d) ℂ),\n  O.trace = 0 →\n    have h2d := ⋯;\n    have htight := ⋯;\n    have hic := ⋯;\n    let p_can := fun i => (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace / ↑d;\n    have hp := ⋯;\n    have D_can :=\n      Qatlib.Papers.GenFrameShad23.MainResults.weightedDual p_can\n        (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic;\n    have O2 := ⟨↑O * ↑O, ⋯⟩;\n    (∀ (lamMaxO2 : ℝ),\n        (∀ (k : Fin d), ⋯.eigenvalues k ≤ lamMaxO2) →\n          QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance E D_can\n              (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) O ≤\n            ‖O‖ ^ 2 + 2 * lamMaxO2) ∧\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance E D_can\n          (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) O ≤\n        3 * ‖O‖ ^ 2",
+    "statement_sha256": "d5bcafdcc0e4ccd2cb8b5c0ea8a7e82ce9e76435f8f7628a29e46d2fb14ab570"
+  },
+  "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.worst_case_isospectral_variance_moment_bound": {
+    "file": "QatlibClassicalShadows/Papers/GenFrameShad23/TightFramesAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds",
+    "note": "Section IV Eq. (26) & Appendix E Eq. (E16) applied to the traceless canonical frame `F̃_{I/d}`:\nfor ANY IC-POVM (`2 ≤ d`), there exists a nonzero traceless observable `O_worst` (the eigenvector\nof the smallest eigenvalue `λ_min` of `F̃_{I/d}`) whose normalized isospectral variance satisfies\n`Var[ô | P, O_worst] / V_d(O_worst) ≥ 1 / λ₁* - (P - 1 / d) / (d² - 1)` where\n`λ₁* = a / m - √((m - 1)(m b - a²)) / (m (m - 1))` with `a = Tr(F̃_{I/d})`, `b = Tr(F̃_{I/d}²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GenFrameShad23"
+      }
+    ],
+    "statement": "theorem worst_case_isospectral_variance_moment_bound : ∀ {J G : Type} [inst : Fintype J] [inst_1 : Fintype G] {d : ℕ} (hd : 2 ≤ d)\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (htr : ∀ (i : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace)\n  (hic :\n    ∀ (x : HermitianMat (Fin d) ℂ),\n      (∀ (i : J), inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i) x = 0) → x = 0)\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (U : G → Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (ρ : HermitianMat (Fin d) ℂ),\n      ρ.trace = 1 →\n        have m := d ^ 2 - 1;\n        have a :=\n          (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ))\n            (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.tracelessCanonFrame E);\n        have b :=\n          (LinearMap.trace ℝ (HermitianMat (Fin d) ℂ))\n            (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.tracelessCanonFrame E ∘ₗ\n              QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.tracelessCanonFrame E);\n        have lam1Star := a / ↑m - √((↑m - 1) * (↑m * b - a ^ 2)) / (↑m * (↑m - 1));\n        let p_can := fun i => (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace / ↑d;\n        have hp := ⋯;\n        have D_can :=\n          Qatlib.Papers.GenFrameShad23.MainResults.weightedDual p_can\n            (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic;\n        ∃ O,\n          QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsSpread O = 1 ∧\n            (0 < lam1Star →\n              1 / lam1Star - (‖ρ‖ ^ 2 - 1 / ↑d) / (↑d ^ 2 - 1) ≤\n                ∑ g,\n                  μ.prob g *\n                    QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.obsVariance E D_can\n                      (QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.conjHerm (U g) ρ) O)",
+    "statement_sha256": "f2d6b6e8afe7a1e1f6d8bc960de9448077110ffa0ef2fb8cd9884b3ef8d0f20b"
+  },
   "QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.different_gram": {
     "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/CircuitGram.lean",
     "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram",
