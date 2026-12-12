@@ -329,11 +329,11 @@
     }
   },
   "local_verification": {
-    "commit": "6caaa30f136a584ca1a5dad4d9aa5b79abde61ad",
+    "commit": "851825abd9119ac87ac0170cbd7d7066da3bee52",
     "toolchain": "leanprover/lean4:v4.35.0",
     "targeted_build": {
       "result": "passed",
-      "modules": 8
+      "modules": 11
     },
     "aggregate_import": {
       "file": "QatlibClassicalShadows.lean",
@@ -343,16 +343,46 @@
       "file": "verification/BatchConsumer.lean",
       "result": "passed"
     },
+    "frame_consumer": {
+      "file": "verification/FrameConsumer.lean",
+      "result": "passed"
+    },
     "axiom_audit": {
       "file": "verification/AxiomAudit.lean",
       "result": "passed",
-      "modules": 8,
-      "declarations": 146,
+      "modules": 11,
+      "declarations": 218,
       "allowed": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    "aggregate_build": {
+      "target": "QatlibClassicalShadows.lean",
+      "result": "passed"
+    },
+    "domain_axiom_audit": {
+      "result": "passed",
+      "modules": 12,
+      "declarations": 218
+    },
+    "metadata_v4": {
+      "result": "passed",
+      "compiled_declarations": 51,
+      "compiled_registry_sha256": "c8177c69e84847b80efd3fd7d936a17c555d837d813ae8a604c2114837443dd6",
+      "reader_files": 4,
+      "work_identities": 3,
+      "retained_paper_reviews": 2
     }
+  },
+  "independent_source_review": {
+    "paper_id": "EquatStabSh25",
+    "versioned_arxiv_id": "2311.14622v4",
+    "source_sha256": "2214a07ae4c77856f31d3294561a7f0d504b4800eff4e34b4df1e58f84515f04",
+    "library_commit": "851825abd9119ac87ac0170cbd7d7066da3bee52",
+    "scope": "Eq. (12)–(13), Theorem 2(i), and the real phase and variance steps of Appendices B and E.",
+    "finding": "The score and seed Born weights agree with the real-observable branch. The bound of ten times the centered trace square comes from a distinct fourth-moment proof and gives an exact integer median budget with two copies per pair.",
+    "remaining": "The phase seed adds a common sign. The projector-label quotient, circuit output law, normalized tensor moment, complex ESPOVM and averaged constants remain open."
   }
 }
