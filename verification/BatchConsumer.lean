@@ -4,6 +4,7 @@ import QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 import QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
 import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
 import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance
+import QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction
 import QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
 import QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
 import QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments
@@ -11,10 +12,14 @@ import Mathlib.Tactic.NormNum
 
 set_option autoImplicit false
 
+open scoped ComplexOrder
 open Qatlib.Concepts.MonteCarloMean.FinDistBounds
+open Qatlib.Papers.ShadowTomog26.EnergyEstimate
 open QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 open QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
 open QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
+open QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol
+open QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction
 
 namespace BatchConsumer
 
@@ -48,6 +53,19 @@ theorem two_wire_inverse_factor : (periodicFactor 0)⁻¹ = 5 := by
   norm_num [periodicFactor, Qatlib.Papers.BrickShad23.TraceRecurrence.periodicTrace,
     Qatlib.Papers.BrickShad23.TraceRecurrence.periodicAux]
 
+/-- The one-qubit real-phase scheme estimates a single real observable on a complex input. -/
+theorem one_qubit_real_confidence
+    (ρ : Matrix (Fin 1 → Bool) (Fin 1 → Bool) ℂ) (hρ : ρ.PosSemidef) (htrace : ρ.trace = 1)
+    (A : Matrix (Fin 1 → Bool) (Fin 1 → Bool) ℝ) (hA : ∀ i j, A j i = A i j)
+    {ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ) :
+    let m := medianBlockSize (10 * (centered A * centered A).trace) ε
+    let r := medianHalfWidth (Fintype.card Unit) δ
+    let p := (equatLaw (realPart ρ) (real_part_psd ρ hρ) (real_part_trace ρ htrace)).independentPair
+      (diagLaw (realPart ρ) (real_part_psd ρ hρ) (real_part_trace ρ htrace))
+    medianFailure p (fun _ : Unit => matrixScore A) (fun _ => (ρ * complexify A).trace.re) r m ε ≤ δ :=
+  complex_state_confidence ρ hρ htrace (fun _ : Unit => A) (fun _ => hA) hε hδ
+    (fun _ => le_rfl)
+
 #check @paired_median_confidence
 #check @paired_variance_centered
 #check @QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_score_variance
@@ -56,5 +74,9 @@ theorem two_wire_inverse_factor : (periodicFactor 0)⁻¹ = 5 := by
 #check @QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer.factor_from_transfer
 #check @QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.weighted_square_mean
 #check @QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.paired_variance_le
+#check @QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_score_mean
+#check @QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_variance_le
+#check @QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.normalized_phase_probability
+#check @QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complex_state_confidence
 
 end BatchConsumer

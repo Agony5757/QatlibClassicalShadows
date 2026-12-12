@@ -139,6 +139,46 @@
           "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance.paired_variance_le",
           "note": "Cauchy–Schwarz, the cube fourth-moment bound, and the diagonal contribution give the paired variance bound from the uniform square energies.",
           "statement": "theorem paired_variance_le {B : Type} [Fintype B] [DecidableEq B]\n    (state score : SignCube (I → Bool) → ℝ)\n    (hdeg : DegreeAtMost state 2) (hscore : DegreeAtMost score 2)\n    (hpos : ∀ x, 0 ≤ state x) (htrace : uniformMean state = 1)\n    (comp : FinDist B) (diagonal : B → ℝ) (correction energy : ℝ)\n    (hstateSq : uniformMean (fun x => (state x) ^ 2) ≤ 3)\n    (hscoreSq : uniformMean (fun x => (score x) ^ 2) ≤ 2 * energy)\n    (hdiagSq : (∑ b, (diagonal b) ^ 2) ≤ energy) :\n    ((bornLaw state hdeg hpos htrace).independentPair comp).variance\n        (pairedScore (fun seed => score (phaseBits seed) / 2) diagonal correction) ≤\n      10 * energy"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad_eq_dot",
+          "note": "Expands the unnormalized real sign-vector quadratic in the matrix Born weight.",
+          "statement": "theorem quad_eq_dot (A : Matrix I I ℝ) (x : SignCube I) :\n    quad A x = (fun i => boolSign (x i)) ⬝ᵥ (A *ᵥ fun i => boolSign (x i))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad_mean_mul",
+          "note": "Exact uniform mean of two real matrix quadratics, supplying the diagonal and off-diagonal terms of the reconstruction and variance.",
+          "statement": "theorem quad_mean_mul (A B : Matrix I I ℝ) (hB : ∀ i j, B j i = B i j) :\n    uniformMean (fun x => quad A x * quad B x) = A.trace * B.trace +\n      2 * ∑ i, ∑ j, if i = j then 0 else A i j * B i j"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_score_mean",
+          "note": "The real estimator in Eq. (12) has expectation tr(ρO) for a positive semidefinite trace-one real input and a symmetric real observable.",
+          "statement": "theorem matrix_score_mean (ρ A : Matrix (I → Bool) (I → Bool) ℝ)\n    (hρ : ρ.PosSemidef) (htrace : ρ.trace = 1) (hA : ∀ i j, A j i = A i j) :\n    ((equatLaw ρ hρ htrace).independentPair (diagLaw ρ hρ htrace)).expect (matrixScore A) =\n      (ρ * A).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_variance_le",
+          "note": "The real paired variance is bounded by ten times tr(O₀²) with no separate square-energy hypotheses.",
+          "statement": "theorem matrix_variance_le (ρ A : Matrix (I → Bool) (I → Bool) ℝ)\n    (hρ : ρ.PosSemidef) (htrace : ρ.trace = 1) (hA : ∀ i j, A j i = A i j) :\n    ((equatLaw ρ hρ htrace).independentPair (diagLaw ρ hρ htrace)).variance (matrixScore A) ≤\n      10 * (centered A * centered A).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrix_median_confidence",
+          "note": "The real matrix form of Theorem 2(i) supplies the complete simultaneous failure event at the explicit shared paired-record budget.",
+          "statement": "theorem matrix_median_confidence {Z : Type} [Fintype Z] [DecidableEq Z] [Nonempty Z]\n    (ρ : Matrix (I → Bool) (I → Bool) ℝ) (hρ : ρ.PosSemidef) (htrace : ρ.trace = 1)\n    (obs : Z → Matrix (I → Bool) (I → Bool) ℝ) (hsym : ∀ z i j, obs z j i = obs z i j)\n    {energy ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ)\n    (henergy : ∀ z, (centered (obs z) * centered (obs z)).trace ≤ energy) :\n    let m := medianBlockSize (10 * energy) ε\n    let r := medianHalfWidth (Fintype.card Z) δ\n    let p := (equatLaw ρ hρ htrace).independentPair (diagLaw ρ hρ htrace)\n    medianFailure p (fun z => matrixScore (obs z)) (fun z => (ρ * obs z).trace) r m ε ≤ δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.real_equat_probability",
+          "note": "The seed law for a complex input has the complex Born weight of each real phase vector with the seed-cardinality normalization.",
+          "statement": "theorem real_equat_probability (ρ : Matrix (I → Bool) (I → Bool) ℂ)\n    (hρ : ρ.PosSemidef) (htrace : ρ.trace = 1) (seed : SignCube (PhaseTerm I)) :\n    (equatLaw (realPart ρ) (real_part_psd ρ hρ) (real_part_trace ρ htrace)).prob seed =\n      let x := fun z => boolSign (phaseBits seed z)\n      (star (fun z => (x z : ℂ)) ⬝ᵥ (ρ *ᵥ fun z => (x z : ℂ))).re /\n        (Fintype.card (SignCube (PhaseTerm I)) : ℝ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.normalized_phase_probability",
+          "note": "With a unit phase vector the Born factor is multiplied by the dimension and divided by the seed count, as in the RESPOVM model.",
+          "statement": "theorem normalized_phase_probability (ρ : Matrix (I → Bool) (I → Bool) ℂ)\n    (hρ : ρ.PosSemidef) (htrace : ρ.trace = 1) (seed : SignCube (PhaseTerm I)) :\n    (equatLaw (realPart ρ) (real_part_psd ρ hρ) (real_part_trace ρ htrace)).prob seed =\n      (Fintype.card (I → Bool) : ℝ) *\n        (star (fun z => (realPhaseVector seed z : ℂ)) ⬝ᵥ\n          (ρ *ᵥ fun z => (realPhaseVector seed z : ℂ))).re /\n        (Fintype.card (SignCube (PhaseTerm I)) : ℝ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complex_state_confidence",
+          "note": "The real symmetric observable confidence statement extends to complex positive semidefinite trace-one states via their entrywise real part.",
+          "statement": "theorem complex_state_confidence {Z : Type} [Fintype Z] [DecidableEq Z] [Nonempty Z]\n    (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef) (htrace : ρ.trace = 1)\n    (obs : Z → Matrix (I → Bool) (I → Bool) ℝ) (hsym : ∀ z i j, obs z j i = obs z i j)\n    {energy ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ)\n    (henergy : ∀ z, (centered (obs z) * centered (obs z)).trace ≤ energy) :\n    let m := medianBlockSize (10 * energy) ε\n    let r := medianHalfWidth (Fintype.card Z) δ\n    let p := (equatLaw (realPart ρ) (real_part_psd ρ hρ) (real_part_trace ρ htrace)).independentPair\n      (diagLaw (realPart ρ) (real_part_psd ρ hρ) (real_part_trace ρ htrace))\n    medianFailure p (fun z => matrixScore (obs z)) (fun z => (ρ * complexify (obs z)).trace.re) r m ε ≤ δ"
         }
       ],
       "dimensions": {
@@ -146,13 +186,13 @@
           "published_rank": "C",
           "proposed_rank": "C",
           "source_location": "Eq. (13); Theorem 2(i)",
-          "reason": "Proves real coefficient moments through order six and bounds the Born-weighted paired variance under square-energy bounds. Connecting those bounds to the Frobenius norm of physical observables, identifying the circuit output laws, and proving the complex moment remain open."
+          "reason": "Proves unbiasedness of the real protocol and a paired variance bound in the squared Frobenius norm of the centered real observable, also for complex input states. Identifying the circuit output laws and proving the complex equatorial observable scheme remain open."
         },
         "asymptotic": {
           "published_rank": "D",
           "proposed_rank": "C",
           "source_location": "Theorem 2(i)–(iii)",
-          "reason": "A finite integer median budget links confidence to the variance certificate. Frobenius and average-case constants still require the state and observable moments."
+          "reason": "For the real protocol the explicit integer median budget and Frobenius variance bound give simultaneous confidence at a finite two-copy-per-pair budget. The complex scheme and average-case constants remain open."
         },
         "circuit": {
           "published_rank": "D",
@@ -179,6 +219,18 @@
         {
           "path": "QatlibClassicalShadows/Papers/EquatStabSh25/RealPhaseVariance.lean",
           "sha256": "b4a3efef539b90820f002412361cf1d4c8ead899555653075865841e3ba82772"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/QuadraticMatrix.lean",
+          "sha256": "c9e02b62dba7035896bca174366bd6d4657b59b552a0c90fa8e876dca24241a0"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/RealMatrixProtocol.lean",
+          "sha256": "f89627556cd332bd43ce9e49225a3ed343bd962637fcd24cf65d819ed5a7b7db"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/EquatStabSh25/RealStateReduction.lean",
+          "sha256": "f3678a21489e591ee428ea322d5bf533fb0285f18630cd17407d4c6b5f393923"
         }
       ]
     },
