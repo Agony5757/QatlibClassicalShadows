@@ -3,22 +3,30 @@ module
 import Lean
 import all QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame
 import all QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl
-import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
 import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicBounds
+import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
 import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
 import all QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
 import all QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity
 import all QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence
+import all QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix
+import all QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol
 import all QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
 import all QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout
 import all QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance
-import all QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix
-import all QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol
 import all QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction
-import all QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
-import all QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments
+import all QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram
+import all QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases
+import all QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField
+import all QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement
+import all QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments
 import all QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau
+import all QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix
+import all QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule
+import all QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments
+import all QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 import all QatlibClassicalShadows.Papers.MinCliffMUB24.ThreeWireMasks
+import all QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout
 
 open Lean in
 #eval show CoreM Unit from do
