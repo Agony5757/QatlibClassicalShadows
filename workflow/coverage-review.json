@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "batch": "C03-01",
+  "status": "candidate",
+  "upstream": {
+    "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+    "metadata_commit": "0072e04454e57e14cbed7e3cdf62c8eeb9e83b5f",
+    "cohort_sha256": "b041cd8cd6971be0b796e7e117d760681139db4a33ffe509e4ea2494dbf1ee67"
+  },
+  "papers": {
+    "BrickShad23": {
+      "source": {
+        "url": "https://arxiv.org/pdf/2211.09835v2",
+        "versioned_arxiv_id": "2211.09835v2",
+        "sha256": "160f1c95a811bea7c7c2b55c348a6e048f981616e3e66edf577e1e40857c5b2f"
+      },
+      "source_file": "QatlibQuantumShadowsC03Batch01/Papers/BrickShad23/PeriodicBounds.lean",
+      "source_file_sha256": "8021bc9009a6b50e5726ab8fc4b7c9097c9ba8c0e7882f378b55ac06c2b44856",
+      "candidate_bindings": [
+        {
+          "fqn": "QatlibQuantumShadowsC03Batch01.Papers.BrickShad23.PeriodicBounds.periodic_factor_eq",
+          "note": "Normalizes the previously proved periodic trace, keeping the alternating sign in the negative root.",
+          "statement": "theorem periodic_factor_eq (k : ℕ) :\n    periodicFactor k =\n      ((5 + Real.sqrt 41) / 50) ^ (k + 1) + ((5 - Real.sqrt 41) / 50) ^ (k + 1)"
+        },
+        {
+          "fqn": "QatlibQuantumShadowsC03Batch01.Papers.BrickShad23.PeriodicBounds.periodic_inverse_bounds",
+          "note": "Proves the two Appendix D scalar bounds and positivity at all positive brick counts. The inverse factor precedes mean subtraction.",
+          "statement": "theorem periodic_inverse_bounds (k : ℕ) :\n    0 < periodicFactor k ∧\n      (4 / 5 : ℝ) * 2 ^ (2 * (k + 1)) ≤ (periodicFactor k)⁻¹ ∧\n      (periodicFactor k)⁻¹ ≤ (6 / 5 : ℝ) * (21 / 10) ^ (2 * (k + 1))"
+        }
+      ],
+      "dimensions": {
+        "math": {
+          "published_rank": "C",
+          "proposed_rank": "C",
+          "source_location": "Eq. (10); §3.1, Eq. (38)",
+          "reason": "Extends the scalar trace proof to positive normalized frame factors. The physical contraction and endpoint connection remain open."
+        },
+        "asymptotic": {
+          "published_rank": "D",
+          "proposed_rank": "C",
+          "source_location": "§4; Appendix D Eqs. (74)–(82)",
+          "reason": "The exponential bounds hold for full periodic brick support. General support and open boundary thresholds remain open."
+        },
+        "circuit": {
+          "published_rank": "D",
+          "proposed_rank": "D",
+          "source_location": "Theorem 1; §3.1",
+          "reason": "No new circuit-law, random-unitary or design proof."
+        },
+        "resource": {
+          "published_rank": "D",
+          "proposed_rank": "D",
+          "source_location": "Proposition 2; §4",
+          "reason": "An inverse-frame bound alone does not give the actual fresh-copy guarantee or resource ledger."
+        }
+      }
+    },
+    "EquatStabSh25": {
+      "source": {
+        "url": "https://arxiv.org/pdf/2311.14622v4",
+        "versioned_arxiv_id": "2311.14622v4",
+        "sha256": "2214a07ae4c77856f31d3294561a7f0d504b4800eff4e34b4df1e58f84515f04"
+      },
+      "source_file": "QatlibQuantumShadowsC03Batch01/Papers/EquatStabSh25/PairedConfidence.lean",
+      "source_file_sha256": "08e434e89e9295958eddc08f16ef17398e2cf06907c445a52892e8f7ae96fde6",
+      "candidate_bindings": [
+        {
+          "fqn": "QatlibQuantumShadowsC03Batch01.Papers.EquatStabSh25.PairedConfidence.paired_score_mean",
+          "note": "The constant trace correction shifts the exact sum of marginal means.",
+          "statement": "theorem paired_score_mean (p : FinDist A) (q : FinDist B)\n    (f : A → ℝ) (g : B → ℝ) (correction : ℝ) :\n    (p.independentPair q).expect (pairedScore f g correction) =\n      p.expect f + q.expect g - correction"
+        },
+        {
+          "fqn": "QatlibQuantumShadowsC03Batch01.Papers.EquatStabSh25.PairedConfidence.paired_score_variance",
+          "note": "Independence removes the centered cross term for Eq. (13).",
+          "statement": "theorem paired_score_variance (p : FinDist A) (q : FinDist B)\n    (f : A → ℝ) (g : B → ℝ) (correction : ℝ) :\n    (p.independentPair q).variance (pairedScore f g correction) = p.variance f + q.variance g"
+        },
+        {
+          "fqn": "QatlibQuantumShadowsC03Batch01.Papers.EquatStabSh25.PairedConfidence.paired_copy_budget_eq_card",
+          "note": "Each pair index has two separate physical acquisitions.",
+          "statement": "theorem paired_copy_budget_eq_card (observables : ℕ) (variance ε δ : ℝ) :\n    pairedCopyBudget observables variance ε δ =\n      Fintype.card (Bool × (Fin (2 * medianHalfWidth observables δ + 1) ×\n        Fin (medianBlockSize variance ε)))"
+        },
+        {
+          "fqn": "QatlibQuantumShadowsC03Batch01.Papers.EquatStabSh25.PairedConfidence.paired_median_confidence",
+          "note": "Pairs form independent records. Every observable is evaluated on the same records and the per-score certificates control the simultaneous failure event.",
+          "statement": "theorem paired_median_confidence {A B Z : Type} [Fintype A] [Fintype B]\n    [DecidableEq A] [DecidableEq B] [Fintype Z] [DecidableEq Z] [Nonempty Z]\n    (eqLaw : FinDist A) (compLaw : FinDist B) (eqScore : Z → A → ℝ) (compScore : Z → B → ℝ)\n    (correction μ : Z → ℝ) {v ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ)\n    (hmean : ∀ z, eqLaw.expect (eqScore z) + compLaw.expect (compScore z) - correction z = μ z)\n    (hvariance : ∀ z, eqLaw.variance (eqScore z) + compLaw.variance (compScore z) ≤ v) :\n    let m := medianBlockSize v ε\n    let r := medianHalfWidth (Fintype.card Z) δ\n    (∑ record ∈ Finset.univ.filter (fun record =>\n        ∃ z, ε < |sharedShotMedian (pairedScore (eqScore z) (compScore z) (correction z))\n          r m record - μ z|), (sharedShotLaw (eqLaw.independentPair compLaw) r m).prob record) ≤ δ"
+        }
+      ],
+      "dimensions": {
+        "math": {
+          "published_rank": "C",
+          "proposed_rank": "C",
+          "source_location": "Eq. (13); Theorem 2(i)",
+          "reason": "The paired mean and variance are proved for independent finite laws. The equatorial frame and physical Born-law argument remain open."
+        },
+        "asymptotic": {
+          "published_rank": "D",
+          "proposed_rank": "C",
+          "source_location": "Theorem 2(i)–(iii)",
+          "reason": "A finite integer median budget links confidence to the variance certificate. Frobenius and average-case constants still require the state and observable moments."
+        },
+        "circuit": {
+          "published_rank": "D",
+          "proposed_rank": "D",
+          "source_location": "Theorems 1 and 3; Appendix G",
+          "reason": "The new estimator results do not model the CZ or nearest-neighbor CNOT schedules."
+        },
+        "resource": {
+          "published_rank": "D",
+          "proposed_rank": "C",
+          "source_location": "Eq. (12); Theorem 2(i); Algorithm 1",
+          "reason": "Counts the two physical copies of each independent trial under the supplied certificate. Gate counts and the quantum moment cost remain open."
+        }
+      }
+    },
+    "MinCliffMUB24": {
+      "source": {
+        "url": "https://arxiv.org/pdf/2310.18749v2",
+        "versioned_arxiv_id": "2310.18749v2",
+        "sha256": "63dca85a0b3fb082e39f8aca454f10e23c5dea2cb855cde5b3a05e6bfd22e623"
+      },
+      "source_file": "QatlibQuantumShadowsC03Batch01/Papers/MinCliffMUB24/ShadowMoments.lean",
+      "source_file_sha256": "2d4411634fe6ed83c0fea5c3468c115e05601a81c86c7d60a85e55e6af8e27e8",
+      "candidate_bindings": [
+        {
+          "fqn": "QatlibQuantumShadowsC03Batch01.Papers.MinCliffMUB24.ShadowMoments.uniform_second_moment",
+          "note": "Expands the normalized finite outcome expectation using the Born mass and the inverse-channel factor.",
+          "statement": "theorem uniform_second_moment {X : Type} [Fintype X] [DecidableEq X]\n    (law : FinDist X) (born overlap : X → ℝ) {d : ℝ} (hd : 0 < d)\n    (prob : ∀ x, law.prob x = born x / (d + 1)) :\n    law.expect (fun x => ((d + 1) * overlap x) ^ 2) =\n      (d + 1) * ∑ x, (overlap x) ^ 2 * born x"
+        },
+        {
+          "fqn": "QatlibQuantumShadowsC03Batch01.Papers.MinCliffMUB24.ShadowMoments.uniform_and_mixed_moments",
+          "note": "Uses an explicit design contraction and the individual upper bound on Born weights.",
+          "statement": "theorem uniform_and_mixed_moments {X : Type} [Fintype X] [DecidableEq X]\n    (law mixed : FinDist X) (born overlap : X → ℝ) {d imageSq : ℝ} (hd : 0 < d)\n    (prob : ∀ x, law.prob x = born x / (d + 1))\n    (mixedProb : ∀ x, mixed.prob x = (1 / d) / (d + 1))\n    (born_le_one : ∀ x, born x ≤ 1) (design : ∑ x, (overlap x) ^ 2 = imageSq) :\n    law.expect (fun x => ((d + 1) * overlap x) ^ 2) ≤ (d + 1) * imageSq ∧\n      mixed.expect (fun x => ((d + 1) * overlap x) ^ 2) = (d + 1) / d * imageSq"
+        },
+        {
+          "fqn": "QatlibQuantumShadowsC03Batch01.Papers.MinCliffMUB24.ShadowMoments.common_outcome_variance_lower",
+          "note": "A single contribution controls the second moment from below. The exact mean-square term is kept.",
+          "statement": "theorem common_outcome_variance_lower {X : Type} [Fintype X] [DecidableEq X]\n    (law : FinDist X) (born overlap : X → ℝ) {d : ℝ} (hd : 0 < d)\n    (prob : ∀ x, law.prob x = born x / (d + 1)) (born_nonneg : ∀ x, 0 ≤ born x)\n    (x : X) :\n    (d + 1) * ((overlap x) ^ 2 * born x) -\n        (law.expect (fun y => (d + 1) * overlap y)) ^ 2 ≤\n      law.variance (fun y => (d + 1) * overlap y)"
+        },
+        {
+          "fqn": "QatlibQuantumShadowsC03Batch01.Papers.MinCliffMUB24.ShadowMoments.variance_at_least_linear",
+          "note": "The squared mean is required to cost at most half of d times the overlap-weight product lower bound.",
+          "statement": "theorem variance_at_least_linear {X : Type} [Fintype X] [DecidableEq X]\n    (law : FinDist X) (born overlap : X → ℝ) {d w : ℝ} (hd : 0 < d) (hw : 0 < w)\n    (prob : ∀ x, law.prob x = born x / (d + 1)) (born_nonneg : ∀ x, 0 ≤ born x)\n    (x : X) (common : w ≤ (overlap x) ^ 2 * born x)\n    (meanSq : (law.expect (fun y => (d + 1) * overlap y)) ^ 2 ≤ d * w / 2) :\n    d * w / 2 ≤ law.variance (fun y => (d + 1) * overlap y)"
+        }
+      ],
+      "dimensions": {
+        "math": {
+          "published_rank": "C+",
+          "proposed_rank": "C+",
+          "source_location": "Theorem 1; Appendix C Eq. (C7)",
+          "reason": "Adds finite normalized shadow moments to the existing Pauli-setting proof. The actual finite-field MUB realization and projective design contraction remain open."
+        },
+        "asymptotic": {
+          "published_rank": "D",
+          "proposed_rank": "C",
+          "source_location": "Theorem 1 and Observation 1",
+          "reason": "Provides a linear centered-variance lower bound under a quantified common overlap and bounded mean-square condition. General physical families, off-diagonal and biased-MCM bounds remain open."
+        },
+        "circuit": {
+          "published_rank": "C+",
+          "proposed_rank": "C+",
+          "source_location": "§III; Appendix B",
+          "reason": "Existing Hankel schedule evidence remains applicable. No change to gate synthesis or its physical action."
+        },
+        "resource": {
+          "published_rank": "C",
+          "proposed_rank": "C",
+          "source_location": "§III; Appendix B",
+          "reason": "The existing round count is unchanged. The added variance bounds do not establish a new end-to-end copy or gate budget."
+        }
+      }
+    }
+  }
+}
