@@ -117,6 +117,7 @@ theorem active_moment {G : Type} [Fintype G] (μ : FinDist G) (U : G → Op)
   have hb : b = (4/15 : ℂ) := by linear_combination (1/15 : ℂ)*hf - (1/60 : ℂ)*ht'
   rw [h, ha, hb, smul_sub, smul_smul]
   ext i j
-  simp [Matrix.smul_apply] <;> ring
+  simp [Matrix.smul_apply]
+  ring
 
 end QatlibClassicalShadows.Papers.BrickShad23.LocalTwirl
