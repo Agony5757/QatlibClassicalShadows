@@ -1306,6 +1306,206 @@
     "statement": "theorem quad_mean_sq_le : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (A : Matrix I I ℝ),\n  (∀ (i j : I), A j i = A i j) →\n    (Qatlib.Foundations.BooleanFourier.CubeExpansion.uniformMean fun x =>\n        QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.quad A x ^ 2) ≤\n      A.trace ^ 2 + 2 * QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix.frobSq A",
     "statement_sha256": "d49a50fc0b6c026f01aeafe1ac817644b70f1560f7ced4c833054b9c307e036f"
   },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flip_amplitude": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ReadoutParity.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity",
+    "note": "Adding a terminal bit-flip error `e` multiplies the folded complex equatorial\namplitude at word `z` by `(-1) ^ |overlap e z|`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem flip_amplitude : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I) (p e z : I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector\n      (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.foldComplex s\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flipped p e))\n      z =\n    (-1) ^ (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.overlap e z).card *\n      QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.foldComplex s p) z",
+    "statement_sha256": "c9f75c9092b8c5264ab6b1c79c5f0d45bf7993f2bcebeaf8a637ffe642e9dac0"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flip_real_phase": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ReadoutParity.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity",
+    "note": "Adding a terminal bit-flip error `e` multiplies the folded real equatorial sign\nat word `z` by `(-1) ^ |overlap e z|`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem flip_real_phase : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (p e z : I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s\n          (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flipped p e))\n        true)\n      z =\n    (-1) ^ (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.overlap e z).card *\n      QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s p) true)\n        z",
+    "statement_sha256": "0fe87d4d8aad0633d0d1ed2201fea6a3ff1b3546743b72316f2e45b8f9b70573"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghz_all_ones_phase": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ReadoutParity.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity",
+    "note": "The all-ones real phase factors explicitly into the folded linear signs and the\nupper-triangular pair signs appearing in the exponent of Eq. (22).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem ghz_all_ones_phase : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (p : I → Bool),\n  (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s p) true)\n      fun x => true) =\n    (∏ i,\n        Qatlib.Foundations.BooleanFourier.CubeExpansion.boolSign\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s p (Sum.inl i))) *\n      ∏ q, Qatlib.Foundations.BooleanFourier.CubeExpansion.boolSign (s (Sum.inr q))",
+    "statement_sha256": "b5ee415706f43fdb5b7695e47babc5e0ddc1fb1bbb4c02c76ea66e08c59b35bf"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghz_even_score": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ReadoutParity.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity",
+    "note": "Eq. (22): any even-weight readout error preserves the GHZ fidelity estimate\nwhen the second copy's computational outcome is fixed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem ghz_even_score : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [Nonempty I]\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (p e q : I → Bool),\n  Even {i | e i = true}.card →\n    QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghzProjector I)\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flipped p e))\n            true,\n          q) =\n      QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghzProjector I)\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s p) true,\n          q)",
+    "statement_sha256": "a89e958882d52b995e2dc17eafcc5c0694e193eb0c155eb53a4e81227739a72a"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghz_score": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ReadoutParity.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity",
+    "note": "Eq. (22) expressed using the folded phase at the all-ones word.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem ghz_score : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [Nonempty I]\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (p q : I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore\n      (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghzProjector I)\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s p) true,\n        q) =\n    (1 +\n              QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n                (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s p) true)\n                fun x => true) ^\n            2 /\n          4 +\n        QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghzProjector I q q -\n      1 / 2",
+    "statement_sha256": "22faaa439e899442a963d1e5e7031a47d269e76a0d0251b4b31079a26c233c12"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghz_trace": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ReadoutParity.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity",
+    "note": "The two constant words carry total probability one in the GHZ target projector.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem ghz_trace : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [Nonempty I],\n  (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.ghzProjector I).trace = 1",
+    "statement_sha256": "440d0496a9bab9b0e4292d85b2ad188e8cfd205941849ec4548b13fbe1c50d1a"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.phase_oneHot": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ReadoutParity.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity",
+    "note": "On any weight-one word, all CZ pair terms vanish and only the wire's folded linear sign remains.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem phase_oneHot : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (p : I → Bool) (i : I),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s p) true)\n      (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.oneHotWord i) =\n    Qatlib.Foundations.BooleanFourier.CubeExpansion.boolSign\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s p (Sum.inl i))",
+    "statement_sha256": "1032c7a96310e246d5b62f77f53e6fd8ee94c63f63452f328531143a27732966"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.support_overlap": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ReadoutParity.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity",
+    "note": "On a complex target supported on words orthogonal to `e` modulo two, the\nequatorial inner product is unchanged by the readout flip `e`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem support_overlap : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I) (p e : I → Bool) (v : (I → Bool) → ℂ),\n  (∀ (z : I → Bool), v z ≠ 0 → Even (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.overlap e z).card) →\n    star v ⬝ᵥ\n        QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector\n          (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.foldComplex s\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flipped p e)) =\n      star v ⬝ᵥ\n        QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector\n          (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.foldComplex s p)",
+    "statement_sha256": "a4075f104338301b4c3729f8a7d79ce8d6f5fa9bfaee0ffff4701f854ca06f7f"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.support_real_score": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ReadoutParity.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity",
+    "note": "The RESPOVM paired score is unchanged if every nonzero matrix entry has row and\ncolumn words orthogonal to the terminal bit-flip error `e` modulo two.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem support_real_score : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I]\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (p e q : I → Bool)\n  (A : Matrix (I → Bool) (I → Bool) ℝ),\n  (∀ (z w : I → Bool),\n      A z w ≠ 0 →\n        Even (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.overlap e z).card ∧\n          Even (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.overlap e w).card) →\n    QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore A\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flipped p e))\n            true,\n          q) =\n      QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore A\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase\n            (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s p) true,\n          q)",
+    "statement_sha256": "192784820bf7c4c9991ce115587c3f298d4adf121df598a8287ab21d175a32e9"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.w_flip_score": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ReadoutParity.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity",
+    "note": "A terminal bit-flip error `e` multiplies each wire's linear sign in Eq. (23) by\n`(-1) ^ (e i)` while leaving the fixed second-copy readout unchanged.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem w_flip_score : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [Nonempty I]\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (p e q : I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore\n      (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.wProjector I)\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flipped p e))\n          true,\n        q) =\n    (∑ i,\n              (if e i = true then -1 else 1) *\n                Qatlib.Foundations.BooleanFourier.CubeExpansion.boolSign\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s p (Sum.inl i))) ^\n            2 /\n          (2 * ↑(Fintype.card I)) +\n        QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.wProjector I q q -\n      1 / 2",
+    "statement_sha256": "57bf0cc3db6a648f32480d2ecb0665b986051f15dda5f3c59b89eaa6d4e4d5be"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.w_score": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ReadoutParity.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity",
+    "note": "Eq. (23): the RESPOVM W-state fidelity estimator depends only on the folded\nlinear signs `a_i ⊕ p_i` and the computational readout `q`, with all CZ signs absent.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem w_score : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [Nonempty I]\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients I → Bool) (p q : I → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.matrixScore\n      (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.wProjector I)\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase\n          (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s p) true,\n        q) =\n    (∑ i,\n              Qatlib.Foundations.BooleanFourier.CubeExpansion.boolSign\n                (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s p (Sum.inl i))) ^\n            2 /\n          (2 * ↑(Fintype.card I)) +\n        QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.wProjector I q q -\n      1 / 2",
+    "statement_sha256": "2cbfdea086216efa13cfdbaf5da39336f5b15ee85f19822a3354ecde4ff51126"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.w_trace": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ReadoutParity.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity",
+    "note": "The W-state projector has trace one on any nonempty register.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem w_trace : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] [Nonempty I],\n  (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.wProjector I).trace = 1",
+    "statement_sha256": "d9b5c030875b0ebf297d3a1cb8343948f9e60caf8399965d4dcf58d4c09b5288"
+  },
   "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.density_frob_le": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/RealMatrixProtocol.lean",
     "module": "QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol",
@@ -2118,6 +2318,106 @@
     "statement": "theorem scheduled_born_law : ∀ {n : ℕ} (ρ : Matrix (Fin n → Bool) (Fin n → Bool) ℂ) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n  (target : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)),\n  (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexLabelLaw ρ hρ ht).prob target =\n    ∑ p,\n      ∑ s,\n        if QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.foldComplex s p = target then\n          ((QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.scheduleMatrix s * ρ *\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.scheduleMatrix s).conjTranspose)\n                p p).re /\n            ↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)))\n        else 0",
     "statement_sha256": "fae82cbd2b3b11d664eb61b4e8cc2f7d37696200641dd2629a2004b663cd0468"
   },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.conjugate_phase_score": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/TargetOverlap.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap",
+    "note": "Equivalently, unconjugated target amplitudes pair with the conjugated equatorial phase.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem conjugate_phase_score : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (v : (I → Bool) → ℂ)\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I),\n  QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.phaseScore (Matrix.vecMulVec v (star v)) s =\n    Complex.normSq (v ⬝ᵥ star (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s))",
+    "statement_sha256": "1cb3b3a3efe9f1f7c083880fc5ceabc6410c796b44e9156cf12b45efbabbd8dd"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.plus_i_scores": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/TargetOverlap.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap",
+    "note": "On the normalized one-qubit state `(|0⟩ + i|1⟩) / √2` with no readout flip,\nthe outcome `p = 0` occurs with probability one and the projector score is `2`,\nwhereas printed Eq. (21) with unconjugated `c_j` and positive phase gives `0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "EquatStabSh25",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem plus_i_scores : have v :=\n  QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhaseVector\n    QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.plusISeed;\nhave ρ := Matrix.vecMulVec v (star v);\nρ.PosSemidef ∧\n  ρ.trace = 1 ∧\n    (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexReadoutProb ρ\n          QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.plusISeed fun x => false) =\n        1 ∧\n      QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.phaseScore ρ\n            QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.plusISeed =\n          2 ∧\n        Complex.normSq\n            (v ⬝ᵥ\n              QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase\n                QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.plusISeed) =\n          0",
+    "statement_sha256": "a341fdfa550d6eb0168a222004456ad22619ba1211fc3e52db09a64f8e699997"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.projector_score": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/TargetOverlap.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap",
+    "note": "The projector definition of Eq. (21) pairs conjugated target amplitudes against the\npositive equatorial phase `complexPhase s`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem projector_score : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (v : (I → Bool) → ℂ)\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I),\n  QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.phaseScore (Matrix.vecMulVec v (star v)) s =\n    Complex.normSq (star v ⬝ᵥ QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s)",
+    "statement_sha256": "e3a6c8af1560106f9fde2b16719a1d63a4dc6442a397e1bdabada0cefe8cf7bf"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.real_setting_target_score": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/TargetOverlap.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap",
+    "note": "The unconjugated positive-phase form also agrees for any complex target when the\nequatorial setting has zero low bits (real equatorial phases).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem real_setting_target_score : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (v : (I → Bool) → ℂ)\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I),\n  (s.2 = fun x => false) →\n    QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.phaseScore (Matrix.vecMulVec v (star v)) s =\n      Complex.normSq (v ⬝ᵥ QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s)",
+    "statement_sha256": "0c9b8835cdd948bc053787d70532f1f04766f1b0702f2c887516adbc6d74ccc7"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.real_target_score": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/TargetOverlap.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap",
+    "note": "The unconjugated positive-phase form of printed Eq. (21) agrees for real target amplitudes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem real_target_score : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (v : (I → Bool) → ℂ),\n  star v = v →\n    ∀ (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I),\n      QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.phaseScore (Matrix.vecMulVec v (star v)) s =\n        Complex.normSq (v ⬝ᵥ QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s)",
+    "statement_sha256": "445d9c936787c87d64e938d89461458ae61018058649b0bf1238d9c99226f4a9"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.target_score_flip": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/TargetOverlap.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap",
+    "note": "A readout bit-flip error orthogonal modulo two to every support word of `v`\npreserves the full complex paired fidelity estimator for `|v⟩⟨v|`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem target_score_flip : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (v : (I → Bool) → ℂ)\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed I) (p e q : I → Bool),\n  (∀ (z : I → Bool), v z ≠ 0 → Even (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.overlap e z).card) →\n    QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore (Matrix.vecMulVec v (star v))\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.foldComplex s\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flipped p e),\n          q) =\n      QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore (Matrix.vecMulVec v (star v))\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.foldComplex s p, q)",
+    "statement_sha256": "457e5fa4b41fb7dce62efcdfe72d9fdf4376e7d2e3af042ae6c39e7832423309"
+  },
   "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.contract_three": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/ThirdMomentContract.lean",
     "module": "QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract",
@@ -2133,6 +2433,166 @@
     ],
     "statement": "theorem contract_three : ∀ {J S : Type} [inst : Fintype J] [inst_1 : Fintype S] (A : Fin 3 → Matrix J J ℂ) (φ : S → J → ℂ),\n  (∑ s, ∏ k, QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.complexQuad (A k) (φ s)) /\n      ↑(Fintype.card S) =\n    ∑ ket,\n      ∑ bra,\n        (∏ k, A k (bra k) (ket k)) *\n          ((∑ s, QatlibClassicalShadows.Papers.EquatStabSh25.ThirdMomentContract.tripleEntry (φ s) ket bra) /\n            ↑(Fintype.card S))",
     "statement_sha256": "42e610bdbeca95dc042c7ca39d1b9fba05310af76521649bd13944c18fa70d44"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_copy_budget": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/UniformDiagonal.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal",
+    "note": "Single-copy records halve the physical copy count relative to paired acquisitions.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem one_copy_budget : ∀ (M : ℕ) (v ε δ : ℝ),\n  2 *\n      Fintype.card\n        (Fin (2 * Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth M δ + 1) ×\n          Fin (Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize v ε)) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence.pairedCopyBudget M v ε δ",
+    "statement_sha256": "d24a903f6f2ebc6caf4f73d32fd8d495a013d27784a107c8c5bc3c95e00d8f8d"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_copy_budget_le": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/UniformDiagonal.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal",
+    "note": "Rounded logarithmic copy bound for single-copy equatorial estimation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem one_copy_budget_le : ∀ {M : ℕ},\n  0 < M →\n    ∀ {v ε δ : ℝ},\n      0 ≤ v →\n        0 < δ →\n          δ ≤ 1 →\n            ↑(Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianShotBudget M v ε δ) ≤\n              6 * Real.logb 4 (2 * ↑M / δ) * (1 + 16 * v / ε ^ 2)",
+    "statement_sha256": "d6ca2848e187ffb629b5cec18ed3b699108043dcf04355bebff93e615c7f2869"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_copy_budget_rate": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/UniformDiagonal.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal",
+    "note": "Inverse-square logarithmic copy rate for single-copy equatorial estimation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem one_copy_budget_rate : ∀ {M : ℕ},\n  0 < M →\n    ∀ {v ε δ : ℝ},\n      0 < ε →\n        ε ^ 2 ≤ v →\n          0 < δ →\n            δ ≤ 1 →\n              ↑(Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianShotBudget M v ε δ) ≤\n                102 * (v / ε ^ 2) * Real.logb 4 (2 * ↑M / δ)",
+    "statement_sha256": "8385dc49f73047a4dcefb7b8b28790ea95bbfbc895691e6b5da9fd2d4565547a"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_copy_confidence": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/UniformDiagonal.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal",
+    "note": "Simultaneous median-of-means confidence using one complex equatorial copy per record for a\nfinite family of Hermitian observables with known constant diagonals.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem one_copy_confidence : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] {Z : Type} [inst_2 : Fintype Z] [inst_3 : DecidableEq Z]\n  [Nonempty Z] (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n  (obs : Z → Matrix (I → Bool) (I → Bool) ℂ),\n  (∀ (z : Z), (obs z).IsHermitian) →\n    ∀ (d : Z → ℝ),\n      (∀ (z : Z) (i : I → Bool), (obs z i i).re = d z) →\n        ∀ {energy ε δ : ℝ},\n          0 < ε →\n            0 < δ →\n              (∀ (z : Z),\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter (obs z) *\n                          QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter (obs z)).trace.re ≤\n                    energy) →\n                have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize (19 * energy) ε;\n                have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n                QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.medianFailure\n                    (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexLabelLaw ρ hρ ht)\n                    (fun z => QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.oneScore (obs z) (d z))\n                    (fun z => (ρ * obs z).trace.re) r m ε ≤\n                  δ",
+    "statement_sha256": "4b593e338f4229dee980a3af5a83a490e478de7b43d0cbecf33dc0f579185ed8"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_real_confidence": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/UniformDiagonal.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal",
+    "note": "Simultaneous median-of-means confidence using one real equatorial copy per record for a\nfinite family of real symmetric observables with known constant diagonals.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem one_real_confidence : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] {Z : Type} [inst_2 : Fintype Z] [inst_3 : DecidableEq Z]\n  [Nonempty Z] (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n  (obs : Z → Matrix (I → Bool) (I → Bool) ℝ),\n  (∀ (z : Z) (i j : I → Bool), obs z j i = obs z i j) →\n    ∀ (d : Z → ℝ),\n      (∀ (z : Z) (i : I → Bool), obs z i i = d z) →\n        ∀ {energy ε δ : ℝ},\n          0 < ε →\n            0 < δ →\n              (∀ (z : Z),\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.centered (obs z) *\n                        QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.centered (obs z)).trace ≤\n                    energy) →\n                have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize (10 * energy) ε;\n                have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n                QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.medianFailure\n                    (QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.physicalReadoutLaw ρ hρ ht)\n                    (fun z => QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.oneRealScore (obs z) (d z))\n                    (fun z =>\n                      (ρ * QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complexify (obs z)).trace.re)\n                    r m ε ≤\n                  δ",
+    "statement_sha256": "7f502bbaf11bde73ef01740132a171d012cbdf4b0573168caec1150a93345b6f"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_real_moments": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/UniformDiagonal.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal",
+    "note": "RESPOVM needs no second copy for a real symmetric observable of known constant diagonal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem one_real_moments : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1) (A : Matrix (I → Bool) (I → Bool) ℝ),\n  (∀ (i j : I → Bool), A j i = A i j) →\n    ∀ {d : ℝ},\n      (∀ (i : I → Bool), A i i = d) →\n        (QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.physicalReadoutLaw ρ hρ ht).expect\n              (QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.oneRealScore A d) =\n            (ρ * QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.complexify A).trace.re ∧\n          (QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.physicalReadoutLaw ρ hρ ht).variance\n              (QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.oneRealScore A d) ≤\n            10 *\n              (QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.centered A *\n                  QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.centered A).trace",
+    "statement_sha256": "f284e7e3b39e8d5e2a36fa199d43fa90ae9ddf7d2428f4d605d985ffd2dd5b7b"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_score_eq": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/UniformDiagonal.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal",
+    "note": "Eq. (12) reduces pointwise to `oneScore` whenever the observable has constant real diagonal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem one_score_eq : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (A : Matrix (I → Bool) (I → Bool) ℂ) {d : ℝ},\n  (∀ (i : I → Bool), (A i i).re = d) →\n    QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexScore A = fun x =>\n      QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.oneScore A d x.1",
+    "statement_sha256": "9b7eb1b01c990fba2c2a1994b27e15debfa6dd867b2f07218ab5b42bda3679ca"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.one_score_moments": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/UniformDiagonal.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal",
+    "note": "Omitting the computational copy preserves unbiasedness and the complex variance certificate.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem one_score_moments : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ρ A : Matrix (I → Bool) (I → Bool) ℂ) (hρ : ρ.PosSemidef)\n  (ht : ρ.trace = 1),\n  A.IsHermitian →\n    ∀ {d : ℝ},\n      (∀ (i : I → Bool), (A i i).re = d) →\n        (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexLabelLaw ρ hρ ht).expect\n              (QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.oneScore A d) =\n            (ρ * A).trace.re ∧\n          (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexLabelLaw ρ hρ ht).variance\n              (QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.oneScore A d) ≤\n            19 *\n              (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter A *\n                    QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol.complexCenter A).trace.re",
+    "statement_sha256": "354e1cda39a7ac52781e2c926ee06bbf42bb1705f9861995ac0f9607c1b17249"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.real_uniform_amplitude_diagonal": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/UniformDiagonal.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal",
+    "note": "Any real pure state with uniform computational-basis magnitudes (such as a CZ graph state)\ngives a symmetric real projector of trace one and constant diagonal `2⁻ⁿ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem real_uniform_amplitude_diagonal : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ψ : (I → Bool) → ℝ),\n  (∀ (w : I → Bool), ψ w ^ 2 = (↑(Fintype.card (I → Bool)))⁻¹) →\n    have O := Matrix.vecMulVec ψ ψ;\n    (∀ (i j : I → Bool), O j i = O i j) ∧ O.trace = 1 ∧ ∀ (w : I → Bool), O w w = (↑(Fintype.card (I → Bool)))⁻¹",
+    "statement_sha256": "2d66b8cfe5bca76f9af6876900d1e98766342cc883c88dc14c6479c021a59eed"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal.uniform_amplitude_diagonal": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/UniformDiagonal.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal",
+    "note": "Any pure state with uniform computational-basis magnitudes (in particular any graph or\ncluster state) has a Hermitian rank-one projector of trace one and constant diagonal `2⁻ⁿ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem uniform_amplitude_diagonal : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] (ψ : (I → Bool) → ℂ),\n  (∀ (w : I → Bool), ‖ψ w‖ ^ 2 = (↑(Fintype.card (I → Bool)))⁻¹) →\n    have O := Matrix.vecMulVec ψ (star ψ);\n    O.IsHermitian ∧ O.trace = 1 ∧ ∀ (w : I → Bool), (O w w).re = (↑(Fintype.card (I → Bool)))⁻¹",
+    "statement_sha256": "7900bb5e8a8e41dfdd43ff8759521f2c8f785f2554d1fbf555077ea933955d69"
   },
   "QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.different_gram": {
     "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/CircuitGram.lean",
