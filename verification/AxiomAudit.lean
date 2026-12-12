@@ -17,6 +17,8 @@ import all QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol
 import all QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction
 import all QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 import all QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments
+import all QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau
+import all QatlibClassicalShadows.Papers.MinCliffMUB24.ThreeWireMasks
 
 open Lean in
 #eval show CoreM Unit from do

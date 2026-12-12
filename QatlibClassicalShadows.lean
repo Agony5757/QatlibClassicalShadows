@@ -14,5 +14,7 @@ public import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
 public import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout
 public import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance
 public import QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction
+public import QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
+public import QatlibClassicalShadows.Papers.MinCliffMUB24.ThreeWireMasks
