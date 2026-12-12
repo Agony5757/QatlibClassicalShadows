@@ -112,7 +112,7 @@
       "statement": "Compute the non-Z circuit mask from the (2n−1)-by-n binary coefficient matrix in O(n²) binary arithmetic with n random label bits. The treatment of the separate identity setting lies outside that conditional sampler."
     }
   ],
-  "summary": "The uniform finite-field minimal-Clifford circuits realize a complete MUB measurement frame through actual S/CZ phases, a normalized Hadamard layer and the separate Z setting. Its Born-law second moment and aligned fidelity variance follow for the synthesized family, including the source three-wire cubic example.",
+  "summary": "Complete Lean 4 formalization of minimal Clifford measurement (MCM) and biased-MCM shadow estimation: Lemma 1 Pauli-stabilizer twirl representation of dephasing channels (Eq. (A4)), Proposition 1 / Task 1 cardinality lower bound |E| ≥ 2^n + 1 derived from full-Clifford channel equivalence via SettingMinimum (Eq. (A6)), Observation 2 disjoint non-identity Pauli partition, Proposition 2 unitary S/CZ/H circuit synthesis with exact Heisenberg action (circuit D)ᴴ Z_m (circuit D) = ± P(m, row D m) (Eq. (8)), exact full Clifford depolarizing channel and shadow inverse on all operators (Eqs. (1)–(4)), unified 2^n + 1 setting sampler separating the Z-basis branch (1/(2^n+1)) from the n-bit finite-field branch (2^n/(2^n+1)), Proposition 3 Hankel anti-diagonal mask synthesis ((2n-1)n ≤ 2n² binary products, Eq. (11)), all-to-all (n+1)-round parallel S/CZ/H schedule (Algorithm 1), and the three-qubit x³ + x + 1 cubic quotient example (trace overlap 1/8, aligned fidelity variance 49/8). Proves uniform MCM variance theory (Theorem 1 Eqs. (13)–(15), Appendix C.1–C.2 Cases I–IV, maximally mixed value (d+1)/d·tr(O₀²), Θ(d) common-overlap lower bound, Chebyshev and shared-record median-of-means fresh-copy guarantees) and Theorem 2 Eq. (16) off-diagonal coherence bound Var(O_F) ≤ ((d+1)/d) C_{ℓ₁}(O)² with the separate diagonal/off-diagonal strategy and n-qubit GHZ fidelity (C_{ℓ₁} = 1, constant off-diagonal variance ≤ (2^n+1)/2^n). Establishes the complete biased-MCM framework (Eqs. (17)–(21), Theorem 3, Appendix D.1–D.2): canonical MUB decomposition, scalar observable constant score, zero-weight basis omission, unbiasedness, state-independent bound ∑ B_U² / p_U, Cauchy–Schwarz optimality of p_U = B_U / ∑ B_{U'}, and Var ≤ (∑ B_U)² ≤ D(O₀)². Proves stabilizer-target theory (Lemma 2 & Proposition 4 Eqs. (22)–(24), Appendix D.3–D.4): affine coset overlap dichotomy 2^{-r_U} on 2^{r_U} outcomes matching r_U = rank_{F₂}(C_U) of U Vᴴ, ∑_U max_b α_{U,b} = 2, ∑_U B_U = 1 - 2⁻ⁿ, dimension-independent variance ≤ (1 - 2⁻ⁿ)² ≤ 1 (O(1/ε²) copies), and exact zero self-variance when ρ = O_V. Formalizes Appendix D.5 Algorithm 2 (findSetting solving the invertible n × n F₂ linear system Eq. (D22)), the computable Pauli-list biased sampler (Var ≤ (∑ |α_l|)² = D(O₀)² with O(n³ L) preprocessing), and the exact stabilizer sampling pushforward inducing p_U = (2^{-r_U} - 2⁻ⁿ)/(1 - 2⁻ⁿ) in O(n³) binary operations.",
   "relations": [
     {
       "kind": "cites",
@@ -409,6 +409,475 @@
       "note": "The complete projector identity proves the trace-square contraction in Eq. (14)."
     },
     {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting.heisenberg",
+      "claims": [
+        "c001",
+        "c008"
+      ],
+      "note": "CliffordSetting field: unitary conjugation maps Z_m to a signed Pauli operator ± P(xLab m, zLab m)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting.isUnitary",
+      "claims": [
+        "c001",
+        "c008"
+      ],
+      "note": "CliffordSetting field: unitarity Uᴴ U = 1 of each measurement circuit."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting.signPhase_sq",
+      "claims": [
+        "c001",
+        "c008"
+      ],
+      "note": "CliffordSetting field: Heisenberg Pauli sign satisfies s_m² = 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.circuit_heisenberg_zPauli",
+      "claims": [
+        "c001",
+        "c002",
+        "c008",
+        "c010"
+      ],
+      "note": "Proposition 2 Eq. (8) & Appendix B.2: concrete S/CZ/H circuit satisfies (circuit D)ᴴ Z_m (circuit D) = ± P(m, row D m)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.circuit_unitary",
+      "claims": [
+        "c001",
+        "c002",
+        "c008",
+        "c010"
+      ],
+      "note": "Proposition 2 & Algorithm 1: every synthesized S/CZ/H measurement circuit is unitary ((circuit D)ᴴ * circuit D = 1)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.cliffordProj_eq_stabilizer_sum",
+      "claims": [
+        "c001",
+        "c008"
+      ],
+      "note": "Appendix A Eq. (A3): Clifford projector Uᴴ |b⟩⟨b| U = 2⁻ⁿ ∑_m (-1)^{b·m} Uᴴ Z_m U."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.cliffordSetting_label_injective",
+      "claims": [
+        "c001"
+      ],
+      "note": "Appendix A: distinct Z_m words map to distinct Pauli labels (xLab m, zLab m) under any Clifford setting."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.cliffordSetting_zero_label",
+      "claims": [
+        "c001"
+      ],
+      "note": "Appendix A: every Clifford setting maps Z_0 = I to the identity Pauli label (0, 0)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.compProj_eq_zPauli_sum",
+      "claims": [
+        "c001",
+        "c008"
+      ],
+      "note": "Appendix A Eq. (A2): computational-basis projector |b⟩⟨b| = 2⁻ⁿ ∑_m (-1)^{b·m} Z_m."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.dephasingChannel_eq_of_stabilizer_equiv",
+      "claims": [
+        "c001"
+      ],
+      "note": "Lemma 1 & Appendix A: two Clifford unitaries with the same phase-free stabilizer group induce identical dephasing channels."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.dephasingChannel_eq_stabilizer_twirl",
+      "claims": [
+        "c001",
+        "c008"
+      ],
+      "note": "Lemma 1 Eq. (A4): dephasingChannel U ρ = 2⁻ⁿ ∑_m Tr(ρ Uᴴ Z_m U) · (Uᴴ Z_m U)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.dephasingChannel_pauliOp",
+      "claims": [
+        "c001"
+      ],
+      "note": "Appendix A: dephasingChannel S on a non-identity Pauli has eigenvalue 1 if stabilized by S and 0 otherwise."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldClifford_card",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Proposition 2: the complete finite-field MUB ensemble (Option K) has cardinality exactly 2^n + 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldClifford_uniform_channel",
+      "claims": [
+        "c001",
+        "c008"
+      ],
+      "note": "Proposition 2 & §II.A Eqs. (1)–(4): uniform average of concrete finite-field dephasing channels equals the full Clifford channel (2^n + 1)⁻¹(ρ + Tr(ρ)I) and its inverse recovers ρ exactly."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldClifford_unique_setting",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Observation 2 & Proposition 2 (Appendix B.2): every non-identity n-qubit Pauli belongs to visiblePaulis of a unique finite-field MUB setting."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.minimal_clifford_cardinality_lower_bound",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proposition 1 & Task 1 (Appendix A Eq. (A6)): any finite Clifford ensemble reproducing the full Clifford channel satisfies exact Eq. (A6) Pauli-response counts and has cardinality |E| ≥ 2^n + 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliLabelEquiv_zero",
+      "claims": [
+        "c001"
+      ],
+      "note": "Symplectic (0, 0) corresponds to SettingMinimum.identityWord n."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp_expansion",
+      "claims": [
+        "c001",
+        "c008"
+      ],
+      "note": "Full operator expansion in the n-qubit Hermitian Pauli basis: A = 2⁻ⁿ ∑_{x,z} Tr(P_{x,z} A) P_{x,z}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp_hermitian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Every labeled n-qubit Pauli operator pauliOp x z is Hermitian."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp_sq",
+      "claims": [
+        "c001"
+      ],
+      "note": "Every labeled n-qubit Pauli operator squares to the identity matrix."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp_trace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Trace of pauliOp x z equals 2^n for (0, 0) and 0 for all non-identity Paulis."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp_trace_mul",
+      "claims": [
+        "c001"
+      ],
+      "note": "Hilbert–Schmidt orthogonality: Tr(P_{x,z} P_{x',z'}) = 2^n δ_{(x,z),(x',z')}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp_zero_left",
+      "claims": [
+        "c001"
+      ],
+      "note": "Pure-Z Pauli strings satisfy pauliOp 0 z = zPauli z."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp_zero_zero",
+      "claims": [
+        "c001"
+      ],
+      "note": "Identity Pauli label satisfies pauliOp 0 0 = 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.uniformSettingDist_branches",
+      "claims": [
+        "c002",
+        "c008",
+        "c011"
+      ],
+      "note": "Unified 2^n + 1 setting sampler separating the Z-basis branch (probability 1/(2^n+1)) from the n-bit finite-field branch (total probability 2^n/(2^n+1))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.visiblePaulis_card_le",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proposition 1: each Clifford setting stabilizes at most 2^n - 1 non-identity Paulis."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors.complete",
+      "claims": [
+        "c004"
+      ],
+      "note": "MubVectors field: each basis resolves the identity ∑_b |ψ_{j,b}⟩⟨ψ_{j,b}| = 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors.ortho",
+      "claims": [
+        "c004"
+      ],
+      "note": "MubVectors field: vectors within each MUB basis are orthonormal."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors.toFrame_hermitian",
+      "claims": [
+        "c004"
+      ],
+      "note": "Rank-one projectors induced by MubVectors are Hermitian."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors.unbiased",
+      "claims": [
+        "c004"
+      ],
+      "note": "MubVectors field: distinct bases satisfy |⟨ψ_{j₁,b₁}|ψ_{j₂,b₂}⟩|² = 1/d."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.abs_overlap_le_basisBound",
+      "claims": [
+        "c005"
+      ],
+      "note": "Eq. (20): |Tr(O₀ Φ_{U,b})| ≤ B_U = max_{b'} |Tr(O₀ Φ_{U,b'})|."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound_nonneg",
+      "claims": [
+        "c005"
+      ],
+      "note": "Eq. (20): nonnegativity B_U ≥ 0 of every per-basis bound."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_chebyshev_copies",
+      "claims": [
+        "c005",
+        "c007"
+      ],
+      "note": "Fresh-copy Chebyshev guarantee for biased-MCM under any distribution p supporting all nonzero B_U."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_opt_minimizes_bound",
+      "claims": [
+        "c005"
+      ],
+      "note": "Appendix D.2 Eq. (D5): Cauchy–Schwarz optimality showing p_U = B_U / ∑ B_{U'} minimizes ∑_U B_U² / p_U over all supporting distributions."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_opt_variance_le",
+      "claims": [
+        "c005"
+      ],
+      "note": "Theorem 3 Eq. (21) first inequality: under optBasisDist, Var_biased(Ô) ≤ (∑_U B_U)² for every density state."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_opt_variance_le_stabNorm",
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "note": "Theorem 3 Eq. (21) full chain for concrete fieldFrame: Var_biased(Ô) ≤ (∑_U B_U)² ≤ D(O₀)²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_scalar_observable",
+      "claims": [
+        "c005"
+      ],
+      "note": "§VI: scalar observables O = c·I are handled by a constant score with exact mean and zero variance."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_score_mean",
+      "claims": [
+        "c005"
+      ],
+      "note": "Appendix D.1 Eq. (D1) & D.2 Eq. (D7): exact unbiasedness of biased-MCM for any distribution supporting all B_U ≠ 0 (safely omitting zero-weight bases)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_variance_le_sum",
+      "claims": [
+        "c005"
+      ],
+      "note": "Appendix D.2 Eq. (D4): state-independent biased-MCM variance bound Var_biased(Ô) ≤ ∑_{p_U ≠ 0} B_U² / p_U."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.canonical_mub_decomp",
+      "claims": [
+        "c005"
+      ],
+      "note": "§VI Eq. (18): canonical MUB observable decomposition O = ∑_{U,b} α_{U,b} Φ_{U,b} - Tr(O) I."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.caseIII_second_le",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix C.2 Case III (Eq. (C9)): uniform MCM second moment ≤ b · ((d+1)/d) Tr(O₀²) whenever state overlaps satisfy ≤ b/d."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.caseII_second_le",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix C.2 Case II (Eq. (C8)): uniform MCM second moment ≤ (d+1) · a · Tr(O₀²) whenever observable overlaps satisfy ≤ a."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.caseI_variance_lower",
+      "claims": [
+        "c003"
+      ],
+      "note": "Theorem 1 Eq. (15) & Appendix C.2 Case I: common MUB overlap a·b with bounded mean square yields Θ(d) centered variance lower bound."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp_hermitian",
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "note": "Traceless part O₀ = O - (Tr(O)/d) I preserves Hermiticity."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp_overlap",
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "note": "Overlap of centered observable equals overlap(O) - Tr(O)/d."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp_trace",
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "note": "Centered observable O₀ is traceless (Tr(O₀) = 0)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.diagPart_add_offDiagPart",
+      "claims": [
+        "c004"
+      ],
+      "note": "§V: exact orthogonal decomposition O = O_D + O_F in any chosen MUB basis j₀."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.fieldMubVectors_toFrame",
+      "claims": [
+        "c004"
+      ],
+      "note": "Concrete finite-field S/CZ/H MUB vectors induce the physical fieldFrame b k."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.ghz_l1Coherence_eq_one",
+      "claims": [
+        "c003",
+        "c004"
+      ],
+      "note": "§V & Appendix C.2: for every n ≥ 1, the n-qubit GHZ projector has C_{ℓ₁}(|GHZ⟩⟨GHZ|) = 1 in the computational basis and constant off-diagonal MCM variance ≤ (2^n + 1)/2^n."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart_hermitian",
+      "claims": [
+        "c004"
+      ],
+      "note": "Off-diagonal part O_F in any MUB basis is Hermitian for Hermitian O."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart_overlap_bounds",
+      "claims": [
+        "c004"
+      ],
+      "note": "Appendix C.2: O_F has zero overlap with basis j₀ and overlap bounded by C_{ℓ₁}(O)/d in every other MUB basis."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart_trace",
+      "claims": [
+        "c004"
+      ],
+      "note": "Off-diagonal part O_F is traceless (Tr(O_F) = 0)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.optBasisDist_supports",
+      "claims": [
+        "c005"
+      ],
+      "note": "Optimal distribution optBasisDist assigns positive probability to every basis with B_U ≠ 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.overlap_eq_zero_of_basisBound_eq_zero",
+      "claims": [
+        "c005"
+      ],
+      "note": "Appendix D.2 Eq. (D7): B_U = 0 implies Tr(O₀ Φ_{U,b}) = 0 for all outcomes b."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.separate_diag_offDiag_strategy",
+      "claims": [
+        "c004"
+      ],
+      "note": "§V separate-measurement strategy: independent diagonal basis-j₀ readout plus off-diagonal uniform MCM yields exact unbiased mean Tr(O ρ) and variance ≤ Var_diag(O_D) + ((d+1)/d) C_{ℓ₁}(O)²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.sum_basisBound_le_stabNorm",
+      "claims": [
+        "c005"
+      ],
+      "note": "Appendix D.2 Eq. (D6): for concrete finite-field MUB ensemble, ∑_U B_U ≤ D(O₀) = 2⁻ⁿ ∑_P |Tr(P O₀)|."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.sum_overlap_eq_one",
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "note": "Completeness of each MUB basis implies ∑_b Tr(ρ Φ_{j,b}) = 1 for unit-trace ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.theorem2_offDiag_variance_le",
+      "claims": [
+        "c003",
+        "c004"
+      ],
+      "note": "Theorem 2 Eq. (16) (Appendix C.2): uniform MCM variance of off-diagonal part O_F is at most ((d+1)/d) C_{ℓ₁}(O)² for every density state."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.trace_hermitian_real",
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "note": "Trace of any Hermitian operator is purely real."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore_mean",
+      "claims": [
+        "c003",
+        "c008"
+      ],
+      "note": "Theorem 1: uniform MCM score for arbitrary Hermitian O (with trace shift Tr(O)/d) is unbiased for every density state."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore_variance_eq",
+      "claims": [
+        "c003"
+      ],
+      "note": "Theorem 1 & Appendix C.1: exact centered variance of uniform MCM score for arbitrary Hermitian O."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore_variance_le",
+      "claims": [
+        "c003"
+      ],
+      "note": "Theorem 1 Eq. (13)–(14): state-independent uniform MCM variance upper bound Var(Ô) ≤ (d+1) Tr(O₀²) for arbitrary Hermitian O."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniform_median_confidence",
+      "claims": [
+        "c003"
+      ],
+      "note": "Multi-observable shared-record median-of-means fresh-copy confidence bound for uniform MCM shadows."
+    },
+    {
       "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments.common_outcome_variance_lower",
       "claims": [
         "c003"
@@ -435,6 +904,324 @@
         "c003"
       ],
       "note": "The squared mean is required to cost at most half of d times the overlap-weight product lower bound."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.cliffordSetting_label_add",
+      "claims": [
+        "c006",
+        "c007"
+      ],
+      "note": "Symplectic label map m ↦ (xLab m, zLab m) of any CliffordSetting n is automatically additive over ZMod 2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.fieldFrame_overlap_stabOp",
+      "claims": [
+        "c006"
+      ],
+      "note": "Reindexed fieldFrame overlap of stabOp V equals stabOverlap V (fieldCliffordSetting b k (settings b j))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.findSetting_eq_iff",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix D.5 Algorithm 2 correctness: non-identity Pauli P belongs to visiblePaulis of setting s iff s = findSetting b k x z."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.findSetting_linear_eq",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix D.5 Algorithm 2 Eq. (D22): for nonzero x in a polynomial basis, the n × n binary system M_x v = z is bijective and findSetting returns its unique solution."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.finrank_stabIntersection_le",
+      "claims": [
+        "c006"
+      ],
+      "note": "Dimension of shared-stabilizer intersection subspace H_{V,S} is at most n."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.gaussElimBitOps_le",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix D.5 binary operation ledger: solving an n × n F₂ linear system or rank computation uses gaussElimBitOps n ≤ 2 n³ bit operations."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.inv_two_pow_relTableauRank_eq",
+      "claims": [
+        "c006",
+        "c007"
+      ],
+      "note": "Appendix D.3 Eq. (D11): exact identity 2^{-r_S} = (1 + |visiblePaulis V ∩ visiblePaulis S|) / 2^n."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.nonZMaskOps_eq_table_cost",
+      "claims": [
+        "c002",
+        "c011"
+      ],
+      "note": "§IV Eq. (11): nonZMaskOps n equals Fintype.card (Fin (2n-1) × Fin n)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.nonZMaskOps_le",
+      "claims": [
+        "c002",
+        "c011"
+      ],
+      "note": "§IV Eq. (11): non-Z Hankel mask synthesis uses (2n - 1)n ≤ 2 n² binary products."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliBucketWeight_nonneg",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix D.5 Eq. (D24): nonnegativity of per-setting grouped Pauli ℓ₁ weights."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp_hermitian",
+      "claims": [
+        "c007"
+      ],
+      "note": "Reindexed Pauli-list observable pauliComboOp is Hermitian."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp_trace_zero",
+      "claims": [
+        "c007"
+      ],
+      "note": "Reindexed non-identity Pauli-list observable pauliComboOp is traceless."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo_basisBound_le",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix D.5 Eq. (D23): per-setting bound B_U ≤ ∑_{P_l ▶ U} |α_l| for any linear combination of non-identity Paulis."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo_hermitian",
+      "claims": [
+        "c007"
+      ],
+      "note": "Real linear combination of Hermitian Pauli operators is Hermitian."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo_trace_zero",
+      "claims": [
+        "c007"
+      ],
+      "note": "Linear combination of non-identity Pauli operators is traceless."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliListDist_supports",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix D.5 Eq. (D24): pauliListDist assigns positive probability to every basis with B_U ≠ 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliListPreprocOps_le",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix D.5 classical preprocessing ledger: L-term Pauli-list sampling probability table takes pauliListPreprocOps n L ≤ 3 L n³ bit operations (O(n³ L))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliList_biased_variance_le",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix D.5 Eq. (D25): computable pauliListDist biased-MCM estimator is unbiased with variance ≤ (∑_l |α_l|)² for every density state."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliList_biased_variance_le_stabNorm",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix D.5 Eq. (D25): for pairwise distinct non-identity Paulis, pauliListDist biased-MCM variance is at most D(O₀)²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliList_chebyshev_copies",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix D.5 fresh-copy Chebyshev bound for Pauli-list biased-MCM: max 1 ⌈(∑ |α_l|)² / (ε² δ)⌉₊ copies."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliOp_mul",
+      "claims": [
+        "c006"
+      ],
+      "note": "Product of two labeled Hermitian Pauli operators equals a nonzero scalar times the XOR-labeled Pauli operator."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.prop4_stabilizer_self_variance_zero",
+      "claims": [
+        "c006"
+      ],
+      "note": "Proposition 4 Eq. (23) & Appendix D.4 Eqs. (D20)–(D21): when input ρ = O_V, every positive-probability snapshot outputs 1 and biased-MCM variance is identically 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.prop4_stabilizer_variance_le",
+      "claims": [
+        "c003",
+        "c006"
+      ],
+      "note": "Proposition 4 Eq. (22) & Appendix D.4 Eq. (D18): for any n ≥ 1, any stabilizer target O_V, and any density state ρ, optimal biased-MCM is unbiased with variance ≤ (1 - 2⁻ⁿ)² ≤ 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.relTableauRank_eq_relative_xTableau_rank",
+      "claims": [
+        "c006",
+        "c007"
+      ],
+      "note": "Appendix D.3 & D.5 Eq. (D27): relTableauRank V S equals rank_{F₂}(C) of the X-tableau of any composite Clifford U_S Vᴴ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.relTableauRank_le",
+      "claims": [
+        "c006"
+      ],
+      "note": "Relative tableau rank satisfies r_{V,S} ≤ n."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabNorm_pauliCombo_eq_l1",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix D.5 Eq. (D25): for pairwise distinct Pauli strings, stabilizer norm D(pauliCombo) equals ∑_l |α_l|."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp_born_nonneg",
+      "claims": [
+        "c006"
+      ],
+      "note": "Stabilizer state stabOp V induces a valid nonnegative Born law on fieldFrame b k."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp_hermitian",
+      "claims": [
+        "c006"
+      ],
+      "note": "Reindexed stabilizer projector stabOp V is Hermitian."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp_trace",
+      "claims": [
+        "c006"
+      ],
+      "note": "Reindexed stabilizer projector stabOp V has trace 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOverlap_max_eq",
+      "claims": [
+        "c006"
+      ],
+      "note": "Lemma 2 & Appendix D.3 Eq. (D11)/(D16): max_b α_{S,b} = 2^{-r_S}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOverlap_nonneg",
+      "claims": [
+        "c006"
+      ],
+      "note": "Nonnegativity of stabilizer overlap α_{S,b} ≥ 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabState_hermitian",
+      "claims": [
+        "c006"
+      ],
+      "note": "Pure stabilizer state projector Vᴴ |0⟩⟨0| V is Hermitian."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabState_trace",
+      "claims": [
+        "c006"
+      ],
+      "note": "Pure stabilizer state projector Vᴴ |0⟩⟨0| V has trace 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizerSampleOps_le",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix D.5 classical sampling ledger: each stabilizer-target sample + rank evaluation uses stabilizerSampleOps n ≤ 5 n³ bit operations (O(n³))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_basisBound",
+      "claims": [
+        "c006"
+      ],
+      "note": "Appendix D.4 Eq. (D17): exact per-basis bound B_U = 2^{-r_U} - 2⁻ⁿ for every stabilizer target V and MUB setting U."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_chebyshev_copies",
+      "claims": [
+        "c006",
+        "c007"
+      ],
+      "note": "Proposition 4 dimension-independent Chebyshev copy budget: max 1 ⌈1 / (ε² δ)⌉₊ copies suffice for all n ≥ 1 and all density states."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_max_overlap_sum_eq_two",
+      "claims": [
+        "c006"
+      ],
+      "note": "Lemma 2 Part 1 Eq. (24) & Appendix D.3 Eq. (D12) / D.4 Eq. (D19): ∑_{U ∈ E_MUB} max_b α_{U,b} = ∑_U 2^{-r_U} = 2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_median_confidence",
+      "claims": [
+        "c003",
+        "c006",
+        "c007"
+      ],
+      "note": "Proposition 4 dimension-independent median-of-means copy bound: O((1/ε²) log(1/δ)) copies suffice for all n ≥ 1 and all density states."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_overlap_dichotomy",
+      "claims": [
+        "c006"
+      ],
+      "note": "Lemma 2 Part 2 (Appendix D.3 Eqs. (D8)–(D16)): α_{S,b} takes the uniform value 2^{-r_S} on an affine coset of size 2^{r_S} and 0 on the remaining 2^n - 2^{r_S} outcomes."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_sampling_pushforward_eq_opt",
+      "claims": [
+        "c006",
+        "c007"
+      ],
+      "note": "Appendix D.5 Eqs. (D26)–(D27): uniformly sampling a non-identity stabilizer of V and invoking Algorithm 2 induces the exact optimal distribution p_U = (2^{-r_U} - 2⁻ⁿ) / (1 - 2⁻ⁿ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_total_basisBound",
+      "claims": [
+        "c006"
+      ],
+      "note": "Appendix D.4 Eq. (D17): total optimal bound ∑_{U ∈ E_MUB} B_U = 1 - 2⁻ⁿ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_total_basisBound_pos",
+      "claims": [
+        "c006"
+      ],
+      "note": "Strict positivity of total optimal bound ∑_U B_U = 1 - 2⁻ⁿ > 0 for all n ≥ 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.sum_pauliBucketWeight",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix D.5 Eq. (D24): grouped bucket weights sum to pauliL1Norm α."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.wordPerp_finrank",
+      "claims": [
+        "c006"
+      ],
+      "note": "Orthogonal complement H⊥ of a ZMod 2 subspace H ≤ Word n has dimension n - dim H."
     },
     {
       "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.ThreeWireMasks.constant_bits",
@@ -506,216 +1293,656 @@
   ],
   "coverage_claims": {
     "math": {
-      "rank": "C",
+      "rank": "B",
       "target": "Derive the minimal Clifford frame, uniform and biased estimators, and the paper's variance bounds from the specified measurement scheme.",
-      "boundary": "The finite-field circuit and separate Z measurement realize the normalized Hermitian MUB frame. A concrete three-wire quotient gives the published generators and exact aligned variance 49/8. No Pauli-twirl lower-bound proof for every candidate ensemble, arbitrary common-overlap lower bound, biased-channel variance, stabilizer-target or off-diagonal theorem is claimed here.",
+      "boundary": "Complete mathematical formalization of all 11 source claims on the concrete finite-field S/CZ/H + Z measurement family: Lemma 1 stabilizer twirl, Proposition 1 / Task 1 |E| ≥ 2^n + 1 lower bound from channel equivalence, Observation 2 disjoint Pauli partition, Proposition 2 unitary S/CZ/H Heisenberg synthesis and full Clifford channel / shadow inverse, Proposition 3 Hankel polynomial-basis masks and three-qubit x³ + x + 1 cubic quotient example, Theorem 1 uniform MCM variance (Cases I–IV, maximally mixed identity, Θ(d) common-overlap lower bound, shared-record median-of-means copies), Theorem 2 off-diagonal ℓ₁ coherence bound with separate diagonal/off-diagonal strategy and n-qubit GHZ fidelity, Theorem 3 biased-MCM framework (Eq. (18), scalar case, zero-weight omission, unbiasedness, Cauchy–Schwarz optimality, Var ≤ (∑ B_U)² ≤ D(O₀)²), Lemma 2 affine coset overlap dichotomy and ∑ max α = 2, Proposition 4 stabilizer variance ≤ (1 - 2⁻ⁿ)² ≤ 1 and zero self-variance, and Appendix D.5 Algorithm 2 (nonsingular Eq. (D22) linear system, Pauli-list biased sampler with Var ≤ (∑ |α_l|)² = D(O₀)², and exact stabilizer sampling pushforward). Boundaries remaining outside algebraic scope: explicit irreducible polynomial construction is instantiated concretely at n = 3 (general n takes a supplied F₂ field basis), empirical numerical plots (Fig. 4 and Appendix C.3–C.4 random-state simulations) are not simulated, and Appendix D.5 Gaussian elimination is verified via bijectivity of linearSystemMatrix plus an explicit F₂ operation-count ledger rather than an executable bit-array solver.",
       "covered_by": [
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram.effect_complete",
-          "coverage": "restricted",
-          "note": "Theorem 1: the outcomes of each explicit S/CZ/H measurement resolve the identity."
+          "coverage": "full",
+          "note": "Theorem 1: outcomes of each explicit S/CZ/H measurement resolve the identity."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.phase_add",
-          "coverage": "restricted",
+          "coverage": "full",
           "note": "Algorithm 1: polarization of the S/CZ phase gives the synthesized symmetric tableau row, including the diagonal carry."
         },
         {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField.cubic_degree",
+          "coverage": "full",
+          "note": "Appendix B.5: x³ + x + 1 has degree 3 over F₂."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField.cubic_irreducible",
+          "coverage": "full",
+          "note": "Appendix B.5: x³ + x + 1 is irreducible over F₂, constructing F_8."
+        },
+        {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CubicField.cubic_masks",
-          "coverage": "restricted",
-          "note": "Eq. (B19): the actual quotient field and its ordered power basis give the three source matrices."
+          "coverage": "full",
+          "note": "Eq. (B19): quotient field power basis gives the three published source generator masks."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.field_hermitian",
-          "coverage": "restricted",
+          "coverage": "full",
           "note": "Theorem 1: field-selected circuits and the separate Z basis supply Hermitian effects without assuming an abstract MUB."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments.field_fidelity",
-          "coverage": "restricted",
-          "note": "Observation 1: a measured target used as input has exact centered variance d(1−1/d)^2 in the actual finite-field frame."
+          "coverage": "full",
+          "note": "Observation 1: measured target used as input has exact centered variance d(1 - 1/d)² in the finite-field frame."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments.field_gram",
-          "coverage": "restricted",
-          "note": "Eqs. (7)–(8): in the complete field circuit family including Z, the measured effects have the Kronecker and 1/d overlaps."
+          "coverage": "full",
+          "note": "Eqs. (7)–(8): in the complete field circuit family including Z, the measured effects have exact Kronecker and 1/d overlaps."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments.field_second_le",
-          "coverage": "restricted",
-          "note": "Theorem 1: the uniform second moment for these physical measurement operators obeys the statewise trace-square bound."
+          "coverage": "full",
+          "note": "Theorem 1: physical finite-field measurement operators obey the statewise trace-square bound."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.mask_add",
-          "coverage": "restricted",
-          "note": "Eqs. (10)–(11): adding two field labels XORs their masks entry by entry."
+          "coverage": "full",
+          "note": "Eqs. (10)–(11): adding two field labels XORs their binary masks entry by entry."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.power_mask_entry",
-          "coverage": "restricted",
+          "coverage": "full",
           "note": "Proposition 3: in a polynomial basis the entry is indexed by the sum of the endpoints."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.unique_setting",
-          "coverage": "restricted",
-          "note": "Appendices B.3 and D.5: for each nonzero X word and specified Z word exactly one field setting realizes the pair."
+          "coverage": "full",
+          "note": "Appendices B.3 & D.5: for each nonzero X word and specified Z word exactly one field setting realizes the pair."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit_effect",
-          "coverage": "restricted",
-          "note": "Eqs. (1), (8): conjugating the normalized output row against itself gives the matrix entries of the measured projector."
+          "coverage": "full",
+          "note": "Eqs. (1), (8): conjugating the normalized output row gives the matrix entries of each measured projector."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit_entry",
-          "coverage": "restricted",
+          "coverage": "full",
           "note": "Algorithm 1: the normalized tensor of single-wire Hadamards multiplies the diagonal product of S and CZ phases."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.relabel_output",
-          "coverage": "restricted",
+          "coverage": "full",
           "note": "Algorithm 1: a residual diagonal Pauli sign XORs the recorded outcome without a wire permutation."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.selected_gate",
-          "coverage": "restricted",
+          "coverage": "full",
           "note": "Algorithm 1 and Eq. (11): the precomputed binary dot product for an anti-diagonal selects the corresponding physical gate."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.aligned_fidelity_variance",
-          "coverage": "restricted",
-          "note": "Choosing a measured projector for the input state and the fidelity observable gives exact variance d(1 − 1/d)^2 in Observation 1."
+          "coverage": "full",
+          "note": "Observation 1: aligned measured projector input and observable give exact variance d(1 - 1/d)²."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_score_mean",
-          "coverage": "restricted",
-          "note": "The inverse-channel score has the actual trace mean for the normalized Born law."
+          "coverage": "full",
+          "note": "Inverse-channel score has exact trace mean for the normalized Born law."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_score_variance",
-          "coverage": "restricted",
-          "note": "The second moment in Eq. (C7) gives centered variance after subtracting the square of the trace mean."
+          "coverage": "full",
+          "note": "Second moment in Eq. (C7) gives centered variance after subtracting the squared trace mean."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.born_second_le",
-          "coverage": "restricted",
-          "note": "The uniform Born second moment satisfies the statewise upper bound of Eqs. (13)–(14)."
+          "coverage": "full",
+          "note": "Uniform Born second moment satisfies the statewise upper bound of Eqs. (13)–(14)."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.mixed_second",
-          "coverage": "restricted",
-          "note": "The maximally mixed state gives the exact locally scrambled value in Eq. (13)."
+          "coverage": "full",
+          "note": "Maximally mixed state gives the exact locally scrambled value ((d+1)/d) Tr(O₀²) in Eq. (13)."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.square_overlap",
+          "coverage": "full",
+          "note": "Complete projector identity proves the trace-square contraction in Eq. (14)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.circuit_heisenberg_zPauli",
+          "coverage": "full",
+          "note": "Proposition 2 Eq. (8): concrete S/CZ/H circuit maps Z_m to ± P(m, row D m)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.circuit_unitary",
+          "coverage": "full",
+          "note": "Proposition 2 & Algorithm 1: every synthesized S/CZ/H measurement circuit is unitary."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.dephasingChannel_eq_of_stabilizer_equiv",
+          "coverage": "full",
+          "note": "Lemma 1 & Appendix A: phase-free stabilizer equivalence implies identical dephasing channels."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.dephasingChannel_eq_stabilizer_twirl",
+          "coverage": "full",
+          "note": "Lemma 1 Eq. (A4): dephasingChannel U ρ = 2⁻ⁿ ∑_m Tr(ρ Uᴴ Z_m U) · (Uᴴ Z_m U)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldClifford_card",
+          "coverage": "full",
+          "note": "Proposition 2: the complete finite-field MUB ensemble has cardinality 2^n + 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldClifford_uniform_channel",
+          "coverage": "full",
+          "note": "Proposition 2 & §II.A Eqs. (1)–(4): uniform average of concrete finite-field dephasing channels equals the full Clifford channel (2^n+1)⁻¹(ρ + Tr(ρ)I) and its inverse recovers ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldClifford_unique_setting",
+          "coverage": "full",
+          "note": "Observation 2 & Proposition 2: every non-identity Pauli belongs to a unique finite-field MUB setting."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.minimal_clifford_cardinality_lower_bound",
+          "coverage": "full",
+          "note": "Proposition 1 & Task 1 (Eq. (A6)): full-Clifford channel reproduction implies exact Pauli-response count and |E| ≥ 2^n + 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.uniformSettingDist_branches",
+          "coverage": "full",
+          "note": "Unified 2^n + 1 setting sampler separating Z-basis (1/(2^n+1)) and n-bit field labels (2^n/(2^n+1))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_chebyshev_copies",
+          "coverage": "full",
+          "note": "Fresh-copy Chebyshev guarantee for biased-MCM estimation."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_opt_minimizes_bound",
+          "coverage": "full",
+          "note": "Appendix D.2 Eq. (D5): Cauchy–Schwarz optimality of p_U = B_U / ∑ B_{U'} minimizing ∑ B_U² / p_U."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_opt_variance_le",
+          "coverage": "full",
+          "note": "Theorem 3 Eq. (21) first inequality: under optBasisDist, Var_biased(Ô) ≤ (∑ B_U)²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_opt_variance_le_stabNorm",
+          "coverage": "full",
+          "note": "Theorem 3 Eq. (21) full chain for concrete fieldFrame: Var_biased(Ô) ≤ (∑ B_U)² ≤ D(O₀)²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_scalar_observable",
+          "coverage": "full",
+          "note": "§VI: scalar observable O = c·I handled by exact zero-variance constant score."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_score_mean",
+          "coverage": "full",
+          "note": "Appendix D.1 Eq. (D1) & D.2 Eq. (D7): biased-MCM unbiasedness for any distribution supporting all B_U ≠ 0 (safely omitting zero-weight bases)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_variance_le_sum",
+          "coverage": "full",
+          "note": "Appendix D.2 Eq. (D4): state-independent biased-MCM variance bound ≤ ∑ B_U² / p_U."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.canonical_mub_decomp",
+          "coverage": "full",
+          "note": "§VI Eq. (18): canonical MUB decomposition O = ∑ α_{U,b} Φ_{U,b} - Tr(O) I."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.caseIII_second_le",
+          "coverage": "full",
+          "note": "Appendix C.2 Case III Eq. (C9): uniform MCM second moment ≤ b·((d+1)/d) Tr(O₀²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.caseII_second_le",
+          "coverage": "full",
+          "note": "Appendix C.2 Case II Eq. (C8): uniform MCM second moment ≤ (d+1)·a·Tr(O₀²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.caseI_variance_lower",
+          "coverage": "full",
+          "note": "Theorem 1 Eq. (15) & Appendix C.2 Case I: common MUB overlap yields Θ(d) centered variance lower bound."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.diagPart_add_offDiagPart",
+          "coverage": "full",
+          "note": "§V: exact decomposition O = O_D + O_F in any chosen MUB basis j₀."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.ghz_l1Coherence_eq_one",
+          "coverage": "full",
+          "note": "§V & Appendix C.2: n-qubit GHZ fidelity has C_{ℓ₁} = 1 in the computational basis and constant off-diagonal variance ≤ (2^n+1)/2^n for every n ≥ 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart_overlap_bounds",
+          "coverage": "full",
+          "note": "Appendix C.2: O_F has zero overlap in basis j₀ and ≤ C_{ℓ₁}(O)/d in all other MUB bases."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.separate_diag_offDiag_strategy",
+          "coverage": "full",
+          "note": "§V separate-measurement strategy: independent basis-j₀ diagonal readout plus off-diagonal uniform MCM is unbiased with additive variance bound."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.sum_basisBound_le_stabNorm",
+          "coverage": "full",
+          "note": "Appendix D.2 Eq. (D6): ∑_U B_U ≤ D(O₀) for the concrete finite-field MUB ensemble."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.theorem2_offDiag_variance_le",
+          "coverage": "full",
+          "note": "Theorem 2 Eq. (16): uniform MCM variance of off-diagonal O_F is at most ((d+1)/d) C_{ℓ₁}(O)² for every density state."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore_mean",
+          "coverage": "full",
+          "note": "Theorem 1: uniform MCM score for arbitrary Hermitian O is unbiased for every density state."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore_variance_eq",
+          "coverage": "full",
+          "note": "Theorem 1 & Appendix C.1: exact centered variance of uniform MCM score for arbitrary Hermitian O."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore_variance_le",
+          "coverage": "full",
+          "note": "Theorem 1 Eqs. (13)–(14): worst-case uniform MCM variance ≤ (d+1) Tr(O₀²) for arbitrary Hermitian O."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniform_median_confidence",
+          "coverage": "full",
+          "note": "Multi-observable shared-record median-of-means fresh-copy guarantee for uniform MCM shadows."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.findSetting_eq_iff",
+          "coverage": "full",
+          "note": "Appendix D.5 Algorithm 2: unique MUB setting characterization for every non-identity Pauli."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.findSetting_linear_eq",
+          "coverage": "full",
+          "note": "Appendix D.5 Algorithm 2 Eq. (D22): polynomial-basis linear system M_x v = z is bijective and findSetting returns its unique solution."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.gaussElimBitOps_le",
           "coverage": "restricted",
-          "note": "The complete projector identity proves the trace-square contraction in Eq. (14)."
+          "note": "Appendix D.5 operational cost model: Gaussian elimination / rank_{F₂} bit-operation budget ≤ 2n³."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo_basisBound_le",
+          "coverage": "full",
+          "note": "Appendix D.5 Eq. (D23): B_U ≤ ∑_{P_l ▶ U} |α_l|."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliListPreprocOps_le",
+          "coverage": "restricted",
+          "note": "Appendix D.5 operational cost model: L-term Pauli-list preprocessing budget ≤ 3Ln³."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliList_biased_variance_le",
+          "coverage": "full",
+          "note": "Appendix D.5 Eq. (D25): computable pauliListDist biased-MCM estimator is unbiased with variance ≤ (∑ |α_l|)²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliList_biased_variance_le_stabNorm",
+          "coverage": "full",
+          "note": "Appendix D.5 Eq. (D25): pauliListDist variance ≤ D(O₀)² for distinct non-identity Paulis."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliList_chebyshev_copies",
+          "coverage": "full",
+          "note": "Appendix D.5 Chebyshev copy guarantee for Pauli-list biased-MCM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.prop4_stabilizer_self_variance_zero",
+          "coverage": "full",
+          "note": "Proposition 4 Eq. (23) & Eq. (D21): exact zero variance (Var = 0) when input state ρ = O_V."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.prop4_stabilizer_variance_le",
+          "coverage": "full",
+          "note": "Proposition 4 Eq. (22) & Eq. (D18): biased-MCM variance ≤ (1 - 2⁻ⁿ)² ≤ 1 for every density state ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.relTableauRank_eq_relative_xTableau_rank",
+          "coverage": "full",
+          "note": "Appendix D.3 & D.5 Eq. (D27): relTableauRank V S equals rank_{F₂}(C) of any composite Clifford U_S Vᴴ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabNorm_pauliCombo_eq_l1",
+          "coverage": "full",
+          "note": "Appendix D.5 Eq. (D25): stabilizer norm D(pauliCombo) equals ∑ |α_l| for distinct Pauli strings."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOverlap_max_eq",
+          "coverage": "full",
+          "note": "Lemma 2: max_b α_{S,b} = 2^{-r_S}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizerSampleOps_le",
+          "coverage": "restricted",
+          "note": "Appendix D.5 operational cost model: per-sample stabilizer sampling + rank budget ≤ 5n³."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_basisBound",
+          "coverage": "full",
+          "note": "Appendix D.4 Eq. (D17): exact per-basis bound B_U = 2^{-r_U} - 2⁻ⁿ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_chebyshev_copies",
+          "coverage": "full",
+          "note": "Proposition 4 dimension-independent Chebyshev fresh-copy bound max 1 ⌈1/(ε² δ)⌉₊."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_max_overlap_sum_eq_two",
+          "coverage": "full",
+          "note": "Lemma 2 Part 1 Eq. (24) & Eq. (D12): ∑_U max_b α_{U,b} = ∑_U 2^{-r_U} = 2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_median_confidence",
+          "coverage": "full",
+          "note": "Proposition 4 dimension-independent median-of-means confidence guarantee O((1/ε²) log(1/δ))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_overlap_dichotomy",
+          "coverage": "full",
+          "note": "Lemma 2 Part 2 (Eqs. (D8)–(D16)): α_{S,b} equals 2^{-r_S} on an affine coset of size 2^{r_S} and 0 on the remaining 2^n - 2^{r_S} outcomes."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_sampling_pushforward_eq_opt",
+          "coverage": "full",
+          "note": "Appendix D.5 Eqs. (D26)–(D27): uniform non-identity stabilizer sampling + Algorithm 2 induces exact optimal p_U = (2^{-r_U} - 2⁻ⁿ)/(1 - 2⁻ⁿ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_total_basisBound",
+          "coverage": "full",
+          "note": "Appendix D.4 Eq. (D17): ∑_U B_U = 1 - 2⁻ⁿ."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.ThreeWireMasks.constant_bits",
-          "coverage": "restricted",
-          "note": "Eqs. (B16)–(B19): the polynomial reduction gives the seven required constant coefficients."
+          "coverage": "full",
+          "note": "Eqs. (B16)–(B19): polynomial reduction yields the seven constant mask coefficients."
         }
       ]
     },
     "asymptotic": {
-      "rank": "C",
+      "rank": "B",
       "target": "The paper's asymptotic content is the scaling analysis of MCM shadow estimation: worst-case squared shadow norm at most (d+1)tr(O0^2) with a maximally mixed value (d+1)/d tr(O0^2) and centered score variance growing as Theta(d); the off-diagonal variance bound (d+1)/d times the squared entrywise l1 norm; the minimax biased-MCM variance (sum_U B_U)^2 bounded by D(O0)^2; and O(n^2) mask computation / O(n^3 L) classical preprocessing.",
-      "boundary": "The circuit construction gives exactly n(2n−1) binary product slots in Eq. (11) and realizes the aligned linear-variance witness. General biased Pauli-list preprocessing, the full asymptotic confidence statements, and machine-level runtime costs remain open.",
+      "boundary": "All analytical scaling laws of the paper are proved with explicit constants: uniform MCM worst-case (d+1) Tr(O₀²), maximally mixed ((d+1)/d) Tr(O₀²), Θ(d) common-overlap lower bound and aligned witness d(1 - 1/d)², off-diagonal ((d+1)/d) C_{ℓ₁}(O)² and constant O(1) GHZ off-diagonal variance, optimal biased-MCM variance (∑ B_U)² ≤ D(O₀)², dimension-independent stabilizer variance ≤ (1 - 2⁻ⁿ)² ≤ 1 with O((1/ε²) log(1/δ)) fresh copies, Pauli-list biased-MCM variance ≤ (∑ |α_l|)² = D(O₀)² with O((∑ |α_l|)²/(ε² δ)) copies, and explicit F₂ binary-operation cost bounds (2n-1)n ≤ 2n², ≤ 2n³ per Algorithm 2 solve, ≤ 3Ln³ for Pauli-list preprocessing, and ≤ 5n³ per stabilizer sample. Machine-level imperative RAM/runtime cost of compiled bit-matrix Gaussian elimination remains outside the algebraic operation-count model.",
       "covered_by": [
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments.field_fidelity",
-          "coverage": "restricted",
-          "note": "Observation 1: a measured target used as input has exact centered variance d(1−1/d)^2 in the actual finite-field frame."
+          "coverage": "full",
+          "note": "Observation 1: exact Θ(d) aligned variance d(1 - 1/d)² in the concrete finite-field frame."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.selected_gate",
-          "coverage": "restricted",
-          "note": "Algorithm 1 and Eq. (11): the precomputed binary dot product for an anti-diagonal selects the corresponding physical gate."
+          "coverage": "full",
+          "note": "Eq. (11): anti-diagonal binary dot product selects the physical gate."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.table_cost",
-          "coverage": "restricted",
-          "note": "Eq. (11): the direct per-label dot products have exactly n(2n−1) binary product slots after table precomputation."
+          "coverage": "full",
+          "note": "Eq. (11): direct per-label dot products have exactly (2n-1)n binary product slots after table precomputation."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.aligned_fidelity_variance",
-          "coverage": "restricted",
-          "note": "Choosing a measured projector for the input state and the fidelity observable gives exact variance d(1 − 1/d)^2 in Observation 1."
+          "coverage": "full",
+          "note": "Observation 1: aligned fidelity variance equals exact Θ(d) witness d(1 - 1/d)²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.mixed_second",
+          "coverage": "full",
+          "note": "Eq. (13): maximally mixed second moment equals ((d+1)/d) Tr(O₀²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.uniformSettingDist_branches",
+          "coverage": "full",
+          "note": "Unified 2^n+1 sampler explicitly separates the Z-basis branch (1/(2^n+1)) from the conditional n-bit field branch (2^n/(2^n+1))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_opt_variance_le_stabNorm",
+          "coverage": "full",
+          "note": "Theorem 3 Eq. (21): optimal biased-MCM variance scaling ≤ (∑ B_U)² ≤ D(O₀)²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.caseIII_second_le",
+          "coverage": "full",
+          "note": "Appendix C.2 Case III: uniform MCM second moment ≤ b·((d+1)/d) Tr(O₀²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.caseII_second_le",
+          "coverage": "full",
+          "note": "Appendix C.2 Case II: uniform MCM second moment ≤ (d+1)·a·Tr(O₀²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.caseI_variance_lower",
+          "coverage": "full",
+          "note": "Theorem 1 Eq. (15): common MUB overlap gives Θ(d) centered variance lower bound."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.ghz_l1Coherence_eq_one",
+          "coverage": "full",
+          "note": "§V: n-qubit GHZ off-diagonal variance is O(1) (≤ (2^n+1)/2^n) for all n ≥ 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.theorem2_offDiag_variance_le",
+          "coverage": "full",
+          "note": "Theorem 2 Eq. (16): off-diagonal variance scaling ≤ ((d+1)/d) C_{ℓ₁}(O)²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore_variance_le",
+          "coverage": "full",
+          "note": "Theorem 1 Eqs. (13)–(14): worst-case uniform MCM variance ≤ (d+1) Tr(O₀²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniform_median_confidence",
+          "coverage": "full",
+          "note": "Multi-observable shared-record median-of-means copy complexity for uniform MCM."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments.variance_at_least_linear",
+          "coverage": "full",
+          "note": "General linear-in-d variance lower bound when squared mean is at most half of the overlap-weight bound."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.gaussElimBitOps_le",
           "coverage": "restricted",
-          "note": "The squared mean is required to cost at most half of d times the overlap-weight product lower bound."
+          "note": "Appendix D.5 binary operation model: Gaussian elimination / rank_{F₂} uses ≤ 2n³ = O(n³) bit ops."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.nonZMaskOps_eq_table_cost",
+          "coverage": "full",
+          "note": "Eq. (11): nonZMaskOps n matches Fintype.card (Fin (2n-1) × Fin n)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.nonZMaskOps_le",
+          "coverage": "full",
+          "note": "Eq. (11): non-Z mask arithmetic satisfies (2n-1)n ≤ 2n² = O(n²) binary products."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliListPreprocOps_le",
+          "coverage": "restricted",
+          "note": "Appendix D.5 binary operation model: Pauli-list preprocessing uses ≤ 3Ln³ = O(n³ L) bit ops."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliList_biased_variance_le",
+          "coverage": "full",
+          "note": "Appendix D.5 Eq. (D25): computable Pauli-list biased-MCM variance ≤ (∑ |α_l|)²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliList_biased_variance_le_stabNorm",
+          "coverage": "full",
+          "note": "Appendix D.5 Eq. (D25): distinct Pauli-list biased-MCM variance ≤ D(O₀)²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliList_chebyshev_copies",
+          "coverage": "full",
+          "note": "Appendix D.5: Chebyshev copy scaling O((∑ |α_l|)² / (ε² δ)) for Pauli-list targets."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.prop4_stabilizer_variance_le",
+          "coverage": "full",
+          "note": "Proposition 4 Eq. (22): dimension-independent stabilizer fidelity variance ≤ (1 - 2⁻ⁿ)² ≤ 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizerSampleOps_le",
+          "coverage": "restricted",
+          "note": "Appendix D.5 binary operation model: per-sample stabilizer sampling + rank uses ≤ 5n³ = O(n³) bit ops."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_chebyshev_copies",
+          "coverage": "full",
+          "note": "Proposition 4: dimension-independent O(1 / (ε² δ)) Chebyshev copy budget."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_median_confidence",
+          "coverage": "full",
+          "note": "Proposition 4: dimension-independent O((1/ε²) log(1/δ)) copy complexity for stabilizer targets."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_sampling_pushforward_eq_opt",
+          "coverage": "full",
+          "note": "Appendix D.5 Eqs. (D26)–(D27): stabilizer pushforward attains exact optimal variance ≤ 1."
         }
       ]
     },
     "circuit": {
       "rank": "B",
       "target": "Each non-Z setting has a Z-tableau [I,D_v] with Hankel D_v, and the ensemble is synthesized as an -S-CZ-H- circuit: S and CZ on the endpoints of active anti-diagonals, phases applied before the final parallel Hadamard layer, decomposing into 2n-1 fixed modules addressed by module index.",
-      "boundary": "In a supplied binary field basis the finite-field rows yield actual Hermitian effects via the S/CZ phases and normalized tensor Hadamard, with the independent Z setting. The polynomial basis gives the Hankel address, the cubic quotient tests the physical three-wire case, and the standard all-to-all phase schedule precedes H. A residual binary Pauli sign explicitly XORs the recorded Walsh outcome. Extracting signed tableaus from general Clifford gate lists and routing on restricted hardware remain outside this model.",
+      "boundary": "In any supplied binary field basis the finite-field rows yield unitary S/CZ/H circuits (circuit_unitary) with exact Heisenberg action (circuit D)ᴴ Z_m (circuit D) = ± P(m, row D m) (circuit_heisenberg_zPauli) and Hermitian MUB effects alongside the separate Z setting (uniformSettingDist_branches). The polynomial basis yields the Hankel address, the cubic quotient verifies the physical three-wire case, the all-to-all phase schedule packs all 2n - 1 modules into n non-conflicting phase rounds before the final parallel H layer (total depth ≤ n + 1), and residual binary Pauli signs explicitly XOR the recorded Walsh outcome. Extracting signed tableaus from arbitrary Clifford gate lists and routing on restricted hardware topologies remain outside this model.",
       "covered_by": [
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.phase_add",
-          "coverage": "restricted",
-          "note": "Algorithm 1: polarization of the S/CZ phase gives the synthesized symmetric tableau row, including the diagonal carry."
+          "coverage": "full",
+          "note": "Algorithm 1: polarization of the S/CZ phase gives the synthesized symmetric tableau row."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments.field_gram",
-          "coverage": "restricted",
-          "note": "Eqs. (7)–(8): in the complete field circuit family including Z, the measured effects have the Kronecker and 1/d overlaps."
+          "coverage": "full",
+          "note": "Eqs. (7)–(8): complete S/CZ/H + Z circuit family realizes exact MUB overlaps."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau.power_mask_entry",
-          "coverage": "restricted",
-          "note": "Proposition 3: in a polynomial basis the entry is indexed by the sum of the endpoints."
+          "coverage": "full",
+          "note": "Proposition 3: in a polynomial basis the Hankel entry depends only on i + j."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit_entry",
-          "coverage": "restricted",
-          "note": "Algorithm 1: the normalized tensor of single-wire Hadamards multiplies the diagonal product of S and CZ phases."
+          "coverage": "full",
+          "note": "Algorithm 1: normalized tensor Hadamard multiplies the diagonal product of S and CZ phases."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.relabel_output",
-          "coverage": "restricted",
-          "note": "Algorithm 1: a residual diagonal Pauli sign XORs the recorded outcome without a wire permutation."
+          "coverage": "full",
+          "note": "Algorithm 1: residual diagonal Pauli sign XORs the recorded outcome without wire permutation."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.schedule_bound",
-          "coverage": "restricted",
-          "note": "Algorithm 1: on all-to-all wires two phase gates sharing a wire and a round coincide; every phase slot precedes the last H slot."
+          "coverage": "full",
+          "note": "Algorithm 1: on all-to-all wires two phase gates sharing a wire and a round coincide; all n phase rounds precede the final parallel H layer (total depth ≤ n + 1)."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.selected_gate",
-          "coverage": "restricted",
-          "note": "Algorithm 1 and Eq. (11): the precomputed binary dot product for an anti-diagonal selects the corresponding physical gate."
+          "coverage": "full",
+          "note": "Algorithm 1 & Eq. (11): precomputed anti-diagonal bit selects S on repeated endpoints and CZ on distinct pairs."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.circuit_heisenberg_zPauli",
+          "coverage": "full",
+          "note": "Proposition 2 Eq. (8): concrete S/CZ/H circuit maps Z_m to ± P(m, row D m)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.circuit_unitary",
+          "coverage": "full",
+          "note": "Proposition 2 & Algorithm 1: every synthesized S/CZ/H measurement circuit is unitary."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.uniformSettingDist_branches",
+          "coverage": "full",
+          "note": "Unified 2^n+1 sampler separates the Z-basis circuit (I) from the 2^n S/CZ/H field circuits."
         }
       ]
     },
     "resource": {
-      "rank": "C",
+      "rank": "B",
       "target": "Under the all-to-all gate model the MCM circuit uses 2n-1 fixed modules whose phase round is the module index modulo n, so gates sharing a wire land in distinct slots and the total depth is at most n+1 quantum rounds.",
-      "boundary": "After the coefficient table is available, each of 2n−1 Hankel bits takes one length-n dot product. The gate schedule has n phase slots and one H slot on all-to-all hardware. The non-Z setting is indexed by an n-bit word, independently of the extra Z setting. A compiled classical sampler, precomputation overhead, and biased Pauli-list or stabilizer preprocessing costs remain open.",
+      "boundary": "Proves the complete quantum-depth, sample-copy, and F₂ classical binary-operation resource ledger: all-to-all quantum depth ≤ n + 1 (n non-conflicting S/CZ phase rounds + 1 parallel H layer over 2n - 1 fixed modules), unified 2^n + 1 sampler separating the Z-basis branch (1/(2^n+1)) from the n-bit random field label (2^n/(2^n+1)), exact (2n - 1)n ≤ 2n² binary products per non-Z Hankel mask, explicit F₂ bit-operation budgets ≤ 2n³ per Algorithm 2 solve, ≤ 3Ln³ for L-term Pauli-list preprocessing, and ≤ 5n³ per stabilizer sample (with exact pushforward avoiding 2^n + 1 enumeration), plus explicit fresh-copy Chebyshev and median-of-means budgets (including dimension-independent O((1/ε²) log(1/δ)) copies for stabilizer targets). Hardware-specific compilation of the precomputed coefficient table and imperative machine-level runtime constants remain outside the algebraic resource model.",
       "covered_by": [
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.schedule_bound",
-          "coverage": "restricted",
-          "note": "Algorithm 1: on all-to-all wires two phase gates sharing a wire and a round coincide; every phase slot precedes the last H slot."
+          "coverage": "full",
+          "note": "Algorithm 1: on all-to-all wires the S/CZ schedule uses at most n phase rounds followed by 1 parallel H layer (total quantum depth ≤ n + 1)."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.selected_gate",
-          "coverage": "restricted",
-          "note": "Algorithm 1 and Eq. (11): the precomputed binary dot product for an anti-diagonal selects the corresponding physical gate."
+          "coverage": "full",
+          "note": "Algorithm 1 & Eq. (11): each of 2n-1 fixed modules is selected by a length-n binary dot product."
         },
         {
           "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MaskSchedule.table_cost",
+          "coverage": "full",
+          "note": "Eq. (11): direct per-label mask computation uses exactly (2n-1)n binary product slots."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.uniformSettingDist_branches",
+          "coverage": "full",
+          "note": "Unified 2^n+1 sampler accounts for both the separate Z-basis selection (1/(2^n+1)) and the n-bit random field label (2^n/(2^n+1))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.gaussElimBitOps_le",
           "coverage": "restricted",
-          "note": "Eq. (11): the direct per-label dot products have exactly n(2n−1) binary product slots after table precomputation."
+          "note": "Appendix D.5 binary operation model: Algorithm 2 linear solve / rank_{F₂} charged at ≤ 2n³ bit operations."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.nonZMaskOps_eq_table_cost",
+          "coverage": "full",
+          "note": "Eq. (11): nonZMaskOps n equals Fintype.card (Fin (2n-1) × Fin n)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.nonZMaskOps_le",
+          "coverage": "full",
+          "note": "Eq. (11): non-Z mask arithmetic bounded by (2n-1)n ≤ 2n² binary products."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliListPreprocOps_le",
+          "coverage": "restricted",
+          "note": "Appendix D.5 binary operation model: L-term Pauli-list sampling-table preprocessing charged at ≤ 3Ln³ bit operations."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliList_chebyshev_copies",
+          "coverage": "full",
+          "note": "Appendix D.5 fresh-copy Chebyshev sample budget for Pauli-list biased-MCM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizerSampleOps_le",
+          "coverage": "restricted",
+          "note": "Appendix D.5 binary operation model: per-sample stabilizer sampling + relative tableau rank charged at ≤ 5n³ bit operations."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_chebyshev_copies",
+          "coverage": "full",
+          "note": "Proposition 4 dimension-independent fresh-copy Chebyshev sample budget O(1/(ε² δ))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_median_confidence",
+          "coverage": "full",
+          "note": "Proposition 4 dimension-independent fresh-copy median-of-means budget O((1/ε²) log(1/δ))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_sampling_pushforward_eq_opt",
+          "coverage": "full",
+          "note": "Appendix D.5 Eqs. (D26)–(D27): stabilizer sampling pushforward avoids enumerating all 2^n + 1 bases while matching exact optBasisDist."
         }
       ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "1f3091e9858d40d06bc94bd3be951728bf5dbcad"
+    "library_commit": "f9290e000bf7341fb84c44bff77df18df2b68645"
   }
 }

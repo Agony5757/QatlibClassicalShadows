@@ -8773,6 +8773,1042 @@
     "statement": "theorem square_overlap : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d),\n  0 < d →\n    (∀ (j : Fin (d + 1)) (k : Fin d), Matrix.conjTranspose (frame.atom j k) = frame.atom j k) →\n      ∀ (A : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n        Matrix.conjTranspose A = A →\n          Matrix.trace A = 0 →\n            ∑ x, QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame A x ^ 2 = (A * A).trace.re",
     "statement_sha256": "1528104e25135cebf279de0c244fc138af94d0d47ac6edf0bead124301354f48"
   },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting.heisenberg": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "theorem heisenberg : ∀ {n : ℕ} (self : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n)\n  (m : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  self.unitary.conjTranspose * QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.zPauli m * self.unitary =\n    self.signPhase m • QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp (self.xLab m) (self.zLab m)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c008"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem heisenberg : ∀ {n : ℕ} (self : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n)\n  (m : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  self.unitary.conjTranspose * QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.zPauli m * self.unitary =\n    self.signPhase m • QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp (self.xLab m) (self.zLab m)",
+    "statement_sha256": "fb0f745b95234421f51f7dfb3d9b668a7c00cef8a13f98eed180ba783d75be1e"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting.isUnitary": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "theorem isUnitary : ∀ {n : ℕ} (self : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  self.unitary.conjTranspose * self.unitary = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c008"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem isUnitary : ∀ {n : ℕ} (self : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  self.unitary.conjTranspose * self.unitary = 1",
+    "statement_sha256": "8f42d36eda2d38ef02ceb154a579af79014828deb43a8d2e4a0102775844942a"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting.signPhase_sq": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "theorem signPhase_sq : ∀ {n : ℕ} (self : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n)\n  (m : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n), self.signPhase m ^ 2 = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c008"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem signPhase_sq : ∀ {n : ℕ} (self : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n)\n  (m : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n), self.signPhase m ^ 2 = 1",
+    "statement_sha256": "a6e6a997c35c7374a491fdd3ad9a603e84695f63304b4b459c0f3da3b0746395"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.circuit_heisenberg_zPauli": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "Exact Heisenberg stabilizer action of the synthesized S/CZ/H circuit `circuit D` on `Z_m`\n(Proposition 2 Eq. (8) & Appendix B.2): for every symmetric binary tableau `D` and every `m`,\n`(circuit D)ᴴ * Z_m * circuit D = s • pauliOp m (row D m)` with a real sign `s` (`s^2 = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002",
+          "c008",
+          "c010"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem circuit_heisenberg_zPauli : ∀ {n : ℕ} (D : Matrix (Fin n) (Fin n) (ZMod 2)),\n  (∀ (i j : Fin n), D i j = D j i) →\n    ∀ (m : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n      have s :=\n        QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.phase D m *\n          star\n            (∏ i,\n              QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.sGate\n                (m i * QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.row D m i));\n      s ^ 2 = 1 ∧\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit D).conjTranspose *\n              QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.zPauli m *\n            QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit D =\n          s •\n            QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp m\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.row D m)",
+    "statement_sha256": "da7110f3d785c0abfeddfe68dbdf6182fcb4d1ee23185ad99c3bf0b71dcf77d9"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.circuit_unitary": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "Each S/CZ/H measurement circuit `circuit D` is unitary (`(circuit D)ᴴ * circuit D = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002",
+          "c008",
+          "c010"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem circuit_unitary : ∀ {n : ℕ} (D : Matrix (Fin n) (Fin n) (ZMod 2)),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit D).conjTranspose *\n      QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix.circuit D =\n    1",
+    "statement_sha256": "8a753cbeebdb86f4854a8d0eebd39b80f6de2553e890db77db3199cb7e5917fe"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.cliffordProj_eq_stabilizer_sum": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "Appendix A Eq. (A3): rotated measurement projector `Φ_{U,b} = U† |b⟩⟨b| U` expanded in the\nstabilizer group `S_m = U† Z_m U`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c008"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem cliffordProj_eq_stabilizer_sum : ∀ {n : ℕ}\n  (U :\n    Matrix (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n)\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n) ℂ)\n  (b : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  U.conjTranspose * Matrix.single b b 1 * U =\n    (1 / 2 ^ n) •\n      ∑ m,\n        QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh b m •\n          (U.conjTranspose * QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.zPauli m * U)",
+    "statement_sha256": "14d2b6a7720fdfdb74db8832e4f813bb27e32471a8fd43ff3bff734871a6f569"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.cliffordSetting_label_injective": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "theorem cliffordSetting_label_injective : ∀ {n : ℕ} (S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  Function.Injective fun m => (S.xLab m, S.zLab m)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem cliffordSetting_label_injective : ∀ {n : ℕ} (S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  Function.Injective fun m => (S.xLab m, S.zLab m)",
+    "statement_sha256": "93d102ae6df75e903623ece09f32993c0987c0849141373f41680be4cfddd5fa"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.cliffordSetting_zero_label": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "theorem cliffordSetting_zero_label : ∀ {n : ℕ} (S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  S.xLab 0 = 0 ∧ S.zLab 0 = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem cliffordSetting_zero_label : ∀ {n : ℕ} (S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  S.xLab 0 = 0 ∧ S.zLab 0 = 0",
+    "statement_sha256": "02e415b7dc17f003b973d04c0262df399bbff2ae7b6d8ad657c92e53796282b4"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.compProj_eq_zPauli_sum": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "Appendix A Eq. (A2): computational-basis projector expanded in the diagonal `Z_m` basis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c008"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem compProj_eq_zPauli_sum : ∀ {n : ℕ} (b : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  Matrix.single b b 1 =\n    (1 / 2 ^ n) •\n      ∑ m,\n        QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh b m •\n          QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.zPauli m",
+    "statement_sha256": "b7c339686798f92a78bd102996dfada7ad288dab59adff6fa112d0cd5e615e9e"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.dephasingChannel_eq_of_stabilizer_equiv": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "Phase-invariance corollary of Lemma 1 (§III p. 3): two unitaries generating the same\nphase-free stabilizer set `{± U† Z_m U}` induce the identical measurement dephasing channel.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem dephasingChannel_eq_of_stabilizer_equiv : ∀ {n : ℕ}\n  (U V :\n    Matrix (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n)\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n) ℂ)\n  (π :\n    QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n ≃\n      QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n)\n  (s : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n → ℂ),\n  (∀ (m : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n), s m ^ 2 = 1) →\n    (∀ (m : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n        V.conjTranspose * QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.zPauli (π m) * V =\n          s m • (U.conjTranspose * QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.zPauli m * U)) →\n      ∀\n        (ρ :\n          Matrix (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n)\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n) ℂ),\n        QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.dephasingChannel V ρ =\n          QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.dephasingChannel U ρ",
+    "statement_sha256": "4ff59736d0141af5b7d91f7e6265dd3ddfca71d65961590fc2dccc0d8940a177"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.dephasingChannel_eq_stabilizer_twirl": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "Lemma 1 (Appendix A Eq. (A4)): for EVERY `n`-qubit matrix `U`, the projective dephasing channel\n`M(ρ | U)` equals the Pauli stabilizer twirl `2^{-n} ∑_m Tr(ρ S_m) S_m` where `S_m = U† Z_m U`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c008"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem dephasingChannel_eq_stabilizer_twirl : ∀ {n : ℕ}\n  (U ρ :\n    Matrix (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n)\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n) ℂ),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.dephasingChannel U ρ =\n    (1 / 2 ^ n) •\n      ∑ m,\n        (ρ * (U.conjTranspose * QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.zPauli m * U)).trace •\n          (U.conjTranspose * QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.zPauli m * U)",
+    "statement_sha256": "dd6f0da05df3fa44d0f6397c7c6c15ffae5f4bcf57e07c85487cf7c088072cc4"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.dephasingChannel_pauliOp": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "Action of a single Clifford setting's dephasing channel on a non-identity Hermitian Pauli:\neigenvalue `1` if the Pauli is stabilized by `S` (i.e. in `visiblePaulis S`), and `0` otherwise.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem dephasingChannel_pauliOp : ∀ {n : ℕ} (S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n)\n  (x z : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (x, z) ≠ (0, 0) →\n    QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.dephasingChannel S.unitary\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z) =\n      (if\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliLabelEquiv n) (x, z) ∈\n              QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.visiblePaulis S then\n          1\n        else 0) •\n        QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z",
+    "statement_sha256": "b7985ffd78de152c2407030f5ec92f9fc2502899a582c56bb31d107709aa89c5"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldClifford_card": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "Cardinality of the complete finite-field MUB setting set equals the lower bound `2^n + 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem fieldClifford_card : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K), Fintype.card (Option K) = 2 ^ n + 1",
+    "statement_sha256": "94299f46cc3c3986c5ee213069fb212380313c51c77701f35979ea58c97f0816"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldClifford_uniform_channel": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "Proposition 2 (Appendix B.2 & §II.A Eqs. (1)–(4)): the uniform dephasing channel over the\n`2^n + 1` concrete finite-field MUB circuits (`1` and `circuit (mask b k v)`) equals the exact\nfull Clifford depolarizing channel `(2^n + 1)⁻¹ (ρ + Tr(ρ) I)` on every `2^n × 2^n` matrix `ρ`,\nand the shadow inverse map `((2^n + 1) • · - Tr(·) • 1)` recovers `ρ` exactly.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c008"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem fieldClifford_uniform_channel : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n  (ρ :\n    Matrix (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n)\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n) ℂ),\n  have chan :=\n    (1 / (2 ^ n + 1)) •\n      ∑ s,\n        QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.dephasingChannel\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldCliffordSetting b k s).unitary ρ;\n  chan = (1 / (2 ^ n + 1)) • (ρ + ρ.trace • 1) ∧ (2 ^ n + 1) • chan - chan.trace • 1 = ρ",
+    "statement_sha256": "89c31063c747cb2fa19bc2962ea6d3e34a398d1d2d701765d7ec4d93612ab20a"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldClifford_unique_setting": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "Observation 2 & Proposition 2 (Appendix B.2): every non-identity `n`-qubit Pauli label\n`P ≠ I` belongs to `visiblePaulis (fieldCliffordSetting b k s)` for a UNIQUE setting `s : Option K`\n(disjoint union of `2^n + 1` commuting classes covering all `4^n - 1` non-identity Paulis).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem fieldClifford_unique_setting : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n) (P : Qatlib.Papers.MinCliffMUB24.SettingMinimum.PauliWord n),\n  P ≠ Qatlib.Papers.MinCliffMUB24.SettingMinimum.identityWord n →\n    ∃! s,\n      P ∈\n        QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.visiblePaulis\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldCliffordSetting b k s)",
+    "statement_sha256": "85ab7b470f2a91005c4aef7c32e8de6de2cfb7e544a10684a76134bc047a157b"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.minimal_clifford_cardinality_lower_bound": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "Proposition 1 & Task 1 (Appendix A Eq. (A6)): if a nonempty finite ensemble `E` of Clifford\nmeasurement settings reproduces the full Clifford depolarizing channel\n`(1 / (2^n + 1)) • (ρ + Tr(ρ) • 1)` uniformly across all operators `ρ`, then:\n1. every non-identity Pauli label satisfies the exact Eq. (A6) response count\n   `(2^n + 1) * |{S ∈ E : P ∈ visiblePaulis S}| = |E|`, and\n2. `2^n + 1 ≤ |E|` (via upstream `Qatlib.Papers.MinCliffMUB24.SettingMinimum.pauli_response_minimum`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem minimal_clifford_cardinality_lower_bound : ∀ {n : ℕ} {Setting : Type} [DecidableEq Setting],\n  0 < n →\n    ∀ (E : Finset Setting),\n      E.Nonempty →\n        ∀ (U : Setting → QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n          (∀\n              (ρ :\n                Matrix (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n)\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n) ℂ),\n              (1 / ↑E.card) •\n                  ∑ s ∈ E,\n                    QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.dephasingChannel (U s).unitary ρ =\n                (1 / (2 ^ n + 1)) • (ρ + ρ.trace • 1)) →\n            (∀ (P : Qatlib.Papers.MinCliffMUB24.SettingMinimum.PauliWord n),\n                P ≠ Qatlib.Papers.MinCliffMUB24.SettingMinimum.identityWord n →\n                  (2 ^ n + 1) *\n                      {s ∈ E |\n                          P ∈ QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.visiblePaulis (U s)}.card =\n                    E.card) ∧\n              2 ^ n + 1 ≤ E.card",
+    "statement_sha256": "88439a998e3e5a34aeff68291bf21f514b5d1074703f0e047d5da261d76f5a9c"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliLabelEquiv_zero": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "theorem pauliLabelEquiv_zero : ∀ (n : ℕ),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliLabelEquiv n) (0, 0) =\n    Qatlib.Papers.MinCliffMUB24.SettingMinimum.identityWord n",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliLabelEquiv_zero : ∀ (n : ℕ),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliLabelEquiv n) (0, 0) =\n    Qatlib.Papers.MinCliffMUB24.SettingMinimum.identityWord n",
+    "statement_sha256": "3dcc50bcb7ff6867ef44fa079907b2569e0b631e401c07ff04b927c6f6e2bc80"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp_expansion": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "Complete `n`-qubit Pauli operator expansion on `Matrix (Word n) (Word n) ℂ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c008"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliOp_expansion : ∀ {n : ℕ}\n  (A :\n    Matrix (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n)\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n) ℂ),\n  A =\n    (1 / 2 ^ n) •\n      ∑ x,\n        ∑ z,\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z * A).trace •\n            QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z",
+    "statement_sha256": "e3ee4c0435e4e8d5f9d24d2f8135080eb9f745b79e0ee8aa791dcd2606f83c2d"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp_hermitian": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "theorem pauliOp_hermitian : ∀ {n : ℕ} (x z : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z).conjTranspose =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliOp_hermitian : ∀ {n : ℕ} (x z : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z).conjTranspose =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z",
+    "statement_sha256": "11f77ef7f54a7ce10dd6d422ca1fbe657358ff8f23f12813bbec472a1c9c85c6"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp_sq": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "theorem pauliOp_sq : ∀ {n : ℕ} (x z : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z *\n      QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z =\n    1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliOp_sq : ∀ {n : ℕ} (x z : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z *\n      QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z =\n    1",
+    "statement_sha256": "916287ff9c4a3c8724a75e0b24f989b7a4037193dc2ae89aa82bfaa67bde23cf"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp_trace": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "theorem pauliOp_trace : ∀ {n : ℕ} (x z : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z).trace = if x = 0 ∧ z = 0 then 2 ^ n else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliOp_trace : ∀ {n : ℕ} (x z : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z).trace = if x = 0 ∧ z = 0 then 2 ^ n else 0",
+    "statement_sha256": "e054fcbf2f38c24086dfdf3e0077e1e0a77b6207d68a3f85a803dc50aa7a1fdf"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp_trace_mul": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "theorem pauliOp_trace_mul : ∀ {n : ℕ} (x z x' z' : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z *\n        QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x' z').trace =\n    if x = x' ∧ z = z' then 2 ^ n else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliOp_trace_mul : ∀ {n : ℕ} (x z x' z' : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x z *\n        QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x' z').trace =\n    if x = x' ∧ z = z' then 2 ^ n else 0",
+    "statement_sha256": "14a665ec00f074a776ec0424fec13ef3238a9741fbfaa9d3d39343b948524cdf"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp_zero_left": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "theorem pauliOp_zero_left : ∀ {n : ℕ} (z : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp 0 z =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.zPauli z",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliOp_zero_left : ∀ {n : ℕ} (z : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp 0 z =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.zPauli z",
+    "statement_sha256": "568bdcb136d9c6f1defea20fe57f9472501c6ccd398ef3a6d18a070b7dc78afd"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp_zero_zero": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "theorem pauliOp_zero_zero : ∀ (n : ℕ), QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp 0 0 = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliOp_zero_zero : ∀ (n : ℕ), QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp 0 0 = 1",
+    "statement_sha256": "49b264823f03daec95c88e6a17be0a99c7bd4000035b8c182fc695bd92756170"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.uniformSettingDist_branches": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "Decomposition of the unified `2^n + 1` sampler into its Z-basis branch (`1 / (2^n + 1)`) and\nits non-Z `n`-bit finite-field branch (`2^n / (2^n + 1)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008",
+          "c011"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem uniformSettingDist_branches : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.uniformSettingDist b).prob none = 1 / (2 ^ n + 1) ∧\n    ∑ v, (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.uniformSettingDist b).prob (some v) =\n      2 ^ n / (2 ^ n + 1)",
+    "statement_sha256": "df22c1567cc97b0618a37ae4052fc260b2f157b36281abb0a394dd76f71d5db0"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.visiblePaulis_card_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/MinimalityChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel",
+    "note": "theorem visiblePaulis_card_le : ∀ {n : ℕ} (S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.visiblePaulis S).card ≤ 2 ^ n - 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem visiblePaulis_card_le : ∀ {n : ℕ} (S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.visiblePaulis S).card ≤ 2 ^ n - 1",
+    "statement_sha256": "ce05cb7be2c100f7945c3081856efd6d3fc5c467454f816043b93c5a666d5f8f"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors.complete": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem complete : ∀ {d : ℕ} (self : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d) (j : Fin (d + 1)),\n  (∑ b, Matrix.of fun r c => self.vec j b r * star (self.vec j b c)) = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem complete : ∀ {d : ℕ} (self : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d) (j : Fin (d + 1)),\n  (∑ b, Matrix.of fun r c => self.vec j b r * star (self.vec j b c)) = 1",
+    "statement_sha256": "083a767d679413b1ac300eb2eaf4e5da730f26019a66262c9ae886a6106b8dac"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors.ortho": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem ortho : ∀ {d : ℕ} (self : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d) (j : Fin (d + 1))\n  (b₁ b₂ : Fin d), ∑ r, star (self.vec j b₁ r) * self.vec j b₂ r = if b₁ = b₂ then 1 else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem ortho : ∀ {d : ℕ} (self : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d) (j : Fin (d + 1))\n  (b₁ b₂ : Fin d), ∑ r, star (self.vec j b₁ r) * self.vec j b₂ r = if b₁ = b₂ then 1 else 0",
+    "statement_sha256": "53f4baf892c14aea7c262d0460282d58d6578ae8b5ac45ee88808ba3d2469152"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors.toFrame_hermitian": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem toFrame_hermitian : ∀ {d : ℕ} (mv : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d) (j : Fin (d + 1))\n  (b : Fin d), Matrix.conjTranspose (mv.toFrame.atom j b) = mv.toFrame.atom j b",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem toFrame_hermitian : ∀ {d : ℕ} (mv : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d) (j : Fin (d + 1))\n  (b : Fin d), Matrix.conjTranspose (mv.toFrame.atom j b) = mv.toFrame.atom j b",
+    "statement_sha256": "fad40eee1bb7f037651f0b327f0657046ea35b5102193823c89a4270361ed5df"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors.unbiased": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem unbiased : ∀ {d : ℕ} (self : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d) (j₁ j₂ : Fin (d + 1))\n  (b₁ b₂ : Fin d), j₁ ≠ j₂ → ‖∑ r, star (self.vec j₁ b₁ r) * self.vec j₂ b₂ r‖ ^ 2 = 1 / ↑d",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem unbiased : ∀ {d : ℕ} (self : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d) (j₁ j₂ : Fin (d + 1))\n  (b₁ b₂ : Fin d), j₁ ≠ j₂ → ‖∑ r, star (self.vec j₁ b₁ r) * self.vec j₂ b₂ r‖ ^ 2 = 1 / ↑d",
+    "statement_sha256": "b875728a668fb6170432fe85d4aed21df893aba8b6685f20f83e7f81f0f25bab"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.abs_overlap_le_basisBound": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem abs_overlap_le_basisBound : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d) (hd : 0 < d)\n  (O₀ : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d) (j : Fin (d + 1)) (b : Fin d),\n  |QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame O₀ (j, b)| ≤\n    QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound frame hd O₀ j",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem abs_overlap_le_basisBound : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d) (hd : 0 < d)\n  (O₀ : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d) (j : Fin (d + 1)) (b : Fin d),\n  |QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame O₀ (j, b)| ≤\n    QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound frame hd O₀ j",
+    "statement_sha256": "bda2803209de1125a7bcd9190e9e41e452c7afdc552e251891660bd91b101b77"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem basisBound_nonneg : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d) (hd : 0 < d)\n  (O₀ : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d) (j : Fin (d + 1)),\n  0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound frame hd O₀ j",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem basisBound_nonneg : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d) (hd : 0 < d)\n  (O₀ : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d) (j : Fin (d + 1)),\n  0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound frame hd O₀ j",
+    "statement_sha256": "531efe6e897823582fb5474514a0ec1e71dca218524109909c23e000cacfd902"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_chebyshev_copies": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "Single-observable Chebyshev fresh-copy guarantee for biased-MCM under any supported law `p`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005",
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem biased_chebyshev_copies : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d) (hd : 0 < d),\n  (∀ (j : Fin (d + 1)) (k : Fin d), Matrix.conjTranspose (frame.atom j k) = frame.atom j k) →\n    ∀ (O state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n      Matrix.conjTranspose O = O →\n        Matrix.conjTranspose state = state →\n          ∀ (htrace : Matrix.trace state = 1)\n            (hborn :\n              ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n                0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x)\n            (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin (d + 1))),\n            (∀ (j : Fin (d + 1)),\n                QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound frame hd\n                      (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O) j ≠\n                    0 →\n                  p.prob j ≠ 0) →\n              ∀ (vMax ε δ : ℝ),\n                0 < ε →\n                  0 < δ →\n                    (∑ j,\n                          if p.prob j = 0 then 0\n                          else\n                            QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound frame hd\n                                  (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O) j ^\n                                2 /\n                              p.prob j) ≤\n                        vMax →\n                      have law :=\n                        QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw frame state htrace\n                          hborn p;\n                      have N :=\n                        QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.chebyshevShots vMax ε δ;\n                      (law.probEvent fun ω =>\n                          ε <\n                            |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg\n                                  (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore frame O\n                                    p)\n                                  ω -\n                                (O * state).trace.re|) ≤\n                        δ",
+    "statement_sha256": "25cc448ad456d1a6a8c255a503eb10cec308f2e02ace6146f430f49fae55b740"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_opt_minimizes_bound": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "Appendix D.2 Eq. (D5) optimality: among ALL basis distributions `p` supporting every `B_U > 0`,\n`optBasisDist` minimizes the state-independent variance upper bound `∑ B_U² / p_U` (Cauchy–Schwarz).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem biased_opt_minimizes_bound : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d) (hd : 0 < d)\n  (O₀ : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d)\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin (d + 1))),\n  (∀ (j : Fin (d + 1)),\n      QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound frame hd O₀ j ≠ 0 → p.prob j ≠ 0) →\n    QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.totalBasisBound frame hd O₀ ^ 2 ≤\n      ∑ j,\n        if p.prob j = 0 then 0\n        else QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound frame hd O₀ j ^ 2 / p.prob j",
+    "statement_sha256": "30a4b2723877b7cdb15ec4737461095399b4adfb919ebf80b2724412197d1317"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_opt_variance_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "Theorem 3 first inequality (Eq. (21)): under the optimal distribution `optBasisDist`,\n`Var_biased(Ô) ≤ (∑_U B_U)²` for every density state `state`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem biased_opt_variance_le : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d) (hd : 0 < d)\n  (O state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d) (htrace : Matrix.trace state = 1)\n  (hborn :\n    ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n      0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x)\n  (hpos :\n    0 <\n      QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.totalBasisBound frame hd\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O)),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw frame state htrace hborn\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.optBasisDist frame hd\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O) hpos)).variance\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore frame O\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.optBasisDist frame hd\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O) hpos)) ≤\n    QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.totalBasisBound frame hd\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O) ^\n      2",
+    "statement_sha256": "1cd857f27a0c3c70f26628cfade7e407b972a4b4a27e5045d1fb95125e551b5f"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_opt_variance_le_stabNorm": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "Theorem 3 complete variance chain (Eq. (21)): for any non-constant Hermitian observable `O` on\n`Word n` (`O' = O.submatrix (words n) (words n)`), the optimal biased-MCM variance satisfies\n`Var_biased(Ô) ≤ (∑_U B_U)² ≤ D(O₀)²` for every density matrix `state`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem biased_opt_variance_le_stabNorm : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n  (O :\n    Matrix (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n)\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n) ℂ),\n  O.conjTranspose = O →\n    ∀ (state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator (2 ^ n)) (htrace : Matrix.trace state = 1)\n      (hborn :\n        ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome (2 ^ n)),\n          0 ≤\n            QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state x)\n      (hpos :\n        0 <\n          QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.totalBasisBound\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n)\n              (O.submatrix ⇑(QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.words n)\n                ⇑(QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.words n)))),\n      let O' :=\n        O.submatrix ⇑(QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.words n)\n          ⇑(QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.words n);\n      have O₀ := O - (O.trace / 2 ^ n) • 1;\n      have pOpt :=\n        QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.optBasisDist\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n) O') hpos;\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw\n                (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state htrace hborn\n                pOpt).variance\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) O' pOpt) ≤\n          QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.totalBasisBound\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n) O') ^\n            2 ∧\n        QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.totalBasisBound\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n) O') ^\n            2 ≤\n          QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.stabNorm O₀ ^ 2",
+    "statement_sha256": "6bc3cfec17039d20f9d7ae37d1ac5ddd4320ce34f753e8266f87fd4ed4c47aa4"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_scalar_observable": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "Scalar-observable boundary case (§VI): if `O` is proportional to identity (`centeredOp d O = 0`),\nthe constant score `Tr(O) / d` is unbiased with zero variance for any sampling law.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem biased_scalar_observable : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d)\n  (O state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n  Matrix.conjTranspose O = O →\n    ∀ (htrace : Matrix.trace state = 1)\n      (hborn :\n        ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n          0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x)\n      (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin (d + 1))),\n      QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O = 0 →\n        ((QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw frame state htrace hborn p).expect\n              fun x => (Matrix.trace O).re / ↑d) =\n            (O * state).trace.re ∧\n          ((QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw frame state htrace hborn\n                  p).variance\n              fun x => (Matrix.trace O).re / ↑d) =\n            0",
+    "statement_sha256": "5afc8112b90cc212a82271e8644c22671f1435974445f3ba6bc06413bc40a2d6"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_score_mean": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "Appendix D.1 Eq. (D1) & Appendix D.2 Eq. (D7): biased-MCM unbiasedness for ANY sampling\ndistribution `p` supporting every basis with `B_U ≠ 0` (zero-weight bases with `B_U = 0` are\nsafely omitted).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem biased_score_mean : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d) (hd : 0 < d),\n  (∀ (j : Fin (d + 1)) (k : Fin d), Matrix.conjTranspose (frame.atom j k) = frame.atom j k) →\n    ∀ (O state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n      Matrix.conjTranspose O = O →\n        Matrix.conjTranspose state = state →\n          ∀ (htrace : Matrix.trace state = 1)\n            (hborn :\n              ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n                0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x)\n            (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin (d + 1))),\n            (∀ (j : Fin (d + 1)),\n                QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound frame hd\n                      (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O) j ≠\n                    0 →\n                  p.prob j ≠ 0) →\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw frame state htrace hborn\n                      p).expect\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore frame O p) =\n                (O * state).trace.re",
+    "statement_sha256": "04258f646ae04e0b369961da9edbcc61726be8a841cae62e8884c14c31b8b7de"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biased_variance_le_sum": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "Appendix D.2 Eq. (D4): state-independent variance upper bound for biased-MCM under any\ndistribution `p` supporting `B_U ≠ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem biased_variance_le_sum : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d) (hd : 0 < d)\n  (O state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d) (htrace : Matrix.trace state = 1)\n  (hborn :\n    ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n      0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x)\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin (d + 1))),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw frame state htrace hborn p).variance\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore frame O p) ≤\n    ∑ j,\n      if p.prob j = 0 then 0\n      else\n        QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound frame hd\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O) j ^\n            2 /\n          p.prob j",
+    "statement_sha256": "3bf3cf537cddf105df2c583740510d55a6b42e8ce76b95f69793162a2930528b"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.canonical_mub_decomp": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "§VI Eq. (18): canonical MUB decomposition of any operator `O` on `Fin d` (`0 < d`),\n`O = ∑_{U, b} Tr(O Φ_{U, b}) Φ_{U, b} - Tr(O) · I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem canonical_mub_decomp : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d),\n  0 < d →\n    ∀ (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n      O = ∑ j, ∑ b, (O * frame.atom j b).trace • frame.atom j b - Matrix.trace O • 1",
+    "statement_sha256": "69734f7966ddeecd2c13068a80c76b71957935f20b6742fd1183afb5b9364e52"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.caseIII_second_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "Appendix C.2 Case III (Eq. (C9)): if `⟨ρ⟩_{U,b} ≤ b / d` for all `(U, b)`, then the uniform\nMCM second moment is bounded by `b · ((d + 1) / d) · Tr(O₀²)` (matching locally scrambled scale).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem caseIII_second_le : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d),\n  0 < d →\n    (∀ (j : Fin (d + 1)) (k : Fin d), Matrix.conjTranspose (frame.atom j k) = frame.atom j k) →\n      ∀ (O₀ state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n        Matrix.conjTranspose O₀ = O₀ →\n          Matrix.trace O₀ = 0 →\n            ∀ (htrace : Matrix.trace state = 1)\n              (hborn :\n                ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n                  0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x)\n              {b : ℝ},\n              (∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n                  QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x ≤ b / ↑d) →\n                ((QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame state htrace hborn).expect\n                    fun x =>\n                    ((↑d + 1) * QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame O₀ x) ^ 2) ≤\n                  b * ((↑d + 1) / ↑d) * (O₀ * O₀).trace.re",
+    "statement_sha256": "3c79bc5e87d3a39f32a0fe1a5bd1f78a0a880974ac7d04966944da33da4ea361"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.caseII_second_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "Appendix C.2 Case II (Eq. (C8)): if `|⟨O₀⟩_{U,b}| ≤ a / d` for all `(U, b)`, then the uniform\nMCM second moment is bounded by `((d + 1) / d)² a²` (dimension-independent `O(1)` when `a = O(1)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem caseII_second_le : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d),\n  0 < d →\n    ∀ (O₀ state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d) (htrace : Matrix.trace state = 1)\n      (hborn :\n        ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n          0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x)\n      {a : ℝ},\n      (∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n          |QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame O₀ x| ≤ a / ↑d) →\n        ((QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame state htrace hborn).expect fun x =>\n            ((↑d + 1) * QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame O₀ x) ^ 2) ≤\n          ((↑d + 1) / ↑d) ^ 2 * a ^ 2",
+    "statement_sha256": "36966438ae50b843bd4b8de905b2fb031fc0fb9d6b7d9f940bc4630b76660ce5"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.caseI_variance_lower": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "Appendix C.2 Case I (Eq. (C7)): if some basis projector `x` has `a₁ ≤ ⟨ρ⟩_x` and\n`a₂ ≤ |⟨O₀⟩_x|`, then `(d + 1) a₂² a₁ - (Re Tr(O₀ ρ))² ≤ Var(Ô)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem caseI_variance_lower : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d),\n  0 < d →\n    (∀ (j : Fin (d + 1)) (k : Fin d), Matrix.conjTranspose (frame.atom j k) = frame.atom j k) →\n      ∀ (O₀ state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n        Matrix.conjTranspose O₀ = O₀ →\n          Matrix.conjTranspose state = state →\n            Matrix.trace O₀ = 0 →\n              ∀ (htrace : Matrix.trace state = 1)\n                (hborn :\n                  ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n                    0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x)\n                (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d) {a₁ a₂ : ℝ},\n                0 ≤ a₁ →\n                  0 ≤ a₂ →\n                    a₁ ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x →\n                      a₂ ≤ |QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame O₀ x| →\n                        (↑d + 1) * a₂ ^ 2 * a₁ - (O₀ * state).trace.re ^ 2 ≤\n                          (QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame state htrace\n                                hborn).variance\n                            fun y =>\n                            (↑d + 1) * QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame O₀ y",
+    "statement_sha256": "44c6496481ff6c3fb1481d16d9414b90cacddc68b6132f4b84881eccef6f8044"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp_hermitian": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem centeredOp_hermitian : ∀ {d : ℕ} (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n  Matrix.conjTranspose O = O →\n    Matrix.conjTranspose (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O) =\n      QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem centeredOp_hermitian : ∀ {d : ℕ} (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n  Matrix.conjTranspose O = O →\n    Matrix.conjTranspose (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O) =\n      QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O",
+    "statement_sha256": "cbb92a04beaf682002537f72224b7730a23ea7c8db60e10ac45f17d128fa76a2"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp_overlap": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem centeredOp_overlap : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d)\n  (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n  Matrix.conjTranspose O = O →\n    ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n      QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O) x =\n        QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame O x - (Matrix.trace O).re / ↑d",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem centeredOp_overlap : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d)\n  (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n  Matrix.conjTranspose O = O →\n    ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n      QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O) x =\n        QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame O x - (Matrix.trace O).re / ↑d",
+    "statement_sha256": "bfa8c1899ada776a168613a28ef2def36a5fd2035742187ab33d77777c63b9a3"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp_trace": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem centeredOp_trace : ∀ {d : ℕ},\n  0 < d →\n    ∀ (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n      Matrix.trace (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O) = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem centeredOp_trace : ∀ {d : ℕ},\n  0 < d →\n    ∀ (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n      Matrix.trace (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O) = 0",
+    "statement_sha256": "588b9e5f3a91e95ae2c6e952a065b79dda49d959dc3fb082cba54a755c0bb5e1"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.diagPart_add_offDiagPart": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem diagPart_add_offDiagPart : ∀ {d : ℕ} (mv : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d) (j₀ : Fin (d + 1))\n  (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.diagPart mv j₀ O +\n      QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart mv j₀ O =\n    O",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem diagPart_add_offDiagPart : ∀ {d : ℕ} (mv : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d) (j₀ : Fin (d + 1))\n  (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.diagPart mv j₀ O +\n      QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart mv j₀ O =\n    O",
+    "statement_sha256": "2c267b14d4edb6f17d5cf2e807ed8fe0ab4d8e9ed7a479175ac687c4dfdbf6f9"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.fieldMubVectors_toFrame": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem fieldMubVectors_toFrame : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] (b : Module.Basis (Fin n) (ZMod 2) K)\n  (k : Fin n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.fieldMubVectors b k).toFrame =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem fieldMubVectors_toFrame : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] (b : Module.Basis (Fin n) (ZMod 2) K)\n  (k : Fin n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.fieldMubVectors b k).toFrame =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k",
+    "statement_sha256": "89baf56ff308d8d0488d212e17f2de19ad2715f4516a4567760dcc76501ca161"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.ghz_l1Coherence_eq_one": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "§V p. 7 GHZ fidelity verification (Theorem 2 & Fig. 4(b)): in the computational Z-basis (`j₀ = 0`)\nof `fieldMubVectors b k`, the `n`-qubit GHZ density matrix (`n ≥ 1`) has exact coherence\n`C_{ℓ₁}(|GHZ_n⟩⟨GHZ_n|) = 1`, so its off-diagonal MCM variance is at most `(2^n + 1) / 2^n ≤ 2`\nindependently of `n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c004"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem ghz_l1Coherence_eq_one : ∀ {n : ℕ},\n  1 ≤ n →\n    ∀ {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n),\n      QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.l1Coherence\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.fieldMubVectors b k) 0\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.ghzOp n) =\n          1 ∧\n        ∀ (state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator (2 ^ n)) (htrace : Matrix.trace state = 1)\n          (hborn :\n            ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome (2 ^ n)),\n              0 ≤\n                QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state x),\n          ((QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state htrace\n                  hborn).variance\n              fun x =>\n              (2 ^ n + 1) *\n                QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart\n                    (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.fieldMubVectors b k) 0\n                    (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.ghzOp n))\n                  x) ≤\n            (2 ^ n + 1) / 2 ^ n",
+    "statement_sha256": "a484ce592db7335896e6f7723775407a1288a070131be8bd2452c48402ddf903"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart_hermitian": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem offDiagPart_hermitian : ∀ {d : ℕ} (mv : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d) (j₀ : Fin (d + 1))\n  (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n  Matrix.conjTranspose O = O →\n    Matrix.conjTranspose (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart mv j₀ O) =\n      QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart mv j₀ O",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem offDiagPart_hermitian : ∀ {d : ℕ} (mv : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d) (j₀ : Fin (d + 1))\n  (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n  Matrix.conjTranspose O = O →\n    Matrix.conjTranspose (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart mv j₀ O) =\n      QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart mv j₀ O",
+    "statement_sha256": "6f730f6a708beba6a861974acf281118e2cb1e8057b89f0903600b03274cfb76"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart_overlap_bounds": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "Appendix C.2 Eqs. (C10)–(C12): in the reference basis `j₀`, every overlap of `O_F` vanishes;\nin any other MUB basis `j' ≠ j₀`, `|Tr(O_F Φ_{j', b})| ≤ C_{ℓ₁}(O) / d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem offDiagPart_overlap_bounds : ∀ {d : ℕ} (mv : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d),\n  0 < d →\n    ∀ (j₀ : Fin (d + 1)) (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d) (j' : Fin (d + 1)) (b : Fin d),\n      (j' = j₀ →\n          QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap mv.toFrame\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart mv j₀ O) (j', b) =\n            0) ∧\n        (j' ≠ j₀ →\n          |QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap mv.toFrame\n                (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart mv j₀ O) (j', b)| ≤\n            QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.l1Coherence mv j₀ O / ↑d)",
+    "statement_sha256": "d56b9bb8c6fb4329f634f09f163008ac39f1245d6c2fdb8c1b0965993b5bff97"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart_trace": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem offDiagPart_trace : ∀ {d : ℕ} (mv : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d) (j₀ : Fin (d + 1))\n  (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n  Matrix.trace (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart mv j₀ O) = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem offDiagPart_trace : ∀ {d : ℕ} (mv : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d) (j₀ : Fin (d + 1))\n  (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n  Matrix.trace (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart mv j₀ O) = 0",
+    "statement_sha256": "de3d07637eb7b8816caf9de41fd1f611c4248a9d4d843d5915d3dff1bd03496e"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.optBasisDist_supports": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem optBasisDist_supports : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d) (hd : 0 < d)\n  (O₀ : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d)\n  (hpos : 0 < QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.totalBasisBound frame hd O₀)\n  (j : Fin (d + 1)),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound frame hd O₀ j ≠ 0 →\n    (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.optBasisDist frame hd O₀ hpos).prob j ≠ 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem optBasisDist_supports : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d) (hd : 0 < d)\n  (O₀ : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d)\n  (hpos : 0 < QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.totalBasisBound frame hd O₀)\n  (j : Fin (d + 1)),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound frame hd O₀ j ≠ 0 →\n    (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.optBasisDist frame hd O₀ hpos).prob j ≠ 0",
+    "statement_sha256": "a06fcb66c5778ad81efdce06332b4fc6ad75077f97f8f34944a12acafb07c045"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.overlap_eq_zero_of_basisBound_eq_zero": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem overlap_eq_zero_of_basisBound_eq_zero : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d) (hd : 0 < d)\n  (O₀ : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d) (j : Fin (d + 1)),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound frame hd O₀ j = 0 →\n    ∀ (b : Fin d), QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame O₀ (j, b) = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem overlap_eq_zero_of_basisBound_eq_zero : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d) (hd : 0 < d)\n  (O₀ : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d) (j : Fin (d + 1)),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound frame hd O₀ j = 0 →\n    ∀ (b : Fin d), QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame O₀ (j, b) = 0",
+    "statement_sha256": "337595654775f84d922b7b82864c750af1b09be9c78eaf71c35a531fe0e54038"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.separate_diag_offDiag_strategy": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "Separate diagonal/off-diagonal paired strategy (§V p. 7): measuring `O_D` directly in basis `j₀`\nand `O_F` by independent uniform MCM shadow yields an unbiased estimator of `Tr(O ρ)` whose\nvariance equals `Var_{j₀}(O_D) + Var_MCM(O_F) ≤ Var_{j₀}(O_D) + ((d+1)/d) C_{ℓ₁}(O)²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem separate_diag_offDiag_strategy : ∀ {d : ℕ} (mv : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d),\n  0 < d →\n    ∀ (j₀ : Fin (d + 1)) (O state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n      Matrix.conjTranspose O = O →\n        Matrix.conjTranspose state = state →\n          ∀ (htrace : Matrix.trace state = 1)\n            (hborn :\n              ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n                0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap mv.toFrame state x),\n            have lawD :=\n              QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.fixedBasisLaw mv.toFrame j₀ state htrace\n                hborn;\n            have lawF :=\n              QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw mv.toFrame state htrace hborn;\n            have scoreD := fun b =>\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisEntry mv j₀ O b b).re;\n            have scoreF := fun x =>\n              (↑d + 1) *\n                QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap mv.toFrame\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart mv j₀ O) x;\n            ((lawD.independentPair lawF).expect fun p => scoreD p.1 + scoreF p.2) = (O * state).trace.re ∧\n              ((lawD.independentPair lawF).variance fun p => scoreD p.1 + scoreF p.2) ≤\n                lawD.variance scoreD +\n                  (↑d + 1) / ↑d *\n                    QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.l1Coherence mv j₀ O ^ 2",
+    "statement_sha256": "e5e306a4181052f85cf6dc7668e0672f9e6eecd414a5866d0d153b674d2c5e7b"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.sum_basisBound_le_stabNorm": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "Appendix D.2 Eq. (D6) & Theorem 3 second inequality Eq. (21): for the concrete finite-field\nMUB ensemble `fieldFrame b k`, every Hermitian traceless `O₀` (reindexed to `Word n`) satisfies\n`∑_U B_U ≤ D(O₀)` and therefore `Var_biased(Ô) ≤ (∑_U B_U)² ≤ D(O₀)²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem sum_basisBound_le_stabNorm : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n  (O₀ :\n    Matrix (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n)\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n) ℂ),\n  O₀.conjTranspose = O₀ →\n    O₀.trace = 0 →\n      have O₀' :=\n        O₀.submatrix ⇑(QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.words n)\n          ⇑(QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.words n);\n      QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.totalBasisBound\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯ O₀' ≤\n        QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.stabNorm O₀",
+    "statement_sha256": "ad38edd58e7d541cfcf8a2eaf8ae7bee51bfbd6550aab28c689fc7445e7d4660"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.sum_overlap_eq_one": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem sum_overlap_eq_one : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d)\n  (state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n  Matrix.trace state = 1 →\n    ∀ (j : Fin (d + 1)), ∑ k, QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state (j, k) = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem sum_overlap_eq_one : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d)\n  (state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n  Matrix.trace state = 1 →\n    ∀ (j : Fin (d + 1)), ∑ k, QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state (j, k) = 1",
+    "statement_sha256": "dc946351a7833fb2bd8bc7803f2547a52c59109cf99c755661fc346712c83ad8"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.theorem2_offDiag_variance_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "Theorem 2 Eq. (16) (Appendix C.2): for any chosen MUB basis `j₀` and any observable\n`O`, the uniform MCM variance of estimating its off-diagonal part `O_F = offDiagPart mv j₀ O` is\nat most `((d + 1) / d) · C_{ℓ₁}(O)²` for EVERY density state `state`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c004"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem theorem2_offDiag_variance_le : ∀ {d : ℕ} (mv : QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.MubVectors d),\n  0 < d →\n    ∀ (j₀ : Fin (d + 1)) (O state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d)\n      (htrace : Matrix.trace state = 1)\n      (hborn :\n        ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n          0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap mv.toFrame state x),\n      ((QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw mv.toFrame state htrace hborn).variance\n          fun x =>\n          (↑d + 1) *\n            QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap mv.toFrame\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.offDiagPart mv j₀ O) x) ≤\n        (↑d + 1) / ↑d * QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.l1Coherence mv j₀ O ^ 2",
+    "statement_sha256": "0212761539e589a40093bffc96b4086571bca1d6a04f657bb9b40c522004de23"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.trace_hermitian_real": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem trace_hermitian_real : ∀ {d : ℕ} (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n  Matrix.conjTranspose O = O → ↑(Matrix.trace O).re = Matrix.trace O",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem trace_hermitian_real : ∀ {d : ℕ} (O : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n  Matrix.conjTranspose O = O → ↑(Matrix.trace O).re = Matrix.trace O",
+    "statement_sha256": "48bebf2dbaa43ce88c09c3c51dbefc9a605548b41afd00fd052ad757e7deb9d6"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore_mean": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem uniformScore_mean : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d),\n  0 < d →\n    (∀ (j : Fin (d + 1)) (k : Fin d), Matrix.conjTranspose (frame.atom j k) = frame.atom j k) →\n      ∀ (O state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n        Matrix.conjTranspose O = O →\n          Matrix.conjTranspose state = state →\n            ∀ (htrace : Matrix.trace state = 1)\n              (hborn :\n                ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n                  0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x),\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame state htrace hborn).expect\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore frame O) =\n                (O * state).trace.re",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c008"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem uniformScore_mean : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d),\n  0 < d →\n    (∀ (j : Fin (d + 1)) (k : Fin d), Matrix.conjTranspose (frame.atom j k) = frame.atom j k) →\n      ∀ (O state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n        Matrix.conjTranspose O = O →\n          Matrix.conjTranspose state = state →\n            ∀ (htrace : Matrix.trace state = 1)\n              (hborn :\n                ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n                  0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x),\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame state htrace hborn).expect\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore frame O) =\n                (O * state).trace.re",
+    "statement_sha256": "c0baf0118bb32fb21432ecda31f0bee266c7791ef474980db7171143e6254d12"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore_variance_eq": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem uniformScore_variance_eq : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d)\n  (O state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d) (htrace : Matrix.trace state = 1)\n  (hborn :\n    ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n      0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame state htrace hborn).variance\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore frame O) =\n    (QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame state htrace hborn).variance fun x =>\n      (↑d + 1) *\n        QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O) x",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem uniformScore_variance_eq : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d)\n  (O state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d) (htrace : Matrix.trace state = 1)\n  (hborn :\n    ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n      0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame state htrace hborn).variance\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore frame O) =\n    (QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame state htrace hborn).variance fun x =>\n      (↑d + 1) *\n        QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O) x",
+    "statement_sha256": "e052e76d7ce750a5cfd15f6374797721a0d428f9e87c942bed78403675a78da8"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore_variance_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "theorem uniformScore_variance_le : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d),\n  0 < d →\n    (∀ (j : Fin (d + 1)) (k : Fin d), Matrix.conjTranspose (frame.atom j k) = frame.atom j k) →\n      ∀ (O state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n        Matrix.conjTranspose O = O →\n          Matrix.conjTranspose state = state →\n            ∀ (htrace : Matrix.trace state = 1)\n              (hborn :\n                ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n                  0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x),\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame state htrace hborn).variance\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore frame O) ≤\n                (↑d + 1) *\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O *\n                        QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O).trace.re",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem uniformScore_variance_le : ∀ {d : ℕ} (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d),\n  0 < d →\n    (∀ (j : Fin (d + 1)) (k : Fin d), Matrix.conjTranspose (frame.atom j k) = frame.atom j k) →\n      ∀ (O state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n        Matrix.conjTranspose O = O →\n          Matrix.conjTranspose state = state →\n            ∀ (htrace : Matrix.trace state = 1)\n              (hborn :\n                ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n                  0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x),\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame state htrace hborn).variance\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore frame O) ≤\n                (↑d + 1) *\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O *\n                        QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d O).trace.re",
+    "statement_sha256": "8009b3290fac27105d657b72d76a9012df0aa581fedd4f3d3610ebc6a4c59776"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniform_median_confidence": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/OffDiagonalAndBiased.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased",
+    "note": "Multi-observable shared-record median-of-means fresh-copy guarantee for uniform MCM shadows.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem uniform_median_confidence : ∀ {d : ℕ} {Z : Type} [inst : Fintype Z] [DecidableEq Z] [Nonempty Z]\n  (frame : Qatlib.Papers.MUBShadowWC23.UniformChannel.MubProjectors d),\n  0 < d →\n    (∀ (j : Fin (d + 1)) (k : Fin d), Matrix.conjTranspose (frame.atom j k) = frame.atom j k) →\n      ∀ (state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n        Matrix.conjTranspose state = state →\n          ∀ (htrace : Matrix.trace state = 1)\n            (hborn :\n              ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome d),\n                0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap frame state x)\n            (Os : Z → Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator d),\n            (∀ (z : Z), Matrix.conjTranspose (Os z) = Os z) →\n              ∀ (vMax ε δ : ℝ),\n                0 < ε →\n                  0 < δ →\n                    (∀ (z : Z),\n                        (↑d + 1) *\n                            (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d (Os z) *\n                                  QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp d\n                                    (Os z)).trace.re ≤\n                          vMax) →\n                      have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize vMax ε;\n                      have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n                      ∑ record with\n                          ∃ z,\n                            ε <\n                              |Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotMedian\n                                    (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.uniformScore frame\n                                      (Os z))\n                                    r m record -\n                                  (Os z * state).trace.re|,\n                          (Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotLaw\n                                (QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.bornLaw frame state htrace\n                                  hborn)\n                                r m).prob\n                            record ≤\n                        δ",
+    "statement_sha256": "be05760c12733319e012823ec2da6449359a3064fdc0baaf61f0ef74d09d0a1c"
+  },
   "QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments.common_outcome_variance_lower": {
     "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/ShadowMoments.lean",
     "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments",
@@ -8836,6 +9872,720 @@
     ],
     "statement": "theorem variance_at_least_linear : ∀ {X : Type} [inst : Fintype X] [DecidableEq X] (law : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (born overlap : X → ℝ) {d w : ℝ},\n  0 < d →\n    0 < w →\n      (∀ (x : X), law.prob x = born x / (d + 1)) →\n        (∀ (x : X), 0 ≤ born x) →\n          ∀ (x : X),\n            w ≤ overlap x ^ 2 * born x →\n              (law.expect fun y => (d + 1) * overlap y) ^ 2 ≤ d * w / 2 →\n                d * w / 2 ≤ law.variance fun y => (d + 1) * overlap y",
     "statement_sha256": "b6ef1ea044d6f4119d587ebcc9ffd6f447e65973cfab2ea8015c02fa9fae9eba"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.cliffordSetting_label_add": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "The symplectic label map `m ↦ (S.xLab m, S.zLab m)` of ANY `CliffordSetting n` is automatically\nadditive over `ZMod 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006",
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem cliffordSetting_label_add : ∀ {n : ℕ} (S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n)\n  (m₁ m₂ : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  S.xLab (m₁ + m₂) = S.xLab m₁ + S.xLab m₂ ∧ S.zLab (m₁ + m₂) = S.zLab m₁ + S.zLab m₂",
+    "statement_sha256": "1bfa1a0ed3ac19a3adaca019e0ffb9f8f215f359f0271936d6f1914641107f80"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.fieldFrame_overlap_stabOp": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Exact link between `overlap (fieldFrame b k) (stabOp V)` and `stabOverlap`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem fieldFrame_overlap_stabOp : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n  (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n) (j : Fin (2 ^ n + 1))\n  (out : Fin (2 ^ n)),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V) (j, out) =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOverlap V\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldCliffordSetting b k\n        ((QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.settings b) j))\n      ((QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.words n) out)",
+    "statement_sha256": "ecb1a24bbe965a2d65ade31b24f1d4809c70be9ec7208c73bbe41b763e955d00"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.findSetting_eq_iff": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Correctness & uniqueness of Algorithm 2 (`findSetting`): for every non-identity Pauli `(x, z)`,\n`pauliLabelEquiv n (x, z) ∈ visiblePaulis (fieldCliffordSetting b k s) ↔ s = findSetting b k x z`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem findSetting_eq_iff : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n  (x z : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (x, z) ≠ (0, 0) →\n    ∀ (s : Option K),\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliLabelEquiv n) (x, z) ∈\n          QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.visiblePaulis\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldCliffordSetting b k s) ↔\n        s = QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.findSetting b k x z",
+    "statement_sha256": "d663afe86eac5149a4986342cd3ba7c7d3e2ea49b78b461fcb2d01f35e428a35"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.findSetting_linear_eq": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "For any nonzero `x : Word n`, the `n × n` binary linear system Eq. (D22) is nonsingular\n(bijective on `Word n`), and `findSetting b k x z` returns its unique solution `v`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem findSetting_linear_eq : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (a : K),\n  (∀ (i : Fin n), b i = a ^ ↑i) →\n    ∀ (k : Fin n) (x z : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n) (hx : x ≠ 0),\n      have v := Classical.choose ⋯;\n      QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.findSetting b k x z = some v ∧\n        Function.Bijective\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.linearSystemMatrix b a k x).mulVec ∧\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.linearSystemMatrix b a k x).mulVec\n              (b.equivFun v) =\n            z",
+    "statement_sha256": "c701367067eb4b47812498a9c4b4deb6a9e5f01f8af51b6529068d5573695a90"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.finrank_stabIntersection_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem finrank_stabIntersection_le : ∀ {n : ℕ} (V S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  Module.finrank (ZMod 2) ↥(QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabIntersection V S) ≤ n",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem finrank_stabIntersection_le : ∀ {n : ℕ} (V S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  Module.finrank (ZMod 2) ↥(QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabIntersection V S) ≤ n",
+    "statement_sha256": "169418f8493da95c74e71fd19c07d5a6628916c306b3ff7f43b75d27f0e608de"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.gaussElimBitOps_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem gaussElimBitOps_le : ∀ {n : ℕ}, 1 ≤ n → QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.gaussElimBitOps n ≤ 2 * n ^ 3",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem gaussElimBitOps_le : ∀ {n : ℕ}, 1 ≤ n → QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.gaussElimBitOps n ≤ 2 * n ^ 3",
+    "statement_sha256": "3de03e74900c606fcf9c478df3b394eac016de786263a59adcca001999f4ebb8"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.inv_two_pow_relTableauRank_eq": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Exact cardinality link between the rank formula `2^{-r_S}` and shared non-identity Paulis\n(Appendix D.3 Eq. (D11)): `2^{-r_S} = 2^{-n} + |visiblePaulis V ∩ visiblePaulis S| / 2^n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006",
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem inv_two_pow_relTableauRank_eq : ∀ {n : ℕ} (V S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  1 / 2 ^ QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.relTableauRank V S =\n    (1 +\n        ↑(QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.visiblePaulis V ∩\n              QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.visiblePaulis S).card) /\n      2 ^ n",
+    "statement_sha256": "94e679a67715225475cb63622a78b7a3dd08532a3578fc4e285ac7fa1003cf11"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.nonZMaskOps_eq_table_cost": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem nonZMaskOps_eq_table_cost : ∀ (n : ℕ),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.nonZMaskOps n =\n    Fintype.card (Fin (2 * n - 1) × Fin n)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c011"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem nonZMaskOps_eq_table_cost : ∀ (n : ℕ),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.nonZMaskOps n =\n    Fintype.card (Fin (2 * n - 1) × Fin n)",
+    "statement_sha256": "5a33f611ddab4963782e8b3bfcb0fd690c683c23180bc02b4248bfcbe8d85cc8"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.nonZMaskOps_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem nonZMaskOps_le : ∀ (n : ℕ), QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.nonZMaskOps n ≤ 2 * n ^ 2",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c011"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem nonZMaskOps_le : ∀ (n : ℕ), QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.nonZMaskOps n ≤ 2 * n ^ 2",
+    "statement_sha256": "82883b908b0234a08e61fb308338da79c52cc844e11484852f0d8591f00ae043"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliBucketWeight_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem pauliBucketWeight_nonneg : ∀ {n L : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n) (α : Fin L → ℝ)\n  (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n) (s : Option K),\n  0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliBucketWeight b k α xP zP s",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliBucketWeight_nonneg : ∀ {n L : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n) (α : Fin L → ℝ)\n  (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n) (s : Option K),\n  0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliBucketWeight b k α xP zP s",
+    "statement_sha256": "86ffb6a3f5421d37d345829a5dc7073de178a7cf08d10ae6eb386fdc3baef845"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp_hermitian": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem pauliComboOp_hermitian : ∀ {n L : ℕ} (α : Fin L → ℝ) (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  Matrix.conjTranspose (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP) =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliComboOp_hermitian : ∀ {n L : ℕ} (α : Fin L → ℝ) (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  Matrix.conjTranspose (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP) =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP",
+    "statement_sha256": "fe4e5ecbd77567f2551cf669bff504bb4d4c71e2475d77d858c51f52d7ecfc27"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp_trace_zero": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem pauliComboOp_trace_zero : ∀ {n L : ℕ} (α : Fin L → ℝ) (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (∀ (l : Fin L), (xP l, zP l) ≠ (0, 0)) →\n    Matrix.trace (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP) = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliComboOp_trace_zero : ∀ {n L : ℕ} (α : Fin L → ℝ) (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (∀ (l : Fin L), (xP l, zP l) ≠ (0, 0)) →\n    Matrix.trace (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP) = 0",
+    "statement_sha256": "a51e370240ba2b0f5b47332e15ad3cff11ef230714430dd1e594746d89bf9823"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo_basisBound_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Appendix D.5 Eq. (D23): for every setting `j`, `B_j ≤ ∑_{P_l ▶ settings b j} |α_l|`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliCombo_basisBound_le : ∀ {n L : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n) (α : Fin L → ℝ)\n  (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (∀ (l : Fin L), (xP l, zP l) ≠ (0, 0)) →\n    ∀ (j : Fin (2 ^ n + 1)),\n      QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n)\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP))\n          j ≤\n        QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliBucketWeight b k α xP zP\n          ((QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.settings b) j)",
+    "statement_sha256": "d51ed0ef02629c5e65235b80941a857a6a64b8ae4fb853a15c0b7d044e55cae1"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo_hermitian": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem pauliCombo_hermitian : ∀ {n L : ℕ} (α : Fin L → ℝ) (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo α xP zP).conjTranspose =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo α xP zP",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliCombo_hermitian : ∀ {n L : ℕ} (α : Fin L → ℝ) (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo α xP zP).conjTranspose =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo α xP zP",
+    "statement_sha256": "4c661c10b1c976d454741cf86564ed40cd0617e77bbdef2ebf68682e74582f84"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo_trace_zero": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem pauliCombo_trace_zero : ∀ {n L : ℕ} (α : Fin L → ℝ) (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (∀ (l : Fin L), (xP l, zP l) ≠ (0, 0)) →\n    (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo α xP zP).trace = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliCombo_trace_zero : ∀ {n L : ℕ} (α : Fin L → ℝ) (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (∀ (l : Fin L), (xP l, zP l) ≠ (0, 0)) →\n    (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo α xP zP).trace = 0",
+    "statement_sha256": "1b886cab791cf3c91c8345bb7677cf5e1491c54ca36d2e694081695ef864fca3"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliListDist_supports": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem pauliListDist_supports : ∀ {n L : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n) (α : Fin L → ℝ)\n  (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (∀ (l : Fin L), (xP l, zP l) ≠ (0, 0)) →\n    ∀ (hpos : 0 < QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliL1Norm α)\n      (j : Fin (2 ^ n + 1)),\n      QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n)\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP))\n            j ≠\n          0 →\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliListDist b k α xP zP hpos).prob j ≠ 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliListDist_supports : ∀ {n L : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n) (α : Fin L → ℝ)\n  (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (∀ (l : Fin L), (xP l, zP l) ≠ (0, 0)) →\n    ∀ (hpos : 0 < QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliL1Norm α)\n      (j : Fin (2 ^ n + 1)),\n      QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n)\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP))\n            j ≠\n          0 →\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliListDist b k α xP zP hpos).prob j ≠ 0",
+    "statement_sha256": "e6f08454ae6c24c876a69acc2bbcf07fbb396663a5d79181f1ad6c9f4deabbc2"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliListPreprocOps_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem pauliListPreprocOps_le : ∀ {n L : ℕ},\n  1 ≤ n → QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliListPreprocOps n L ≤ 3 * L * n ^ 3",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliListPreprocOps_le : ∀ {n L : ℕ},\n  1 ≤ n → QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliListPreprocOps n L ≤ 3 * L * n ^ 3",
+    "statement_sha256": "791349ab81e3259ce80c2f4ff69a33631b4be010626ca481136fe243de776e1f"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliList_biased_variance_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Appendix D.5 Eq. (D25): the efficiently computable `pauliListDist` biased-MCM estimator is\nunbiased and has variance bounded by `(∑_l |α_l|)²` for every density state `state`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliList_biased_variance_le : ∀ {n L : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n) (α : Fin L → ℝ)\n  (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (∀ (l : Fin L), (xP l, zP l) ≠ (0, 0)) →\n    ∀ (hpos : 0 < QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliL1Norm α)\n      (state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator (2 ^ n)),\n      Matrix.conjTranspose state = state →\n        ∀ (htrace : Matrix.trace state = 1)\n          (hborn :\n            ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome (2 ^ n)),\n              0 ≤\n                QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state x),\n          have p := QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliListDist b k α xP zP hpos;\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw\n                    (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state htrace hborn\n                    p).expect\n                (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP) p) =\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP *\n                    state).trace.re ∧\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw\n                    (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state htrace hborn\n                    p).variance\n                (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP) p) ≤\n              QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliL1Norm α ^ 2",
+    "statement_sha256": "b8014ecbc0cceca23a82ae11ff0f085fe53a840c75c4771fa81bc47e0af4497a"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliList_biased_variance_le_stabNorm": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem pauliList_biased_variance_le_stabNorm : ∀ {n L : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n) (α : Fin L → ℝ)\n  (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (∀ (l : Fin L), (xP l, zP l) ≠ (0, 0)) →\n    (Function.Injective fun l => (xP l, zP l)) →\n      ∀ (hpos : 0 < QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliL1Norm α)\n        (state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator (2 ^ n)),\n        Matrix.conjTranspose state = state →\n          ∀ (htrace : Matrix.trace state = 1)\n            (hborn :\n              ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome (2 ^ n)),\n                0 ≤\n                  QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n                    (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state x),\n            have p := QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliListDist b k α xP zP hpos;\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw\n                    (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state htrace hborn\n                    p).variance\n                (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP) p) ≤\n              QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.stabNorm\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo α xP zP) ^\n                2",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliList_biased_variance_le_stabNorm : ∀ {n L : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n) (α : Fin L → ℝ)\n  (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (∀ (l : Fin L), (xP l, zP l) ≠ (0, 0)) →\n    (Function.Injective fun l => (xP l, zP l)) →\n      ∀ (hpos : 0 < QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliL1Norm α)\n        (state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator (2 ^ n)),\n        Matrix.conjTranspose state = state →\n          ∀ (htrace : Matrix.trace state = 1)\n            (hborn :\n              ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome (2 ^ n)),\n                0 ≤\n                  QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n                    (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state x),\n            have p := QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliListDist b k α xP zP hpos;\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw\n                    (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state htrace hborn\n                    p).variance\n                (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP) p) ≤\n              QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.stabNorm\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo α xP zP) ^\n                2",
+    "statement_sha256": "a56c2957bf22170117ecb114a0e741b1a96efb6a5ef716f6beb1769486e32bbf"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliList_chebyshev_copies": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Fresh-copy Chebyshev guarantee for the Appendix D.5 Pauli-list biased-MCM estimator:\n`max 1 ⌈(∑ |α_l|)² / (ε² δ)⌉₊` copies suffice.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliList_chebyshev_copies : ∀ {n L : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n) (α : Fin L → ℝ)\n  (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (∀ (l : Fin L), (xP l, zP l) ≠ (0, 0)) →\n    ∀ (hpos : 0 < QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliL1Norm α)\n      (state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator (2 ^ n)),\n      Matrix.conjTranspose state = state →\n        ∀ (htrace : Matrix.trace state = 1)\n          (hborn :\n            ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome (2 ^ n)),\n              0 ≤\n                QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state x)\n          (ε δ : ℝ),\n          0 < ε →\n            0 < δ →\n              have p :=\n                QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliListDist b k α xP zP hpos;\n              have law :=\n                QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state htrace hborn p;\n              have N :=\n                QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.chebyshevShots\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliL1Norm α ^ 2) ε δ;\n              (law.probEvent fun ω =>\n                  ε <\n                    |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg\n                          (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore\n                            (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n                            (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP) p)\n                          ω -\n                        (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliComboOp α xP zP *\n                              state).trace.re|) ≤\n                δ",
+    "statement_sha256": "23125d62a956f46cd751f973ce2ca2570303330526b24ab903a5f7ad07bf755f"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliOp_mul": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Product of two Hermitian Pauli operators equals a nonzero scalar times the sum-labeled Pauli.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem pauliOp_mul : ∀ {n : ℕ} (x₁ z₁ x₂ z₂ : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  have ω :=\n    ((∏ i, QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.sGate (x₁ i * z₁ i)) *\n          ∏ i, QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.sGate (x₂ i * z₂ i)) *\n        QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout.walsh z₂ x₁ *\n      star (∏ i, QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.sGate ((x₁ + x₂) i * (z₁ + z₂) i));\n  ω ≠ 0 ∧\n    QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x₁ z₁ *\n        QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp x₂ z₂ =\n      ω • QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.pauliOp (x₁ + x₂) (z₁ + z₂)",
+    "statement_sha256": "b0ae986a5edeed097fcabb6c0c8b45d1864f4cfc80243a7c1e85b4144da3bb9b"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.prop4_stabilizer_self_variance_zero": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Proposition 4 Part 2 (Eq. (23) & Appendix D.4 Eqs. (D20)–(D21)): when the input state equals\nthe target stabilizer state `ρ = O_V`, EVERY positive-probability biased-MCM snapshot outputs `1`\ndeterministically, so the estimator has mean `1` and variance IDENTICALLY ZERO (`Var = 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem prop4_stabilizer_self_variance_zero : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K] (hn : 1 ≤ n)\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n  (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  have p :=\n    QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.optBasisDist\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n)\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V))\n      ⋯;\n  have law :=\n    QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V) ⋯ ⋯ p;\n  law.expect\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V) p) =\n      1 ∧\n    law.variance\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V) p) =\n      0",
+    "statement_sha256": "9b096a8be127d5001b90a193827632af9794ae34a6a2e2c7f952b0b8e3cad799"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.prop4_stabilizer_variance_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Proposition 4 Part 1 (Eq. (22) & Appendix D.4 Eq. (D18)): for ANY `n ≥ 1`, ANY stabilizer\ntarget `O_V`, and ANY input density state `state`, the optimal biased-MCM estimator is unbiased\nand has variance at most `(1 - 2^{-n})² ≤ 1` (completely independent of qubit number `n`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem prop4_stabilizer_variance_le : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K] (hn : 1 ≤ n)\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n  (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n)\n  (state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator (2 ^ n)),\n  Matrix.conjTranspose state = state →\n    ∀ (htrace : Matrix.trace state = 1)\n      (hborn :\n        ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome (2 ^ n)),\n          0 ≤\n            QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state x),\n      have p :=\n        QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.optBasisDist\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n)\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V))\n          ⋯;\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw\n                (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state htrace hborn\n                p).expect\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V) p) =\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V * state).trace.re ∧\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state htrace hborn\n                  p).variance\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore\n                (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n                (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V) p) ≤\n            (1 - 1 / 2 ^ n) ^ 2 ∧\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw\n                  (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state htrace hborn\n                  p).variance\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore\n                (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n                (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V) p) ≤\n            1",
+    "statement_sha256": "7db9b37c9c6fe0cc52cbe4d380f168284083a68b5a186b63a6fa423189f152aa"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.relTableauRank_eq_relative_xTableau_rank": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Equivalence between `relTableauRank V S` and the `F₂`-rank `rank_{F₂}(C)` of the X-tableau of\nany composite Clifford `UV` realizing `U_S V†` (Appendix D.3 & D.5 Eq. (D27)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006",
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem relTableauRank_eq_relative_xTableau_rank : ∀ {n : ℕ} (V S UV : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  UV.unitary = S.unitary * V.unitary.conjTranspose →\n    (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.xLabLinear UV).ker =\n        QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabIntersection V S ∧\n      Module.finrank (ZMod 2)\n          ↥(QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.xLabLinear UV).range =\n        QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.relTableauRank V S",
+    "statement_sha256": "77644ba8fe6412e6625600535f2b7cde966fb597d589bd5b8a7e2471a6a5d44e"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.relTableauRank_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem relTableauRank_le : ∀ {n : ℕ} (V S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.relTableauRank V S ≤ n",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem relTableauRank_le : ∀ {n : ℕ} (V S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.relTableauRank V S ≤ n",
+    "statement_sha256": "b443e7d9db69f1374a7daed05c356523d3302d96a52f01327432bade85cae13d"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabNorm_pauliCombo_eq_l1": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "For pairwise distinct Pauli terms `(xP l, zP l)`, the stabilizer norm `D(pauliCombo)` equals\n`pauliL1Norm α = ∑ |α_l|`, matching the `= D(O)²` identity in Appendix D.5 Eq. (D25).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabNorm_pauliCombo_eq_l1 : ∀ {n L : ℕ} (α : Fin L → ℝ) (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  (Function.Injective fun l => (xP l, zP l)) →\n    QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.stabNorm\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliCombo α xP zP) =\n      QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliL1Norm α",
+    "statement_sha256": "790274785b0daeb3b2754daa90570de9b46236dae00e8631dbebea3364528f82"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp_born_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem stabOp_born_nonneg : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n  (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n)\n  (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome (2 ^ n)),\n  0 ≤\n    QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V) x",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabOp_born_nonneg : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n  (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n)\n  (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome (2 ^ n)),\n  0 ≤\n    QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V) x",
+    "statement_sha256": "5d7957c72788ccd9cb4f6f8b8af6b8bb73afb4c6fe09244317473a4e3b707cd9"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp_hermitian": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem stabOp_hermitian : ∀ {n : ℕ} (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  Matrix.conjTranspose (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V) =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabOp_hermitian : ∀ {n : ℕ} (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  Matrix.conjTranspose (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V) =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V",
+    "statement_sha256": "b23f0efb94024312739fa0d9f4042519d19d04cf19edf1faf92da974fc46ce04"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp_trace": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem stabOp_trace : ∀ {n : ℕ} (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  Matrix.trace (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V) = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabOp_trace : ∀ {n : ℕ} (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  Matrix.trace (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V) = 1",
+    "statement_sha256": "381f9ab4788d1c44c62e82eceb7cdb90482761a7185fb6d1c693046c81315374"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOverlap_max_eq": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem stabOverlap_max_eq : ∀ {n : ℕ} (V S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  Finset.univ.sup' ⋯ (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOverlap V S) =\n    1 / 2 ^ QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.relTableauRank V S",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabOverlap_max_eq : ∀ {n : ℕ} (V S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  Finset.univ.sup' ⋯ (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOverlap V S) =\n    1 / 2 ^ QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.relTableauRank V S",
+    "statement_sha256": "c9a5df938e36076b0a27698d3ec4787f57ed74c145349bb22df4ef914f9ee3ac"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOverlap_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem stabOverlap_nonneg : ∀ {n : ℕ} (V S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n)\n  (b : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOverlap V S b",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabOverlap_nonneg : ∀ {n : ℕ} (V S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n)\n  (b : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  0 ≤ QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOverlap V S b",
+    "statement_sha256": "62547e5d4c0981759cf10c461fabf4f1fc77233949171d7c20f48dc74cad77b7"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabState_hermitian": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem stabState_hermitian : ∀ {n : ℕ} (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabState V).conjTranspose =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabState V",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabState_hermitian : ∀ {n : ℕ} (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabState V).conjTranspose =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabState V",
+    "statement_sha256": "4ef19d930081e0b7f8b3028eb0db9d9e5a8d134dd01d481bc20c3f49e710bff7"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabState_trace": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem stabState_trace : ∀ {n : ℕ} (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabState V).trace = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabState_trace : ∀ {n : ℕ} (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabState V).trace = 1",
+    "statement_sha256": "cd183f895584ef98d7f57a12e7a8a7fd080a26100d83b4634e9196a9cf1ae75c"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizerSampleOps_le": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem stabilizerSampleOps_le : ∀ {n : ℕ}, 1 ≤ n → QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizerSampleOps n ≤ 5 * n ^ 3",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabilizerSampleOps_le : ∀ {n : ℕ}, 1 ≤ n → QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizerSampleOps n ≤ 5 * n ^ 3",
+    "statement_sha256": "d5fb627711672879a62366b2e5c97b9a2ec8cb07406ff6df194d2c86e50eff6a"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_basisBound": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Exact per-basis bound `B_U = max_b |α_{U, b} - 2^{-n}| = 2^{-r_U} - 2^{-n}` for a stabilizer\ntarget `V` (Appendix D.4 Eq. (D17)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabilizer_basisBound : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n  (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n) (j : Fin (2 ^ n + 1)),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.basisBound\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n)\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V))\n      j =\n    1 /\n        2 ^\n          QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.relTableauRank V\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldCliffordSetting b k\n              ((QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.settings b) j)) -\n      1 / 2 ^ n",
+    "statement_sha256": "895103736433e985dfa3292f803de68928cd3d6b323fe5c0b3f57912b32fa74c"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_chebyshev_copies": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Dimension-independent Chebyshev fresh-copy bound for Proposition 4: `max 1 ⌈1 / (ε² δ)⌉₊`\ncopies suffice for ANY `n ≥ 1` and ANY input state `state`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006",
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabilizer_chebyshev_copies : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K] (hn : 1 ≤ n)\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n  (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n)\n  (state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator (2 ^ n)),\n  Matrix.conjTranspose state = state →\n    ∀ (htrace : Matrix.trace state = 1)\n      (hborn :\n        ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome (2 ^ n)),\n          0 ≤\n            QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state x)\n      (ε δ : ℝ),\n      0 < ε →\n        0 < δ →\n          have p :=\n            QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.optBasisDist\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n)\n                (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V))\n              ⋯;\n          have law :=\n            QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state htrace hborn p;\n          have N := QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.chebyshevShots 1 ε δ;\n          (law.probEvent fun ω =>\n              ε <\n                |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg\n                      (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore\n                        (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n                        (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V) p)\n                      ω -\n                    (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V * state).trace.re|) ≤\n            δ",
+    "statement_sha256": "0608be8b492967a00a5ab2ac78ecfa4db353a6437014e31acefafa9f60fa490b"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_max_overlap_sum_eq_two": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Lemma 2 Part 1 (Eq. (24) & Appendix D.3 Eq. (D12) / D.4 Eq. (D19)):\nover the complete finite-field MUB ensemble `fieldCliffordSetting b k`, for EVERY Clifford\nstabilizer target `V`,\n`∑_{s : Option K} max_b α_{s, b} = ∑_{s : Option K} 2^{-r_s} = 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabilizer_max_overlap_sum_eq_two : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n  (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  ∑ s,\n        Finset.univ.sup' ⋯\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOverlap V\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldCliffordSetting b k s)) =\n      2 ∧\n    ∑ s,\n        1 /\n          2 ^\n            QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.relTableauRank V\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldCliffordSetting b k s) =\n      2",
+    "statement_sha256": "01cff2dd98a036e56cc420a96ea2b0b0440acbf0671cc7e54d5f256e9b05e302"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_median_confidence": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Dimension-independent median-of-means confidence bound for Proposition 4: `O((1/ε²) log(1/δ))`\ncopies suffice for ANY `n ≥ 1` and ANY input state `state`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c006",
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabilizer_median_confidence : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K] (hn : 1 ≤ n)\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n  (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n)\n  (state : Qatlib.Papers.MUBShadowWC23.UniformChannel.Operator (2 ^ n)),\n  Matrix.conjTranspose state = state →\n    ∀ (htrace : Matrix.trace state = 1)\n      (hborn :\n        ∀ (x : QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.Outcome (2 ^ n)),\n          0 ≤\n            QatlibClassicalShadows.Papers.MinCliffMUB24.MatrixMoments.overlap\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state x)\n      (ε δ : ℝ),\n      0 < ε →\n        0 < δ →\n          have p :=\n            QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.optBasisDist\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n)\n                (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V))\n              ⋯;\n          have law :=\n            QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedLaw\n              (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) state htrace hborn p;\n          have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize 1 ε;\n          have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth 1 δ;\n          ∑ record with\n              ∃ x,\n                ε <\n                  |Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotMedian\n                        (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.biasedScore\n                          (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k)\n                          (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V) p)\n                        r m record -\n                      (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V * state).trace.re|,\n              (Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotLaw law r m).prob record ≤\n            δ",
+    "statement_sha256": "aa2233f00bb510dbedddca9584899c0355301702ad6224850aa9f2434d30f7c8"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_overlap_dichotomy": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Lemma 2 Part 2 (Appendix D.3 Eqs. (D8)–(D16)): for ANY stabilizer state `O_V` and ANY\nClifford setting `S`, there exists a binary shift `b₀ : Word n` such that `stabOverlap V S b`\ntakes the uniform value `2^{-r_S}` on the affine coset `{b | b + b₀ ∈ wordPerp (stabIntersection V S)}`\nof cardinality `2^{r_S}`, and `0` on the remaining `2^n - 2^{r_S}` outcomes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabilizer_overlap_dichotomy : ∀ {n : ℕ} (V S : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  have H := QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabIntersection V S;\n  have r := QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.relTableauRank V S;\n  ∃ b₀,\n    (∀ (b : QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n        QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOverlap V S b =\n          if b + b₀ ∈ QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.wordPerp H then 1 / 2 ^ r\n          else 0) ∧\n      {b | b + b₀ ∈ QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.wordPerp H}.card = 2 ^ r ∧\n        {b | b + b₀ ∉ QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.wordPerp H}.card =\n          2 ^ n - 2 ^ r",
+    "statement_sha256": "688b782a6d789e782d186a8b59600ff2fbc5ce27b3c447b471b8512c61aacf3a"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_sampling_pushforward_eq_opt": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Appendix D.5 Eqs. (D26)–(D27): sampling a uniformly random non-identity stabilizer of `V` and\napplying Algorithm 2 (`findSetting`) induces the EXACT optimal distribution `optBasisDist` of\nProposition 4, with closed-form evaluation `p_U = (2^{-r_U} - 2^{-n}) / (1 - 2^{-n})`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006",
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabilizer_sampling_pushforward_eq_opt : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K] (hn : 1 ≤ n)\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n  (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n) (j : Fin (2 ^ n + 1)),\n  have pOpt :=\n    QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.optBasisDist\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n)\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V))\n      ⋯;\n  have S :=\n    QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.fieldCliffordSetting b k\n      ((QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.settings b) j);\n  ∑ m with\n        QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizerSampleSetting b k V m =\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.settings b) j,\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.uniformNonIdWord hn).prob m =\n      pOpt.prob j ∧\n    pOpt.prob j =\n      (1 / 2 ^ QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.relTableauRank V S - 1 / 2 ^ n) /\n        (1 - 1 / 2 ^ n)",
+    "statement_sha256": "368539af1b236be6d750c31212e01a80874f2ba19b7289c64cfe494d15000e8e"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_total_basisBound": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "Appendix D.4 Eq. (D17): for every Clifford stabilizer target `V`, the total optimal bound\nequals `∑_U B_U = 1 - 2^{-n}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabilizer_total_basisBound : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n  (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n  QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.totalBasisBound\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n      (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n)\n        (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V)) =\n    1 - 1 / 2 ^ n",
+    "statement_sha256": "6eb07c7ca58ae041dc6283f84f554f64d3a4088940a870da5893cdeae76271c5"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabilizer_total_basisBound_pos": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem stabilizer_total_basisBound_pos : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [Fintype K],\n  1 ≤ n →\n    ∀ (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n      (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n      0 <\n        QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.totalBasisBound\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n)\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V))",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem stabilizer_total_basisBound_pos : ∀ {n : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [Fintype K],\n  1 ≤ n →\n    ∀ (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n)\n      (V : QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel.CliffordSetting n),\n      0 <\n        QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.totalBasisBound\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.fieldFrame b k) ⋯\n          (QatlibClassicalShadows.Papers.MinCliffMUB24.OffDiagonalAndBiased.centeredOp (2 ^ n)\n            (QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.stabOp V))",
+    "statement_sha256": "5fab1b9ac8b2250c56fbc1fa3bd08e869a3f42d6253c502cc23b20ed85f5cb3b"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.sum_pauliBucketWeight": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem sum_pauliBucketWeight : ∀ {n L : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n) (α : Fin L → ℝ)\n  (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  ∑ j,\n      QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliBucketWeight b k α xP zP\n        ((QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.settings b) j) =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliL1Norm α",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem sum_pauliBucketWeight : ∀ {n L : ℕ} {K : Type u_1} [inst : Field K] [inst_1 : Algebra (ZMod 2) K] [inst_2 : Fintype K]\n  (b : Module.Basis (Fin n) (ZMod 2) K) (k : Fin n) (α : Fin L → ℝ)\n  (xP zP : Fin L → QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n),\n  ∑ j,\n      QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliBucketWeight b k α xP zP\n        ((QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMeasurement.settings b) j) =\n    QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.pauliL1Norm α",
+    "statement_sha256": "0afc29e6405364a6a26b02119bde6a7cb9807f0612d897fa03b3236ef3b16e8c"
+  },
+  "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.wordPerp_finrank": {
+    "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/StabilizerAndAlgorithm.lean",
+    "module": "QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm",
+    "note": "theorem wordPerp_finrank : ∀ {n : ℕ} (H : Submodule (ZMod 2) (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n)),\n  Module.finrank (ZMod 2) ↥(QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.wordPerp H) =\n    n - Module.finrank (ZMod 2) ↥H",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "MinCliffMUB24"
+      }
+    ],
+    "statement": "theorem wordPerp_finrank : ∀ {n : ℕ} (H : Submodule (ZMod 2) (QatlibClassicalShadows.Papers.MinCliffMUB24.CliffordPhases.Word n)),\n  Module.finrank (ZMod 2) ↥(QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm.wordPerp H) =\n    n - Module.finrank (ZMod 2) ↥H",
+    "statement_sha256": "be51c3f352a26e42500c42ab36d3063fdbbfce8a2e42d8f9c390d747e6349b69"
   },
   "QatlibClassicalShadows.Papers.MinCliffMUB24.ThreeWireMasks.constant_bits": {
     "file": "QatlibClassicalShadows/Papers/MinCliffMUB24/ThreeWireMasks.lean",
