@@ -6,6 +6,7 @@ import all QatlibClassicalShadows.Papers.BrickShad23.PeriodicTransfer
 import all QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
 import all QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity
 import all QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
+import all QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout
 import all QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseVariance
 import all QatlibClassicalShadows.Papers.EquatStabSh25.QuadraticMatrix
 import all QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol
