@@ -1139,6 +1139,625 @@
     "statement": "theorem uniform_root_zpow : ∀ (e : ℤ), (∑ k, QatlibClassicalShadows.Papers.EquatStabSh25.IndependentRoots.root k ^ e) / 4 = if 4 ∣ e then 1 else 0",
     "statement_sha256": "14c3757f2964b933ea22597317189cda7d33279e820d1a4cdd1a67770bfba70a"
   },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.NNCnotGate.adjacent": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "theorem adjacent : ∀ {n : ℕ} (self : QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.NNCnotGate n),\n  ↑self.ctrl + 1 = ↑self.targ ∨ ↑self.targ + 1 = ↑self.ctrl",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem adjacent : ∀ {n : ℕ} (self : QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.NNCnotGate n),\n  ↑self.ctrl + 1 = ↑self.targ ∨ ↑self.targ + 1 = ↑self.ctrl",
+    "statement_sha256": "3e5f19fd1269088905d891a69b6a0684499567b3fc8aae59ca9f7413e2a67e62"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.activeSlot_card": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Exact active phase-slot count: `Fintype.card (ActiveSlot n) = n (n + 1) / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem activeSlot_card : ∀ (n : ℕ), Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.ActiveSlot n) = n * (n + 1) / 2",
+    "statement_sha256": "39edd95ba8f63c24ce4c2188e2c66722776d233c8e30d58a4a41f5f4e28a9853"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.activeSlot_labels_lt": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "At every active slot `tk = (t, k)`, the left gap label is strictly smaller than the\nright gap label: `gapLabel t k < gapLabel t (k + 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem activeSlot_labels_lt : ∀ {n : ℕ} (tk : QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.ActiveSlot n),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapLabel (↑(↑tk).1) (↑tk).2.castSucc <\n    QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapLabel (↑(↑tk).1) (↑tk).2.succ",
+    "statement_sha256": "0b63f5dcaf0add90d9d486565f0faf2384374062f7226f366d1e7a984a98fbf6"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapLabel_rev": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "theorem gapLabel_rev : ∀ {n : ℕ} (j : Fin (n + 1)), QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapLabel (n + 1) j = j.rev",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem gapLabel_rev : ∀ {n : ℕ} (j : Fin (n + 1)), QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapLabel (n + 1) j = j.rev",
+    "statement_sha256": "b2313af2ecafb6076909c6be2fffd1779bb3e610ceb9324b5d21955b1d30130a"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPerm_eq_gapPos": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "The `t`-step odd-even transposition permutation equals the closed-form trajectory `gapPos`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem gapPerm_eq_gapPos : ∀ {n t : ℕ} (ht : t ≤ n + 1) (a : Fin (n + 1)),\n  (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPerm t) a =\n    QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPos n t ht a",
+    "statement_sha256": "2f20bdab60e5795219e4bd97f4b03a653b59d3cc97cd49310f48b16726dccfb5"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPerm_rev": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "After `n + 1` odd-even transposition steps, the gap order is completely reversed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem gapPerm_rev : ∀ {n : ℕ} (a : Fin (n + 1)), (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPerm (n + 1)) a = a.rev",
+    "statement_sha256": "50f3dab46f48d032701c458d3eafdf65ac61851d68053b4b1a6d747232e9e098"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPosVal_lt": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "theorem gapPosVal_lt : ∀ {n t a : ℕ}, t ≤ n + 1 → a ≤ n → QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPosVal n t a < n + 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem gapPosVal_lt : ∀ {n t a : ℕ}, t ≤ n + 1 → a ≤ n → QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPosVal n t a < n + 1",
+    "statement_sha256": "3aaa592ec21df4ddfe445e09e42074f1d7d6070b25f34c962f68382d88ae36bf"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPos_succ": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "theorem gapPos_succ : ∀ {n t : ℕ} (ht : t ≤ n) (a : Fin (n + 1)),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPos n (t + 1) ⋯ a =\n    QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapSwap t\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPos n t ⋯ a)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem gapPos_succ : ∀ {n t : ℕ} (ht : t ≤ n) (a : Fin (n + 1)),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPos n (t + 1) ⋯ a =\n    QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapSwap t\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPos n t ⋯ a)",
+    "statement_sha256": "2cf6b1147781d6ff503fbf8da05c19ee725012645c38c1872299418808f0d37f"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPos_zero": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "theorem gapPos_zero : ∀ {n : ℕ} (a : Fin (n + 1)), QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPos n 0 ⋯ a = a",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem gapPos_zero : ∀ {n : ℕ} (a : Fin (n + 1)), QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPos n 0 ⋯ a = a",
+    "statement_sha256": "760ea0c28e7c356a2d2f66666e2a40cf722433681fb9e03bf85f4416e9b2f7c5"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapSwapVal_lt": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "theorem gapSwapVal_lt : ∀ {n t j : ℕ}, j < n + 1 → QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapSwapVal n t j < n + 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem gapSwapVal_lt : ∀ {n t j : ℕ}, j < n + 1 → QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapSwapVal n t j < n + 1",
+    "statement_sha256": "9cda52a59ff13815cbb84d06d0495f4e5c51c56d0d027942f7d7681cefe7a406"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapSwap_involutive": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "theorem gapSwap_involutive : ∀ {n : ℕ} (t : ℕ) (j : Fin (n + 1)),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapSwap t\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapSwap t j) =\n    j",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem gapSwap_involutive : ∀ {n : ℕ} (t : ℕ) (j : Fin (n + 1)),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapSwap t\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapSwap t j) =\n    j",
+    "statement_sha256": "0c98da4da5532549ae26bf3b9e9bc5d2db45c20227c81571a30e1a4f86d2b8ca"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepMatrix_eq": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "theorem halfStepMatrix_eq : ∀ {n : ℕ} (t : ℕ),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepMatrix t =\n    Matrix.of fun y x =>\n      if y = QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepParity (decide (t % 2 = 0)) x then 1\n      else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem halfStepMatrix_eq : ∀ {n : ℕ} (t : ℕ),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepMatrix t =\n    Matrix.of fun y x =>\n      if y = QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepParity (decide (t % 2 = 0)) x then 1\n      else 0",
+    "statement_sha256": "553dcba89a49ba4adf197feae5d40057858336acfcf7967e9282f16b4a7ac919"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepParity_dot_adj": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Adjoint identity for a nearest-neighbor CNOT half-step:\ntransposing `halfStepParity parity` simply flips the updated parity to `!parity`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem halfStepParity_dot_adj : ∀ {n : ℕ} (parity : Bool) (q v : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.dotZ2 q\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepParity parity v) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.dotZ2\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepParity (!parity) q) v",
+    "statement_sha256": "f33e728584d42c9e5ff9aa2e13a4663d9ad650148df26677ea909fc55177818a"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepParity_involutive": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Each 2-layer nearest-neighbor CNOT half-step is involutive (`M² = I`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem halfStepParity_involutive : ∀ {n : ℕ} (parity : Bool) (v : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepParity parity\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepParity parity v) =\n    v",
+    "statement_sha256": "763cb67318b1d2b35e14453376857ecffda8d4bdf629108bdd569b7b2cfa5645"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStep_gate_count": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Exact gate count of one 2-layer nearest-neighbor CNOT half-step: `n - 1` CNOT gates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem halfStep_gate_count : ∀ (n : ℕ) (parity : Bool),\n  List.length (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.rightHalfLayer parity) +\n      List.length (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.leftHalfLayer parity) =\n    n - 1",
+    "statement_sha256": "35b3666475cd0eef83428dc3a78681c4040130eac529774936b214e65d16c6db"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStep_layer_action": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Applying `rightHalfLayer parity` followed by `leftHalfLayer parity` executes the\nexact 2-layer nearest-neighbor CNOT half-step `halfStepParity parity`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem halfStep_layer_action : ∀ {n : ℕ} (parity : Bool) (v : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.applyLayer\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.leftHalfLayer parity)\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.applyLayer\n        (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.rightHalfLayer parity) v) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepParity parity v",
+    "statement_sha256": "1cf9b785435e798a9eb1c242c485f92cc55dbf9c04430fe1c097277ed9646bb6"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.layerMatrix_eq": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "theorem layerMatrix_eq : ∀ {n : ℕ} (L : QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.NNCnotLayer n),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.layerMatrix L =\n    Matrix.of fun y x => if y = QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.applyLayer L x then 1 else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem layerMatrix_eq : ∀ {n : ℕ} (L : QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.NNCnotLayer n),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.layerMatrix L =\n    Matrix.of fun y x => if y = QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.applyLayer L x then 1 else 0",
+    "statement_sha256": "bf5600ff096053405c3e0b3762b9a12cc7b236f9208e05e9678576b386860771"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.leftHalfLayer_disjoint": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "All gates in `leftHalfLayer` touch pairwise disjoint wires (depth 1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem leftHalfLayer_disjoint : ∀ {n : ℕ} (parity : Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.LayerDisjoint\n    (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.leftHalfLayer parity)",
+    "statement_sha256": "d7641f055b4f2b6a4c0344d10b9356dd4daa96298d965d766c2b820b6f6c8488"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_all_disjoint": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Every layer in `lnnCnotLayers n` consists of wire-disjoint nearest-neighbor CNOTs.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnnCnotLayers_all_disjoint : ∀ (n : ℕ),\n  ∀ L ∈ QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers n,\n    QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.LayerDisjoint L",
+    "statement_sha256": "193608ca7a013479bceb95575f979f86e2f2d988bddaf19e5cc14af21df0a5ed"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_depth": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Exact nearest-neighbor two-qubit gate depth of `lnnCnotLayers n`: `2 * n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnnCnotLayers_depth : ∀ (n : ℕ), (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers n).length = 2 * n",
+    "statement_sha256": "fd40153bb3eab7e70b9e04c58723579ea92ab6167bffd865faf909bd47514935"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers_gate_count": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Exact nearest-neighbor CNOT gate count of the `2 n`-depth LNN circuit: `n * (n - 1) ≤ n²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnnCnotLayers_gate_count : ∀ (n : ℕ),\n  (List.map List.length (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers n)).sum =\n      n * (n - 1) ∧\n    (List.map List.length (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers n)).sum ≤ n ^ 2",
+    "statement_sha256": "46d26d49935c3b72b2051f4b9e8fd517b8a11694ef37f0d66c93a542bb234751"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPhaseUnitary_apply": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Exact matrix action of the `2 n`-depth LNN phase unitary: it computes the exact\nconjugate complex equatorial phase `(complexPhase s x)*` while mapping `|x⟩` to\n`|lnnWireState n x⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnnPhaseUnitary_apply : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)) (y x : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPhaseUnitary s y x =\n    if y = QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState n x then\n      (starRingEnd ℂ) (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s x)\n    else 0",
+    "statement_sha256": "08f105902f4677dde4dec44c15ff01ada0966b351ff929bbf8a53862b5164a85"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess_bijective": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "theorem lnnPostprocess_bijective : ∀ {n : ℕ}, Function.Bijective QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnnPostprocess_bijective : ∀ {n : ℕ}, Function.Bijective QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess",
+    "statement_sha256": "313b04f3a78fb1f25e62df6d8a98af7da4f059c7f0c16721bc50d3b21c2691ed"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess_left_inv": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "theorem lnnPostprocess_left_inv : ∀ {n : ℕ} (q : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocessInv\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess q) =\n    q",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnnPostprocess_left_inv : ∀ {n : ℕ} (q : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocessInv\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess q) =\n    q",
+    "statement_sha256": "d1ed1507c09b84bf15f3ab59fe6e4ebc29a474b3c09741c80658aefc066b3fe8"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess_right_inv": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "theorem lnnPostprocess_right_inv : ∀ {n : ℕ} (p : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocessInv p) =\n    p",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnnPostprocess_right_inv : ∀ {n : ℕ} (p : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocessInv p) =\n    p",
+    "statement_sha256": "be60f329a9393c470fe1491973c8be9c0d4e4d73417a5d0b6073fe7ef3d018ac"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnReadoutCircuit_eq_complexCircuit": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Appendix G & Theorem 3 exact circuit equivalence:\nevery matrix row `q` of the `2 n`-depth LNN readout circuit equals row `lnnPostprocess q`\nof the ideal all-to-all complex equatorial readout circuit `complexCircuit s`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnnReadoutCircuit_eq_complexCircuit : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)) (q x : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnReadoutCircuit s q x =\n    QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexCircuit s\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess q) x",
+    "statement_sha256": "accba49c6efd5f7515401fdd76ee106d26541b9c976138770bbd52ccc0900b30"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnReadout_born_prob": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Conditional Born probability of observing bitstring `q` on the `2 n`-depth LNN circuit\nequals the ideal equatorial conditional Born probability of `lnnPostprocess q`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnnReadout_born_prob : ∀ {n : ℕ} (ρ : Matrix (Fin n → Bool) (Fin n → Bool) ℂ)\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)) (q : Fin n → Bool),\n  ((QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnReadoutCircuit s * ρ *\n          (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnReadoutCircuit s).conjTranspose)\n        q q).re =\n    QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexReadoutProb ρ s\n      (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess q)",
+    "statement_sha256": "bf5276c727ffe18dbf793c322341786228117bf667d72ee68fa333290e9e87be"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnRevUnitary_apply": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Appendix G `(2 n + 2)`-depth `CZ~` identity: `lnnRevUnitary s` maps `|x⟩` to\n`(complexPhase s x)* |REV(x)⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnnRevUnitary_apply : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)) (y x : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnRevUnitary s y x =\n    if y = fun i => x i.rev then\n      (starRingEnd ℂ) (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s x)\n    else 0",
+    "statement_sha256": "3cc811932dd2cf693665132e77858979a520c8a4c5d16b273cdd76adf0a763ed"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_at_meetSlot": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "At the unique slot `meetSlot p = (t, k)`, wire `k` at time slice `t` carries the\nexact interval parity `intervalParity x p`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnnWireState_at_meetSlot : ∀ {n : ℕ} (p : QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.GapPair n) (x : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState\n      (↑(↑(QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.meetSlot p)).1) x\n      (↑(QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.meetSlot p)).2 =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.intervalParity x p",
+    "statement_sha256": "c2b155f16f172d41b2c1ed90e4082cf843b8199a70e802fe3c172110b9248189"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_eq_gapXor": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Fundamental LNN invariant: after `t` alternating nearest-neighbor CNOT half-steps,\nwire `i` carries the exact XOR of the two adjacent prefix-parity gap labels `gapLabel t i`\nand `gapLabel t (i + 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnnWireState_eq_gapXor : ∀ {n : ℕ} (t : ℕ) (x : Fin n → Bool) (i : Fin n),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState t x i =\n    (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.prefixParity x\n        (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapLabel t i.castSucc) ^^\n      QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.prefixParity x\n        (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapLabel t i.succ))",
+    "statement_sha256": "4f497c42e31aec8e4ac4a48df0f149a942535f1aaf6fd396cd0afdb6724ecac1"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_n_eq": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "After `n` half-steps (`2 n` nearest-neighbor CNOT layers), the wire state differs from\nqubit reversal by only the single final involutive half-step.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnnWireState_n_eq : ∀ {n : ℕ} (x : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState n x =\n    QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.halfStepParity (decide (n % 2 = 0)) fun i => x i.rev",
+    "statement_sha256": "36abe3768945b578deb80815702076434e06f36b4d6909ea7369aa66fdd80b52"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState_rev": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Appendix G qubit-reversal theorem (for all `n`, odd and even):\n`n + 1` alternating 2-layer nearest-neighbor CNOT half-steps reverse the register.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnnWireState_rev : ∀ {n : ℕ} (x : Fin n → Bool) (i : Fin n),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnWireState (n + 1) x i = x i.rev",
+    "statement_sha256": "95c1b34f3558de594d1971307be787b533ddd5ae0cfb4043a48afb0fabcae48e"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnn_esPovm_born_law": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Theorem 3 & Appendix G (ESPOVM): uniform seed sampling, the `2 n`-depth LNN circuit,\nand `O(n)` classical XOR-and-reversal postprocessing realize the exact ESPOVM Born law\n`complexLabelLaw ρ hρ ht` for every complex density matrix `ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnn_esPovm_born_law : ∀ {n : ℕ} (ρ : Matrix (Fin n → Bool) (Fin n → Bool) ℂ) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n  (target : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)),\n  (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexLabelLaw ρ hρ ht).prob target =\n    ∑ q,\n      ∑ s,\n        if\n            QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.foldComplex s\n                (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess q) =\n              target then\n          ((QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnReadoutCircuit s * ρ *\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnReadoutCircuit s).conjTranspose)\n                q q).re /\n            ↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)))\n        else 0",
+    "statement_sha256": "31a3b528a8bd21ac26208e3df577a5070584d7b62712b3c6c95f4e1a51a04af1"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnn_resPovm_born_law": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Theorem 3 & Appendix G (RESPOVM): with low bits zero (`realSetting s`), the same\n`2 n`-depth LNN circuit and classical postprocessing realize the exact physical RESPOVM\nBorn distribution for every complex density matrix `ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem lnn_resPovm_born_law : ∀ {n : ℕ} (ρ : Matrix (Fin n → Bool) (Fin n → Bool) ℂ) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n  (target : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool),\n  have law :=\n    QatlibClassicalShadows.Papers.EquatStabSh25.RealMatrixProtocol.equatLaw\n      (QatlibClassicalShadows.Papers.EquatStabSh25.RealStateReduction.realPart ρ) ⋯ ⋯;\n  (∑ q,\n      ∑ s,\n        if\n            QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.foldPhase s\n                (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnPostprocess q) =\n              target then\n          ((QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnReadoutCircuit\n                      (QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.realSetting s) *\n                    ρ *\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnReadoutCircuit\n                      (QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.realSetting s)).conjTranspose)\n                q q).re /\n            ↑(Fintype.card\n                (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool))\n        else 0) =\n    law.prob (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase target false) +\n      law.prob (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase target true)",
+    "statement_sha256": "958e665942f825d4f07bdf0ebe6828bbded0f2956d1749b1df9ca9fa913433ab"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.meetSlot_spec": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "At `meetSlot p = (t, k)`, gap labels `p.1` and `p.2` sit on the left and right of wire `k`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem meetSlot_spec : ∀ {n : ℕ} (p : QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.GapPair n),\n  (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPerm\n          ↑(↑(QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.meetSlot p)).1)\n        (↑p).1 =\n      (↑(QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.meetSlot p)).2.castSucc ∧\n    (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.gapPerm\n          ↑(↑(QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.meetSlot p)).1)\n        (↑p).2 =\n      (↑(QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.meetSlot p)).2.succ",
+    "statement_sha256": "f25e1d24e3ec3a414ad9034f85cfbe39df48912c626ae5abca429dd9ff91b2c8"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.rightHalfLayer_disjoint": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "All gates in `rightHalfLayer` touch pairwise disjoint wires (depth 1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem rightHalfLayer_disjoint : ∀ {n : ℕ} (parity : Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.LayerDisjoint\n    (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.rightHalfLayer parity)",
+    "statement_sha256": "f462b913f9a34686559da87ec16a8011dbb9c508f54d6cff1f7a640bf3eb626b"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.theorem3_lnn_resource_ledger": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LinearNNCircuit.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit",
+    "note": "Theorem 3 & Appendix C/G combined resource ledger for `(R)ESPOVM` on an LNN architecture:\ndepth `2 n` disjoint NN CNOT layers, `n (n - 1) ≤ n²` NN CNOT gates, `n (n + 1) / 2`\nprecomputed phase-table slots, and `≤ n + 6 * choose(n, 2) ≤ 3 n²` classical compilation updates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem theorem3_lnn_resource_ledger : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)),\n  (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers n).length = 2 * n ∧\n    (∀ L ∈ QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers n,\n        QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.LayerDisjoint L) ∧\n      (List.map List.length (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers n)).sum =\n          n * (n - 1) ∧\n        (List.map List.length (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.lnnCnotLayers n)).sum ≤\n            n ^ 2 ∧\n          Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.LinearNNCircuit.ActiveSlot n) = n * (n + 1) / 2 ∧\n            QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compileSlotUpdates s ≤ 3 * n ^ 2",
+    "statement_sha256": "220733d6766718453358e794d4d48ea59ea578d951044fa392b51fc426d0ed55"
+  },
   "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments.complex_channel_inverse": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/LowOrderMoments.lean",
     "module": "QatlibClassicalShadows.Papers.EquatStabSh25.LowOrderMoments",
@@ -1666,6 +2285,375 @@
     ],
     "statement": "theorem small_odd_support_empty : ∀ {I : Type} (S : Finset (I → Bool)),\n  S.card ≤ 6 →\n    Even S.card →\n      (∀ (i : I), Even {z ∈ S | z i = true}.card) → (∀ (i j : I), Even {z ∈ S | z i = true ∧ z j = true}.card) → S = ∅",
     "statement_sha256": "b3a3feb87926a573a92805e43e15f719a6d5cf8622361f0dd5ae239677dc3a8d"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ2_prefixParity": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "theorem bitZ2_prefixParity : ∀ {n : ℕ} (x : Fin n → Bool) (k : Fin (n + 1)),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ2\n      (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.prefixParity x k) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.prefixParityZ2 x k",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem bitZ2_prefixParity : ∀ {n : ℕ} (x : Fin n → Bool) (k : Fin (n + 1)),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ2\n      (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.prefixParity x k) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.prefixParityZ2 x k",
+    "statement_sha256": "ffda913f41789de46b07fa7165a07beae3018e2bca48956677334952a63cdb53"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ2_xor": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "theorem bitZ2_xor : ∀ (a b : Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ2 (a ^^ b) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ2 a +\n      QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ2 b",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem bitZ2_xor : ∀ (a b : Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ2 (a ^^ b) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ2 a +\n      QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ2 b",
+    "statement_sha256": "05163378728cdbab8e092d2120c24d915d8e49b439deb016b111f5b81e174f0c"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bit_from_prefixParity": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "Appendix C Eq. (C3): each input bit is recovered as the difference of adjacent prefix parities,\n`x_i = y_i ⊕ y_{i+1}` (with `y_0 = 0`, so `x_0 = y_1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem bit_from_prefixParity : ∀ {n : ℕ} (x : Fin n → Bool) (i : Fin n),\n  x i =\n    (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.prefixParity x i.castSucc ^^\n      QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.prefixParity x i.succ)",
+    "statement_sha256": "afe59d37b71ecf1abaade571a4b5f4e62a9d3c3e4fabf9371753d2e07b0e3882"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compileComplexSeed_phase": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "Appendix C Eq. (C1) for the full complex equatorial conjugate phase layer:\nthe compiled interval-parity phase product equals `(complexPhase s x)*` for all `x`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem compileComplexSeed_phase : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)) (x : Fin n → Bool),\n  (starRingEnd ℂ) (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexTensorMoment.complexPhase s x) =\n    ∏ p,\n      QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow\n        (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compileComplexSeed s p *\n          QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4\n            (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.intervalParity x p))",
+    "statement_sha256": "c76fa7eeb6e1fd632558bad7e1f3c8096996b10174c5d7dae332247e61ffa035"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compileRealSeed_phase": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "Appendix C Eq. (C1) specialized to the real equatorial phase layer (`RESPOVM`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem compileRealSeed_phase : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.PhaseCoefficients (Fin n) → Bool)\n  (x : Fin n → Bool),\n  ↑(QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw.phaseSign\n        (QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseReadout.liftPhase s true) x) =\n    ∏ p,\n      QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow\n        (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compileComplexSeed\n            (QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.realSetting s) p *\n          QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4\n            (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.intervalParity x p))",
+    "statement_sha256": "c37aaebb749f435457b46e0d801d454e10eba743c975ed566c494b4d39b8712d"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compile_updates_le": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "Appendix C classical compilation bound: at most `n + 6 * n.choose 2` slot updates\n(`≤ 3 n²`), proving `O(n²)` classical compilation time per sample.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem compile_updates_le : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compileSlotUpdates s ≤ n + 6 * n.choose 2",
+    "statement_sha256": "a8344bd7e4f53693bef7c839d9d1b92c9705915b207fac8b4f4935371c8bdd86"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compile_updates_quadratic": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "Coarse quadratic bound `compileSlotUpdates s ≤ 3 * n ^ 2` for every `n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem compile_updates_quadratic : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.compileSlotUpdates s ≤ 3 * n ^ 2",
+    "statement_sha256": "d1c030bb0a2d44b98926a6893d3b68ec50a1568a3c633ad433e42992f9f84351"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.cz_mod4_identity": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "Appendix C (before Eq. (C4)): `(-1)^(u v) = i^(3u + 3v + (u ⊕ v))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem cz_mod4_identity : ∀ (u v : Bool),\n  (if (u && v) = true then -1 else 1) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow\n      (3 * QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 u +\n          3 * QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 v +\n        QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (u ^^ v))",
+    "statement_sha256": "20309b07569ca79457dd515f4f2ab9b9e0ddc07db6c98789d44bb0df931383b5"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.cz_prefix_expansion": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "Appendix C Eq. (C6): exact 6-term pairwise-XOR expansion of a single CZ gate in the\nprefix-parity basis, valid uniformly for all `a, b, c, d : Bool`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem cz_prefix_expansion : ∀ (a b c d : Bool),\n  (if ((a ^^ b) && (c ^^ d)) = true then -1 else 1) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow\n      (2 * QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (a ^^ b) +\n                2 * QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (c ^^ d) +\n              QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (a ^^ c) +\n            QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (a ^^ d) +\n          QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (b ^^ c) +\n        QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (b ^^ d))",
+    "statement_sha256": "3c02b05889c702f4bed0cc1faf83f1b59487e1cb09be8ad03494fc029541387d"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.edgeSlotWeight_phase": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "Compiling a single long-range `CZ` edge reproduces its exact phase on all `x : Fin n → Bool`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem edgeSlotWeight_phase : ∀ {n : ℕ} (e : QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.Edge n) (x : Fin n → Bool),\n  ↑(QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.czSign e x) =\n    ∏ p,\n      QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow\n        (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.edgeSlotWeight e p *\n          QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4\n            (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.intervalParity x p))",
+    "statement_sha256": "45d3ab13ba3a1a39df37ecfdf147e584108d6138bdd1e01563114e74b161c192"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.edgeSlotWeight_support_le_six": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "Each compiled `CZ` edge touches at most 6 interval-parity slots (constant work per edge).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem edgeSlotWeight_support_le_six : ∀ {n : ℕ} (e : QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.Edge n),\n  {p | QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.edgeSlotWeight e p ≠ 0}.card ≤ 6",
+    "statement_sha256": "96b97ce58eeb60e1681ad01330647ccb0e2684ddcfb49882a9a5682c7002dae4"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.gapPair_card": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "Exact number of interval-parity slots: `(n + 1).choose 2 = n (n + 1) / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem gapPair_card : ∀ (n : ℕ), Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.GapPair n) = (n + 1).choose 2",
+    "statement_sha256": "4b6a3a99f4ab093929ff6b1a66589d1c438e4122980e1d617c2a218737b89c68"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.gapPair_card_eq_mul_div": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "Exact closed form `n (n + 1) / 2` for the phase-table memory size.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem gapPair_card_eq_mul_div : ∀ (n : ℕ), Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.GapPair n) = n * (n + 1) / 2",
+    "statement_sha256": "248518cfb969201cba0a1748c687ed293fb08f0ca8a345576b9a3d78aaf089f6"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow_add": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "theorem iPow_add : ∀ (u v : ZMod 4),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow (u + v) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow u *\n      QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow v",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem iPow_add : ∀ (u v : ZMod 4),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow (u + v) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow u *\n      QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow v",
+    "statement_sha256": "7699e0f90ab049c508c15fd0e5747c4e3c086e735d5920e3794e31654c7f9cbd"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow_sum": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "theorem iPow_sum : ∀ {α : Type} (s : Finset α) (f : α → ZMod 4),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow (∑ a ∈ s, f a) =\n    ∏ a ∈ s, QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow (f a)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem iPow_sum : ∀ {α : Type} (s : Finset α) (f : α → ZMod 4),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow (∑ a ∈ s, f a) =\n    ∏ a ∈ s, QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow (f a)",
+    "statement_sha256": "e4df76b82d0a87de4785a726236ef714192cf36fced63277785438ecb286c4f8"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow_zero": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "theorem iPow_zero : QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow 0 = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem iPow_zero : QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow 0 = 1",
+    "statement_sha256": "ee6a8a441f58e3ef7a46483158f8eb8c0b5390d177a75e9686c4a165cea6636a"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.intervalParity_eq_sum": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "`intervalParity x ⟨(a, b), _⟩` equals the modulo-2 sum of `x_i` over `a ≤ i < b`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010",
+          "c011"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem intervalParity_eq_sum : ∀ {n : ℕ} (x : Fin n → Bool) (p : QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.GapPair n),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ2\n      (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.intervalParity x p) =\n    ∑ i,\n      if ↑(↑p).1 ≤ ↑i ∧ ↑i < ↑(↑p).2 then QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ2 (x i)\n      else 0",
+    "statement_sha256": "78ee35002899d3968e4a98c322f80fee4f956b923a9c938caa1a4fd8a0405e37"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.localPhase_eq_iPow": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "theorem localPhase_eq_iPow : ∀ (h l z : Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.localPhase h l z =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow\n      (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.localPhaseExp h l *\n        QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 z)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem localPhase_eq_iPow : ∀ (h l z : Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.localPhase h l z =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow\n      (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.localPhaseExp h l *\n        QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 z)",
+    "statement_sha256": "db33b1a6e2c409b19a2480c0a0bdda029acf4a8bc697aaff471a3793c1ef725c"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.prefixParity_succ": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "Prefix-parity recurrence `y_{i+1} = y_i ⊕ x_i`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem prefixParity_succ : ∀ {n : ℕ} (x : Fin n → Bool) (i : Fin n),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.prefixParity x i.succ =\n    (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.prefixParity x i.castSucc ^^ x i)",
+    "statement_sha256": "27dfeb702dfef137f755610f3db17eae47ee97203ceffe4f0756c137f699cd3a"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.prefixParity_zero": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "Boundary condition `y_0 = 0` (Appendix C, Eq. (C4)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem prefixParity_zero : ∀ {n : ℕ} (x : Fin n → Bool), QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.prefixParity x 0 = false",
+    "statement_sha256": "16178b91e2e5f83c8a29fc3a34cd84b32d8a363ed453debf44f179b0bc0cf68e"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.xor3_mod4_identity": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "Appendix C Eq. (C5): 3-variable XOR modulo-4 phase decomposition.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem xor3_mod4_identity : ∀ (a b c : Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow\n      (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (a ^^ b ^^ c)) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow\n      (3 * QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 a +\n                3 * QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 b +\n              3 * QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 c +\n            3 * QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (a ^^ b) +\n          3 * QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (a ^^ c) +\n        3 * QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (b ^^ c))",
+    "statement_sha256": "50b639c5f4b61e9fffc7ecc42812af61bb409747fa7f70616b13cc5780d17280"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.xor4_mod4_identity": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhaseParityCompile.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile",
+    "note": "4-variable XOR modulo-4 phase decomposition into six pairwise XOR terms.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c010"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem xor4_mod4_identity : ∀ (a b c d : Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow\n      (QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (a ^^ b ^^ (c ^^ d))) =\n    QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.iPow\n      (3 * QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (a ^^ b) +\n                3 * QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (c ^^ d) +\n              QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (a ^^ c) +\n            QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (a ^^ d) +\n          QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (b ^^ c) +\n        QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParityCompile.bitZ4 (b ^^ d))",
+    "statement_sha256": "10b650adfb23dfc630309f0cf10fd53754033f85b1ee37e8530c947772dfaceb"
   },
   "QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence.circuit_confidence": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/PhysicalConfidence.lean",
@@ -3574,6 +4562,233 @@
     ],
     "statement": "theorem scheduled_born_law : ∀ {n : ℕ} (ρ : Matrix (Fin n → Bool) (Fin n → Bool) ℂ) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)\n  (target : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)),\n  (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexLabelLaw ρ hρ ht).prob target =\n    ∑ p,\n      ∑ s,\n        if QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.foldComplex s p = target then\n          ((QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.scheduleMatrix s * ρ *\n                  (QatlibClassicalShadows.Papers.EquatStabSh25.ScheduledReadout.scheduleMatrix s).conjTranspose)\n                p p).re /\n            ↑(Fintype.card (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)))\n        else 0",
     "statement_sha256": "fae82cbd2b3b11d664eb61b4e8cc2f7d37696200641dd2629a2004b663cd0468"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.ancillaState_apply": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/StateInjectionNoise.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise",
+    "note": "Explicit amplitude of the noisy ancilla state `pauli2 e1 f1 e2 f2 · CZ |++⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem ancillaState_apply : ∀ (e1 f1 e2 f2 u v : Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.ancillaState e1 f1 e2 f2 (u, v) =\n    1 / 2 *\n      QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.bitSign\n        ((u ^^ e1) && (v ^^ e2) ^^ (f1 && (u ^^ e1) ^^ f2 && (v ^^ e2)))",
+    "statement_sha256": "c151bbc7f712e661da8b2e378cae883d21e7121727fd5ba6f725adc497388d1b"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.depolarizing2_induced_dephasing": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/StateInjectionNoise.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise",
+    "note": "For two-qubit depolarizing noise of rate `η` on the ancilla CZ, state injection\nreduces the main-board pure dephasing error rate to `4 / 5 * η` (with `4 / 15 * η` on\neach nontrivial `Z` pattern `Z ⊗ I`, `I ⊗ Z`, `Z ⊗ Z`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem depolarizing2_induced_dephasing : ∀ (η : ℝ) (h0 : 0 ≤ η) (h1 : η ≤ 1),\n  QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasingProb\n        (QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.depolarizing2Dist η h0 h1) (false, false) =\n      1 - 4 / 5 * η ∧\n    1 -\n          QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasingProb\n            (QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.depolarizing2Dist η h0 h1) (false, false) =\n        4 / 5 * η ∧\n      ∀ (ab : QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.TwoQubit),\n        ab ≠ (false, false) →\n          QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasingProb\n              (QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.depolarizing2Dist η h0 h1) ab =\n            4 / 15 * η",
+    "statement_sha256": "1fd9cd5e929baf7707929380efb6cf06c9074d0ef704f5a8f4c6a4f9da683350"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasingProb_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/StateInjectionNoise.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise",
+    "note": "theorem inducedDephasingProb_nonneg : ∀\n  (p :\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist\n      QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.Pauli2Label)\n  (ab : QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.TwoQubit),\n  0 ≤ QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasingProb p ab",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem inducedDephasingProb_nonneg : ∀\n  (p :\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist\n      QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.Pauli2Label)\n  (ab : QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.TwoQubit),\n  0 ≤ QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasingProb p ab",
+    "statement_sha256": "3a139906d6cd9a5e5dbeaa9e67bd96d3fb37ec52d53bcf92c9d9c6a59077f4f3"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasingProb_sum_one": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/StateInjectionNoise.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise",
+    "note": "theorem inducedDephasingProb_sum_one : ∀\n  (p :\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist\n      QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.Pauli2Label),\n  ∑ ab, QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasingProb p ab = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem inducedDephasingProb_sum_one : ∀\n  (p :\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist\n      QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.Pauli2Label),\n  ∑ ab, QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasingProb p ab = 1",
+    "statement_sha256": "2b5910bbfa4bdeedd38467a1ffb88b051d1dcbab78d1bbb04b705cbca38d8de4"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasing_error_le": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/StateInjectionNoise.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise",
+    "note": "The main-board dephasing error rate `1 - q(0,0)` never exceeds the ancilla CZ total\nPauli error rate `1 - p(I ⊗ I)` (stabilizer errors are absorbed noiselessly).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem inducedDephasing_error_le : ∀\n  (p :\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist\n      QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.Pauli2Label),\n  1 - QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasingProb p (false, false) ≤\n    1 - p.prob (false, false, false, false)",
+    "statement_sha256": "53a0d5f1847a192168c84975b0d3bba169df3c20268752e1d7f734425bb807d9"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel_eq_dephasing": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/StateInjectionNoise.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise",
+    "note": "§V Fig. 5(a) Pauli-to-dephasing theorem: a fixed Pauli error `(e1, f1, e2, f2)` on the\nancilla CZ maps to exact pure dephasing `Z^{e2 ⊕ f1} ⊗ Z^{e1 ⊕ f2}` after ideal `CZ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem injectionChannel_eq_dephasing : ∀ (e1 f1 e2 f2 : Bool)\n  (ρ :\n    Matrix QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.TwoQubit\n      QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.TwoQubit ℂ),\n  QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel e1 f1 e2 f2 ρ =\n    QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.dephasing2 (e2 ^^ f1) (e1 ^^ f2) *\n        (QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.cz2 * ρ *\n          QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.cz2.conjTranspose) *\n      (QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.dephasing2 (e2 ^^ f1) (e1 ^^ f2)).conjTranspose",
+    "statement_sha256": "89fa2c9d6aca5921d4cbe036be48d932e9ccc09dc1665c7cc8927b2c9cceb667"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel_ideal": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/StateInjectionNoise.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise",
+    "note": "Ideal (noiseless) Fig. 5(a) gadget executes the exact main-board `CZ` unitary channel.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem injectionChannel_ideal : ∀\n  (ρ :\n    Matrix QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.TwoQubit\n      QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.TwoQubit ℂ),\n  QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel false false false false ρ =\n    QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.cz2 * ρ *\n      QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.cz2.conjTranspose",
+    "statement_sha256": "6c4b381b47c524c8532eb8514756c45e31913052f7ff2f991bc49412b737455c"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel_stabilizer_noiseless": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/StateInjectionNoise.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise",
+    "note": "Stabilizer cancellation: any ancilla Pauli error satisfying `e2 = f1` and `e1 = f2`\n(`I ⊗ I`, `X ⊗ Z`, `Z ⊗ X`, `Y ⊗ Y`) produces a completely noiseless `CZ` on the main board.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem injectionChannel_stabilizer_noiseless : ∀ (e1 f1 e2 f2 : Bool),\n  (e2 ^^ f1) = false →\n    (e1 ^^ f2) = false →\n      ∀\n        (ρ :\n          Matrix QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.TwoQubit\n            QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.TwoQubit ℂ),\n        QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionChannel e1 f1 e2 f2 ρ =\n          QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.cz2 * ρ *\n            QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.cz2.conjTranspose",
+    "statement_sha256": "42d8b6f0872b0d1715cf4ae9d31491764e45d985f007f621e5fc5668b34a0bef"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionKraus_eq_dephasing": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/StateInjectionNoise.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise",
+    "note": "Fig. 5(a) core Kraus reduction: for every two-qubit Pauli error `(e1, f1, e2, f2)` on\nthe ancilla CZ and every ancilla readout `(s1, s2)`, the induced main-board Kraus operator\nis `(1/2) * (±1) * (Z^{e2 ⊕ f1} ⊗ Z^{e1 ⊕ f2}) · CZ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem injectionKraus_eq_dephasing : ∀ (e1 f1 e2 f2 s1 s2 : Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionKraus e1 f1 e2 f2 s1 s2 =\n    (1 / 2 * QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionGlobalSign e1 f1 e2 f2 s1 s2) •\n      (QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.dephasing2 (e2 ^^ f1) (e1 ^^ f2) *\n        QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.cz2)",
+    "statement_sha256": "33b6728c5c724a7b708a476a14b01346ebe92d34004806b51696b25cb92d9cde"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionKraus_trace_preserving": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/StateInjectionNoise.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise",
+    "note": "CPTP trace-preservation of the four two-storey state-injection Kraus operators.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem injectionKraus_trace_preserving : ∀ (e1 f1 e2 f2 : Bool),\n  ∑ s,\n      (QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionKraus e1 f1 e2 f2 s.1\n            s.2).conjTranspose *\n        QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.injectionKraus e1 f1 e2 f2 s.1 s.2 =\n    1",
+    "statement_sha256": "439de9e378c593988bc4e735bdac9562c9d6944dbc9450deb09e9a43e3cf5618"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.noisyInjectionChannel_eq_dephasing": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/StateInjectionNoise.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise",
+    "note": "§V Fig. 5(a) stochastic Pauli-to-dephasing theorem: any Pauli noise channel `p` on the\nancilla long-range CZ becomes an exact pure dephasing channel after ideal `CZ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem noisyInjectionChannel_eq_dephasing : ∀\n  (p :\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist\n      QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.Pauli2Label)\n  (ρ :\n    Matrix QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.TwoQubit\n      QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.TwoQubit ℂ),\n  QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.noisyInjectionChannel p ρ =\n    ∑ ab,\n      ↑(QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.inducedDephasingProb p ab) •\n        (QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.dephasing2 ab.1 ab.2 *\n            (QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.cz2 * ρ *\n              QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.cz2.conjTranspose) *\n          (QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.dephasing2 ab.1 ab.2).conjTranspose)",
+    "statement_sha256": "a6e71424506eff7425d01531de8e61d9f86afcacfc3cae2b6f6810d267f258b4"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zError_comm_diagonal": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/StateInjectionNoise.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise",
+    "note": "Pure `Z` dephasing errors commute with every diagonal CZ / phase layer without\naltering their support or Hamming weight.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem zError_comm_diagonal : ∀ {n : ℕ} (e : Fin n → Bool) (φ : (Fin n → Bool) → ℂ),\n  QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zErrorMatrix e * Matrix.diagonal φ =\n    Matrix.diagonal φ * QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zErrorMatrix e",
+    "statement_sha256": "8442b7e87025452b9793ba115f9319035c2dace97ffe476ebc3ed2df29df1631"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zError_readout_prob": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/StateInjectionNoise.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise",
+    "note": "Combining `zError_through_complexCircuit` with `ReadoutParity`: a pre-readout `Z^e`\ndephasing error shifts the conditional Born probability of outcome `p` to `flipped p e`\nwith no error-weight amplification.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem zError_readout_prob : ∀ {n : ℕ} (ρ : Matrix (Fin n → Bool) (Fin n → Bool) ℂ)\n  (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)) (e p : Fin n → Bool),\n  ((QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexCircuit s *\n            (QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zErrorMatrix e * ρ *\n              (QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zErrorMatrix e).conjTranspose) *\n          (QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexCircuit s).conjTranspose)\n        p p).re =\n    QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexReadoutProb ρ s\n      (QatlibClassicalShadows.Papers.EquatStabSh25.ReadoutParity.flipped p e)",
+    "statement_sha256": "492559ec0f9446cd6d9c1c47eafb5731eaad9fd1b6308925a5011e4e2aaf8c66"
+  },
+  "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zError_through_complexCircuit": {
+    "file": "QatlibClassicalShadows/Papers/EquatStabSh25/StateInjectionNoise.lean",
+    "module": "QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise",
+    "note": "§V weight-preservation theorem: a pure `Z` dephasing error `Z^e` occurring anywhere in\nthe diagonal CZ/phase section commutes to the Hadamard layer and exits as an exact\nsame-weight terminal XOR bit-flip `p ↦ flipped p e` on the equatorial readout circuit\n`complexCircuit s`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c012"
+        ],
+        "paper_id": "EquatStabSh25"
+      }
+    ],
+    "statement": "theorem zError_through_complexCircuit : ∀ {n : ℕ} (s : QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.ComplexSeed (Fin n)) (e : Fin n → Bool),\n  QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexCircuit s *\n      QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.zErrorMatrix e =\n    QatlibClassicalShadows.Papers.EquatStabSh25.StateInjectionNoise.readoutFlipMatrix e *\n      QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout.complexCircuit s",
+    "statement_sha256": "8323a80628d1ea8441725e1da6e00208583041d37f4fec04bfdfbf2dac24961a"
   },
   "QatlibClassicalShadows.Papers.EquatStabSh25.TargetOverlap.conjugate_phase_score": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/TargetOverlap.lean",
