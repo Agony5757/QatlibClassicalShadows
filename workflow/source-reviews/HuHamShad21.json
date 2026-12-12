@@ -1,0 +1,519 @@
+{
+  "paper_id": "HuHamShad21",
+  "source_sha256": "ba45d801a55992bd2b05db271661a41b29b082b59f01264c5c320cf16703705b",
+  "library_commit": "3bca6d3abdbd98d9d034d8210b73effaef13ff48",
+  "dimensions": {
+    "math": {
+      "target": "Complete analytical framework of Hamiltonian-driven shadow tomography (2102.10132v2 Main Text Eqs. (1)–(19), Theorems 1–2, Appendices A–E): orthogonal three-sector decomposition ρ = (Tr ρ / D) I + ρ_o + ρ_d, finite-ensemble measure-and-prepare shadow channel and unbiased linear / two-copy U-statistic / k-copy estimators (Eqs. (1)–(4)), phase-and-permutation equivariance ⇒ exact two-rate diagonalization with c_d + D c_o = 1, Appendix A exact finite-D S₄ Weingarten inverse (G · Wg = I) and 4th-moment spectral contraction reducing under the GUE spectral form factor to Eq. (8)'s λ_D(t) = ((D r(t)² + r(2t))² - 4 r(t)²) / ((D+3)(D²-1)), two-sided inverse reconstruction M⁻¹ ∘ M = Id (Eq. (11)), arbitrary-D (2 ≤ D) zero-time non-invertibility (Eq. (9)), long-time convergence to the unitary 2-design shadow channel (Eq. (10)), exact finite-D second moment on ρ = I/D, Appendix B–D variance kernel V[O⊗²] and all eight form factors f₁..f₈ with Erratum e001 reconciling printed traceless Tr(O_o² ρ_d) with full diagonal diag(ρ), Eq. (17) long-time bound ≤ 3, Eq. (18) Pauli closed forms, Chebyshev Theorems 1–2, and Appendix E nonlinear k-copy second-moment factorization and Eq. (19)/(E5) product variance bounds.",
+      "boundary": "All finite-dimensional operator decompositions, symmetry-driven two-rate diagonalization, exact 24×24 S₄ Weingarten inverse and arbitrary-spectrum 4th-moment contraction, GUE Eq. (8) reduction, exact two-sided reconstruction M⁻¹, arbitrary-D zero-time non-invertibility (bridging locked Qatlib 5d52b36c zero_time_no_inverse_exact), long-time 2-design convergence, exact finite-D maximally-mixed second moment, all eight Appendix B form factors with purely algebraic f₅ global bound/peak, formal Erratum e001 proofs, Eq. (17)–(18) Pauli closed forms, Chebyshev/median-of-means Theorems 1–2, and general k-copy unbiasedness / SWAP purity / Eq. (E1) tensor factorization / Eq. (19) product variance bounds are formally proved in Lean 4 using only propext, Classical.choice, and Quot.sound. Remaining boundaries: continuous Haar integration over U(D) and the continuous GUE Gaussian random-matrix eigenvalue measure (producing the Wigner semicircle autocorrelation r(t) = J₁(2t)/t as D → ∞) are entered via the exact S₄ Weingarten contraction and an explicit autocorrelation parameter/function r(t) rather than measure-theoretic Haar/GUE integration; for general non-maximally-mixed states ρ ≠ I/D, the 6th-order leading-D Appendix B diagrammatic variance kernel (with Erratum e001 repair ρ_d → diag(ρ)) is taken as the input bound rather than derived from continuous 6th-order U(D) Weingarten integration; and numerical Monte Carlo plots in Figs. 4–6 are outside algebraic scope.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.operator_three_sector_decomp": {
+              "coverage": "full",
+              "note": "Exact orthogonal three-sector decomposition A = (Tr(A)/D) I + A_o + A_d (Eqs. (7), (A5))."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_mul_three_sector": {
+              "coverage": "full",
+              "note": "Exact Hilbert–Schmidt trace orthogonality Tr(AB) = Tr(A)Tr(B)/D + Tr(A_o B_o) + Tr(A_d B_d)."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_shadowChannel": {
+              "coverage": "full",
+              "note": "Eq. (1): trace preservation Tr(M(A)) = Tr(A) of the finite-ensemble measure-and-prepare shadow channel."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.shadowChannel_one": {
+              "coverage": "full",
+              "note": "Eq. (1): unitality M(I) = I of every random-unitary shadow channel."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.trace_mul_shadowChannel": {
+              "coverage": "full",
+              "note": "Trace self-adjointness Tr(A M(B)) = Tr(M(A) B) of every random-unitary shadow channel."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.classicalShadow_unbiased": {
+              "coverage": "full",
+              "note": "Eq. (2): applying any ℂ-linear inverse M⁻¹ of shadowChannel to snapshots yields E[ρ̂] = ρ."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.linear_estimator_unbiased": {
+              "coverage": "full",
+              "note": "Eq. (3): single-shot classical shadow observable estimator ô = Re Tr(O ρ̂) is unbiased under shadowShotLaw."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.nonlinear_twoCopy_product_unbiased": {
+              "coverage": "full",
+              "note": "Eq. (4): independent two-copy shadow product Tr(O (ρ̂₁ ⊗ ρ̂₂)) is unbiased for Tr(O (ρ ⊗ ρ))."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.empiricalTwoCopyUStat_unbiased": {
+              "coverage": "full",
+              "note": "Eq. (4): exact finite-sample U-statistic (1/(M(M-1))) ∑_{i≠j} Tr(O (ρ̂_i ⊗ ρ̂_j)) is unbiased for Tr(O (ρ ⊗ ρ))."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.phase_perm_equivariant_shadowChannel": {
+              "coverage": "full",
+              "note": "Eqs. (5)–(7): any finite unitary ensemble equivariant under quarter-turn diagonal phase gates and coordinate permutations satisfies M(ρ) = (Tr ρ / D) I + c_o ρ_o + c_d ρ_d with c_d + D c_o = 1."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD_add_mul_offRateD": {
+              "coverage": "full",
+              "note": "Eqs. (7)–(8): exact rate identity β_D(t)⁻¹ + D α_D(t)⁻¹ = 1."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offRateD_pos": {
+              "coverage": "full",
+              "note": "Eq. (8): strict positivity α_D(t)⁻¹ > 0 for all 2 ≤ D, |r₁| < 1, |r₂| ≤ 1."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD_pos_of_ge_three": {
+              "coverage": "full",
+              "note": "Eq. (8): strict positivity β_D(t)⁻¹ > 0 for all 3 ≤ D and |r₁| < 1."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD_pos_of_jensen": {
+              "coverage": "full",
+              "note": "Eq. (8): strict positivity β_D(t)⁻¹ > 0 for ALL 2 ≤ D under the real-spectrum Cauchy–Schwarz bound r(2t) ≥ 2 r(t)² - 1."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.weingarten_gue_factorized_lambda": {
+              "coverage": "restricted",
+              "note": "Eq. (8) & App. A: exact S₄ Weingarten evaluation under leading-D GUE spectral form factor Tr Λ(t) = D r(t), Tr Λ(2t) = D r(2t) reproduces λ_D(t) = ((D r(t)² + r(2t))² - 4 r(t)²)/((D+3)(D²-1)); continuous GUE eigenvalue measure deriving r(t) = J₁(2t)/t is parametrized via r."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.lambdaD_zero_time": {
+              "coverage": "full",
+              "note": "Eq. (9): λ_D(1, 1) = 1 / (D + 1) at t = 0."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.offRateD_zero_time": {
+              "coverage": "full",
+              "note": "Eq. (9): off-diagonal transmission rate vanishes identically α_D(0)⁻¹ = 0."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.diagRateD_zero_time": {
+              "coverage": "full",
+              "note": "Eq. (9): traceless-diagonal transmission rate equals β_D(0)⁻¹ = 1."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamChannel_zero_time": {
+              "coverage": "full",
+              "note": "Eq. (9): at t = 0, hamChannel D 1 1 ρ = diagPart ρ = (1/D) I + ρ_d."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.zero_time_channel_and_record_no_inverse": {
+              "coverage": "generalization",
+              "note": "Eq. (9): non-invertibility of both hamChannel D 1 1 and ZeroTimeReadout.record H 0 in EVERY finite dimension 2 ≤ D."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.upstream_zero_time_no_inverse_bridge": {
+              "coverage": "full",
+              "note": "Direct reuse bridge recovering locked upstream Qatlib.Papers.HuHamShad21.SourceStatements.ZeroTimeNoInverse."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamChannel_and_recon_long_time_twoDesign": {
+              "coverage": "full",
+              "note": "Eq. (10): at r₁ = r₂ = 0, hamChannel equals the unitary 2-design channel (ρ + Tr(ρ) I)/(D + 1) and hamRecon equals (D + 1) σ - Tr(σ) I."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tendsto_hamChannel_twoDesign": {
+              "coverage": "full",
+              "note": "Eq. (10): rigorous Filter.Tendsto convergence of λ_D, offRateD, diagRateD, and every matrix entry of hamChannel to twoDesignShadowChannel for any r(t) → 0."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamRecon_hamChannel": {
+              "coverage": "full",
+              "note": "Eq. (11): exact left inverse M⁻¹(M(ρ)) = ρ whenever offRateD ≠ 0 and diagRateD ≠ 0."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamChannel_hamRecon": {
+              "coverage": "full",
+              "note": "Eq. (11): exact right inverse M(M⁻¹(σ)) = σ."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.hamRecon_eq_eleven": {
+              "coverage": "full",
+              "note": "Eq. (11): explicit unit-trace snapshot reconstruction ρ̂ = (1/D) I + α_D σ̂_o + β_D σ̂_d."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.maxMixed_secondMoment_hamChannel": {
+              "coverage": "full",
+              "note": "Exact zero-approximation finite-D second moment on ρ = I/D: E[ô²] = (α_D/D) Tr(O_o²) + (β_D/D) Tr(O_d²)."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.varianceKernel_traceless": {
+              "coverage": "full",
+              "note": "Eq. (15) & Eq. (C3): for traceless O, V[O⊗²] = V[O_o⊗²] + V[O_d⊗²] + V[O_o ⊗ O_d]."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.variance_le_secondMoment": {
+              "coverage": "full",
+              "note": "Eq. (14): Var(ô) = E[ô²] - (E[ô])² ≤ E[ô²]."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadowScore_add_scalar": {
+              "coverage": "full",
+              "note": "Main Text p. 3 & App. C: adding c I shifts ô by c and leaves Var(ô) invariant."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.chebyshev_sample_complexity": {
+              "coverage": "full",
+              "note": "Eqs. (12)–(13): M ≥ V / (ε δ²) implies Pr(|o_avg - o| ≥ δ) ≤ ε."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.theorem1_offDiag_sample_complexity": {
+              "coverage": "restricted",
+              "note": "Theorem 1: off-diagonal observable copy complexity M ≥ Tr(O_o²) F_o / (ε δ²), assuming single-shot second-moment upper bound (unconditionally discharged on ρ = I/D)."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.theorem2_diag_sample_complexity": {
+              "coverage": "restricted",
+              "note": "Theorem 2: traceless-diagonal observable copy complexity M ≥ Tr(O_d²) F_d / (ε δ²), assuming single-shot second-moment upper bound (unconditionally discharged on ρ = I/D)."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.unconditional_maxMixed_theorems_one_and_two": {
+              "coverage": "full",
+              "note": "Unconditional end-to-end Theorems 1 & 2 on ρ = I/D directly from shadowShotLaw without diagrammatic assumptions."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.characteristic_decay_time_eq": {
+              "coverage": "full",
+              "note": "Main Text p. 5: exact scale equation D · (t_d^{-3/2})⁴ = 1 at t_d = D^{1/6}."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.intermediate_window_simultaneous_advantage": {
+              "coverage": "restricted",
+              "note": "Main Text pp. 4–5: for c₁ ≤ |r(t)| ≤ c₂ < 1, simultaneously F_o ≤ (1 - c₂⁴)⁻¹ + 2/D = O(1) and F_d = O(1/D) (analytic Bessel J₁(2t)/t zero locations entered via band hypothesis on r)."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.powerLaw_intermediate_window_advantage": {
+              "coverage": "restricted",
+              "note": "Main Text pp. 4–5: for c₁ D^{-α} ≤ |r(t)| ≤ c₂ < 1 (0 ≤ α < 1/4, corresponding to 1 ≲ t ≪ D^{1/6}), F_o = O(1) while F_d ≤ c₁⁻⁴ D^{4α - 1} + O(D^{-1/2}) → 0."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.intermediate_window_pauli_constant_diag_copies": {
+              "coverage": "full",
+              "note": "Main Text pp. 4–5: in the intermediate band, diagonal Pauli variance Tr(O_d²) F_d ≤ 7/c₁⁴ + 1/c₁² + 2/c₁⁸ = O(1) independent of D = 2^N (factor-D speedup over 2-design) while off-diagonal Pauli variance stays O(D)."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.gram4_mul_wg4_eq_delta": {
+              "coverage": "full",
+              "note": "Appendix A: exact symbolic proof of the 24×24 S₄ Weingarten inverse G · Wg = I for all D ≠ 0, ±1, ±2, ±3."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.spectralTensorSum_eq_evalSpecMon4": {
+              "coverage": "full",
+              "note": "Appendix A Eq. (A2): exact evaluation of the 4-fold unitary spectral contraction P_Λ(τ) across all 15 orbit partitions of S₄."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.weingarten_fourth_moment_exact": {
+              "coverage": "full",
+              "note": "Appendix A Eqs. (A2)–(A6): exact closed-form 4th-moment Weingarten contraction for arbitrary unitary spectrum sums S₁, S₁*, S₂, S₂*."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.weingarten_fourth_moment_spectrum": {
+              "coverage": "restricted",
+              "note": "Appendix A: exact spectral fourth-moment evaluation for any diagonal unitary phase spectrum Λ = diag(z_1, …, z_D); continuous U(D) Haar measure is represented by its exact Weingarten formula."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1_eq_simplified": {
+              "coverage": "full",
+              "note": "Appendix B Eq. (B7): exact rational simplification f₁(r) = (1 + 2 r²) / (1 + r²)²."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f3_eq_simplified": {
+              "coverage": "full",
+              "note": "Appendix B Eq. (B7): exact rational simplification f₃(D, r) = 2 D r⁴ / ((1 - r²)(1 + r²)²)."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1_add_f3_div_D": {
+              "coverage": "full",
+              "note": "Appendix B/C exact unification identity f₁(r) + f₃(D, r) / D = 1 / (1 - r⁴)."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f6_eq_r_sq_div_D": {
+              "coverage": "full",
+              "note": "Appendix B Eq. (B7): exact simplification f₆(D, r) = r² / D."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f1_bounds": {
+              "coverage": "full",
+              "note": "Appendix B Eq. (B11) & Fig. 3: global range 3/4 < f₁(r) ≤ 1 for |r| < 1."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f2_bounds": {
+              "coverage": "full",
+              "note": "Appendix B Eq. (B11) & Fig. 3: global range 3/2 < f₂(r) ≤ 2 for |r| < 1."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5_le_global": {
+              "coverage": "full",
+              "note": "Appendix B Eq. (B16) & Eq. (C7): purely algebraic global bound f₅(D, r) ≤ 9/4 + (3√3/16) √D for all r ∈ ℝ, D > 0."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5_at_peak_eq": {
+              "coverage": "full",
+              "note": "Appendix B Eq. (B16): exact peak f₅(D, r) = 5/4 + (3√3/16) √D at D r⁴ = 3."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f5_sub_two_exact": {
+              "coverage": "full",
+              "note": "Appendix B Eq. (B15): exact expansion f₅(D, r) - 2 = (2 D r⁴ + D² r⁶ - 2 D² r⁸) / (1 + D r⁴)²."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo_sub_literalFo": {
+              "coverage": "full",
+              "note": "Erratum e001 exact algebraic gap: F_o(corrected) - F_o(literal) = f₃(D, r) / D."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.erratum_e001_pauli_contradiction": {
+              "coverage": "restricted",
+              "note": "Erratum e001: proves printed Eq. (16)/(B9)/(D1) traceless Tr(O_o² ρ_d) = 0 on every off-diagonal Pauli operator gives F_o^{lit} ≤ 1 + 2/D, contradicting Eqs. (C5) & (18), while full diag(ρ) restores 1/(1 - r⁴) + f₂/D; leading-D 6th-order diagrammatic weights f₁..f₈ are analyzed rather than derived from continuous 6th-order Haar integration."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.erratum_e001_maxMixed_contradiction": {
+              "coverage": "full",
+              "note": "Erratum e001 on ρ = I/D: literal Eq. (16)/(B9) stays bounded by 1 + 2/D while corrected diag(ρ) matches the exact shadowShotLaw second moment α_D/D → 1/(1 - r⁴)."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.erratum_e001_qubit_pauliX_witness": {
+              "coverage": "full",
+              "note": "Concrete single-qubit Pauli-X Erratum e001 separation witness at D = 2, r = 9/10: literalFo ≤ 2 < 3.5 < Fo."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.correctedOffDiagVar_eq_mul_Fo": {
+              "coverage": "full",
+              "note": "Appendix C Eq. (C4): V[O_o⊗²] = Tr(O_o²) F_o(t)."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.diagVar_eq_mul_Fd": {
+              "coverage": "full",
+              "note": "Appendix C Eq. (C6): V[O_d⊗²] = Tr(O_d²) F_d(t)."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo_and_Fd_long_time_le_three": {
+              "coverage": "full",
+              "note": "Eq. (17) & Appendix C: at t → ∞ (r = 0), F_o(∞) = F_d(∞) = 1 + 2 Tr(O² ρ) / Tr(O²) ≤ 3 for every nonzero Hermitian observable and density operator."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.appendixD_case3_projector_ratio": {
+              "coverage": "full",
+              "note": "Appendix D Case 3: for ρ = |b⟩⟨b| and O_d = |b⟩⟨b| - I/D, Tr(O_d² ρ)/Tr(O_d²) = (D - 1)/D, explaining why the f₅ ~ √D peak dominates."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_f3_early_time_asymptotic": {
+              "coverage": "restricted",
+              "note": "Appendix B Eq. (B12) & Appendix D Eq. (D2): exact early-time limit t² f₃(D, r(t)) → D / 2 under Eq. (B10) quadratic expansion (1 - r(t))/t² → 1/2."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_formFactors_long_time": {
+              "coverage": "full",
+              "note": "Appendix B/C: rigorous Filter.Tendsto long-time limits of all form factors as r(t) → 0."
+            }
+          }
+        },
+        "c011": {
+          "core": false,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kCopyEstimate_unbiased": {
+              "coverage": "full",
+              "note": "Appendix E: exact k-copy nonlinear shadow unbiasedness E[Tr(O (ρ̂₁ ⊗ ⋯ ⊗ ρ̂_k))] = Re Tr(O ρ⊗k) for EVERY k : ℕ."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.swap_purity_unbiased": {
+              "coverage": "full",
+              "note": "Eq. (4) & Appendix E: exact SWAP purity estimator E[Tr(S (ρ̂₁ ⊗ ρ̂₂))] = Re Tr(ρ²)."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.kCopy_product_secondMoment_factorizes": {
+              "coverage": "full",
+              "note": "Appendix E Eq. (E1): exact factorization E[kCopyEstimate(⊗_j O_j)²] = ∏_j E[hamShadowScore(O_j)²] for arbitrary k-copy Hermitian product observables."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.appendixE_eqE1_general_kCopy_factorization": {
+              "coverage": "full",
+              "note": "Appendix E Eq. (E1): exact tensor factorization of E[Tr(O ρ̂⊗k)²] through the single-copy second-moment kernel for arbitrary (possibly entangled) k-copy observables O."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.sectorFormFactor_long_time": {
+              "coverage": "full",
+              "note": "Appendix E Eq. (E4): long-time values of all eight sector form factors F_{(o,o)} = F_{(d,d)} = 3, F_{(o,d)} = F_{(d,o)} = 2, scalar cross factors = 0."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.single_leg_sector_upper_bounds": {
+              "coverage": "full",
+              "note": "Appendix E Eq. (E5): proves the Tr(A² ρ) ≤ Tr(A²) leg contraction step giving V[O_o⊗²] ≤ Tr(O_o²) F_{(o,o)} and V[O_d⊗²] ≤ Tr(O_d²) F_{(d,d)}."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.eq19_nonlinear_kCopy_product_variance_bound": {
+              "coverage": "restricted",
+              "note": "Eq. (19) & Appendix E Eq. (E5): k-copy product variance bound E[ô_k²] ≤ Tr(O²) ∏_j F_{α_j}(t) under legwise diagrammatic bounds."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.eq19_general_kCopy_batch_complexity": {
+              "coverage": "restricted",
+              "note": "Eq. (19) & Appendix E Eq. (E5): general k-copy batch Chebyshev copy complexity under the Eq. (E5) sector sum bound."
+            }
+          }
+        },
+        "c012": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.pauli_formFactors_exact_and_error": {
+              "coverage": "full",
+              "note": "Eq. (18), Eq. (C5), Eq. (C7): exact finite-D Pauli form factors F_o = 1/(1 - r⁴) + f₂/D and F_d = 1/(1 + D r⁴) + f₅/D with explicit error bounds ≤ 2/D and ≤ 9/(4D) + (3√3/16)/√D."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_alphaD_div_D_eq_inv_one_sub_r4": {
+              "coverage": "full",
+              "note": "Eq. (18): exact large-D limit of the maximally mixed off-diagonal second moment α_D(r, r₂)/D → 1/(1 - r⁴)."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_betaD_div_D_ratio_eq_one": {
+              "coverage": "full",
+              "note": "Eq. (18): exact large-D ratio equivalence (1 + D r⁴)(β_D(r, r₂)/D) → 1 for the maximally mixed diagonal second moment."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.scrambling_beat_peak": {
+              "coverage": "restricted",
+              "note": "Main Text p. 4 & Eq. (18): exact scrambling-beat peak f₄(D, r(t_k)) = 1 (global maximum) and F_d = 1 + 2/D at every zero r(t_k) = 0; zeros of J₁(2t)/t are parametrized via r(t_k) = 0."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4_eq_one_iff": {
+              "coverage": "full",
+              "note": "Exact characterization f₄(D, r) = 1 ↔ r = 0 for all D > 0."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.f4_zero_time": {
+              "coverage": "full",
+              "note": "Eq. (18): zero-time diagonal form factor f₄(D, 1) = 1 / (1 + D) ~ 1/D."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Time and Hilbert-space-dimension asymptotics of the Hamiltonian-driven channel and variance form factors: long-time convergence to the unitary 2-design channel (Eq. (10)), early-time t⁻² divergence of f₃ and F_o (Eqs. (B12), (D2)), long-time limits f₁ → 1, f₂ → 2, f₄ → 1, f₅ → 2 and F_o(∞) = F_d(∞) ≤ 3 (Eqs. (17), (B11)–(B15)), uniform vanishing f₅/D = O(D^{-1/2}) → 0 and large-D Pauli convergence to 1/(1 - r⁴) and 1/(1 + D r⁴) (Eqs. (18), (C5), (C7)), exact peak scaling f₅ = Θ(√D) (Eq. (B16)), scrambling beats at zeros of r(t) up to t_d = D^{1/6}, and the intermediate-time window 1 ≲ t ≪ D^{1/6} achieving F_o = O(1) and F_d = O(1/D).",
+      "boundary": "Rigorous Filter.Tendsto limits prove long-time 2-design channel convergence for any r(t) → 0, early-time t² f₃(D, r(t)) → D/2 under Eq. (B10)'s (1 - r(t))/t² → 1/2, early/long-time limits and ratios of all Appendix B form factors, uniform vanishing of f₅(D, r)/D = O(D^{-1/2}) → 0, large-D convergence of the exact maximally-mixed second moment α_D/D → 1/(1 - r⁴) and (1 + D r⁴)(β_D/D) → 1, the exact scale t_d = D^{1/6}, and both constant-band and power-law intermediate-window simultaneous advantage theorems. Remaining boundary: the analytic Bessel function asymptotics J₁(2t)/t = 1 - t²/2 + O(t⁴), J₁(2t)/t ~ t^{-3/2}, and the discrete sequence of Bessel zeros x_k/2 are entered as explicit hypotheses on the autocorrelation function r(t) rather than proved from the Bessel differential equation in Mathlib.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction.tendsto_hamChannel_twoDesign": {
+              "coverage": "full",
+              "note": "Eq. (10): Filter.Tendsto convergence of λ_D, offRateD, diagRateD, and hamChannel to twoDesignShadowChannel as r(t) → 0."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.characteristic_decay_time_eq": {
+              "coverage": "full",
+              "note": "Main Text p. 5: exact characteristic beat-decay scale t_d = D^{1/6} where D (t_d^{-3/2})⁴ = 1."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.intermediate_window_simultaneous_advantage": {
+              "coverage": "restricted",
+              "note": "Main Text pp. 4–5: simultaneous F_o = O(1) and F_d = O(1/D) in the intermediate band c₁ ≤ |r(t)| ≤ c₂ < 1."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.powerLaw_intermediate_window_advantage": {
+              "coverage": "restricted",
+              "note": "Main Text pp. 4–5: simultaneous F_o = O(1) and F_d = O(D^{4α - 1}) + O(D^{-1/2}) → 0 across the full power-law window c₁ D^{-α} ≤ |r(t)| ≤ c₂ < 1 (0 ≤ α < 1/4)."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.intermediate_window_pauli_constant_diag_copies": {
+              "coverage": "full",
+              "note": "Main Text pp. 4–5: constant O(1) diagonal Pauli variance Tr(O_d²) F_d vs Θ(D) for 2-design shadows."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_f1_f2_early_time": {
+              "coverage": "full",
+              "note": "Appendix B Eq. (B11): f₁(r(t)) → 3/4 and f₂(r(t)) → 3/2 as r(t) → 1."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_formFactors_long_time": {
+              "coverage": "full",
+              "note": "Appendix B Eqs. (B11), (B14)–(B15): long-time Filter.Tendsto limits of f₁, f₂, f₃, f₄, f₅, f₇, f₈ as r(t) → 0."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_f3_early_time_asymptotic": {
+              "coverage": "restricted",
+              "note": "Appendix B Eq. (B12) & Appendix D Eq. (D2): exact early-time limit t² f₃(D, r(t)) → D / 2 given (1 - r(t))/t² → 1/2."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_f3_f4_long_time_ratios": {
+              "coverage": "full",
+              "note": "Appendix B Eqs. (B13)–(B14): leading long-time ratios f₃ / (2 D r⁴) → 1 and (1 - f₄) / (D r⁴) → 1."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_f5_div_D_bound_zero": {
+              "coverage": "full",
+              "note": "Appendix C Eq. (C7): uniform O(D^{-1/2}) vanishing of f₅(D, r)/D → 0 as D → ∞."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.Fo_and_Fd_long_time_le_three": {
+              "coverage": "full",
+              "note": "Eq. (17): long-time limit F_o(∞) = F_d(∞) = 1 + 2 Tr(O² ρ) / Tr(O²) ≤ 3."
+            }
+          }
+        },
+        "c012": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.pauli_formFactors_exact_and_error": {
+              "coverage": "full",
+              "note": "Eq. (18), (C5), (C7): explicit finite-D error bounds |F_o - (1 - r⁴)⁻¹| ≤ 2/D and |F_d - (1 + D r⁴)⁻¹| ≤ 9/(4D) + (3√3/16)/√D."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_alphaD_div_D_eq_inv_one_sub_r4": {
+              "coverage": "full",
+              "note": "Eq. (18): large-D convergence of exact maximally mixed off-diagonal factor α_D/D → 1/(1 - r⁴)."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.tendsto_betaD_div_D_ratio_eq_one": {
+              "coverage": "full",
+              "note": "Eq. (18): large-D ratio equivalence (1 + D r⁴)(β_D/D) → 1."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.scrambling_beat_peak": {
+              "coverage": "restricted",
+              "note": "Main Text p. 4 & Eq. (18): scrambling-beat global maximum f₄(D, r(t_k)) = 1 at every zero r(t_k) = 0."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The source paper only motivates Hamiltonian-driven shadow tomography as an alternative to deep random circuits on NISQ devices; the scrambling unitary is the abstract time evolution U(t) = e^{-iHt} of a non-local GUE random Hamiltonian, and the paper contains no gate-level circuit construction, depth bound, or circuit-complexity result (local Hamiltonians are explicitly deferred to future work). Consistent with the locked reference Metadata v4.0.4, there is no applicable circuit-model target to grade."
+    },
+    "resource": {
+      "target": "Fresh-copy sample complexity of Hamiltonian-driven shadow tomography: Chebyshev bound M ≥ Var(ô)/(ε δ²) (Eq. (13)), Theorems 1–2 giving O(Tr(O_o²) F_o(t)/(ε δ²)) and O(Tr(O_d²) F_d(t)/(ε δ²)) copies, intermediate-window constant-copy O(1/(ε δ²)) diagonal Pauli estimation (factor-D reduction over 2-design shadows) while preserving O(D/(ε δ²)) off-diagonal Pauli complexity, multi-observable shared-record median-of-means copy budgets, and k-copy batch copy complexity for nonlinear functions Tr(O ρ⊗k).",
+      "boundary": "Formalizes exact finite-sample Chebyshev copy budgets M ≥ V/(ε δ²) for both ≥ δ and > δ deviation events, Theorems 1–2 (general and unconditional finite-D on ρ = I/D), exact constant-copy intermediate-window diagonal Pauli variance bound Tr(O_d²) F_d ≤ 7/c₁⁴ + 1/c₁² + 2/c₁⁸ = O(1) independent of D, shared-record median-of-means simultaneous copy budget medianShotBudget |Z| v δ ε for finite observable families, and k-copy batch copy complexity for Eq. (19). Remaining boundaries: for general non-maximally-mixed states ρ ≠ I/D, the single-shot second-moment input E[ô²] ≤ Tr(O²) F relies on the leading-D diagrammatic variance kernel (with Erratum e001 repair) rather than a finite-D continuous GUE 6th-moment proof, and the intermediate-window band c₁ ≤ |r(t)| ≤ c₂ < 1 is stated directly on the autocorrelation r(t) rather than via analytic Bessel-zero bounds.",
+      "claims": {
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.chebyshev_sample_complexity": {
+              "coverage": "full",
+              "note": "Eq. (13): exact Chebyshev sample complexity M ≥ V / (ε δ²) ⇒ Pr(|o_avg - o| ≥ δ) ≤ ε."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.theorem1_offDiag_sample_complexity": {
+              "coverage": "restricted",
+              "note": "Theorem 1: off-diagonal copy bound M ≥ Tr(O_o²) F_o / (ε δ²) from single-shot second-moment bound."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.theorem2_diag_sample_complexity": {
+              "coverage": "restricted",
+              "note": "Theorem 2: traceless-diagonal copy bound M ≥ Tr(O_d²) F_d / (ε δ²) from single-shot second-moment bound."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.unconditional_maxMixed_theorems_one_and_two": {
+              "coverage": "full",
+              "note": "Unconditional finite-D Theorems 1–2 copy guarantees on ρ = I/D without diagrammatic assumptions."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.hamShadow_shared_median_confidence": {
+              "coverage": "generalization",
+              "note": "Simultaneous multi-observable shared-record median-of-means copy budget medianShotBudget |Z| v δ ε."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear.intermediate_window_pauli_constant_diag_copies": {
+              "coverage": "full",
+              "note": "Main Text pp. 4–5: intermediate-window diagonal Pauli variance Tr(O_d²) F_d = O(1) independent of D (factor-D copy reduction over 2-design shadows) while off-diagonal Pauli variance remains O(D)."
+            },
+            "QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors.intermediate_window_simultaneous_advantage": {
+              "coverage": "restricted",
+              "note": "Simultaneous F_o = O(1) and F_d = O(1/D) form-factor bounds in the intermediate band c₁ ≤ |r(t)| ≤ c₂ < 1."
+            }
+          }
+        }
+      }
+    }
+  }
+}
