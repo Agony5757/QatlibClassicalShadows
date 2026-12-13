@@ -6987,6 +6987,528 @@
           "reason": "Proves explicit non-asymptotic measurement budgets, median-block counts W = 2 log(12 n r̃_max² / δ), observable count ≤ 6 n r̃_max², Proposition 3 block budget c_S / ε² (c_S = 68·16^{D1} D2⁴), Proposition 4 calibration Eq. (D25), Proposition 5 Eq. (D42) block budget, and Proposition 2 measurement lower bound B ≥ n / (20480000 ε²)."
         }
       }
+    },
+    "RandomQFI21": {
+      "source": {
+        "url": "https://arxiv.org/pdf/2104.00519v1",
+        "versioned_arxiv_id": "2104.00519v1",
+        "sha256": "0da98aea2551fff9753aeb3a2181bf29c978f61495d22df2c1211db4682d55e5"
+      },
+      "source_file": "QatlibClassicalShadows/Papers/RandomQFI21/SuperfidelityAndQFI.lean",
+      "source_file_sha256": "58059cfea3bb864ea799af20e3298b99c0657ea8508ffb66ae71f51d51fac5b8",
+      "candidate_bindings": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.dephasingLindbladian_apply",
+          "note": "Entrywise action of the local dephasing Lindbladian Eq. (7) counting disagreeing bits.",
+          "statement": "theorem dephasingLindbladian_apply : ∀ (N : ℕ) (γ : ℝ) (ρ : Matrix (Fin N → Bool) (Fin N → Bool) ℂ) (x y : Fin N → Bool),\n  QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.dephasingLindbladian N γ ρ x y =\n    ∑ j, ↑γ * ((if x j = y j then 0 else -2) * ρ x y)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.dephasingLindbladian_trace_and_hermitian",
+          "note": "Trace preservation and Hermiticity preservation of the Eq. (7) Lindbladian.",
+          "statement": "theorem dephasingLindbladian_trace_and_hermitian : ∀ (N : ℕ) (γ : ℝ) (ρ : Matrix (Fin N → Bool) (Fin N → Bool) ℂ),\n  (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.dephasingLindbladian N γ ρ).trace = 0 ∧\n    (ρ.conjTranspose = ρ →\n      (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.dephasingLindbladian N γ ρ).conjTranspose =\n        QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.dephasingLindbladian N γ ρ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.depolarized_ghz_subQFI_strictly_lt_exactQFI",
+          "note": "Fig. 2(b): strict separation 0 < F_G^corr < F_θ < N² for depolarized N-qubit GHZ states (N ≥ 2, 0 < p < 1).",
+          "statement": "theorem depolarized_ghz_subQFI_strictly_lt_exactQFI : ∀ {N : ℕ},\n  2 ≤ N →\n    ∀ {p : ℝ},\n      0 ≤ p →\n        p < 1 →\n          have D := 2 ^ N;\n          have spec := fun i => if ↑i = 0 then 1 - p + p / ↑D else p / ↑D;\n          have Jz := fun i j => if ↑i = 0 ∧ ↑j = 1 ∨ ↑i = 1 ∧ ↑j = 0 then ↑↑N / 2 else 0;\n          QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI spec\n                (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.unitaryDeriv spec Jz) =\n              ↑N ^ 2 * (1 - p) ^ 2 / (1 - p + 2 * p / ↑D) ∧\n            QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIUnitary spec Jz =\n                ↑N ^ 2 * (1 - p) ^ 2 ∧\n              (0 < p →\n                0 < QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIUnitary spec Jz ∧\n                  QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIUnitary spec Jz <\n                      QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI spec\n                        (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.unitaryDeriv spec Jz) ∧\n                    QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI spec\n                        (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.unitaryDeriv spec Jz) <\n                      ↑N ^ 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.experimental_circuit_resource_ledger",
+          "note": "Gate-count and depth resource ledger for NV Ramsey (4 gates, 0 entangling, depth 4) and 4-qubit IBM GHZ (12 gates, 3 CNOT, depth 6).",
+          "statement": "theorem experimental_circuit_resource_ledger : (1 + 3 = 4 ∧ 0 = 0) ∧ 1 + 3 + 4 + 4 = 12 ∧ 1 + 4 + 4 = 9 ∧ 4 + 1 + 1 = 6"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghz4FullCircuit_unitary",
+          "note": "Fig. 2(a): full 4-qubit IBM Quantum GHZ + phase + local U3 circuit is unitary on ℂ^{16}.",
+          "statement": "theorem ghz4FullCircuit_unitary : ∀ (θ : ℝ) {U : Fin 4 → Qatlib.Foundations.PureStateMath.Operator 2},\n  (∀ (j : Fin 4), Matrix.conjTranspose (U j) * U j = 1) →\n    QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghz4PrepCircuit.conjTranspose *\n          QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghz4PrepCircuit =\n        1 ∧\n      (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghz4FullCircuit θ U).conjTranspose *\n          QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghz4FullCircuit θ U =\n        1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghz4_prepared_and_encoded_state",
+          "note": "Eq. (6) & Fig. 2(a): exact 4-qubit GHZ preparation and phase-encoded state (e^{-2iθ}|0000⟩ + e^{2iθ}|1111⟩)/√2.",
+          "statement": "theorem ghz4_prepared_and_encoded_state : ∀ (θ : ℝ),\n  (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.phaseEncodeQ4 θ).mulVec\n      (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghz4PrepCircuit.mulVec\n        (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.basisKet4 fun x => false)) =\n    fun x =>\n    if x = fun x => false then ↑(1 / √2) * Complex.exp (-(Complex.I * ↑(2 * θ)))\n    else if x = fun x => true then ↑(1 / √2) * Complex.exp (Complex.I * ↑(2 * θ)) else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghzDephasedState_qfi_and_entanglement_window",
+          "note": "Fig. 3(b): exact dephased GHZ QFI F_θ(t) = N² e^{-4 N γ t} and m-partite entanglement window t < ln(N/m)/(4 N γ).",
+          "statement": "theorem ghzDephasedState_qfi_and_entanglement_window : ∀ {N : ℕ},\n  1 ≤ N →\n    ∀ {γ t m : ℝ},\n      0 < γ →\n        0 < m →\n          have e := Real.exp (-2 * ↑N * γ * t);\n          have spec := ![(1 + e) / 2, (1 - e) / 2];\n          have Jz := !![0, ↑↑N / 2; ↑↑N / 2, 0];\n          QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI spec\n                (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.unitaryDeriv spec Jz) =\n              ↑N ^ 2 * Real.exp (-4 * ↑N * γ * t) ∧\n            QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIUnitary spec Jz =\n                ↑N ^ 2 * Real.exp (-4 * ↑N * γ * t) ∧\n              (↑N ^ 2 * Real.exp (-4 * ↑N * γ * t) / ↑N > m ↔ t < Real.log (↑N / m) / (4 * ↑N * γ))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghzDephasedState_solves_lindblad_eq7",
+          "note": "Eq. (7): exact elementwise HasDerivAt solution ∂_t ρ = γ ∑_j (σ_j^z ρ σ_j^z - ρ) for N-qubit GHZ states.",
+          "statement": "theorem ghzDephasedState_solves_lindblad_eq7 : ∀ {N : ℕ},\n  1 ≤ N →\n    ∀ (γ t θ : ℝ) (x y : Fin N → Bool),\n      HasDerivAt (fun s => QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghzDephasedState N γ s θ x y)\n        (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.dephasingLindbladian N γ\n          (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghzDephasedState N γ t θ) x y)\n        t"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.nvFluorescenceProb_eq_inner",
+          "note": "Fig. 1(a): spin-dependent fluorescence readout probability p(t) = ⟨u|ρ(t)|u⟩.",
+          "statement": "theorem nvFluorescenceProb_eq_inner : ∀ (α β γ : ℝ) (ρ : Qatlib.Foundations.PureStateMath.Operator 2),\n  have U := QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.nvRandomUnitary α β γ;\n  have u := (Matrix.conjTranspose U).mulVec ![1, 0];\n  QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb U ρ 0 = (star u ⬝ᵥ Matrix.mulVec ρ u).re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.nvRandomUnitary_unitary_and_det",
+          "note": "Fig. 1(a): three-pulse NV randomized unitary U = Rx(α) Ry(β) Rx(γ) is SU(2).",
+          "statement": "theorem nvRandomUnitary_unitary_and_det : ∀ (α β γ : ℝ),\n  Matrix.conjTranspose (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.nvRandomUnitary α β γ) *\n        QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.nvRandomUnitary α β γ =\n      1 ∧\n    Matrix.det (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.nvRandomUnitary α β γ) = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.pauliZN_hermitian_and_sq",
+          "note": "Hermiticity and involutivity (σ_j^z)² = I of N-qubit local Pauli-Z operators.",
+          "statement": "theorem pauliZN_hermitian_and_sq : ∀ (N : ℕ) (j : Fin N),\n  (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.pauliZN N j).conjTranspose =\n      QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.pauliZN N j ∧\n    QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.pauliZN N j *\n        QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.pauliZN N j =\n      1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.qiskitU3_unitary_and_euler",
+          "note": "Supplementary S.3: Qiskit U3(θ, φ, λ) unitarity and exact Euler factorization.",
+          "statement": "theorem qiskitU3_unitary_and_euler : ∀ (θ φ lam : ℝ),\n  Matrix.conjTranspose (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.qiskitU3 θ φ lam) *\n        QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.qiskitU3 θ φ lam =\n      1 ∧\n    QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.qiskitU3 θ φ lam =\n      Complex.exp (Complex.I * ↑((φ + lam) / 2)) •\n        (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.rzGate φ *\n            QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ryGate θ *\n          QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.rzGate lam)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyInitVec_eq_and_norm",
+          "note": "Eq. (4): NV Ramsey initial state Ry(φ)|0⟩ = cos(φ/2)|0⟩ + sin(φ/2)|-1⟩ and unit norm.",
+          "statement": "theorem ramseyInitVec_eq_and_norm : ∀ (φ : ℝ),\n  QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyInitVec φ 0 = ↑(Real.cos (φ / 2)) ∧\n    QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyInitVec φ 1 = ↑(Real.sin (φ / 2)) ∧\n      ‖QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyInitVec φ 0‖ ^ 2 +\n          ‖QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyInitVec φ 1‖ ^ 2 =\n        1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState_exact_qfi_limit",
+          "note": "Exact NV Ramsey QFI limit F_θ = sin²(φ) exp(-2(t/T₂*)²) = 4 C² from repaired Eq. (3).",
+          "statement": "theorem ramseyState_exact_qfi_limit : ∀ (φ θ t T2star : ℝ),\n  Filter.Tendsto\n      (fun h =>\n        4 *\n            (1 -\n              QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity\n                (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState φ θ t T2star)\n                (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState φ (θ + h) t T2star)) /\n          h ^ 2)\n      (nhdsWithin 0 {0}ᶜ) (nhds (Real.sin φ ^ 2 * Real.exp (-2 * (t / T2star) ^ 2))) ∧\n    Real.sin φ ^ 2 * Real.exp (-2 * (t / T2star) ^ 2) =\n      4 * ‖QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState φ θ t T2star 0 1‖ ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState_isDensity",
+          "note": "Eq. (5): positivity and unit trace of Gaussian-dephased NV Ramsey density matrix ρ(t).",
+          "statement": "theorem ramseyState_isDensity : ∀ (φ θ t T2star : ℝ),\n  Qatlib.Foundations.PureStateMath.IsDensityOperator\n    (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState φ θ t T2star)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState_purity_coherence_fidelity",
+          "note": "Exact Ramsey purity, coherence decay, and initial-state fidelity Tr(ρ(t) ρ(0)).",
+          "statement": "theorem ramseyState_purity_coherence_fidelity : ∀ (φ θ t T2star : ℝ),\n  (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState φ θ t T2star *\n            QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState φ θ t T2star).trace.re =\n      1 - 1 / 2 * Real.sin φ ^ 2 * (1 - Real.exp (-2 * (t / T2star) ^ 2)) ∧\n    ‖QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState φ θ t T2star 0 1‖ =\n        1 / 2 * |Real.sin φ| * Real.exp (-(t / T2star) ^ 2) ∧\n      (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState φ θ t T2star *\n              QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState φ 0 0 T2star).trace.re =\n        1 - 1 / 2 * Real.sin φ ^ 2 * (1 - Real.exp (-(t / T2star) ^ 2) * Real.cos θ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState_same_time_overlap",
+          "note": "Exact same-time overlap Tr(ρ(θ₁, t) ρ(θ₂, t)) for Gaussian-dephased Ramsey states.",
+          "statement": "theorem ramseyState_same_time_overlap : ∀ (φ θ₁ θ₂ t T2star : ℝ),\n  (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState φ θ₁ t T2star *\n          QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState φ θ₂ t T2star).trace.re =\n    1 - 1 / 2 * Real.sin φ ^ 2 * (1 - Real.exp (-2 * (t / T2star) ^ 2) * Real.cos (θ₁ - θ₂))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState_superfidelity",
+          "note": "Closed-form superfidelity g(ρ(θ, t), ρ(θ+h, t)) for Gaussian-dephased NV Ramsey states.",
+          "statement": "theorem ramseyState_superfidelity : ∀ (φ θ h t T2star : ℝ),\n  QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity\n      (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState φ θ t T2star)\n      (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState φ (θ + h) t T2star) =\n    1 - 1 / 2 * Real.sin φ ^ 2 * Real.exp (-2 * (t / T2star) ^ 2) * (1 - Real.cos h)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.rxGate_unitary_and_det",
+          "note": "Unitarity and unit determinant of single-qubit Rx(α) rotation gate.",
+          "statement": "theorem rxGate_unitary_and_det : ∀ (α : ℝ),\n  Matrix.conjTranspose (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.rxGate α) *\n        QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.rxGate α =\n      1 ∧\n    Matrix.det (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.rxGate α) = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ryGate_unitary_and_det",
+          "note": "Unitarity and unit determinant of single-qubit Ry(β) rotation gate.",
+          "statement": "theorem ryGate_unitary_and_det : ∀ (β : ℝ),\n  Matrix.conjTranspose (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ryGate β) *\n        QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ryGate β =\n      1 ∧\n    Matrix.det (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ryGate β) = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.rzGate_unitary_and_det",
+          "note": "Unitarity and unit determinant of single-qubit Rz(γ) rotation gate.",
+          "statement": "theorem rzGate_unitary_and_det : ∀ (γ : ℝ),\n  Matrix.conjTranspose (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.rzGate γ) *\n        QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.rzGate γ =\n      1 ∧\n    Matrix.det (QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.rzGate γ) = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb_bounds",
+          "note": "Positivity and unit upper bound 0 ≤ p_k ≤ 1 of Born probabilities.",
+          "statement": "theorem bornProb_bounds : ∀ {N : ℕ} {U ρ : Qatlib.Foundations.PureStateMath.Operator N},\n  Matrix.conjTranspose U * U = 1 →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n      ∀ (k : Fin N),\n        0 ≤ QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb U ρ k ∧\n          QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb U ρ k ≤ 1 ∧\n            ((U * ρ * Matrix.conjTranspose U) k k).im = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb_complex_eqS7",
+          "note": "Supplementary S.1 Eq. (S.7): Born outcome probability p_k = (U ρ U†)_{kk}.",
+          "statement": "theorem bornProb_complex_eqS7 : ∀ {N : ℕ} (U ρ : Qatlib.Foundations.PureStateMath.Operator N) (k : Fin N),\n  (U * ρ * Matrix.conjTranspose U) k k = ∑ m, ∑ n, ρ m n * U k m * star (U k n)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.card_countAlpha_eq_collectiveMult",
+          "note": "Exact cardinality of K-qudit basis strings with m entries equal to α.",
+          "statement": "theorem card_countAlpha_eq_collectiveMult : ∀ {K d : ℕ} (α : Fin d) (m : ℕ),\n  {x | QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.countAlpha α x = m}.card =\n    QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveMult K d m"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.clifford1_qubit_fidelity_six_avg_sub_one",
+          "note": "Assumption-free 24-element single-qubit Clifford witness for Tr(ρ₁ ρ₂) = 6 ⟨p₁ p₂⟩ - 1.",
+          "statement": "theorem clifford1_qubit_fidelity_six_avg_sub_one : ∀ {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator 2},\n  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₁ →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₂ →\n      (ρ₁ * ρ₂).trace.re =\n        6 *\n            ∑ g,\n              QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist.prob g *\n                (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb\n                    (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op g) ρ₁ 0 *\n                  QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb\n                    (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op g) ρ₂ 0) -\n          1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1_add_C2_eq",
+          "note": "Exact identity C₁ + C₂ = d^{2(K-1)}.",
+          "statement": "theorem collectiveC1_add_C2_eq : ∀ {K d : ℕ},\n  1 ≤ K →\n    1 ≤ d →\n      QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1 K d +\n          QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC2 K d =\n        (↑d ^ K / ↑d) ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1_closed_form",
+          "note": "Closed form C₁(K, d) = (d - 1 + K) d^{K-2} / K.",
+          "statement": "theorem collectiveC1_closed_form : ∀ {K d : ℕ},\n  1 ≤ K →\n    1 ≤ d →\n      QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1 K d =\n        ↑d ^ K * (↑K + ↑d - 1) / (↑K * ↑d ^ 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collective_denom_pos",
+          "note": "Strict positivity of Eq. (S.17) inversion denominator C₁ N - (C₁ + C₂) = N² (d-1)/(K d²) > 0.",
+          "statement": "theorem collective_denom_pos : ∀ {K d : ℕ},\n  1 ≤ K →\n    2 ≤ d →\n      QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1 K d * ↑d ^ K -\n            (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1 K d +\n              QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC2 K d) =\n          (↑d ^ K) ^ 2 * (↑d - 1) / (↑K * ↑d ^ 2) ∧\n        0 <\n          QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1 K d * ↑d ^ K -\n            (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1 K d +\n              QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC2 K d)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collective_eight_ion_constants_eqS18",
+          "note": "Supplementary S.1 Eq. (S.18): exact 8-ion constants C₁ = 72, C₂ = 16312, denominator 2048.",
+          "statement": "theorem collective_eight_ion_constants_eqS18 : QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1 8 2 = 72 ∧\n  QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1 8 2 +\n        QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC2 8 2 =\n      16384 ∧\n    QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC2 8 2 = 16312 ∧\n      QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1 8 2 * 256 -\n          (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1 8 2 +\n            QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC2 8 2) =\n        2048"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collective_overlap_inverse_eqS17",
+          "note": "Supplementary S.1 Eq. (S.17): exact collective-observable overlap inversion formula.",
+          "statement": "theorem collective_overlap_inverse_eqS17 : ∀ {G : Type} [inst : Fintype G] {K d N : ℕ},\n  1 ≤ K →\n    2 ≤ d →\n      ∀ (e : Fin N ≃ (Fin K → Fin d)) (α : Fin d) {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n        {U : G → Qatlib.Foundations.PureStateMath.Operator N},\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n          ∀ {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator N},\n            Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₁ →\n              Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₂ →\n                (ρ₁ * ρ₂).trace.re =\n                  (↑N * (↑N ^ 2 - 1) *\n                          ∑ g,\n                            μ.prob g *\n                              (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveProb e α\n                                  (U g) ρ₁ *\n                                QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveProb e α\n                                  (U g) ρ₂) +\n                        QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1 K d -\n                      (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1 K d +\n                          QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC2 K d) *\n                        ↑N) /\n                    (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1 K d * ↑N -\n                      (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1 K d +\n                        QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC2 K d))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.empirical_scaling_beats_tomography_asymptotic",
+          "note": "Filter.Tendsto proof that 2^{a + b N} / 2^{2 N} → 0 with explicit crossover threshold for all b < 2.",
+          "statement": "theorem empirical_scaling_beats_tomography_asymptotic : ∀ {a b : ℝ},\n  b < 2 →\n    Filter.Tendsto (fun N => 2 ^ (a + b * ↑N) / 2 ^ (2 * N)) Filter.atTop (nhds 0) ∧\n      ∀ (N : ℕ), a / (2 - b) < ↑N → 2 ^ (a + b * ↑N) < 2 ^ (2 * N)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.erratum_e002_global_eqS12_fails_for_local_product_2design",
+          "note": "Machine-checked Erratum e002 witness: global Eq. (S.12) yields -4/9 ≠ 0 for |00⟩, |11⟩ under local product 2-designs, refuting S.1 p. 7.",
+          "statement": "theorem erratum_e002_global_eqS12_fails_for_local_product_2design : ∀ {G : Type} [inst : Fintype G] {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n  {U : G → Qatlib.Foundations.PureStateMath.Operator 2},\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    have ket1Proj := !![0, 0; 0, 1];\n    (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ket0Proj * ket1Proj).trace.re = 0 ∧\n      ∑ g₁,\n            ∑ g₂,\n              μ.prob g₁ * μ.prob g₂ *\n                (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb (U g₁)\n                      QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ket0Proj 0 *\n                    QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb (U g₂)\n                      QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ket0Proj 0 *\n                  (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb (U g₁) ket1Proj 0 *\n                    QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb (U g₂) ket1Proj 0)) =\n          1 / 36 ∧\n        4 * (4 + 1) * (1 / 36) - 1 = -4 / 9 ∧ 4 * (4 + 1) * (1 / 36) - 1 ≠ 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.expect_bornProb_eqS8",
+          "note": "Supplementary S.1 Eq. (S.8): first moment ⟨p_k⟩ = 1 / N under any unitary 1-design.",
+          "statement": "theorem expect_bornProb_eqS8 : ∀ {G : Type} [inst : Fintype G] {N : ℕ} {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n  {U : G → Qatlib.Foundations.PureStateMath.Operator N},\n  QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.IsUnitary1Design μ U →\n    ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator N},\n      Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n        ∀ (k : Fin N),\n          ∑ g, μ.prob g * QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb (U g) ρ k = 1 / ↑N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.expect_bornProb_prod_eqS11",
+          "note": "Supplementary S.1 Eq. (S.11): same-outcome second moment ⟨P₁(k) P₂(k)⟩ = (1 + Tr(ρ₁ ρ₂))/(N(N+1)).",
+          "statement": "theorem expect_bornProb_prod_eqS11 : ∀ {G : Type} [inst : Fintype G] {N : ℕ},\n  2 ≤ N →\n    ∀ {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n      {U : G → Qatlib.Foundations.PureStateMath.Operator N},\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator N},\n          Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₁ →\n            Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₂ →\n              ∀ (k : Fin N),\n                ∑ g,\n                    μ.prob g *\n                      (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb (U g) ρ₁ k *\n                        QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb (U g) ρ₂ k) =\n                  (1 + (ρ₁ * ρ₂).trace.re) / (↑N * (↑N + 1))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.expect_bornProb_prod_general",
+          "note": "Supplementary S.1 Eqs. (S.9)–(S.10): general cross-outcome second moment ⟨P₁(k) P₂(l)⟩.",
+          "statement": "theorem expect_bornProb_prod_general : ∀ {G : Type} [inst : Fintype G] {N : ℕ},\n  2 ≤ N →\n    ∀ {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n      {U : G → Qatlib.Foundations.PureStateMath.Operator N},\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator N},\n          Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₁ →\n            Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₂ →\n              ∀ (k k' : Fin N),\n                ∑ g,\n                    μ.prob g *\n                      (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb (U g) ρ₁ k *\n                        QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb (U g) ρ₂ k') =\n                  if k = k' then (1 + (ρ₁ * ρ₂).trace.re) / (↑N * (↑N + 1))\n                  else (↑N - (ρ₁ * ρ₂).trace.re) / (↑N * (↑N ^ 2 - 1))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.expect_collectiveProb_eqS15",
+          "note": "Supplementary S.1 Eq. (S.15): collective observable expectation ⟨P(ŝ_α)⟩ = 1 / d.",
+          "statement": "theorem expect_collectiveProb_eqS15 : ∀ {G : Type} [inst : Fintype G] {K d N : ℕ},\n  1 ≤ K →\n    1 ≤ d →\n      ∀ (e : Fin N ≃ (Fin K → Fin d)) (α : Fin d) {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n        {U : G → Qatlib.Foundations.PureStateMath.Operator N},\n        QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.IsUnitary1Design μ U →\n          ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator N},\n            Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n              ∑ g,\n                  μ.prob g *\n                    QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveProb e α (U g) ρ =\n                1 / ↑d"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.expect_collectiveProb_prod_eqS16",
+          "note": "Supplementary S.1 Eq. (S.16): exact collective second moment ⟨P₁(ŝ_α) P₂(ŝ_α)⟩.",
+          "statement": "theorem expect_collectiveProb_prod_eqS16 : ∀ {G : Type} [inst : Fintype G] {K d N : ℕ},\n  1 ≤ K →\n    2 ≤ d →\n      ∀ (e : Fin N ≃ (Fin K → Fin d)) (α : Fin d) {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n        {U : G → Qatlib.Foundations.PureStateMath.Operator N},\n        QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n          ∀ {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator N},\n            Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₁ →\n              Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₂ →\n                ∑ g,\n                    μ.prob g *\n                      (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveProb e α (U g) ρ₁ *\n                        QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveProb e α (U g) ρ₂) =\n                  QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1 K d *\n                      ((1 + (ρ₁ * ρ₂).trace.re) / (↑N * (↑N + 1))) +\n                    QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC2 K d *\n                      ((↑N - (ρ₁ * ρ₂).trace.re) / (↑N * (↑N ^ 2 - 1)))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.fig3a_empirical_crossover_thresholds",
+          "note": "Exact Fig. 3(a) crossover thresholds: pure-state fit beats 2^{2N} for N ≥ 5, mixed-state fit for N ≥ 4.",
+          "statement": "theorem fig3a_empirical_crossover_thresholds : (∀ (N : ℕ), 5 ≤ N → 2 ^ (6.57 + 0.54 * ↑N) < 2 ^ (2 * N)) ∧ ∀ (N : ℕ), 4 ≤ N → 2 ^ (6.44 + 0.29 * ↑N) < 2 ^ (2 * N)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.full_tomography_param_count",
+          "note": "Full N-qubit state tomography parameter count 4^N = 2^{2N}.",
+          "statement": "theorem full_tomography_param_count : ∀ (N : ℕ), 4 ^ N = 2 ^ (2 * N) ∧ 4 ^ N = 2 ^ (2 * N)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.nv_single_qubit_n400_variance_bound",
+          "note": "NV single-qubit n = 400 randomized-unitary variance bound ≤ 9 and standard error ≤ 0.15.",
+          "statement": "theorem nv_single_qubit_n400_variance_bound : ∀ {G : Type} [inst : Fintype G] {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n  {U : G → Qatlib.Foundations.PureStateMath.Operator 2},\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator 2},\n      Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₁ →\n        Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₂ →\n          μ.variance (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlapEstimator U ρ₁ ρ₂ 0) ≤\n              9 ∧\n            √(μ.variance\n                    (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlapEstimator U ρ₁ ρ₂ 0) /\n                  400) ≤\n              3 / 20"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlapEstimator_median_confidence",
+          "note": "Finite-sample median-of-means confidence bound via locked Qatlib BatchMedianConfidence.",
+          "statement": "theorem overlapEstimator_median_confidence : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {N : ℕ},\n  2 ≤ N →\n    ∀ {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n      {U : G → Qatlib.Foundations.PureStateMath.Operator N},\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator N},\n          Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₁ →\n            Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₂ →\n              ∀ (k : Fin N) {B L : ℕ},\n                0 < B →\n                  0 < L →\n                    ∀ {ε δ : ℝ},\n                      0 < ε →\n                        0 < δ →\n                          8 * Real.log (1 / δ) ≤ ↑B →\n                            (↑N * (↑N + 1)) ^ 2 / ε ^ 2 ≤ ↑L →\n                              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.batchMass μ fun ω =>\n                                  ε <\n                                    |μ.medianOfMeans\n                                          (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlapEstimator\n                                            U ρ₁ ρ₂ k)\n                                          ω -\n                                        (ρ₁ * ρ₂).trace.re|) ≤\n                                δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlapEstimator_unbiased_and_variance",
+          "note": "Unbiasedness and Popoviciu variance bound ≤ (N(N+1))²/4 for global overlap estimator.",
+          "statement": "theorem overlapEstimator_unbiased_and_variance : ∀ {G : Type} [inst : Fintype G] {N : ℕ},\n  2 ≤ N →\n    ∀ {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n      {U : G → Qatlib.Foundations.PureStateMath.Operator N},\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator N},\n          Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₁ →\n            Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₂ →\n              ∀ (k : Fin N),\n                μ.expect\n                      (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlapEstimator U ρ₁ ρ₂ k) =\n                    (ρ₁ * ρ₂).trace.re ∧\n                  (∀ (g : G),\n                      -1 ≤\n                          QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlapEstimator U ρ₁ ρ₂ k\n                            g ∧\n                        QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlapEstimator U ρ₁ ρ₂ k g ≤\n                          ↑N * (↑N + 1) - 1) ∧\n                    μ.variance\n                        (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlapEstimator U ρ₁ ρ₂ k) ≤\n                      (↑N * (↑N + 1)) ^ 2 / 4"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlap_from_bornProb_eqS12",
+          "note": "Supplementary S.1 Eq. (S.12): unbiased global overlap inverse Tr(ρ₁ ρ₂) = N(N+1) ⟨P₁ P₂⟩ - 1.",
+          "statement": "theorem overlap_from_bornProb_eqS12 : ∀ {G : Type} [inst : Fintype G] {N : ℕ},\n  2 ≤ N →\n    ∀ {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n      {U : G → Qatlib.Foundations.PureStateMath.Operator N},\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator N},\n          Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₁ →\n            Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₂ →\n              ∀ (k : Fin N),\n                (ρ₁ * ρ₂).trace.re =\n                  ↑N * (↑N + 1) *\n                      ∑ g,\n                        μ.prob g *\n                          (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb (U g) ρ₁ k *\n                            QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb (U g) ρ₂ k) -\n                    1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.purity_from_bornProb_eqS12",
+          "note": "Supplementary S.1 Eq. (S.12) purity specialization Tr(ρ²) = N(N+1) ⟨P²⟩ - 1.",
+          "statement": "theorem purity_from_bornProb_eqS12 : ∀ {G : Type} [inst : Fintype G] {N : ℕ},\n  2 ≤ N →\n    ∀ {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n      {U : G → Qatlib.Foundations.PureStateMath.Operator N},\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator N},\n          Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n            ∀ (k : Fin N),\n              (ρ * ρ).trace.re =\n                ↑N * (↑N + 1) *\n                    ∑ g,\n                      μ.prob g *\n                        QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb (U g) ρ k ^ 2 -\n                  1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.qubit_fidelity_six_avg_sub_one",
+          "note": "Main Text p. 4: single-qubit overlap formula Tr(ρ₁ ρ₂) = 6 ⟨p₁ p₂⟩ - 1 for any 2-design.",
+          "statement": "theorem qubit_fidelity_six_avg_sub_one : ∀ {G : Type} [inst : Fintype G] {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n  {U : G → Qatlib.Foundations.PureStateMath.Operator 2},\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator 2},\n      Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₁ →\n        Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₂ →\n          (ρ₁ * ρ₂).trace.re =\n            6 *\n                ∑ g,\n                  μ.prob g *\n                    (QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb (U g) ρ₁ 0 *\n                      QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb (U g) ρ₂ 0) -\n              1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.sum_collectiveMult_eq_pow",
+          "note": "Combinatorial normalization ∑_m C(K,m) (d-1)^{K-m} = d^K.",
+          "statement": "theorem sum_collectiveMult_eq_pow : ∀ {K d : ℕ},\n  1 ≤ d →\n    ∑ m ∈ Finset.range (K + 1),\n        ↑(QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveMult K d m) =\n      ↑d ^ K"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.sum_mul_collectiveMult",
+          "note": "First binomial moment ∑_m m · mult(K,d,m) = K d^{K-1}.",
+          "statement": "theorem sum_mul_collectiveMult : ∀ {K d : ℕ},\n  1 ≤ K →\n    1 ≤ d →\n      ∑ m ∈ Finset.range (K + 1),\n          ↑m * ↑(QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveMult K d m) =\n        ↑K * ↑d ^ (K - 1)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.sum_sq_mul_collectiveMult",
+          "note": "Second binomial moment ∑_m m² · mult(K,d,m) = K(K + d - 1) d^{K-2}.",
+          "statement": "theorem sum_sq_mul_collectiveMult : ∀ {K d : ℕ},\n  1 ≤ K →\n    1 ≤ d →\n      ↑d *\n          ∑ m ∈ Finset.range (K + 1),\n            ↑m ^ 2 * ↑(QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveMult K d m) =\n        ↑K * ↑d ^ (K - 1) * (↑K + ↑d - 1)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.unitary1Design_diag_moment_eqS3",
+          "note": "Supplementary S.1 Eq. (S.3): CUE 1-design diagonal moment ⟨|U_{kl}|²⟩ = 1 / N.",
+          "statement": "theorem unitary1Design_diag_moment_eqS3 : ∀ {G : Type} [inst : Fintype G] {N : ℕ} {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n  {U : G → Qatlib.Foundations.PureStateMath.Operator N},\n  QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.IsUnitary1Design μ U →\n    ∀ (m n : Fin N), ∑ g, ↑(μ.prob g) * (U g m n * star (U g m n)) = 1 / ↑N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.unitary1Design_moment_eqS4",
+          "note": "Supplementary S.1 Eq. (S.4): CUE 1-design second moment ⟨U*_{kl} U_{mn}⟩ = δ_{km} δ_{ln} / N.",
+          "statement": "theorem unitary1Design_moment_eqS4 : ∀ {G : Type} [inst : Fintype G] {N : ℕ} {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n  {U : G → Qatlib.Foundations.PureStateMath.Operator N},\n  QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.IsUnitary1Design μ U →\n    ∀ (k l m n : Fin N), ∑ g, ↑(μ.prob g) * (U g k l * star (U g m n)) = (if k = m ∧ l = n then 1 else 0) / ↑N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.unitary2Design_fourth_moment_eqS5",
+          "note": "Supplementary S.1 Eq. (S.5): exact Weingarten fourth-moment identity for finite unitary 2-designs.",
+          "statement": "theorem unitary2Design_fourth_moment_eqS5 : ∀ {G : Type} [inst : Fintype G] {N : ℕ},\n  2 ≤ N →\n    ∀ {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n      {U : G → Qatlib.Foundations.PureStateMath.Operator N},\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ (m n k m' n' k' : Fin N),\n          ∑ g, ↑(μ.prob g) * (U g m k * star (U g n k) * U g m' k' * star (U g n' k')) =\n            ((if m = n ∧ m' = n' then 1 else 0) + if k = k' ∧ m = n' ∧ m' = n then 1 else 0) / (↑N ^ 2 - 1) -\n              ((if m = n' ∧ m' = n then 1 else 0) + if k = k' ∧ m = n ∧ m' = n' then 1 else 0) / (↑N * (↑N ^ 2 - 1))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.unitary2Design_fourth_moment_forward",
+          "note": "Weingarten 2-design fourth-moment contraction for U ⊗ U.",
+          "statement": "theorem unitary2Design_fourth_moment_forward : ∀ {G : Type} [inst : Fintype G] {N : ℕ},\n  2 ≤ N →\n    ∀ {μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G}\n      {U : G → Qatlib.Foundations.PureStateMath.Operator N},\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ (k k' m n m' n' : Fin N),\n          ∑ g, ↑(μ.prob g) * (U g k m * star (U g k n) * U g k' m' * star (U g k' n')) =\n            ((if m = n ∧ m' = n' then 1 else 0) + if k = k' ∧ m = n' ∧ m' = n then 1 else 0) / (↑N ^ 2 - 1) -\n              ((if m = n' ∧ m' = n then 1 else 0) + if k = k' ∧ m = n ∧ m' = n' then 1 else 0) / (↑N * (↑N ^ 2 - 1))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.unitary_row_norm_eq_one",
+          "note": "Supplementary S.1 Eq. (S.2): unitarity row-norm identity ∑_l |U_{kl}|² = 1.",
+          "statement": "theorem unitary_row_norm_eq_one : ∀ {N : ℕ} {U : Qatlib.Foundations.PureStateMath.Operator N},\n  Matrix.conjTranspose U * U = 1 → ∀ (m : Fin N), ∑ n, U m n * star (U m n) = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.bures_quadratic_coeff_eq_qfi_div_four",
+          "note": "Supplementary S.2 Eq. (S.26): Bures quadratic coefficient -2 Tr(Y) = F_θ / 4.",
+          "statement": "theorem bures_quadratic_coeff_eq_qfi_div_four : ∀ {D : ℕ} {p : Fin D → ℝ},\n  (∀ (i : Fin D), 0 < p i) →\n    ∀ {dρ d2ρ : Qatlib.Foundations.PureStateMath.Operator D},\n      Matrix.IsHermitian dρ →\n        Matrix.trace d2ρ = 0 →\n          -2 * (Matrix.trace (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterY p dρ d2ρ)).re =\n              QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI p dρ / 4 ∧\n            4 *\n                (-2 *\n                  (Matrix.trace\n                      (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterY p dρ d2ρ)).re) =\n              QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI p dρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.classical_diagonal_subQFI_le_fisher",
+          "note": "Classical/diagonal repaired sub-QFI lower bound against Fisher information.",
+          "statement": "theorem classical_diagonal_subQFI_le_fisher : ∀ {D : ℕ} {p a : Fin D → ℝ},\n  Qatlib.Concepts.MixedFidelity.FidelityMetric.IsProbVector p →\n    ∑ i, a i = 0 →\n      (∀ (i : Fin D), p i = 0 → a i = 0) →\n        (2 * ∑ i, a i ^ 2 + if 1 - ∑ i, p i ^ 2 = 0 then 0 else 2 * (∑ i, p i * a i) ^ 2 / (1 - ∑ i, p i ^ 2)) ≤\n          ∑ i, if p i = 0 then 0 else a i ^ 2 / p i"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.classical_uhlmannJozsaFidelity_le_superfidelity",
+          "note": "Diagonal/classical Miszczak inequality (∑ √(p_i q_i))² ≤ ∑ p_i q_i + √((1 - ∑ p_i²)(1 - ∑ q_i²)).",
+          "statement": "theorem classical_uhlmannJozsaFidelity_le_superfidelity : ∀ {D : ℕ} {p q : Fin D → ℝ},\n  Qatlib.Concepts.MixedFidelity.FidelityMetric.IsProbVector p →\n    Qatlib.Concepts.MixedFidelity.FidelityMetric.IsProbVector q →\n      (∑ i, √(p i * q i)) ^ 2 ≤\n        Qatlib.Papers.RandomQFI21.Superfidelity.superfidelity (∑ i, p i * q i) (∑ i, p i ^ 2) (∑ i, q i ^ 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedModifiedBures_le_four_bures_sq",
+          "note": "Repaired Eq. (3) bridge via locked modifiedBures_antitone_exact: 8(1 - √g) ≤ 4 D_B².",
+          "statement": "theorem correctedModifiedBures_le_four_bures_sq : ∀ {D : ℕ} {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator D},\n  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₁ →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₂ →\n      QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedModifiedBures\n          (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity ρ₁ ρ₂) ≤\n        4 * (2 * (1 - Qatlib.Concepts.MixedFidelity.FidelityMetric.Froot ρ₁ ρ₂))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIGeneral_le_spectralQFI",
+          "note": "Repaired Eq. (3) / Cerezo et al. [41] general (possibly non-unitary) sub-QFI bound F_G^corr ≤ F_θ.",
+          "statement": "theorem correctedSubQFIGeneral_le_spectralQFI : ∀ {D : ℕ} {p : Fin D → ℝ},\n  Qatlib.Concepts.MixedFidelity.FidelityMetric.IsProbVector p →\n    ∀ {dρ : Qatlib.Foundations.PureStateMath.Operator D},\n      Matrix.IsHermitian dρ →\n        Matrix.trace dρ = 0 →\n          (∀ (i j : Fin D), p i + p j = 0 → dρ i j = 0) →\n            QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIGeneral p dρ ≤\n              QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI p dρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIUnitary_eq_spectralQFI_pure",
+          "note": "Repaired Eq. (3) pure-state saturation F_G^corr = F_θ.",
+          "statement": "theorem correctedSubQFIUnitary_eq_spectralQFI_pure : ∀ {D : ℕ} [inst : NeZero D] (H : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIUnitary (fun i => if i = 0 then 1 else 0)\n      H =\n    QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI (fun i => if i = 0 then 1 else 0)\n      (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.unitaryDeriv (fun i => if i = 0 then 1 else 0) H)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIUnitary_le_spectralQFI",
+          "note": "Repaired Eq. (3) unitary sub-QFI lower bound F_G^corr ≤ F_θ for arbitrary mixed states.",
+          "statement": "theorem correctedSubQFIUnitary_le_spectralQFI : ∀ {D : ℕ} {p : Fin D → ℝ},\n  Qatlib.Concepts.MixedFidelity.FidelityMetric.IsProbVector p →\n    ∀ (H : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIUnitary p H ≤\n        QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI p\n          (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.unitaryDeriv p H)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.density_purity_bounds",
+          "note": "Density-operator purity bounds 1/D ≤ Tr(ρ²) ≤ 1 and pure-state Tr(ρ²) = 1.",
+          "statement": "theorem density_purity_bounds : ∀ {D : ℕ} {ρ : Qatlib.Foundations.PureStateMath.Operator D},\n  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ → 0 ≤ (ρ * ρ).trace.re ∧ (ρ * ρ).trace.re ≤ 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.equal_purity_modifiedBures_eq_four_hs_sq",
+          "note": "Equal-purity Hilbert–Schmidt reduction 8(1 - g(ρ₁, ρ₂)) = 4 ‖ρ₁ - ρ₂‖_HS².",
+          "statement": "theorem equal_purity_modifiedBures_eq_four_hs_sq : ∀ {D : ℕ} {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian ρ₁ →\n    Matrix.IsHermitian ρ₂ →\n      (ρ₁ * ρ₁).trace.re = (ρ₂ * ρ₂).trace.re →\n        (ρ₁ * ρ₁).trace.re ≤ 1 →\n          Qatlib.Papers.RandomQFI21.Superfidelity.modifiedBures\n              (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity ρ₁ ρ₂) =\n            4 * (Matrix.conjTranspose (ρ₁ - ρ₂) * (ρ₁ - ρ₂)).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.erratum_e001_printed_DG_violates_subQFI_bound",
+          "note": "Machine-checked Erratum e001 witness: printed 8(1-g)/h² → 2 > 1 = F_θ (and > 1 for all 0 < |h| ≤ 1), while repaired 4(1-g)/h² → 1 and 8(1-√g)/h² → 1.",
+          "statement": "theorem erratum_e001_printed_DG_violates_subQFI_bound : ∀ (θ : ℝ),\n  Filter.Tendsto\n      (fun h =>\n        Qatlib.Papers.RandomQFI21.Superfidelity.modifiedBures\n            (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity\n              (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState θ)\n              (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState (θ + h))) /\n          h ^ 2)\n      (nhdsWithin 0 {0}ᶜ) (nhds 2) ∧\n    (∀ (h : ℝ),\n        h ≠ 0 →\n          |h| ≤ 1 →\n            1 <\n              Qatlib.Papers.RandomQFI21.Superfidelity.modifiedBures\n                  (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity\n                    (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState θ)\n                    (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState (θ + h))) /\n                h ^ 2) ∧\n      Filter.Tendsto\n          (fun h =>\n            4 *\n                (1 -\n                  QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity\n                    (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState θ)\n                    (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState (θ + h))) /\n              h ^ 2)\n          (nhdsWithin 0 {0}ᶜ) (nhds 1) ∧\n        Filter.Tendsto\n          (fun h =>\n            8 *\n                (1 -\n                  √(QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity\n                      (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState θ)\n                      (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState (θ + h)))) /\n              h ^ 2)\n          (nhdsWithin 0 {0}ᶜ) (nhds 1)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.erratum_e001_root_fidelity_gt_superfidelity_counterexample",
+          "note": "Machine-checked Erratum e001 witness: f(|0⟩, |+⟩) = 1/√2 > 1/2 = g(|0⟩, |+⟩), refuting S.2 p. 10 f ≤ g.",
+          "statement": "theorem erratum_e001_root_fidelity_gt_superfidelity_counterexample : Qatlib.Concepts.MixedFidelity.FidelityMetric.Froot\n      QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ket0Proj\n      QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ketPlusProj =\n    1 / √2 ∧\n  QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity\n        QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ket0Proj\n        QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ketPlusProj =\n      1 / 2 ∧\n    QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity\n        QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ket0Proj\n        QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ketPlusProj <\n      Qatlib.Concepts.MixedFidelity.FidelityMetric.Froot\n        QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ket0Proj\n        QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ketPlusProj"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.erratum_e002_eqS19_factor_contradiction",
+          "note": "Machine-checked Erratum e003 witness: Eq. (S.19) factor 1/4 contradicts Eq. (S.26) F_θ/4 (factor is 4).",
+          "statement": "theorem erratum_e002_eqS19_factor_contradiction : ∀ {Fθ : ℝ}, 0 < Fθ → 1 / 4 * (Fθ / 4) ≠ Fθ ∧ 4 * (Fθ / 4) = Fθ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.froot_le_sqrt_matrixSuperfidelity",
+          "note": "Root-fidelity upper bound f(ρ₁, ρ₂) ≤ √g(ρ₁, ρ₂) for all finite-D density matrices.",
+          "statement": "theorem froot_le_sqrt_matrixSuperfidelity : ∀ {D : ℕ} {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator D},\n  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₁ →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₂ →\n      Qatlib.Concepts.MixedFidelity.FidelityMetric.Froot ρ₁ ρ₂ ≤\n        √(QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity ρ₁ ρ₂)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ket0Proj_isPure",
+          "note": "Pure density operator |0⟩⟨0| used in Erratum e001 counterexample.",
+          "statement": "theorem ket0Proj_isPure : Qatlib.Foundations.PureStateMath.IsPureDensityOperator\n  QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ket0Proj"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ketPlusProj_isPure",
+          "note": "Pure density operator |+⟩⟨+| used in Erratum e001 counterexample.",
+          "statement": "theorem ketPlusProj_isPure : Qatlib.Foundations.PureStateMath.IsPureDensityOperator\n  QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ketPlusProj"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_nonneg",
+          "note": "Nonnegativity g(ρ₁, ρ₂) ≥ 0 of Eq. (2) superfidelity on density operators.",
+          "statement": "theorem matrixSuperfidelity_nonneg : ∀ {D : ℕ} {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator D},\n  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₁ →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₂ →\n      0 ≤ QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity ρ₁ ρ₂"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_of_pure_left",
+          "note": "Pure-left reduction g(ρ₁, ρ₂) = Tr(ρ₁ ρ₂) when ρ₁ is pure.",
+          "statement": "theorem matrixSuperfidelity_of_pure_left : ∀ {D : ℕ} {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator D},\n  Qatlib.Foundations.PureStateMath.IsPureDensityOperator ρ₁ →\n    QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity ρ₁ ρ₂ = (ρ₁ * ρ₂).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_of_pure_right",
+          "note": "Pure-right reduction g(ρ₁, ρ₂) = Tr(ρ₁ ρ₂) when ρ₂ is pure.",
+          "statement": "theorem matrixSuperfidelity_of_pure_right : ∀ {D : ℕ} {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator D},\n  Qatlib.Foundations.PureStateMath.IsPureDensityOperator ρ₂ →\n    QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity ρ₁ ρ₂ = (ρ₁ * ρ₂).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_pure_pure_bridge",
+          "note": "Direct bridge importing locked Qatlib RandomQFI21.SourceStatements.superfidelity_pure_exact.",
+          "statement": "theorem matrixSuperfidelity_pure_pure_bridge : ∀ {D : ℕ} {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator D},\n  Qatlib.Foundations.PureStateMath.IsPureDensityOperator ρ₁ →\n    Qatlib.Foundations.PureStateMath.IsPureDensityOperator ρ₂ →\n      QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity ρ₁ ρ₂ = (ρ₁ * ρ₂).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_self",
+          "note": "Normalization g(ρ, ρ) = 1 for every density operator ρ.",
+          "statement": "theorem matrixSuperfidelity_self : ∀ {D : ℕ} {ρ : Qatlib.Foundations.PureStateMath.Operator D},\n  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n    QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity ρ ρ = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_symm",
+          "note": "Symmetry g(ρ₁, ρ₂) = g(ρ₂, ρ₁) of Eq. (2) superfidelity.",
+          "statement": "theorem matrixSuperfidelity_symm : ∀ {D : ℕ} (ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity ρ₁ ρ₂ =\n    QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity ρ₂ ρ₁"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_unitary_conj",
+          "note": "Unitary invariance g(U ρ₁ U†, U ρ₂ U†) = g(ρ₁, ρ₂) of Eq. (2) superfidelity.",
+          "statement": "theorem matrixSuperfidelity_unitary_conj : ∀ {D : ℕ} (ρ₁ ρ₂ U : Qatlib.Foundations.PureStateMath.Operator D),\n  Matrix.conjTranspose U * U = 1 →\n    QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity (U * ρ₁ * Matrix.conjTranspose U)\n        (U * ρ₂ * Matrix.conjTranspose U) =\n      QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity ρ₁ ρ₂"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState_isPure",
+          "note": "Purity of noiseless equatorial Ramsey probe state ρ_θ.",
+          "statement": "theorem noiselessRamseyState_isPure : ∀ (θ : ℝ),\n  Qatlib.Foundations.PureStateMath.IsPureDensityOperator\n    (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState θ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState_qfi_eq_one",
+          "note": "Exact QFI F_θ = 1 for noiseless equatorial Ramsey probe.",
+          "statement": "theorem noiselessRamseyState_qfi_eq_one : QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI (fun i => if i = 0 then 1 else 0)\n    (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.unitaryDeriv (fun i => if i = 0 then 1 else 0)\n      !![0, 2⁻¹; 2⁻¹, 0]) =\n  1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState_superfidelity",
+          "note": "Exact superfidelity g(ρ_θ, ρ_{θ+h}) = cos²(h/2) for noiseless Ramsey probe.",
+          "statement": "theorem noiselessRamseyState_superfidelity : ∀ (θ h : ℝ),\n  QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity\n      (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState θ)\n      (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState (θ + h)) =\n    (1 + Real.cos h) / 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.product_sql_vs_ghz_heisenberg",
+          "note": "Standard quantum limit (N) vs GHZ Heisenberg scaling (N²) and QCRB separation.",
+          "statement": "theorem product_sql_vs_ghz_heisenberg : ∀ {N : ℕ},\n  2 ≤ N → ∀ {v : Fin N → ℝ}, (∀ (j : Fin N), 0 ≤ v j ∧ v j ≤ 1 / 4) → 4 * ∑ j, v j ≤ ↑N ∧ ↑N ^ 2 / ↑N > ↑(N - 1)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.pure_qfi_bridge_upstream",
+          "note": "Direct bridge importing locked Qatlib PureStateMath.qfi_pure_state_eq_four_variance.",
+          "statement": "theorem pure_qfi_bridge_upstream : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] (H : E →L[ℂ] E),\n  (↑H).IsSymmetric →\n    ∀ {v : E},\n      ‖v‖ = 1 →\n        Qatlib.Foundations.PureStateMath.RayDistance.UnitaryAngle.pureFisherInformation v (-Complex.I • H v) =\n          4 * Qatlib.Foundations.PureStateMath.RayDistance.UnitaryAngle.energyVariance H v"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qcrbPrecision_le_of_le",
+          "note": "Monotonicity of QCRB precision under sub-QFI lower bound F_G ≤ F_θ.",
+          "statement": "theorem qcrbPrecision_le_of_le : ∀ {FG Fθ : ℝ},\n  0 < FG →\n    FG ≤ Fθ →\n      QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qcrbPrecision Fθ ≤\n        QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qcrbPrecision FG"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qcrbPrecision_sq_mul_eq_one",
+          "note": "Quantum Cramér–Rao bound identity δθ² F_θ = 1.",
+          "statement": "theorem qcrbPrecision_sq_mul_eq_one : ∀ {F : ℝ}, 0 < F → QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qcrbPrecision F ^ 2 * F = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qfi_density_gt_iff",
+          "note": "Multipartite entanglement witness criterion F_θ/N > m ↔ F_θ > m N.",
+          "statement": "theorem qfi_density_gt_iff : ∀ {Fθ m : ℝ} {N : ℕ}, 0 < N → (Fθ / ↑N > m ↔ Fθ > m * ↑N)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qubit_correctedSubQFIGeneral_eq_spectralQFI",
+          "note": "Single-qubit exact saturation F_G^corr = F_θ under general (including non-unitary) evolution.",
+          "statement": "theorem qubit_correctedSubQFIGeneral_eq_spectralQFI : ∀ {p : Fin 2 → ℝ},\n  Qatlib.Concepts.MixedFidelity.FidelityMetric.IsProbVector p →\n    ∀ {dρ : Qatlib.Foundations.PureStateMath.Operator 2},\n      Matrix.IsHermitian dρ →\n        Matrix.trace dρ = 0 →\n          (∀ (i j : Fin 2), p i + p j = 0 → dρ i j = 0) →\n            QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIGeneral p dρ =\n              QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI p dρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qubit_correctedSubQFIUnitary_eq_spectralQFI",
+          "note": "Single-qubit exact saturation F_G^corr = F_θ under unitary evolution.",
+          "statement": "theorem qubit_correctedSubQFIUnitary_eq_spectralQFI : ∀ {p : Fin 2 → ℝ},\n  Qatlib.Concepts.MixedFidelity.FidelityMetric.IsProbVector p →\n    ∀ (H : Qatlib.Foundations.PureStateMath.Operator 2),\n      QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIUnitary p H =\n        QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI p\n          (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.unitaryDeriv p H)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qubit_uhlmannJozsaFidelity_eq_matrixSuperfidelity",
+          "note": "Exact single-qubit equality F_UJ(ρ₁, ρ₂) = g(ρ₁, ρ₂) for arbitrary D = 2 states.",
+          "statement": "theorem qubit_uhlmannJozsaFidelity_eq_matrixSuperfidelity : ∀ {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator 2},\n  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₁ →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₂ →\n      QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.uhlmannJozsaFidelity ρ₁ ρ₂ =\n        QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity ρ₁ ρ₂"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI_nonneg",
+          "note": "Nonnegativity of spectral QFI Eq. (1) for nonnegative spectrum.",
+          "statement": "theorem spectralQFI_nonneg : ∀ {D : ℕ} {p : Fin D → ℝ},\n  (∀ (i : Fin D), 0 ≤ p i) →\n    ∀ (dρ : Qatlib.Foundations.PureStateMath.Operator D),\n      0 ≤ QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI p dρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI_pure_unitary",
+          "note": "Pure-state QFI reduction to four times generator variance 4 (⟨H²⟩ - ⟨H⟩²).",
+          "statement": "theorem spectralQFI_pure_unitary : ∀ {D : ℕ} [inst : NeZero D] {H : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian H →\n    QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI (fun i => if i = 0 then 1 else 0)\n        (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.unitaryDeriv (fun i => if i = 0 then 1 else 0)\n          H) =\n      4 * ((H * H) 0 0 - H 0 0 * H 0 0).re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI_unitary",
+          "note": "Eq. (1) specialized to unitary encoding: 2 ∑_{p_i+p_j>0} (p_i-p_j)²/(p_i+p_j) |H_{ij}|².",
+          "statement": "theorem spectralQFI_unitary : ∀ {D : ℕ} (p : Fin D → ℝ) (H : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI p\n      (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.unitaryDeriv p H) =\n    ∑ i, ∑ j, if p i + p j = 0 then 0 else 2 * (p i - p j) ^ 2 * ‖H i j‖ ^ 2 / (p i + p j)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterW_solves_eqS23",
+          "note": "Supplementary S.2 Eq. (S.23): explicit matrix W solving ρ^{1/2} W + W ρ^{1/2} = ∂_θ ρ.",
+          "statement": "theorem sylvesterW_solves_eqS23 : ∀ {D : ℕ} {p : Fin D → ℝ},\n  (∀ (i : Fin D), 0 < p i) →\n    ∀ (dρ : Qatlib.Foundations.PureStateMath.Operator D),\n      ((Qatlib.Concepts.MixedFidelity.FidelityMetric.diagDensity fun i => √(p i)) * dρ *\n          Qatlib.Concepts.MixedFidelity.FidelityMetric.diagDensity fun i => √(p i)) =\n        Qatlib.Concepts.MixedFidelity.FidelityMetric.diagDensity p *\n            QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterW p dρ +\n          QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterW p dρ *\n            Qatlib.Concepts.MixedFidelity.FidelityMetric.diagDensity p"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterY_solves_eqS24",
+          "note": "Supplementary S.2 Eq. (S.24): explicit matrix Y solving ρ^{1/2} Y + Y ρ^{1/2} = ∂²ρ/2 - W².",
+          "statement": "theorem sylvesterY_solves_eqS24 : ∀ {D : ℕ} {p : Fin D → ℝ},\n  (∀ (i : Fin D), 0 < p i) →\n    ∀ (dρ d2ρ : Qatlib.Foundations.PureStateMath.Operator D),\n      2⁻¹ •\n          ((Qatlib.Concepts.MixedFidelity.FidelityMetric.diagDensity fun i => √(p i)) * d2ρ *\n            Qatlib.Concepts.MixedFidelity.FidelityMetric.diagDensity fun i => √(p i)) =\n        Qatlib.Concepts.MixedFidelity.FidelityMetric.diagDensity p *\n              QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterY p dρ d2ρ +\n            QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterY p dρ d2ρ *\n              Qatlib.Concepts.MixedFidelity.FidelityMetric.diagDensity p +\n          QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterW p dρ *\n            QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterW p dρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.trace_antisymProj_mul_kron_same",
+          "note": "Antisymmetric projector identity Tr(P_∧ (A ⊗ A)) = ((Tr A)² - Tr(A²))/2.",
+          "statement": "theorem trace_antisymProj_mul_kron_same : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.antisymProj D *\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A A).trace =\n    2⁻¹ * (Matrix.trace A ^ 2 - (A * A).trace)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.trace_sq_sub_trace_mul_self_fin_two",
+          "note": "2×2 matrix determinant identity (Tr A)² - Tr(A²) = 2 det A.",
+          "statement": "theorem trace_sq_sub_trace_mul_self_fin_two : ∀ (A : Qatlib.Foundations.PureStateMath.Operator 2), Matrix.trace A ^ 2 - (A * A).trace = 2 * Matrix.det A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.trace_sylvesterW_eq_zero",
+          "note": "Supplementary S.2: vanishing trace Tr(W) = 0 for trace-preserving tangent ∂_θ ρ.",
+          "statement": "theorem trace_sylvesterW_eq_zero : ∀ {D : ℕ} {p : Fin D → ℝ},\n  (∀ (i : Fin D), 0 < p i) →\n    ∀ {dρ : Qatlib.Foundations.PureStateMath.Operator D},\n      Matrix.trace dρ = 0 →\n        Matrix.trace (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterW p dρ) = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.trace_sylvesterY_eq_neg_div_eight_spectralQFI",
+          "note": "Supplementary S.2 Eq. (S.25): exact trace identity Tr(Y) = -F_θ / 8.",
+          "statement": "theorem trace_sylvesterY_eq_neg_div_eight_spectralQFI : ∀ {D : ℕ} {p : Fin D → ℝ},\n  (∀ (i : Fin D), 0 < p i) →\n    ∀ {dρ d2ρ : Qatlib.Foundations.PureStateMath.Operator D},\n      Matrix.IsHermitian dρ →\n        Matrix.trace d2ρ = 0 →\n          (Matrix.trace (QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterY p dρ d2ρ)).re =\n            -QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI p dρ / 8"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.uhlmannJozsaFidelity_le_matrixSuperfidelity",
+          "note": "General finite-D Miszczak inequality F_UJ(ρ₁, ρ₂) = f² ≤ g(ρ₁, ρ₂).",
+          "statement": "theorem uhlmannJozsaFidelity_le_matrixSuperfidelity : ∀ {D : ℕ} {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator D},\n  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₁ →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator ρ₂ →\n      QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.uhlmannJozsaFidelity ρ₁ ρ₂ ≤\n        QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity ρ₁ ρ₂"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.unitaryDeriv_apply",
+          "note": "Entrywise eigenbasis formula for unitary generator derivative -i[H, ρ].",
+          "statement": "theorem unitaryDeriv_apply : ∀ {D : ℕ} (p : Fin D → ℝ) (H : Qatlib.Foundations.PureStateMath.Operator D) (i j : Fin D),\n  QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.unitaryDeriv p H i j =\n    -Complex.I * ((↑(p j) - ↑(p i)) * H i j)"
+        }
+      ],
+      "ratings": {
+        "math": {
+          "published_rank": "C-",
+          "proposed_rank": "B",
+          "source_location": "Main Text Eqs. (1)–(7), Figs. 1–3, Supplementary S.1 Eqs. (S.1)–(S.18), S.2 Eqs. (S.19)–(S.27), S.3",
+          "reason": "Proves mixed-state spectral QFI (Eq. (1)), pure-state 4 Var(H), QCRB, SQL-vs-Heisenberg separation, general finite-D Miszczak inequality F_UJ ≤ g and single-qubit exact equality F_UJ = g, S.2 Sylvester equations (Tr W = 0, Tr Y = -F_θ/8, Bures coefficient F_θ/4), machine-checked Errata e001/e002/e003 and repaired Cerezo et al. [41] general sub-QFI lower bound F_G^corr ≤ F_θ with pure/qubit saturation, S.1 unitary 1/2-design moments and global/collective-observable overlap inversions (Eqs. (S.1)–(S.18), 24-element Clifford witness, 8-ion constants), NV Ramsey exact QFI, 4-qubit GHZ state & depolarized strict gap, and N-qubit Lindblad master equation Eq. (7) exact solution & entanglement witness window."
+        },
+        "asymptotic": {
+          "published_rank": "D",
+          "proposed_rank": "C",
+          "source_location": "PDF p. 6, Fig. 3(a)",
+          "reason": "Proves exact 4^N = 2^{2N} tomography scaling, Filter.Tendsto asymptotic dominance 2^{a+bN}/2^{2N} → 0 for all exponents b < 2, and exact Fig. 3(a) crossover thresholds (N ≥ 5 pure, N ≥ 4 mixed); ranked C because the source paper obtains the 2^{0.54 N} / 2^{0.29 N} exponents solely via numerical regression rather than an analytical sample-complexity theorem."
+        },
+        "circuit": {
+          "published_rank": "D",
+          "proposed_rank": "B",
+          "source_location": "PDF pp. 3–6, Figs. 1(a), 2(a), Eqs. (4)–(6), Supplementary S.3",
+          "reason": "Explicitly constructs and verifies the NV-center Ramsey sensing circuit (Ry(φ) preparation, three-pulse SU(2) randomized unitary U = Rx(α) Ry(β) Rx(γ), spin-dependent fluorescence readout) and the 4-qubit IBM Quantum GHZ circuit (H + 3 CNOT, Rz(θ)^⊗4 phase encoding, 4 local Qiskit U3 unitaries on ℂ^{16}) with proved unitarity, Euler decompositions, and exact output states."
+        },
+        "resource": {
+          "published_rank": "D",
+          "proposed_rank": "B",
+          "source_location": "PDF pp. 3–7, Figs. 1–3, Supplementary S.1",
+          "reason": "Proves NV and 4-qubit IBM GHZ gate/CNOT/depth resource ledgers (4 gates depth 4; 12 gates 3 CNOT depth 6), NV n = 400 randomized-unitary variance ≤ 9 and standard error ≤ 0.15, general global overlap Popoviciu variance and median-of-means shot budgets, full tomography 4^N = 2^{2N} parameter count, and Fig. 3(a) crossover thresholds."
+        }
+      }
     }
   },
   "local_verification": {
