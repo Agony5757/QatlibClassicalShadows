@@ -7509,6 +7509,1093 @@
           "reason": "Proves NV and 4-qubit IBM GHZ gate/CNOT/depth resource ledgers (4 gates depth 4; 12 gates 3 CNOT depth 6), NV n = 400 randomized-unitary variance ≤ 9 and standard error ≤ 0.15, general global overlap Popoviciu variance and median-of-means shot budgets, full tomography 4^N = 2^{2N} parameter count, and Fig. 3(a) crossover thresholds."
         }
       }
+    },
+    "HighPrecShad24": {
+      "source": {
+        "url": "https://arxiv.org/pdf/2407.13874v1",
+        "versioned_arxiv_id": "2407.13874v1",
+        "sha256": "ad05664965bfec9cfffa14abb2d0dd0502b64f141beea4caa053c66e223dc7c1"
+      },
+      "source_file": "QatlibClassicalShadows/Papers/HighPrecShad24/BalancedShadows.lean",
+      "source_file_sha256": "0c9851c350b5663edcce5d07dfa998da06dbf001e6ac0aa377aca34e143f4f46",
+      "candidate_bindings": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.abs_hsInner_re_le_frobNorm",
+          "note": "Cauchy–Schwarz |⟨A,B⟩| ≤ ‖A‖_F‖B‖_F converting the Frobenius-norm bias of Algorithm 1 into the directional bias of the Theorem C.6 display.",
+          "statement": "theorem abs_hsInner_re_le_frobNorm : ∀ {d : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  |QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe A B| ≤\n    QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm A *\n      QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.alg1Estimator_trace_zero",
+          "note": "Algorithm 1's output is traceless for unit-trace inputs D_j (the subtraction of I_d/d in the Theorem C.6 proof).",
+          "statement": "theorem alg1Estimator_trace_zero : ∀ {d m : ℕ},\n  0 < d →\n    0 < m →\n      ∀ (t : ℕ) (θ : ℝ) (D : Fin m → Qatlib.Foundations.PureStateMath.Operator d),\n        (∀ (j : Fin m), Matrix.trace (D j) = 1) →\n          Matrix.trace (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.alg1Estimator t θ D) = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.alg1_bias_bound",
+          "note": "Algorithm 1 bias: from the Lemma C.4/Corollary C.5-type input ‖D̄ − I_d/d − (dθ/(t(d²−1)))E‖_F ≤ 10⁵t²‖E‖²_F/d, the rescaled output satisfies ‖Ê − E‖_F ≤ 10⁵t³‖E‖²_F/θ.",
+          "statement": "theorem alg1_bias_bound : ∀ {d t : ℕ},\n  2 ≤ d →\n    ∀ {θ : ℝ},\n      0 < θ →\n        ∀ {E meanD : Qatlib.Foundations.PureStateMath.Operator d},\n          QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm\n                (meanD - QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.maxMixed d -\n                  ↑(↑d * θ / (↑t * (↑d ^ 2 - 1))) • E) ≤\n              10 ^ 5 * ↑t ^ 2 * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm E ^ 2 / ↑d →\n            0 < t →\n              QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm\n                  (↑(QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.alg1Scale d t θ) •\n                      (meanD - QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.maxMixed d) -\n                    E) ≤\n                10 ^ 5 * ↑t ^ 3 * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm E ^ 2 / θ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.alg1_directional_variance_reduction",
+          "note": "Directional variance step of Theorem C.6: for a unitary 2-design, Hermitian traceless O and Hermitian unit-trace D₁, (4d²t²/(mθ²))·(11/10)·𝔼⟨U†OU, D₁ − I_d/d⟩² ≤ 8‖O‖²_F t²‖D₁‖²_F/(mθ²) by Claim B.1.",
+          "statement": "theorem alg1_directional_variance_reduction : ∀ {G : Type} [inst : Fintype G] {d m t : ℕ},\n  2 ≤ d →\n    0 < m →\n      ∀ {θ : ℝ},\n        0 < θ →\n          ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n            (U : G → Qatlib.Foundations.PureStateMath.Operator d),\n            QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n              ∀ {O D1 : Qatlib.Foundations.PureStateMath.Operator d},\n                Matrix.conjTranspose O = O →\n                  Matrix.trace O = 0 →\n                    Matrix.conjTranspose D1 = D1 →\n                      Matrix.trace D1 = 1 →\n                        4 * ↑d ^ 2 * ↑t ^ 2 / (↑m * θ ^ 2) *\n                            (11 / 10 *\n                              μ.expect fun g =>\n                                QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe\n                                    (Matrix.conjTranspose (U g) * O * U g)\n                                    (D1 - QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.maxMixed d) ^\n                                  2) ≤\n                          8 * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq O / (↑m * θ ^ 2) *\n                            (↑t ^ 2 * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq D1)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.balanced_tensor_factor_bounds",
+          "note": "(1 ± δ)^t ∈ [9/10, 11/10] for δ ≤ 1/(20t).",
+          "statement": "theorem balanced_tensor_factor_bounds : ∀ {t : ℕ}, 1 ≤ t → ∀ {δ : ℝ}, 0 ≤ δ → δ ≤ 1 / (20 * ↑t) → 9 / 10 ≤ (1 - δ) ^ t ∧ (1 + δ) ^ t ≤ 11 / 10"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.balanced_tensor_loewner_approx",
+          "note": "Loewner sandwich behind 0.9(I_d/d)^⊗t ⪯ ρ^⊗t ⪯ 1.1(I_d/d)^⊗t: every diagonal entry ∏_r eig(x_r) lies in [9/10, 11/10]·d^{−t} when the eigenvalues are within 1/(20td) of 1/d (p. 15).",
+          "statement": "theorem balanced_tensor_loewner_approx : ∀ {d t : ℕ},\n  1 ≤ d →\n    1 ≤ t →\n      ∀ (eig : Fin d → ℝ),\n        (∀ (i : Fin d), |eig i - 1 / ↑d| ≤ 1 / (20 * ↑t * ↑d)) →\n          ∀ (x : Fin t → Fin d), 9 / 10 * (1 / ↑d) ^ t ≤ ∏ r, eig (x r) ∧ ∏ r, eig (x r) ≤ 11 / 10 * (1 / ↑d) ^ t"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.bernoulliProb_nonneg",
+          "note": "Bernoulli(λ) subset law behind the Lemma B.4 simulation: nonnegativity.",
+          "statement": "theorem bernoulliProb_nonneg : ∀ (t : ℕ) {lam : ℝ},\n  0 ≤ lam →\n    lam ≤ 1 →\n      ∀ (b : Fin t → Bool), 0 ≤ QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.bernoulliProb t lam b"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.bernoulliProb_sum_one",
+          "note": "Bernoulli(λ) subset law behind the Lemma B.4 simulation: total mass 1.",
+          "statement": "theorem bernoulliProb_sum_one : ∀ (t : ℕ) (lam : ℝ), ∑ b, QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.bernoulliProb t lam b = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.claim_B1_clifford1_instance",
+          "note": "Assumption-free d = 2 instance on the 24-element single-qubit Clifford ensemble: 𝔼⟨U†YU,X⟩² = (‖X‖²_F − tr(X)²/2)‖Y‖²_F/3.",
+          "statement": "theorem claim_B1_clifford1_instance : ∀ {X Y : Qatlib.Foundations.PureStateMath.Operator 2},\n  Matrix.conjTranspose X = X →\n    Matrix.conjTranspose Y = Y →\n      Matrix.trace Y = 0 →\n        (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist.expect fun g =>\n            QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe\n                ((QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op g).conjTranspose * Y *\n                  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op g)\n                X ^\n              2) =\n          1 / 3 *\n              (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq X -\n                (Matrix.trace X).re ^ 2 / 2) *\n            QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq Y"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.claim_B1_traceless_inner_sq",
+          "note": "Claim B.1 for tr(Y) = 0: 𝔼⟨U†YU,X⟩² = (‖X‖²_F − tr(X)²/d)‖Y‖²_F/(d²−1) ≤ ‖X‖²_F‖Y‖²_F/(d²−1), the form used in the Theorem C.6 variance step.",
+          "statement": "theorem claim_B1_traceless_inner_sq : ∀ {G : Type} [inst : Fintype G] {d : ℕ},\n  2 ≤ d →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n      (U : G → Qatlib.Foundations.PureStateMath.Operator d),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ {X Y : Qatlib.Foundations.PureStateMath.Operator d},\n          Matrix.conjTranspose X = X →\n            Matrix.conjTranspose Y = Y →\n              Matrix.trace Y = 0 →\n                (μ.expect fun g =>\n                      QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe\n                          (Matrix.conjTranspose (U g) * Y * U g) X ^\n                        2) =\n                    1 / (↑d ^ 2 - 1) *\n                        (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq X -\n                          (Matrix.trace X).re ^ 2 / ↑d) *\n                      QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq Y ∧\n                  (μ.expect fun g =>\n                      QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe\n                          (Matrix.conjTranspose (U g) * Y * U g) X ^\n                        2) ≤\n                    1 / (↑d ^ 2 - 1) * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq X *\n                      QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq Y"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.claim_B1_unitary2Design_second_moment",
+          "note": "Claim B.1's matrix moment identity 𝔼_U[(U†XU)⟨U†XU,Y⟩] = (‖X‖²_F − tr(X)²/d)/(d²−1)·(Y − tr(Y)I/d) + tr(X)²tr(Y)I/d², proved for every finite unitary 2-design in place of Haar measure.",
+          "statement": "theorem claim_B1_unitary2Design_second_moment : ∀ {G : Type} [inst : Fintype G] {d : ℕ},\n  2 ≤ d →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n      (U : G → Qatlib.Foundations.PureStateMath.Operator d),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        ∀ {X Y : Qatlib.Foundations.PureStateMath.Operator d},\n          Matrix.conjTranspose X = X →\n            ∑ g,\n                ↑(μ.prob g) •\n                  QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInner\n                      (U g * X * Matrix.conjTranspose (U g)) Y •\n                    (U g * X * Matrix.conjTranspose (U g)) =\n              (1 / (↑d ^ 2 - 1) *\n                    (↑(QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq X) -\n                      Matrix.trace X ^ 2 / ↑d)) •\n                  (Y - (Matrix.trace Y / ↑d) • 1) +\n                (Matrix.trace X ^ 2 * Matrix.trace Y / ↑d ^ 2) • 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.erratum_C6_explicit_constant_audit",
+          "note": "Machine-checked constants (Erratum e001): 8·4·16 = 512 rather than 10²; 512/1000 > 1/10 for m = 10⁶/(ε²d²) versus 512/10000 < 9/100 for m = 10⁷/(ε²d²); at d = 10 the squared bias exceeds ε²/(100d) by a factor 1.6·10⁶ under √ε/d² and is below ε²/(10⁴·100d) under √ε/d^5.",
+          "statement": "theorem erratum_C6_explicit_constant_audit : 8 * 4 * 16 = 512 ∧\n  512 / 1000 > 1 / 10 ∧\n    512 / 10000 < 9 / 100 ∧\n      16 * 10 ^ 10 * (10 ^ 2 / 100) ^ 3 * (1 / 10 ^ 2) ^ 4 > 1 / (100 * 10) ∧\n        16 * 10 ^ 10 * (10 ^ 2 / 100) ^ 3 * (1 / 10 ^ 5) ^ 4 < 1 / (10000 * 10)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.finDist_chebyshev_mse",
+          "note": "Chebyshev: 𝔼[(X−μ)²] ≤ M gives Pr[|X−μ| ≥ a] ≤ M/a².",
+          "statement": "theorem finDist_chebyshev_mse : ∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (X : Ω → ℝ) (target a M : ℝ),\n  0 < a → (p.expect fun ω => (X ω - target) ^ 2) ≤ M → ∑ ω with a ≤ |X ω - target|, p.prob ω ≤ M / a ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq_eq_sum_normSq",
+          "note": "Squared Frobenius norm as the sum of squared entry moduli.",
+          "statement": "theorem frobNormSq_eq_sum_normSq : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq A = ∑ i, ∑ j, Complex.normSq (A i j)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq_nonneg",
+          "note": "Nonnegativity of the squared Frobenius norm.",
+          "statement": "theorem frobNormSq_nonneg : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d),\n  0 ≤ QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq_smul",
+          "note": "‖cA‖²_F = c²‖A‖²_F.",
+          "statement": "theorem frobNormSq_smul : ∀ {d : ℕ} (c : ℝ) (A : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq (↑c • A) =\n    c ^ 2 * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq_sub_maxMixed",
+          "note": "‖D − I_d/d‖²_F = ‖D‖²_F − 1/d for Hermitian unit-trace D (the WLOG tr(O) = 0 reduction).",
+          "statement": "theorem frobNormSq_sub_maxMixed : ∀ {d : ℕ},\n  0 < d →\n    ∀ {D : Qatlib.Foundations.PureStateMath.Operator d},\n      Matrix.conjTranspose D = D →\n        Matrix.trace D = 1 →\n          QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq\n              (D - QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.maxMixed d) =\n            QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq D - 1 / ↑d"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq_sub_maxMixed_le",
+          "note": "‖ρ − I_d/d‖²_F ≤ ‖ρ‖²_F, the identity feeding Claim B.3's bound 𝔼[Σλ_j²] ≤ 4t^{1.5}.",
+          "statement": "theorem frobNormSq_sub_maxMixed_le : ∀ {d : ℕ},\n  0 < d →\n    ∀ {D : Qatlib.Foundations.PureStateMath.Operator d},\n      Matrix.conjTranspose D = D →\n        Matrix.trace D = 1 →\n          QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq\n              (D - QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.maxMixed d) ≤\n            QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq_tracelessPart_le",
+          "note": "Traceless reduction ‖O − tr(O)I/d‖²_F ≤ ‖O‖²_F for Hermitian O.",
+          "statement": "theorem frobNormSq_tracelessPart_le : ∀ {d : ℕ},\n  0 < d →\n    ∀ {O : Qatlib.Foundations.PureStateMath.Operator d},\n      Matrix.conjTranspose O = O →\n        QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq\n            (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.tracelessPart O) ≤\n          QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq O"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm_nonneg",
+          "note": "Nonnegativity of the Frobenius norm.",
+          "statement": "theorem frobNorm_nonneg : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d),\n  0 ≤ QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm_smul",
+          "note": "‖cA‖_F = |c|·‖A‖_F.",
+          "statement": "theorem frobNorm_smul : ∀ {d : ℕ} (c : ℝ) (A : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm (↑c • A) =\n    |c| * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm_sq",
+          "note": "‖A‖_F² = frobNormSq A: the Frobenius norm is the square root of the summed squared entry moduli.",
+          "statement": "theorem frobNorm_sq : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm A ^ 2 =\n    QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hermitian_hsInner_im_zero",
+          "note": "The Hilbert–Schmidt inner product of Hermitian matrices is real.",
+          "statement": "theorem hermitian_hsInner_im_zero : ∀ {d : ℕ} {A B : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose A = A →\n    Matrix.conjTranspose B = B → (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInner A B).im = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hermitian_trace_im_zero",
+          "note": "The trace of a Hermitian matrix is real.",
+          "statement": "theorem hermitian_trace_im_zero : ∀ {d : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator d}, Matrix.conjTranspose A = A → (Matrix.trace A).im = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInner_eq_sum",
+          "note": "Entry formula ⟨A,B⟩ = Σ_ij conj(A_ij)B_ij.",
+          "statement": "theorem hsInner_eq_sum : ∀ {d : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInner A B = ∑ i, ∑ j, star (A i j) * B i j"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInner_tracelessPart_right",
+          "note": "⟨tracelessPart O, E⟩ = ⟨O, E⟩ for traceless E (the WLOG tr(O) = 0 reduction).",
+          "statement": "theorem hsInner_tracelessPart_right : ∀ {d : ℕ} (O E : Qatlib.Foundations.PureStateMath.Operator d),\n  Matrix.trace E = 0 →\n    QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInner\n        (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.tracelessPart O) E =\n      QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInner O E"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.keylEstimator_properties",
+          "note": "Formal Keyl estimator (λ,U) ↦ U diag(λ/t)U† of Definition A.11: trace 1, ‖·‖²_F = Σλ_i²/t² and rotational compatibility f(U^⊗t M (U†)^⊗t) = U f(M) U† (Fact C.3, second part); Keyl's POVM itself, its copy-wise rotational invariance and Schur–Weyl duality are not formalized.",
+          "statement": "theorem keylEstimator_properties : ∀ {d t : ℕ},\n  0 < t →\n    ∀ (lam : Fin d → ℕ),\n      ∑ i, lam i = t →\n        ∀ {U : Qatlib.Foundations.PureStateMath.Operator d},\n          Matrix.conjTranspose U * U = 1 →\n            Matrix.conjTranspose (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.keylEstimator t lam U) =\n                QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.keylEstimator t lam U ∧\n              Matrix.trace (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.keylEstimator t lam U) = 1 ∧\n                QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq\n                      (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.keylEstimator t lam U) =\n                    (∑ i, ↑(lam i) ^ 2) / ↑t ^ 2 ∧\n                  QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.IsRotCompatible\n                    (fun V p => (p.1, V * p.2)) fun p =>\n                    QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.keylEstimator t p.1 p.2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.lemma_B4_convex_mixture_tensor_simulation",
+          "note": "Lemma B.4: (λρ + (1−λ)σ)^⊗t equals the Bernoulli-subset mixture Σ_b P(b)·(ρ on the flagged copies and σ elsewhere), the convex-mixture representation behind the simulation.",
+          "statement": "theorem lemma_B4_convex_mixture_tensor_simulation : ∀ (t : ℕ) {d : ℕ} (ρ σ : Qatlib.Foundations.PureStateMath.Operator d) {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam ≤ 1),\n  ∑ b,\n      ↑((QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.bernoulliSubsetLaw t lam h0 h1).prob b) •\n        QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.mixedCopyOp ρ σ b =\n    QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.tensorPowOp t (↑lam • ρ + ↑(1 - lam) • σ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.lemma_B4_povm_simulation",
+          "note": "Lemma B.4: tr(M(λρ + (1−λ)σ)^⊗t) equals the expectation over the Bernoulli-subset law of tr(M·mixed copies), i.e. any measurement of the mixture is simulated by measuring ρ^⊗t copywise with classical post-processing.",
+          "statement": "theorem lemma_B4_povm_simulation : ∀ (t : ℕ) {d : ℕ} (ρ σ : Qatlib.Foundations.PureStateMath.Operator d) {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam ≤ 1)\n  (M : Matrix (Fin t → Fin d) (Fin t → Fin d) ℂ),\n  ((QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.bernoulliSubsetLaw t lam h0 h1).expect fun b =>\n      (M * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.mixedCopyOp ρ σ b).trace.re) =\n    (M *\n          QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.tensorPowOp t\n            (↑lam • ρ + ↑(1 - lam) • σ)).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.normSq_eq_conj_mul_re",
+          "note": "|z|² = Re(conj(z)·z).",
+          "statement": "theorem normSq_eq_conj_mul_re : ∀ (z : ℂ), Complex.normSq z = (star z * z).re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.theorem_C6_balanced_classical_shadows",
+          "note": "Theorem C.6 in the repaired form (Erratum e001): for d ≥ 10, t = d²/100, m ≥ 10⁷/(ε²d²), ‖E‖_F ≤ √ε/d^5, θ ≥ t^{3/2}/4 and the Lemma C.4/Corollary C.5 bias and Claim B.3 variance bounds as hypotheses, Pr[|⟨O,Ê⟩ − ⟨O,E⟩| ≥ ε‖O‖_F/√d] ≤ 1/10.",
+          "statement": "theorem theorem_C6_balanced_classical_shadows : ∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] {d m t : ℕ},\n  10 ≤ d →\n    0 < m →\n      ∀ {ε θ : ℝ},\n        0 < ε →\n          ↑t = ↑d ^ 2 / 100 →\n            10 ^ 7 / (ε ^ 2 * ↑d ^ 2) ≤ ↑m →\n              ↑t ^ (3 / 2) / 4 ≤ θ →\n                ∀ (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n                  (Ehat : Ω → Qatlib.Foundations.PureStateMath.Operator d)\n                  (E meanEhat : Qatlib.Foundations.PureStateMath.Operator d),\n                  Matrix.trace E = 0 →\n                    (∀ (ω : Ω), Matrix.trace (Ehat ω) = 0) →\n                      QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm E ≤ √ε / ↑d ^ 5 →\n                        QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm (meanEhat - E) ≤\n                            10 ^ 5 * ↑t ^ 3 *\n                                QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm E ^ 2 /\n                              θ →\n                          ∀ (O : Qatlib.Foundations.PureStateMath.Operator d),\n                            Matrix.conjTranspose O = O →\n                              0 < QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm O →\n                                (p.expect fun ω =>\n                                      QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe\n                                        (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.tracelessPart O)\n                                        (Ehat ω)) =\n                                    QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe\n                                      (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.tracelessPart O)\n                                      meanEhat →\n                                  (p.expect fun ω =>\n                                        (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe\n                                              (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.tracelessPart\n                                                O)\n                                              (Ehat ω) -\n                                            QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe\n                                              (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.tracelessPart\n                                                O)\n                                              meanEhat) ^\n                                          2) ≤\n                                      8 *\n                                            QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq\n                                              (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.tracelessPart\n                                                O) /\n                                          (↑m * θ ^ 2) *\n                                        (4 * ↑t ^ (3 / 2)) →\n                                    ∑ ω with\n                                        ε * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm O /\n                                            √↑d ≤\n                                          |QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O\n                                                (Ehat ω) -\n                                              QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O\n                                                E|,\n                                        p.prob ω ≤\n                                      1 / 10"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.theorem_C6_total_copies_O_inv_eps_sq",
+          "note": "m·t ≤ 100001/ε² for d ≥ 10, ε ≤ 1/d^12, t = d²/100 and m ≤ 10⁷/(ε²d²) + 1: the balanced phase uses O(1/ε²) copies.",
+          "statement": "theorem theorem_C6_total_copies_O_inv_eps_sq : ∀ {d m t : ℕ},\n  10 ≤ d →\n    ∀ {ε : ℝ},\n      0 < ε → ε ≤ 1 / ↑d ^ 12 → ↑t = ↑d ^ 2 / 100 → ↑m ≤ 10 ^ 7 / (ε ^ 2 * ↑d ^ 2) + 1 → ↑(m * t) ≤ 100001 / ε ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.trace_maxMixed",
+          "note": "tr(I_d/d) = 1.",
+          "statement": "theorem trace_maxMixed : ∀ {d : ℕ}, 0 < d → Matrix.trace (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.maxMixed d) = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.trace_tracelessPart",
+          "note": "tracelessPart A has trace zero.",
+          "statement": "theorem trace_tracelessPart : ∀ {d : ℕ},\n  0 < d →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator d),\n      Matrix.trace (QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.tracelessPart A) = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.chebyshev_filter",
+          "note": "Finite-distribution Chebyshev inequality in filter form.",
+          "statement": "theorem chebyshev_filter : ∀ {Ω : Type} [inst : Fintype Ω] [DecidableEq Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (f : Ω → ℝ)\n  {γ : ℝ}, 0 < γ → ∑ ω with γ ≤ |f ω - p.expect f|, p.prob ω ≤ p.variance f / γ ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.claim_E2_of_pair_moments",
+          "note": "Claim E.2 from the per-pair second moment 𝔼[tr(V_i†MV_j)tr(V_i†NV_j)] = (m/d²)⟨M,N⟩ (i ≠ j): 𝔼⟨M_V, N_V⟩ = k(k−1)m/d²·⟨M,N⟩.",
+          "statement": "theorem claim_E2_of_pair_moments : ∀ {Ω : Type} [inst : Fintype Ω] [DecidableEq Ω] {d k m : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  {M N : Qatlib.Foundations.PureStateMath.Operator d} (V : Ω → Fin k → Matrix (Fin d) (Fin m) ℂ),\n  (∀ (i j : Fin k),\n      i ≠ j →\n        (p.expect fun ω =>\n            (star ((V ω i).conjTranspose * M * V ω j).trace * ((V ω i).conjTranspose * N * V ω j).trace).re) =\n          ↑m / ↑d ^ 2 * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe M N) →\n    (p.expect fun ω =>\n        QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n          (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix M (V ω))\n          (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix N (V ω))) =\n      ↑k * (↑k - 1) * ↑m / ↑d ^ 2 * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe M N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.claim_E2_of_uncorrelated_entries",
+          "note": "Claim E.2 without the pair-moment hypothesis: 𝔼⟨M_V, N_V⟩ = k(k−1)m/d²·⟨M,N⟩ from the entry-level second-moment, zero-covariance and independence hypotheses (which the Gaussian N(0,1/d) model satisfies).",
+          "statement": "theorem claim_E2_of_uncorrelated_entries : ∀ {Ω : Type} [inst : Fintype Ω] [DecidableEq Ω] {d k m : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (V : Ω → Fin k → Matrix (Fin d) (Fin m) ℂ),\n  (∀ (i : Fin k) (a : Fin d) (b : Fin m),\n      (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n          V ω i a b * star (V ω i a b)) =\n        ↑(1 / ↑d)) →\n    (∀ (i : Fin k) (a a' : Fin d) (b b' : Fin m),\n        (a, b) ≠ (a', b') →\n          (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n              V ω i a b * star (V ω i a' b')) =\n            0) →\n      (∀ (i j : Fin k),\n          i ≠ j →\n            ∀ (a a' c c' : Fin d) (b b' e e' : Fin m),\n              (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n                  V ω i a b * star (V ω i a' b') * (V ω j c e * star (V ω j c' e'))) =\n                (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n                    V ω i a b * star (V ω i a' b')) *\n                  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n                    V ω j c e * star (V ω j c' e')) →\n        ∀ {M N : Qatlib.Foundations.PureStateMath.Operator d},\n          (p.expect fun ω =>\n              QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix M (V ω))\n                (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix N (V ω))) =\n            ↑k * (↑k - 1) * ↑m / ↑d ^ 2 * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe M N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.corollary_E4",
+          "note": "Corollary E.4's Chebyshev bound Pr[|⟨M,N⟩ − scaled pairing| ≥ γ] ≤ 20d/(k²γ²) from unbiasedness and the variance bound 20d/k² of Claim E.3 (taken as a hypothesis).",
+          "statement": "theorem corollary_E4 : ∀ {Ω : Type} [inst : Fintype Ω] [DecidableEq Ω] {d k m : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (M N : Qatlib.Foundations.PureStateMath.Operator d) (V : Ω → Fin k → Matrix (Fin d) (Fin m) ℂ),\n  (p.expect fun ω =>\n        QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.scaledProjPairing M N (V ω)) =\n      QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe M N →\n    (p.variance fun ω =>\n          QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.scaledProjPairing M N (V ω)) ≤\n        20 * ↑d / ↑k ^ 2 →\n      ∀ {γ : ℝ},\n        0 < γ →\n          ∑ ω with\n              γ ≤\n                |QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.scaledProjPairing M N (V ω) -\n                    QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe M N|,\n              p.prob ω ≤\n            20 * ↑d / (↑k ^ 2 * γ ^ 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.corollary_E4_tail",
+          "note": "Corollary E.4 at γ = 0.2ε for k ≥ 100√d/ε: tail at most 1/10, from unbiasedness and the Claim E.3 variance bound as hypotheses.",
+          "statement": "theorem corollary_E4_tail : ∀ {Ω : Type} [inst : Fintype Ω] [DecidableEq Ω] {d k m : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (M N : Qatlib.Foundations.PureStateMath.Operator d) (V : Ω → Fin k → Matrix (Fin d) (Fin m) ℂ),\n  (p.expect fun ω =>\n        QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.scaledProjPairing M N (V ω)) =\n      QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe M N →\n    (p.variance fun ω =>\n          QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.scaledProjPairing M N (V ω)) ≤\n        20 * ↑d / ↑k ^ 2 →\n      0 < d →\n        ∀ {ε : ℝ},\n          0 < ε →\n            100 * √↑d / ε ≤ ↑k →\n              ∑ ω with\n                  0.2 * ε ≤\n                    |QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.scaledProjPairing M N\n                          (V ω) -\n                        QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe M N|,\n                  p.prob ω ≤\n                1 / 10"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC_const_mul",
+          "note": "Linearity of the complex expectation: constant multiples.",
+          "statement": "theorem expectC_const_mul : ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (c : ℂ) (f : Ω → ℂ),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω => c * f ω) =\n    c * QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p f"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC_re",
+          "note": "The real part of a complex expectation is the expectation of the real part.",
+          "statement": "theorem expectC_re : ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (f : Ω → ℂ),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p f).re = p.expect fun ω => (f ω).re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC_sum",
+          "note": "Linearity of the complex expectation over finite sums.",
+          "statement": "theorem expectC_sum : ∀ {Ω : Type} [inst : Fintype Ω] {ι : Type} [Fintype ι] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (s : Finset ι) (f : ι → Ω → ℂ),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω => ∑ i ∈ s, f i ω) =\n    ∑ i ∈ s, QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω => f i ω"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expect_finset_sum",
+          "note": "Linearity of the real expectation over finite sums.",
+          "statement": "theorem expect_finset_sum : ∀ {Ω : Type} [inst : Fintype Ω] [DecidableEq Ω] {ι : Type} [Fintype ι] [DecidableEq ι]\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (s : Finset ι) (f : ι → Ω → ℝ),\n  (p.expect fun ω => ∑ i ∈ s, f i ω) = ∑ i ∈ s, p.expect fun ω => f i ω"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.filter_not_and_weight_le",
+          "note": "Union bound for two events with an arbitrary nonnegative weight, the step iterating the five-event union bound.",
+          "statement": "theorem filter_not_and_weight_le : ∀ {Ω : Type} [inst : Fintype Ω] (w : Ω → ℝ),\n  (∀ (ω : Ω), 0 ≤ w ω) →\n    ∀ (E F : Ω → Prop) [inst_1 : DecidablePred E] [inst_2 : DecidablePred F],\n      ∑ ω with ¬(E ω ∧ F ω), w ω ≤ ∑ ω with ¬E ω, w ω + ∑ ω with ¬F ω, w ω"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.hsInnerIdx_projMatrix_diagonal",
+          "note": "⟨M_V, diag(g)⟩ = 0: M_V is orthogonal to diagonal matrices, the step giving ⟨ρ′, O_V⟩ = α⁻¹⟨ρ_V, O_V⟩.",
+          "statement": "theorem hsInnerIdx_projMatrix_diagonal : ∀ {d k m : ℕ} (g : Fin k → ℂ) (O : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx\n      (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix O V) (Matrix.diagonal g) =\n    0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.hsInnerReIdx_keptState",
+          "note": "⟨ρ′, X⟩ = α⁻¹⟨ρ_V + diag(tr(V_i†ρV_i)), X⟩ for every k × k matrix X.",
+          "statement": "theorem hsInnerReIdx_keptState : ∀ {d k m : ℕ} (ρ : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) {α : ℝ},\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ V = ↑α →\n    ∀ (X : Matrix (Fin k) (Fin k) ℂ),\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n          (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState ρ V) X =\n        α⁻¹ *\n          QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n            (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projBlock ρ V) X"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.hsInnerReIdx_projMatrix_keptState",
+          "note": "⟨ρ′, O_V⟩ = α⁻¹⟨ρ_V, O_V⟩.",
+          "statement": "theorem hsInnerReIdx_projMatrix_keptState : ∀ {d k m : ℕ} (ρ O : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) {α : ℝ},\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ V = ↑α →\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n        (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState ρ V)\n        (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix O V) =\n      α⁻¹ *\n        QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n          (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix ρ V)\n          (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix O V)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptFraction_bias",
+          "note": "|10β/α − 1| ≤ 0.1ε from α ≥ 0.1 and |β − 0.1α| ≤ 0.001ε.",
+          "statement": "theorem keptFraction_bias : ∀ {α β ε : ℝ}, 0.1 ≤ α → 0 < ε → |β - 0.1 * α| ≤ 1e-3 * ε → |10 * β / α - 1| ≤ 0.1 * ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptFraction_lower",
+          "note": "β ≥ 9/1000 on the good event.",
+          "statement": "theorem keptFraction_lower : ∀ {α β ε : ℝ}, 0.1 ≤ α → |β - 0.1 * α| ≤ 1e-3 * ε → ε ≤ 1 → 9 / 1000 ≤ β"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass_conj_self",
+          "note": "The kept mass equals its own conjugate for Hermitian ρ.",
+          "statement": "theorem keptMass_conj_self : ∀ {d k m : ℕ} {ρ : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose ρ = ρ →\n    ∀ (V : Fin k → Matrix (Fin d) (Fin m) ℂ),\n      (starRingEnd ℂ) (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ V) =\n        QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ V"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass_eq_blockTrace",
+          "note": "α equals the trace of the full block ρ_V + diag(tr(V_i†ρV_i)).",
+          "statement": "theorem keptMass_eq_blockTrace : ∀ {d k m : ℕ} (ρ : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ V =\n    (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projBlock ρ V).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass_eq_ofReal",
+          "note": "The kept mass is real for Hermitian ρ.",
+          "statement": "theorem keptMass_eq_ofReal : ∀ {d k m : ℕ} {ρ : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose ρ = ρ →\n    ∀ (V : Fin k → Matrix (Fin d) (Fin m) ℂ),\n      QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ V =\n        ↑(QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ V).re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass_eq_trace",
+          "note": "α = tr((ΣV_iV_i†)ρ).",
+          "statement": "theorem keptMass_eq_trace : ∀ {d k m : ℕ} (ρ : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ V =\n    ((∑ i, V i * (V i).conjTranspose) * ρ).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass_re_ge",
+          "note": "From the Loewner lower bound ΣV_iV_i† ⪰ cI (the first Claim E.5 event with c = 0.1, taken as a hypothesis): α ≥ c; the 0.99 probability of the event for Gaussian entries is not derived.",
+          "statement": "theorem keptMass_re_ge : ∀ {d k m : ℕ} {ρ : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.PosSemidef ρ →\n    Matrix.trace ρ = 1 →\n      ∀ (V : Fin k → Matrix (Fin d) (Fin m) ℂ) {c : ℝ},\n        (∑ i, V i * (V i).conjTranspose - ↑c • 1).PosSemidef →\n          c ≤ (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ V).re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState_posSemidef",
+          "note": "ρ′ = (ρ_V + diag(tr(V_i†ρV_i)))/α is positive semidefinite.",
+          "statement": "theorem keptState_posSemidef : ∀ {d k m : ℕ} {ρ : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.PosSemidef ρ →\n    ∀ (V : Fin k → Matrix (Fin d) (Fin m) ℂ) {α : ℝ},\n      0 < α →\n        QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ V = ↑α →\n          (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState ρ V).PosSemidef"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState_trace",
+          "note": "ρ′ = (ρ_V + diag(tr(V_i†ρV_i)))/α has unit trace.",
+          "statement": "theorem keptState_trace : ∀ {d k m : ℕ} (ρ : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) {α : ℝ},\n  0 < α →\n    QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ V = ↑α →\n      (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState ρ V).trace = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.median_repetition_quarter_failure",
+          "note": "Median amplification: per-run failure at most 1/4 gives median failure at most δ over c ≥ 8 log(1/δ) independent runs.",
+          "statement": "theorem median_repetition_quarter_failure : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {c : ℕ},\n  0 < c →\n    ∀ (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (f : Ω → ℝ) (μ E δ : ℝ),\n      0 < δ →\n        8 * Real.log (1 / δ) ≤ ↑c →\n          ∑ ω with E < |f ω - μ|, p.prob ω ≤ 1 / 4 →\n            ∑ ω with\n                E < |QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.medianRepetition p f ω - μ|,\n                p.probOf ω ≤\n              δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.pair_moment_of_uncorrelated_entries",
+          "note": "Claim E.2's per-pair identity 𝔼[conj(tr(V_i†MV_j))tr(V_i†NV_j)] = (m/d²)⟨M,N⟩ for i ≠ j, from entries with second moment 1/d, uncorrelated off the diagonal and independent sheets.",
+          "statement": "theorem pair_moment_of_uncorrelated_entries : ∀ {Ω : Type} [inst : Fintype Ω] [DecidableEq Ω] {d k m : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (V : Ω → Fin k → Matrix (Fin d) (Fin m) ℂ),\n  (∀ (i : Fin k) (a : Fin d) (b : Fin m),\n      (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n          V ω i a b * star (V ω i a b)) =\n        ↑(1 / ↑d)) →\n    (∀ (i : Fin k) (a a' : Fin d) (b b' : Fin m),\n        (a, b) ≠ (a', b') →\n          (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n              V ω i a b * star (V ω i a' b')) =\n            0) →\n      (∀ (i j : Fin k),\n          i ≠ j →\n            ∀ (a a' c c' : Fin d) (b b' e e' : Fin m),\n              (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n                  V ω i a b * star (V ω i a' b') * (V ω j c e * star (V ω j c' e'))) =\n                (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n                    V ω i a b * star (V ω i a' b')) *\n                  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n                    V ω j c e * star (V ω j c' e')) →\n        ∀ {M N : Qatlib.Foundations.PureStateMath.Operator d} (i j : Fin k),\n          i ≠ j →\n            (p.expect fun ω =>\n                (star ((V ω i).conjTranspose * M * V ω j).trace * ((V ω i).conjTranspose * N * V ω j).trace).re) =\n              ↑m / ↑d ^ 2 * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe M N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.pair_second_moment_of_uncorrelated",
+          "note": "Single pair (U, U′): if the entries have common second moment σ, are uncorrelated off the diagonal and the two sheets are independent on pairs of entries, then 𝔼[conj(tr(U†MU′))·tr(U†NU′)] = mσ²⟨M,N⟩.",
+          "statement": "theorem pair_second_moment_of_uncorrelated : ∀ {Ω : Type} [inst : Fintype Ω] {d m : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) {σ : ℝ}\n  (U U' : Ω → Matrix (Fin d) (Fin m) ℂ) (M N : Qatlib.Foundations.PureStateMath.Operator d),\n  (∀ (c : Fin d) (b : Fin m) (c' : Fin d) (b' : Fin m),\n      (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n          U ω c b * star (U ω c' b')) =\n        if c = c' ∧ b = b' then ↑σ else 0) →\n    (∀ (a : Fin d) (b : Fin m) (a' : Fin d) (b' : Fin m),\n        (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n            U' ω a b * star (U' ω a' b')) =\n          if a = a' ∧ b = b' then ↑σ else 0) →\n      (∀ (c : Fin d) (b : Fin m) (c' : Fin d) (b' : Fin m) (a : Fin d) (e : Fin m) (a' : Fin d) (e' : Fin m),\n          (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n              U ω c b * star (U ω c' b') * (U' ω a e * star (U' ω a' e'))) =\n            (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n                U ω c b * star (U ω c' b')) *\n              QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n                U' ω a e * star (U' ω a' e')) →\n        (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC p fun ω =>\n            star ((U ω).conjTranspose * M * U' ω).trace * ((U ω).conjTranspose * N * U' ω).trace) =\n          ↑m * ↑σ * ↑σ * QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx M N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projBlock_apply",
+          "note": "Entries of the block ρ_V + diag(tr(V_i†MV_i)).",
+          "statement": "theorem projBlock_apply : ∀ {d k m : ℕ} (M : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) (i j : Fin k),\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projBlock M V i j =\n    ((V i).conjTranspose * M * V j).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projBlock_conjTranspose",
+          "note": "Hermiticity of the block ρ_V + diag for Hermitian M.",
+          "statement": "theorem projBlock_conjTranspose : ∀ {d k m : ℕ} {M : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose M = M →\n    ∀ (V : Fin k → Matrix (Fin d) (Fin m) ℂ),\n      (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projBlock M V).conjTranspose =\n        QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projBlock M V"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projBlock_eq",
+          "note": "ρ_V + diag = M_V + diagonal part.",
+          "statement": "theorem projBlock_eq : ∀ {d k m : ℕ} (M : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projBlock M V =\n    QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix M V +\n      Matrix.diagonal fun i => ((V i).conjTranspose * M * V i).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projBlock_posSemidef",
+          "note": "Positive semidefiniteness of the block for positive semidefinite M.",
+          "statement": "theorem projBlock_posSemidef : ∀ {d k m : ℕ} {M : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.PosSemidef M →\n    ∀ (V : Fin k → Matrix (Fin d) (Fin m) ℂ),\n      (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projBlock M V).PosSemidef"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_apply_inl_inl",
+          "note": "Top-left d × d block of the post-selection channel is RMR† (R = Y^{1/2} up to a unitary rotation).",
+          "statement": "theorem projChannel_apply_inl_inl : ∀ {d k m : ℕ} (R : Qatlib.Foundations.PureStateMath.Operator d) (c : ℝ) (V : Fin k → Matrix (Fin d) (Fin m) ℂ)\n  (M : Qatlib.Foundations.PureStateMath.Operator d) (i j : Fin d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel R c V M (Sum.inl i) (Sum.inl j) =\n    (R * M * Matrix.conjTranspose R) i j"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_apply_inl_inr",
+          "note": "Off-diagonal blocks of the post-selection channel vanish.",
+          "statement": "theorem projChannel_apply_inl_inr : ∀ {d k m : ℕ} (R : Qatlib.Foundations.PureStateMath.Operator d) (c : ℝ) (V : Fin k → Matrix (Fin d) (Fin m) ℂ)\n  (M : Qatlib.Foundations.PureStateMath.Operator d) (i : Fin d) (j : Fin k),\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel R c V M (Sum.inl i) (Sum.inr j) = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_apply_inr_inl",
+          "note": "Off-diagonal blocks of the post-selection channel vanish.",
+          "statement": "theorem projChannel_apply_inr_inl : ∀ {d k m : ℕ} (R : Qatlib.Foundations.PureStateMath.Operator d) (c : ℝ) (V : Fin k → Matrix (Fin d) (Fin m) ℂ)\n  (M : Qatlib.Foundations.PureStateMath.Operator d) (i : Fin k) (j : Fin d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel R c V M (Sum.inr i) (Sum.inl j) = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_apply_inr_inr",
+          "note": "Bottom-right k × k block of the post-selection channel is c·tr(V_i†MV_j) with c = 0.1.",
+          "statement": "theorem projChannel_apply_inr_inr : ∀ {d k m : ℕ} (R : Qatlib.Foundations.PureStateMath.Operator d) (c : ℝ) (V : Fin k → Matrix (Fin d) (Fin m) ℂ)\n  (M : Qatlib.Foundations.PureStateMath.Operator d) (i j : Fin k),\n  0 ≤ c →\n    QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel R c V M (Sum.inr i) (Sum.inr j) =\n      ↑c * ((V i).conjTranspose * M * V j).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_posSemidef",
+          "note": "Complete positivity: the channel is a Kraus sum.",
+          "statement": "theorem projChannel_posSemidef : ∀ {d k m : ℕ} (R : Qatlib.Foundations.PureStateMath.Operator d) (c : ℝ) (V : Fin k → Matrix (Fin d) (Fin m) ℂ)\n  {M : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.PosSemidef M →\n    (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel R c V M).PosSemidef"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_trace_preserving",
+          "note": "Trace preservation Σ K†K = 1 of the channel with R†R = c·ΣV_iV_i† (c = 0.1, i.e. Y = I − 0.1ΣV_iV_i†).",
+          "statement": "theorem projChannel_trace_preserving : ∀ {d k m : ℕ} (R : Qatlib.Foundations.PureStateMath.Operator d) (c : ℝ) (V : Fin k → Matrix (Fin d) (Fin m) ℂ),\n  0 ≤ c →\n    Matrix.conjTranspose R * R = QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.yMatrix c V →\n      (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop k R).conjTranspose *\n            QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop k R +\n          ∑ l,\n            (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V\n                  l).conjTranspose *\n              QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V l =\n        1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projCol_apply",
+          "note": "Entries of the column operator V_i e_l.",
+          "statement": "theorem projCol_apply : ∀ {d k m : ℕ} (V : Fin k → Matrix (Fin d) (Fin m) ℂ) (l : Fin m) (i : Fin k) (p : Fin d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projCol V l i p = star (V i p l)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projCol_mul_mul_conjTranspose_apply",
+          "note": "(V_i e_l) M (V_j e_l)† has (i,j) entry (V_i†MV_j)_{ll}.",
+          "statement": "theorem projCol_mul_mul_conjTranspose_apply : ∀ {d k m : ℕ} (M : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) (i j : Fin k)\n  (l : Fin m),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projCol V l * M *\n        (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projCol V l).conjTranspose)\n      i j =\n    ((V i).conjTranspose * M * V j) l l"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_apply_inl",
+          "note": "Kraus operator K_l (l-th column): top block zero.",
+          "statement": "theorem projKrausBottom_apply_inl : ∀ {d k m : ℕ} (c : ℝ) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) (l : Fin m) (i p : Fin d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V l (Sum.inl i) p = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_apply_inr",
+          "note": "Kraus operator K_l: bottom block √c·conj(V).",
+          "statement": "theorem projKrausBottom_apply_inr : ∀ {d k m : ℕ} (c : ℝ) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) (l : Fin m) (a : Fin k) (p : Fin d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V l (Sum.inr a) p =\n    ↑√c * star (V a p l)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_block_inr_inr",
+          "note": "K_l M K_l† in the bottom block (unsimplified).",
+          "statement": "theorem projKrausBottom_block_inr_inr : ∀ {d k m : ℕ} (c : ℝ) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) (l : Fin m)\n  (M : Qatlib.Foundations.PureStateMath.Operator d) (i j : Fin k),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V l * M *\n        (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V l).conjTranspose)\n      (Sum.inr i) (Sum.inr j) =\n    ↑√c * ((V i).conjTranspose * M * V j) l l * ↑√c"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_block_inr_inr'",
+          "note": "K_l M K_l† in the bottom block equals c·(V_i†MV_j)_{ll}.",
+          "statement": "theorem projKrausBottom_block_inr_inr' : ∀ {d k m : ℕ} (c : ℝ) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) (l : Fin m)\n  (M : Qatlib.Foundations.PureStateMath.Operator d) (i j : Fin k),\n  0 ≤ c →\n    (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V l * M *\n          (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V l).conjTranspose)\n        (Sum.inr i) (Sum.inr j) =\n      ↑c * ((V i).conjTranspose * M * V j) l l"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_block_zero",
+          "note": "K_l M K_l† vanishes outside the bottom block (right index).",
+          "statement": "theorem projKrausBottom_block_zero : ∀ {d k m : ℕ} (c : ℝ) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) (l : Fin m)\n  (M : Qatlib.Foundations.PureStateMath.Operator d) (a : Fin d ⊕ Fin k) (b : Fin d),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V l * M *\n        (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V l).conjTranspose)\n      a (Sum.inl b) =\n    0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_block_zero_left",
+          "note": "K_l M K_l† vanishes outside the bottom block (left index).",
+          "statement": "theorem projKrausBottom_block_zero_left : ∀ {d k m : ℕ} (c : ℝ) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) (l : Fin m)\n  (M : Qatlib.Foundations.PureStateMath.Operator d) (a : Fin d) (b : Fin d ⊕ Fin k),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V l * M *\n        (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V l).conjTranspose)\n      (Sum.inl a) b =\n    0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_conjTranspose_mul_apply",
+          "note": "Entry formula for K_l†K_l.",
+          "statement": "theorem projKrausBottom_conjTranspose_mul_apply : ∀ {d k m : ℕ} (c : ℝ) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) (l : Fin m) (p q : Fin d),\n  ((QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V l).conjTranspose *\n        QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V l)\n      p q =\n    ∑ i, V i p l * ↑√c * (↑√c * star (V i q l))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_sum_conjTranspose_mul",
+          "note": "Σ_l K_l†K_l = c·Σ_iV_iV_i†.",
+          "statement": "theorem projKrausBottom_sum_conjTranspose_mul : ∀ {d k m : ℕ} (c : ℝ) (V : Fin k → Matrix (Fin d) (Fin m) ℂ),\n  0 ≤ c →\n    ∑ l,\n        (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V l).conjTranspose *\n          QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom c V l =\n      ↑c • ∑ i, V i * (V i).conjTranspose"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop_apply_inl",
+          "note": "Kraus operator R (top): entries R on the top block.",
+          "statement": "theorem projKrausTop_apply_inl : ∀ {d k : ℕ} (R : Qatlib.Foundations.PureStateMath.Operator d) (i p : Fin d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop k R (Sum.inl i) p = R i p"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop_apply_inr",
+          "note": "Kraus operator R (top): bottom block zero.",
+          "statement": "theorem projKrausTop_apply_inr : ∀ {d k : ℕ} (R : Qatlib.Foundations.PureStateMath.Operator d) (a : Fin k) (p : Fin d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop k R (Sum.inr a) p = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop_block_inl_inl",
+          "note": "RMR† in the top block.",
+          "statement": "theorem projKrausTop_block_inl_inl : ∀ {d k : ℕ} (R M : Qatlib.Foundations.PureStateMath.Operator d) (i j : Fin d),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop k R * M *\n        (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop k R).conjTranspose)\n      (Sum.inl i) (Sum.inl j) =\n    (R * M * Matrix.conjTranspose R) i j"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop_block_zero_left",
+          "note": "RMR† vanishes off the top block (left index).",
+          "statement": "theorem projKrausTop_block_zero_left : ∀ {d k : ℕ} (R M : Qatlib.Foundations.PureStateMath.Operator d) (a : Fin k) (b : Fin d ⊕ Fin k),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop k R * M *\n        (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop k R).conjTranspose)\n      (Sum.inr a) b =\n    0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop_block_zero_right",
+          "note": "RMR† vanishes off the top block (right index).",
+          "statement": "theorem projKrausTop_block_zero_right : ∀ {d k : ℕ} (R M : Qatlib.Foundations.PureStateMath.Operator d) (a : Fin d ⊕ Fin k) (b : Fin k),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop k R * M *\n        (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop k R).conjTranspose)\n      a (Sum.inr b) =\n    0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop_conjTranspose_mul",
+          "note": "R†R.",
+          "statement": "theorem projKrausTop_conjTranspose_mul : ∀ {d k : ℕ} (R : Qatlib.Foundations.PureStateMath.Operator d),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop k R).conjTranspose *\n      QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop k R =\n    Matrix.conjTranspose R * R"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix_apply",
+          "note": "Definition E.1: (M_V)_{ij} = tr(V_i†MV_j) for i ≠ j and 0 on the diagonal.",
+          "statement": "theorem projMatrix_apply : ∀ {d k m : ℕ} (M : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) (i j : Fin k),\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix M V i j =\n    if i = j then 0 else ((V i).conjTranspose * M * V j).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix_conjTranspose",
+          "note": "M_V is Hermitian for Hermitian M.",
+          "statement": "theorem projMatrix_conjTranspose : ∀ {d k m : ℕ} {M : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose M = M →\n    ∀ (V : Fin k → Matrix (Fin d) (Fin m) ℂ),\n      (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix M V).conjTranspose =\n        QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix M V"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix_diag_zero",
+          "note": "Definition E.1: zero diagonal.",
+          "statement": "theorem projMatrix_diag_zero : ∀ {d k m : ℕ} (M : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) (i : Fin k),\n  QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix M V i i = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix_offdiag",
+          "note": "Definition E.1 off-diagonal entry.",
+          "statement": "theorem projMatrix_offdiag : ∀ {d k m : ℕ} (M : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) {i j : Fin k},\n  i ≠ j →\n    QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix M V i j =\n      ((V i).conjTranspose * M * V j).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.sum_mul_sum_nested",
+          "note": "(Σu)(Σv) = ΣΣuv in a commutative semiring.",
+          "statement": "theorem sum_mul_sum_nested : ∀ {κ : Type u_1} {α : Type u_2} [inst : Fintype κ] [inst_1 : CommSemiring α] (u v : κ → α),\n  (∑ b, u b) * ∑ b', v b' = ∑ b, ∑ b', u b * v b'"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.sum_sum_mul_sum_sum",
+          "note": "Product of two double sums in a commutative semiring.",
+          "statement": "theorem sum_sum_mul_sum_sum : ∀ {ι : Type u_1} {κ : Type u_2} {α : Type u_3} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : CommSemiring α]\n  (f g : ι → κ → α), (∑ a, ∑ b, f a b) * ∑ a', ∑ b', g a' b' = ∑ a, ∑ a', (∑ b, f a b) * ∑ b', g a' b'"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_2_2_estimate_accuracy",
+          "note": "Theorem 2.2 / E.7 estimator: α ≥ 0.1, |β − 0.1α| ≤ 0.001ε, inner error ≤ 0.1εk/d, pairing deviation ≤ 0.2ε and |⟨ρ,O⟩| ≤ 1 give |5dβτ′/(k−1) − ⟨O,ρ⟩| ≤ ε.",
+          "statement": "theorem theorem_2_2_estimate_accuracy : ∀ {d k m : ℕ} (ρ O : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ),\n  6 ≤ k →\n    0 < d →\n      ∀ {α β ε τ' : ℝ},\n        0 < ε →\n          ε ≤ 1 →\n            0.1 ≤ α →\n              QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ V = ↑α →\n                β ≤ 1 →\n                  |β - 0.1 * α| ≤ 1e-3 * ε →\n                    |τ' -\n                            QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                              (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState ρ V)\n                              (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix O V)| ≤\n                        0.1 * ε * ↑k / ↑d →\n                      |QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ -\n                              ↑d / (2 * (↑k - 1)) *\n                                QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix ρ\n                                    V)\n                                  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix O\n                                    V)| ≤\n                          0.2 * ε →\n                        |QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ| ≤ 1 →\n                          |QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.reducedEstimate d k β\n                                  τ' -\n                                QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ| ≤\n                            ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_2_2_inner_accuracy",
+          "note": "k ≥ 100√d/ε implies the inner accuracy 0.1εk/d is at least 10/√d.",
+          "statement": "theorem theorem_2_2_inner_accuracy : ∀ {d k : ℕ} {ε : ℝ}, 0 < d → 0 < ε → 100 * √↑d / ε ≤ ↑k → 10 / √↑d ≤ 0.1 * ε * ↑k / ↑d"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_2_2_reduced_dimension",
+          "note": "ε ≥ 100/√d implies k = 100√d/ε ≤ d.",
+          "statement": "theorem theorem_2_2_reduced_dimension : ∀ {d : ℕ} {ε : ℝ}, 0 < d → 0 < ε → 100 / √↑d ≤ ε → 100 * √↑d / ε ≤ ↑d"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_error_decomposition",
+          "note": "|τ − (10β/α)⟨ρ,O⟩| ≤ (10β/α)γ + 5dβ/(k−1)·η from the inner error η and the pairing deviation γ.",
+          "statement": "theorem theorem_E7_error_decomposition : ∀ {d k m : ℕ} (ρ O : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ),\n  2 ≤ k →\n    ∀ {α β τ' η γ : ℝ},\n      0 < α →\n        QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ V = ↑α →\n          0 ≤ β →\n            |τ' -\n                    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                      (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState ρ V)\n                      (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix O V)| ≤\n                η →\n              |QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ -\n                      ↑d / (2 * (↑k - 1)) *\n                        QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                          (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix ρ V)\n                          (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix O V)| ≤\n                  γ →\n                |QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.reducedEstimate d k β τ' -\n                      10 * β / α * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ| ≤\n                  10 * β / α * γ + 5 * ↑d * β / (↑k - 1) * η"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_estimate_accuracy",
+          "note": "Single run of Theorem E.7: τ = 5dβτ′/(k−1) is ε-accurate for ⟨ρ,O⟩.",
+          "statement": "theorem theorem_E7_estimate_accuracy : ∀ {d k m : ℕ} (ρ O : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ),\n  6 ≤ k →\n    0 < d →\n      ∀ {α β ε τ' : ℝ},\n        0 < α →\n          QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ V = ↑α →\n            0 < ε →\n              ε ≤ 1 →\n                0 ≤ β →\n                  β ≤ 1 →\n                    |10 * β / α - 1| ≤ 0.1 * ε →\n                      |τ' -\n                              QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState ρ V)\n                                (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix O\n                                  V)| ≤\n                          0.1 * ε * ↑k / ↑d →\n                        |QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ -\n                                ↑d / (2 * (↑k - 1)) *\n                                  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                    (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix ρ\n                                      V)\n                                    (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix O\n                                      V)| ≤\n                            0.2 * ε →\n                          |QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ| ≤ 1 →\n                            |QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.reducedEstimate d k\n                                    β τ' -\n                                  QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ| ≤\n                              ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_failure_budget",
+          "note": "0.01 + 0.01 + 0.01 + 0.1 + 0.1 ≤ 1/3.",
+          "statement": "theorem theorem_E7_failure_budget : 1e-2 + 1e-2 + 1e-2 + 0.1 + 0.1 ≤ 1 / 3"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_failure_budget_quarter",
+          "note": "0.23 ≤ 1/4, the constant required by the median step.",
+          "statement": "theorem theorem_E7_failure_budget_quarter : 1e-2 + 1e-2 + 1e-2 + 0.1 + 0.1 ≤ 1 / 4"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_median_failure",
+          "note": "Theorem E.7 median form: with the five failure probabilities at most 0.01, 0.01, 0.1, 0.1, 0.01 the median of c ≥ 8 log(1/δ) runs is ε-accurate with probability at least 1 − δ.",
+          "statement": "theorem theorem_E7_median_failure : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {d k m c : ℕ}\n  (ρ O : Qatlib.Foundations.PureStateMath.Operator d),\n  Matrix.conjTranspose ρ = ρ →\n    6 ≤ k →\n      0 < d →\n        0 < c →\n          ∀ (V : Ω → Fin k → Matrix (Fin d) (Fin m) ℂ) (β τ' : Ω → ℝ) {ε δ : ℝ},\n            0 < ε →\n              ε ≤ 1 →\n                |QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ| ≤ 1 →\n                  0 < δ →\n                    8 * Real.log (1 / δ) ≤ ↑c →\n                      ∀ (Conc Frac Inner Pair Opok : Ω → Prop) [inst_2 : DecidablePred Conc]\n                        [inst_3 : DecidablePred Frac] [inst_4 : DecidablePred Inner] [inst_5 : DecidablePred Pair]\n                        [inst_6 : DecidablePred Opok],\n                        (∀ (ω : Ω),\n                            Conc ω →\n                              0.1 ≤\n                                (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ\n                                    (V ω)).re) →\n                          (∀ (ω : Ω),\n                              Frac ω →\n                                |β ω -\n                                      0.1 *\n                                        (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass\n                                            ρ (V ω)).re| ≤\n                                  1e-3 * ε) →\n                            (∀ (ω : Ω), 0 ≤ β ω) →\n                              (∀ (ω : Ω), β ω ≤ 1) →\n                                (∀ (ω : Ω),\n                                    Inner ω →\n                                      |τ' ω -\n                                            QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                              (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState\n                                                ρ (V ω))\n                                              (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix\n                                                O (V ω))| ≤\n                                        0.1 * ε * ↑k / ↑d) →\n                                  (∀ (ω : Ω),\n                                      Pair ω →\n                                        |QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ -\n                                              ↑d / (2 * (↑k - 1)) *\n                                                QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                                  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix\n                                                    ρ (V ω))\n                                                  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix\n                                                    O (V ω))| ≤\n                                          0.2 * ε) →\n                                    ∀ (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω),\n                                      ∑ ω with ¬Conc ω, p.prob ω ≤ 1e-2 →\n                                        ∑ ω with ¬Frac ω, p.prob ω ≤ 1e-2 →\n                                          ∑ ω with ¬Inner ω, p.prob ω ≤ 0.1 →\n                                            ∑ ω with ¬Pair ω, p.prob ω ≤ 0.1 →\n                                              ∑ ω with ¬Opok ω, p.prob ω ≤ 1e-2 →\n                                                ∑ ω with\n                                                    ε <\n                                                      |QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.medianRepetition\n                                                            p\n                                                            (fun ω =>\n                                                              QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.reducedEstimate\n                                                                d k (β ω) (τ' ω))\n                                                            ω -\n                                                          QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe\n                                                            O ρ|,\n                                                    p.probOf ω ≤\n                                                  δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_run_copies",
+          "note": "n₀ = (1000/9)f + C/ε² copies keep at least f copies and provide C/ε² for the kept-fraction concentration.",
+          "statement": "theorem theorem_E7_run_copies : ∀ {f C ε : ℝ}, 0 ≤ f → 0 ≤ C → 0 < ε → f ≤ 9 / 1000 * (1000 / 9 * f + C / ε ^ 2) ∧ C / ε ^ 2 ≤ 1000 / 9 * f + C / ε ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_scaled_pairing",
+          "note": "Rescaling (5dβ/(k−1))⟨ρ′, O_V⟩ = (10β/α)·(d/(2(k−1)))⟨ρ_V, O_V⟩.",
+          "statement": "theorem theorem_E7_scaled_pairing : ∀ {d k m : ℕ} (ρ O : Qatlib.Foundations.PureStateMath.Operator d) (V : Fin k → Matrix (Fin d) (Fin m) ℂ) {α β : ℝ},\n  α ≠ 0 →\n    k ≠ 1 →\n      QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ V = ↑α →\n        5 * ↑d * β / (↑k - 1) *\n            QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n              (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState ρ V)\n              (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix O V) =\n          10 * β / α *\n            (↑d / (2 * (↑k - 1)) *\n              QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix ρ V)\n                (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix O V))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_single_run_failure",
+          "note": "Union bound: the failure event of a run is contained in the union of the five failure events (concentration, kept fraction, inner solver, pairing, operator norm).",
+          "statement": "theorem theorem_E7_single_run_failure : ∀ {Ω : Type} [inst : Fintype Ω] {d k m : ℕ} (ρ O : Qatlib.Foundations.PureStateMath.Operator d),\n  Matrix.conjTranspose ρ = ρ →\n    6 ≤ k →\n      0 < d →\n        ∀ (V : Ω → Fin k → Matrix (Fin d) (Fin m) ℂ) (β τ' : Ω → ℝ) {ε : ℝ},\n          0 < ε →\n            ε ≤ 1 →\n              |QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ| ≤ 1 →\n                ∀ (Conc Frac Inner Pair Opok : Ω → Prop) [inst_1 : DecidablePred Conc] [inst_2 : DecidablePred Frac]\n                  [inst_3 : DecidablePred Inner] [inst_4 : DecidablePred Pair] [inst_5 : DecidablePred Opok],\n                  (∀ (ω : Ω),\n                      Conc ω →\n                        0.1 ≤\n                          (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ\n                              (V ω)).re) →\n                    (∀ (ω : Ω),\n                        Frac ω →\n                          |β ω -\n                                0.1 *\n                                  (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass ρ\n                                      (V ω)).re| ≤\n                            1e-3 * ε) →\n                      (∀ (ω : Ω), 0 ≤ β ω) →\n                        (∀ (ω : Ω), β ω ≤ 1) →\n                          (∀ (ω : Ω),\n                              Inner ω →\n                                |τ' ω -\n                                      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                        (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState\n                                          ρ (V ω))\n                                        (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix\n                                          O (V ω))| ≤\n                                  0.1 * ε * ↑k / ↑d) →\n                            (∀ (ω : Ω),\n                                Pair ω →\n                                  |QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ -\n                                        ↑d / (2 * (↑k - 1)) *\n                                          QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                            (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix\n                                              ρ (V ω))\n                                            (QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix\n                                              O (V ω))| ≤\n                                    0.2 * ε) →\n                              ∀ (w : Ω → ℝ),\n                                (∀ (ω : Ω), 0 ≤ w ω) →\n                                  ∑ ω with\n                                      ε <\n                                        |QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.reducedEstimate\n                                              d k (β ω) (τ' ω) -\n                                            QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ|,\n                                      w ω ≤\n                                    ∑ ω with ¬Conc ω, w ω +\n                                      (∑ ω with ¬Frac ω, w ω +\n                                        (∑ ω with ¬Inner ω, w ω + (∑ ω with ¬Pair ω, w ω + ∑ ω with ¬Opok ω, w ω)))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_total_copies",
+          "note": "c ≤ 8 log(1/δ)+1 runs use at most (8 log(1/δ)+1)((1000/9)f + C/ε²) copies, i.e. O(f + 1/ε²)·log(1/δ).",
+          "statement": "theorem theorem_E7_total_copies : ∀ {f C ε δ : ℝ} {c : ℕ},\n  0 ≤ f →\n    0 ≤ C →\n      0 < ε →\n        ↑c ≤ 8 * Real.log (1 / δ) + 1 →\n          ↑c * (1000 / 9 * f + C / ε ^ 2) ≤ (8 * Real.log (1 / δ) + 1) * (1000 / 9 * f + C / ε ^ 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.trace_bilinear_eq_sum",
+          "note": "Entry expansion tr(U†MU′) = Σ conj(U_cb)M_ca U′_ab used in Claim E.2.",
+          "statement": "theorem trace_bilinear_eq_sum : ∀ {d m : ℕ} (U : Matrix (Fin d) (Fin m) ℂ) (M : Qatlib.Foundations.PureStateMath.Operator d)\n  (U' : Matrix (Fin d) (Fin m) ℂ), (U.conjTranspose * M * U').trace = ∑ b, ∑ a, ∑ c, star (U c b) * M c a * U' a b"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.trace_mul_eq_trace_conjTranspose_mul",
+          "note": "tr(AB) = tr((ST)†(ST)) for Hermitian square roots S, T.",
+          "statement": "theorem trace_mul_eq_trace_conjTranspose_mul : ∀ {n : ℕ} {A B S T : Matrix (Fin n) (Fin n) ℂ},\n  S * S = A →\n    T * T = B → S.conjTranspose = S → T.conjTranspose = T → (A * B).trace = ((S * T).conjTranspose * (S * T)).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.trace_mul_posSemidef_re_nonneg",
+          "note": "tr(AB) ≥ 0 for positive semidefinite A, B (reality and sign of the kept mass).",
+          "statement": "theorem trace_mul_posSemidef_re_nonneg : ∀ {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℂ}, A.PosSemidef → B.PosSemidef → 0 ≤ (A * B).trace.re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.trace_proj_conj",
+          "note": "conj(tr(V_j†MV_i)) = tr(V_i†MV_j) for Hermitian M.",
+          "statement": "theorem trace_proj_conj : ∀ {d k m : ℕ} {M : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.conjTranspose M = M →\n    ∀ (V : Fin k → Matrix (Fin d) (Fin m) ℂ) (i j : Fin k),\n      star ((V j).conjTranspose * M * V i).trace = ((V i).conjTranspose * M * V j).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.card_splitIndex",
+          "note": "The common index set of Split_b and DSplit_b has cardinality Σ_j 2^{b_j} (Erratum e002).",
+          "statement": "theorem card_splitIndex : ∀ {d : ℕ} (b : Fin d → ℕ),\n  Fintype.card (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitDim b"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_dsplit_frobNormSq_le",
+          "note": "Claim D.3(iii) proof: ‖DSplit_b(N)‖²_F ≤ 2(Σ_j 2^{b_j})·c from row and column energies at most c.",
+          "statement": "theorem claim_D3_dsplit_frobNormSq_le : ∀ {d : ℕ} (b : Fin d → ℕ) (N : Qatlib.Foundations.PureStateMath.Operator d) (c : ℝ),\n  (∀ (j1 : Fin d), ∑ j2, Complex.normSq (N j1 j2) ≤ c) →\n    (∀ (j2 : Fin d), ∑ j1, Complex.normSq (N j1 j2) ≤ c) →\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormSqIdx\n          (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b N) ≤\n        (2 * ∑ j, 2 ^ b j) * c"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_dsplit_frobNormSq_le_frobNorm",
+          "note": "Claim D.3(iii) proof: ‖DSplit_b(N)‖²_F ≤ 2(Σ_j 2^{b_j})‖N‖²_F, the last line of the printed proof.",
+          "statement": "theorem claim_D3_dsplit_frobNormSq_le_frobNorm : ∀ {d : ℕ} (b : Fin d → ℕ) (N : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormSqIdx\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b N) ≤\n    (2 * ∑ j, 2 ^ b j) * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_dsplit_opNorm",
+          "note": "Claim D.3(iii) strengthened: ‖DSplit_b(N)‖_F ≤ √(2Σ_j 2^{b_j})·‖N‖_op, improving both the printed constant 2 to √2 and the norm.",
+          "statement": "theorem claim_D3_dsplit_opNorm : ∀ {d : ℕ} (b : Fin d → ℕ) (N : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b N) ≤\n    √(2 * ∑ j, 2 ^ b j) * ‖N‖"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_dual_pairing",
+          "note": "Claim D.3(ii) ⟨Split_b(M), DSplit_b(N)⟩ = ⟨M, N⟩.",
+          "statement": "theorem claim_D3_dual_pairing : ∀ {d : ℕ} (b : Fin d → ℕ) (M N : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b M)\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b N) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInner M N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_split_frobNormSq_le",
+          "note": "Claim D.3(i) ‖Split_b(M)‖_F ≤ ‖M‖_F.",
+          "statement": "theorem claim_D3_split_frobNormSq_le : ∀ {d : ℕ} (b : Fin d → ℕ) (M : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormSqIdx\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b M) ≤\n    QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq M"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D4_split_eq_sum_kraus",
+          "note": "Claim D.4: Split_b(M) = Σ_t K_t M K_t†, so measurement access to Split(ρ)^⊗t is simulated by applying K_t copywise.",
+          "statement": "theorem claim_D4_split_eq_sum_kraus : ∀ {d B : ℕ} (b : Fin d → ℕ) (hB : ∀ (j : Fin d), b j ≤ B) (M : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b M =\n    ∑ t,\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausSplit b hB t * M *\n        (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausSplit b hB t).conjTranspose"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.col_energy_le_l2_opNorm_sq",
+          "note": "Column energy Σ_j1 |N_j1j|² ≤ ‖N‖²_op.",
+          "statement": "theorem col_energy_le_l2_opNorm_sq : ∀ {d : ℕ} (N : Qatlib.Foundations.PureStateMath.Operator d) (j : Fin d), ∑ j1, ‖N j1 j‖ ^ 2 ≤ ‖N‖ ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.const_mul_sq_tendsto_atTop",
+          "note": "C·x² → ∞ along atTop for C > 0, the limit lemma behind the tomography comparison.",
+          "statement": "theorem const_mul_sq_tendsto_atTop : ∀ {C : ℝ}, 0 < C → Filter.Tendsto (fun x => C * x ^ 2) Filter.atTop Filter.atTop"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.cplx_nonneg_ofReal",
+          "note": "(0 : ℂ) ≤ ↑r for 0 ≤ r.",
+          "statement": "theorem cplx_nonneg_ofReal : ∀ {r : ℝ}, 0 ≤ r → 0 ≤ ↑r"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.cplx_star_ite",
+          "note": "star commutes with if-then-else.",
+          "statement": "theorem cplx_star_ite : ∀ {p : Prop} [inst : Decidable p] {a b : ℂ}, star (if p then a else b) = if p then star a else star b"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.cplx_star_ofReal",
+          "note": "Real scalars are self-adjoint.",
+          "statement": "theorem cplx_star_ofReal : ∀ (r : ℝ), star ↑r = ↑r"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp_add",
+          "note": "Linearity of DSplit_b: additivity.",
+          "statement": "theorem dsplitOp_add : ∀ {d : ℕ} (b : Fin d → ℕ) (M N : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b (M + N) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b M +\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp_apply",
+          "note": "Definition D.2 entry rule of DSplit_b.",
+          "statement": "theorem dsplitOp_apply : ∀ {d : ℕ} (b : Fin d → ℕ) (N : Qatlib.Foundations.PureStateMath.Operator d)\n  (x y : QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b N x y =\n    if QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated x.snd y.snd = true then\n      N x.fst y.fst\n    else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp_conjTranspose",
+          "note": "DSplit_b(M)† = DSplit_b(M†).",
+          "statement": "theorem dsplitOp_conjTranspose : ∀ {d : ℕ} (b : Fin d → ℕ) (M : Qatlib.Foundations.PureStateMath.Operator d),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b M).conjTranspose =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b (Matrix.conjTranspose M)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp_smul",
+          "note": "Linearity of DSplit_b: scalar multiples.",
+          "statement": "theorem dsplitOp_smul : ∀ {d : ℕ} (b : Fin d → ℕ) (c : ℂ) (M : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b (c • M) =\n    c • QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b M"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp_sub",
+          "note": "Linearity of DSplit_b: subtraction.",
+          "statement": "theorem dsplitOp_sub : ∀ {d : ℕ} (b : Fin d → ℕ) (M N : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b (M - N) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b M -\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp_zero",
+          "note": "DSplit_b(0) = 0.",
+          "statement": "theorem dsplitOp_zero : ∀ {d : ℕ} (b : Fin d → ℕ), QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b 0 = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.eq_prefixExtend",
+          "note": "A string is recovered from a prefix and its suffix.",
+          "statement": "theorem eq_prefixExtend : ∀ {n B : ℕ} (h : n ≤ B) (s : Fin n → Bool) {t : Fin B → Bool},\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf h s t = true →\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixExtend h s\n        (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.suffixOf h t) =\n      t"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.filter_exists_weight_le",
+          "note": "Union bound over finitely many events for an arbitrary nonnegative weight: the weight of the union is at most the sum of the individual weights.",
+          "statement": "theorem filter_exists_weight_le : ∀ {Ω : Type} [inst : Fintype Ω] {m : ℕ} (w : Ω → ℝ),\n  (∀ (ω : Ω), 0 ≤ w ω) →\n    ∀ (Bad : Fin m → Ω → Prop) [inst_1 : (i : Fin m) → DecidablePred (Bad i)],\n      ∑ ω with ∃ i, Bad i ω, w ω ≤ ∑ i, ∑ ω with (Bad i) ω, w ω"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.finDist_probOf_nonneg",
+          "note": "Nonnegativity of the joint weight p.probOf of a tuple of independent draws.",
+          "statement": "theorem finDist_probOf_nonneg : ∀ {X : Type} [inst : Fintype X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) {L : ℕ} (ω : Fin L → X),\n  0 ≤ p.probOf ω"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx_nonneg",
+          "note": "Nonnegativity of the Frobenius norm on the index type.",
+          "statement": "theorem frobNormIdx_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : Matrix ι ι ℂ),\n  0 ≤ QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx_ofReal_smul",
+          "note": "‖cA‖ = c‖A‖ for c ≥ 0 on the index type.",
+          "statement": "theorem frobNormIdx_ofReal_smul : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {c : ℝ},\n  0 ≤ c →\n    ∀ (A : Matrix ι ι ℂ),\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx (↑c • A) =\n        c * QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx_rebalanced_le",
+          "note": "‖ρ̃ − I_k/k‖_F ≤ (1/4)‖ρ − ρ′‖_F by Claim D.3(i).",
+          "statement": "theorem frobNormIdx_rebalanced_le : ∀ {d : ℕ} (b : Fin d → ℕ) (k : ℕ) (ρ ρ' : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.rebalancedState b\n          (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma b k ρ') ρ -\n        ↑(1 / ↑k) • 1) ≤\n    1 / 4 * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm (ρ - ρ')"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx_splitOp_le",
+          "note": "Claim D.3(i) in norm form on the index type: ‖splitOp X‖ ≤ ‖X‖_F.",
+          "statement": "theorem frobNormIdx_splitOp_le : ∀ {d : ℕ} (b : Fin d → ℕ) (X : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b X) ≤\n    QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm X"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx_sq",
+          "note": "Square of the Frobenius norm on the index type.",
+          "statement": "theorem frobNormIdx_sq : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx A ^ 2 =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormSqIdx A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormSqIdx_eq_sum",
+          "note": "Entry formula for the squared Frobenius norm on the index type.",
+          "statement": "theorem frobNormSqIdx_eq_sum : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormSqIdx A =\n    ∑ x, ∑ y, Complex.normSq (A x y)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormSqIdx_ofReal_smul",
+          "note": "‖cA‖² = c²‖A‖² on the index type.",
+          "statement": "theorem frobNormSqIdx_ofReal_smul : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (c : ℝ) (A : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormSqIdx (↑c • A) =\n    c ^ 2 * QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormSqIdx A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx_add_right",
+          "note": "Additivity of the indexed inner product in the second argument.",
+          "statement": "theorem hsInnerIdx_add_right : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A B C : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx A (B + C) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx A B +\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx A C"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx_eq_sum",
+          "note": "Entry formula for the indexed inner product.",
+          "statement": "theorem hsInnerIdx_eq_sum : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A B : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx A B = ∑ x, ∑ y, star (A x y) * B x y"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx_smul_right",
+          "note": "Scalar compatibility of the indexed inner product.",
+          "statement": "theorem hsInnerIdx_smul_right : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (c : ℂ) (A B : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx A (c • B) =\n    c * QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx A B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx_sub_right",
+          "note": "Subtractivity of the indexed inner product in the second argument.",
+          "statement": "theorem hsInnerIdx_sub_right : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A B C : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx A (B - C) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx A B -\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx A C"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx_add_right",
+          "note": "Additivity of the real indexed inner product.",
+          "statement": "theorem hsInnerReIdx_add_right : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A B C : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx A (B + C) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx A B +\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx A C"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx_dsplit_split",
+          "note": "Real form of Claim D.3(ii): ⟨dsplitOp N, splitOp M⟩_ℝ = ⟨N, M⟩_ℝ.",
+          "statement": "theorem hsInnerReIdx_dsplit_split : ∀ {d : ℕ} (b : Fin d → ℕ) (M N : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b N)\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b M) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe N M"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx_ofReal_smul_left",
+          "note": "Real scalar in the left slot of the indexed inner product.",
+          "statement": "theorem hsInnerReIdx_ofReal_smul_left : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (c : ℝ) (A B : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx (↑c • A) B =\n    c * QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx A B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx_ofReal_smul_right",
+          "note": "Real scalar in the right slot of the indexed inner product.",
+          "statement": "theorem hsInnerReIdx_ofReal_smul_right : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (c : ℝ) (A B : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx A (↑c • B) =\n    c * QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx A B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx_sub_right",
+          "note": "Subtractivity of the real indexed inner product.",
+          "statement": "theorem hsInnerReIdx_sub_right : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A B C : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx A (B - C) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx A B -\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx A C"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx_swap",
+          "note": "Symmetry of the real indexed inner product.",
+          "statement": "theorem hsInnerReIdx_swap : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A B : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx A B =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx B A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf_eq_true_iff",
+          "note": "Characterization of the prefix predicate.",
+          "statement": "theorem isPrefixOf_eq_true_iff : ∀ {n B : ℕ} (h : n ≤ B) (s : Fin n → Bool) (t : Fin B → Bool),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf h s t = true ↔\n    ∀ (i : Fin n), s i = t (Fin.castLE h i)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf_prefixExtend",
+          "note": "s is a prefix of prefixExtend s u.",
+          "statement": "theorem isPrefixOf_prefixExtend : ∀ {n B : ℕ} (h : n ≤ B) (s : Fin n → Bool) (u : Fin (B - n) → Bool),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf h s\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixExtend h s u) =\n    true"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf_refl",
+          "note": "Reflexivity of the prefix relation.",
+          "statement": "theorem isPrefixOf_refl : ∀ {n : ℕ} (s : Fin n → Bool),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf ⋯ s s = true"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf_trans",
+          "note": "Transitivity of the prefix relation.",
+          "statement": "theorem isPrefixOf_trans : ∀ {n m B : ℕ} {h1 : n ≤ m} {h2 : m ≤ B} {s1 : Fin n → Bool} {s2 : Fin m → Bool} {s3 : Fin B → Bool},\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf h1 s1 s2 = true →\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf h2 s2 s3 = true →\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf ⋯ s1 s3 = true"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf_truncate",
+          "note": "truncate t is a prefix of t.",
+          "statement": "theorem isPrefixOf_truncate : ∀ {n B : ℕ} (h : n ≤ B) (t : Fin B → Bool),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf h\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.truncate h t) t =\n    true"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausScalar_sq",
+          "note": "Normalization of the Kraus scalar.",
+          "statement": "theorem krausScalar_sq : ∀ (B : ℕ), QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausScalar B ^ 2 = 1 / 2 ^ B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausSplit_apply",
+          "note": "Entry formula of the Kraus operators K_t of Claim D.4.",
+          "statement": "theorem krausSplit_apply : ∀ {d B : ℕ} (b : Fin d → ℕ) (hB : ∀ (j : Fin d), b j ≤ B) (t : Fin B → Bool)\n  (x : QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b) (j' : Fin d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausSplit b hB t x j' =\n    if x.fst = j' then\n      if QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf ⋯ x.snd t = true then\n        ↑(QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausScalar B)\n      else 0\n    else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausSplit_apply_mk",
+          "note": "Entry formula of K_t on pairs (j, s).",
+          "statement": "theorem krausSplit_apply_mk : ∀ {d B : ℕ} (b : Fin d → ℕ) (hB : ∀ (j : Fin d), b j ≤ B) (t : Fin B → Bool) (j : Fin d) (s : Fin (b j) → Bool)\n  (j' : Fin d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausSplit b hB t ⟨j, s⟩ j' =\n    if j = j' then\n      if QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf ⋯ s t = true then\n        ↑(QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausScalar B)\n      else 0\n    else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausSplit_tp",
+          "note": "Claim D.4: Σ_t K_t†K_t = 1 (trace preservation).",
+          "statement": "theorem krausSplit_tp : ∀ {d B : ℕ} (b : Fin d → ℕ) (hB : ∀ (j : Fin d), b j ≤ B),\n  ∑ t,\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausSplit b hB t).conjTranspose *\n        QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausSplit b hB t =\n    1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv_apply",
+          "note": "Entry formula of the transfer along ι ≃ Fin n.",
+          "statement": "theorem mapEquiv_apply : ∀ {ι : Type} [inst : Fintype ι] {n : ℕ} (e : ι ≃ Fin n) (A : Matrix ι ι ℂ) (i j : Fin n),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv e A i j = A (e.symm i) (e.symm j)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv_conjTranspose",
+          "note": "The transfer commutes with the adjoint.",
+          "statement": "theorem mapEquiv_conjTranspose : ∀ {ι : Type} [inst : Fintype ι] {n : ℕ} (e : ι ≃ Fin n) (A : Matrix ι ι ℂ),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv e A).conjTranspose =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv e A.conjTranspose"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv_frobNormSq",
+          "note": "The transfer preserves the squared Frobenius norm.",
+          "statement": "theorem mapEquiv_frobNormSq : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {n : ℕ} (e : ι ≃ Fin n) (A : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv e A) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormSqIdx A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv_hsInner",
+          "note": "The transfer preserves the inner product.",
+          "statement": "theorem mapEquiv_hsInner : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {n : ℕ} (e : ι ≃ Fin n) (A B : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInner\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv e A)\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv e B) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx A B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv_sub",
+          "note": "The transfer is additive.",
+          "statement": "theorem mapEquiv_sub : ∀ {ι : Type} [inst : Fintype ι] {n : ℕ} (e : ι ≃ Fin n) (A B : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv e (A - B) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv e A -\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv e B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv_trace",
+          "note": "The transfer preserves the trace.",
+          "statement": "theorem mapEquiv_trace : ∀ {ι : Type} [inst : Fintype ι] {n : ℕ} (e : ι ≃ Fin n) (A : Matrix ι ι ℂ),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv e A).trace = A.trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv_tracelessPartIdx",
+          "note": "The transfer commutes with taking the traceless part.",
+          "statement": "theorem mapEquiv_tracelessPartIdx : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {n : ℕ} (e : ι ≃ Fin n) (A : Matrix ι ι ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv e\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.tracelessPartIdx A) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.tracelessPart\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv e A)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.median_blocks_amplification",
+          "note": "Median amplification: per-block failure at most 1/4 gives median failure at most 3^{M/2}/2^M over M independent blocks.",
+          "statement": "theorem median_blocks_amplification : ∀ {X : Type} [inst : Fintype X] [DecidableEq X] {L M : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ),\n  0 < M →\n    ∀ (μ ε : ℝ),\n      (p.probEvent fun ω₀ => ε < |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg f ω₀ - μ|) ≤ 1 / 4 →\n        ∑ ω with ε < |p.medianOfMeans f ω - μ|, ∏ m, p.probOf (ω m) ≤ 3 ^ (M / 2) / 2 ^ M"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.median_tail_three_halves_pow",
+          "note": "Median tail 3^{c/2}/2^c ≤ δ for c ≥ 8 log(1/δ).",
+          "statement": "theorem median_tail_three_halves_pow : ∀ {B : ℕ} {δ : ℝ}, 0 < δ → 8 * Real.log (1 / δ) ≤ ↑B → 3 ^ (B / 2) / 2 ^ B ≤ δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mul_ite_zero_right",
+          "note": "a·(if p then b else 0) = if p then a·b else 0.",
+          "statement": "theorem mul_ite_zero_right : ∀ {p : Prop} [inst : Decidable p] {R : Type u_1} [inst_1 : MulZeroClass R] (a b : R),\n  (a * if p then b else 0) = if p then a * b else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.one_le_two_pow",
+          "note": "1 ≤ 2^k.",
+          "statement": "theorem one_le_two_pow : ∀ (k : ℕ), 1 ≤ 2 ^ k"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixExtend_apply_ge",
+          "note": "Values of prefixExtend beyond the prefix.",
+          "statement": "theorem prefixExtend_apply_ge : ∀ {n B : ℕ} (h : n ≤ B) (s : Fin n → Bool) (u : Fin (B - n) → Bool) {i : Fin B} (hi : ¬↑i < n),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixExtend h s u i = u ⟨↑i - n, ⋯⟩"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixExtend_apply_lt",
+          "note": "Values of prefixExtend on the prefix.",
+          "statement": "theorem prefixExtend_apply_lt : ∀ {n B : ℕ} (h : n ≤ B) (s : Fin n → Bool) (u : Fin (B - n) → Bool) {i : Fin B} (hi : ↑i < n),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixExtend h s u i = s ⟨↑i, hi⟩"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixExtend_inj",
+          "note": "prefixExtend is injective in the suffix.",
+          "statement": "theorem prefixExtend_inj : ∀ {n B : ℕ} (h : n ≤ B) (s : Fin n → Bool) {u u' : Fin (B - n) → Bool},\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixExtend h s u =\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixExtend h s u' →\n    u = u'"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated_eq_left",
+          "note": "prefixRelated for n ≤ m is 's is a prefix of t'.",
+          "statement": "theorem prefixRelated_eq_left : ∀ {n m : ℕ} (h : n ≤ m) (s : Fin n → Bool) (t : Fin m → Bool),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated s t =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf h s t"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated_eq_right",
+          "note": "prefixRelated for m < n is 't is a prefix of s'.",
+          "statement": "theorem prefixRelated_eq_right : ∀ {n m : ℕ} (h : ¬n ≤ m) (s : Fin n → Bool) (t : Fin m → Bool),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated s t =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf ⋯ t s"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated_of_le",
+          "note": "A prefix implies prefixRelated.",
+          "statement": "theorem prefixRelated_of_le : ∀ {n m : ℕ} (h : n ≤ m) {s : Fin n → Bool} {t : Fin m → Bool},\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf h s t = true →\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated s t = true"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated_of_lt",
+          "note": "A prefix on the other side implies prefixRelated.",
+          "statement": "theorem prefixRelated_of_lt : ∀ {n m : ℕ} (h : m < n) {s : Fin n → Bool} {t : Fin m → Bool},\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf ⋯ t s = true →\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated s t = true"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated_symm",
+          "note": "Symmetry of prefixRelated.",
+          "statement": "theorem prefixRelated_symm : ∀ {n m : ℕ} {s : Fin n → Bool} {t : Fin m → Bool},\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated s t = true →\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated t s = true"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefix_chain",
+          "note": "Two prefixes of a common string are prefix-related.",
+          "statement": "theorem prefix_chain : ∀ {n1 n2 B : ℕ} {h1 : n1 ≤ B} {h2 : n2 ≤ B} (s1 : Fin n1 → Bool) (s2 : Fin n2 → Bool) (t : Fin B → Bool),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf h1 s1 t = true →\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf h2 s2 t = true →\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated s1 s2 = true"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefix_pair_count",
+          "note": "Exactly 2^max(n,m) pairs (s₁, s₂) are prefix-related: the counting behind Claim D.3.",
+          "statement": "theorem prefix_pair_count : ∀ {n m : ℕ} {R : Type u_1} [inst : CommSemiring R],\n  (∑ s1,\n      ∑ s2,\n        if QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated s1 s2 = true then 1\n        else 0) =\n    2 ^ max n m"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefix_pair_count_ext",
+          "note": "Number of common length-B extensions of two strings: 2^(B − max(n,m)) if prefix-related, else 0.",
+          "statement": "theorem prefix_pair_count_ext : ∀ {n m B : ℕ} {R : Type u_1} [inst : CommSemiring R] (h1 : n ≤ B) (h2 : m ≤ B) (s1 : Fin n → Bool) (s2 : Fin m → Bool),\n  (∑ t,\n      if\n          QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf h1 s1 t = true ∧\n            QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf h2 s2 t = true then\n        1\n      else 0) =\n    if QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated s1 s2 = true then\n      2 ^ (B - max n m)\n    else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prior_classical_shadows_bound_ratio_tendsto",
+          "note": "Filter.Tendsto: (x·log m/ε²)/(A·log(m/δ)/ε²) → ∞ as the dimension x → ∞, against the prior O(d·log m/ε²) classical shadows bound.",
+          "statement": "theorem prior_classical_shadows_bound_ratio_tendsto : ∀ {A ε m δ : ℝ},\n  0 < A →\n    ε ≠ 0 →\n      1 < m →\n        0 < δ →\n          δ < m →\n            Filter.Tendsto (fun x => x * Real.log m / ε ^ 2 / (A * Real.log (m / δ) / ε ^ 2)) Filter.atTop Filter.atTop"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prior_tomography_bound_ratio_tendsto",
+          "note": "Filter.Tendsto: (log²m·log d·x⁴)/(A·log(m/δ)·x²) → ∞ as x = 1/ε → ∞, against the prior O(log²m·log d/ε⁴) shadow tomography bound.",
+          "statement": "theorem prior_tomography_bound_ratio_tendsto : ∀ {A d m δ : ℝ},\n  0 < A →\n    1 < d →\n      1 < m →\n        0 < δ →\n          δ < m →\n            Filter.Tendsto (fun x => Real.log m ^ 2 * Real.log d * x ^ 4 / (A * Real.log (m / δ) * x ^ 2)) Filter.atTop\n              Filter.atTop"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.probEvent_fin1",
+          "note": "A single-block event probability equals the filter sum.",
+          "statement": "theorem probEvent_fin1 : ∀ {X : Type} [inst : Fintype X] [DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (f : X → ℝ)\n  (μ ε : ℝ),\n  (p.probEvent fun ω₀ => ε < |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg f ω₀ - μ|) =\n    ∑ x with ε < |f x - μ|, p.prob x"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.rebalancedState_balance",
+          "note": "ρ̃ − I_k/k = (1/4)Split_b(ρ − ρ′) for ρ̃ = (3/4)σ + (1/4)Split_b(ρ).",
+          "statement": "theorem rebalancedState_balance : ∀ {d : ℕ} (b : Fin d → ℕ) (k : ℕ) (ρ ρ' : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.rebalancedState b\n        (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma b k ρ') ρ -\n      ↑(1 / ↑k) • 1 =\n    ↑(1 / 4) • QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b (ρ - ρ')"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma_posSemidef",
+          "note": "σ = (4/3)I_k/k − (1/3)Split_b(ρ′) is positive semidefinite for k ≤ 4d and dλ_j ≤ 2^{b_j}.",
+          "statement": "theorem recenteredSigma_posSemidef : ∀ {d : ℕ},\n  0 < d →\n    ∀ (b : Fin d → ℕ) (k : ℕ),\n      0 < k →\n        k ≤ 4 * d →\n          ∀ (lam : Fin d → ℝ),\n            (∀ (j : Fin d), 0 ≤ lam j) →\n              (∀ (j : Fin d), ↑d * lam j ≤ 2 ^ b j) →\n                (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma b k\n                    (Matrix.diagonal fun j => ↑(lam j))).PosSemidef"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma_trace",
+          "note": "σ = (4/3)I_k/k − (1/3)Split_b(ρ′) has unit trace.",
+          "statement": "theorem recenteredSigma_trace : ∀ {d : ℕ} (b : Fin d → ℕ) (k : ℕ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitDim b = k →\n    0 < k →\n      ∀ (ρ' : Qatlib.Foundations.PureStateMath.Operator d),\n        Matrix.trace ρ' = 1 →\n          (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma b k ρ').trace = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.row_energy_le_l2_opNorm_sq",
+          "note": "Row energy Σ_j2 |N_jj2|² ≤ ‖N‖²_op.",
+          "statement": "theorem row_energy_le_l2_opNorm_sq : ∀ {d : ℕ} (N : Qatlib.Foundations.PureStateMath.Operator d) (j : Fin d), ∑ j2, ‖N j j2‖ ^ 2 ≤ ‖N‖ ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitDim_le_four_mul_dim",
+          "note": "k = Σ_j 2^{b_j} ≤ 4d when 2^{b_j} ≤ 2dλ_j for all b_j ≥ 1.",
+          "statement": "theorem splitDim_le_four_mul_dim : ∀ {d : ℕ} (b : Fin d → ℕ) (lam : Fin d → ℝ),\n  (∀ (j : Fin d), 0 ≤ lam j) →\n    ∑ j, lam j = 1 →\n      (∀ (j : Fin d), 1 ≤ b j → 2 ^ b j ≤ 2 * ↑d * lam j) →\n        QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitDim b ≤ 4 * d"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitDim_le_four_mul_dim_of_minimal",
+          "note": "k = Σ_j 2^{b_j} ≤ 4d for the minimal b_j with 2^{b_j} ≥ dλ_j (Theorem D.6 proof).",
+          "statement": "theorem splitDim_le_four_mul_dim_of_minimal : ∀ {d : ℕ} (b : Fin d → ℕ) (lam : Fin d → ℝ),\n  (∀ (j : Fin d), 0 ≤ lam j) →\n    ∑ j, lam j = 1 →\n      (∀ (j : Fin d), 0 < b j → 2 ^ (b j - 1) < ↑d * lam j) →\n        QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitDim b ≤ 4 * d"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_add",
+          "note": "Linearity of Split_b: additivity.",
+          "statement": "theorem splitOp_add : ∀ {d : ℕ} (b : Fin d → ℕ) (M N : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b (M + N) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b M +\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_apply",
+          "note": "Definition D.1 entry rule of Split_b.",
+          "statement": "theorem splitOp_apply : ∀ {d : ℕ} (b : Fin d → ℕ) (M : Qatlib.Foundations.PureStateMath.Operator d)\n  (x y : QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b M x y =\n    if QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated x.snd y.snd = true then\n      M x.fst y.fst / ↑(2 ^ max (b x.fst) (b y.fst))\n    else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_conjTranspose",
+          "note": "Split_b(M)† = Split_b(M†).",
+          "statement": "theorem splitOp_conjTranspose : ∀ {d : ℕ} (b : Fin d → ℕ) (M : Qatlib.Foundations.PureStateMath.Operator d),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b M).conjTranspose =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b (Matrix.conjTranspose M)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_diagonal_apply",
+          "note": "Diagonal of Split_b(ρ′): the entry λ_j/2^{b_j} on block j.",
+          "statement": "theorem splitOp_diagonal_apply : ∀ {d : ℕ} (b : Fin d → ℕ) (lam : Fin d → ℝ)\n  (x y : QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b (Matrix.diagonal fun j => ↑(lam j)) x\n      y =\n    if x = y then ↑(lam x.fst) / ↑(2 ^ b x.fst) else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_diagonal_loewner",
+          "note": "Split_b(ρ′) ≤ I/d for diagonal ρ′ with dλ_j ≤ 2^{b_j}.",
+          "statement": "theorem splitOp_diagonal_loewner : ∀ {d : ℕ},\n  0 < d →\n    ∀ (b : Fin d → ℕ) (lam : Fin d → ℝ),\n      (∀ (j : Fin d), 0 ≤ lam j) →\n        (∀ (j : Fin d), ↑d * lam j ≤ 2 ^ b j) →\n          (↑(1 / ↑d) • 1 -\n              QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b\n                (Matrix.diagonal fun j => ↑(lam j))).PosSemidef"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_smul",
+          "note": "Linearity of Split_b: scalar multiples.",
+          "statement": "theorem splitOp_smul : ∀ {d : ℕ} (b : Fin d → ℕ) (c : ℂ) (M : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b (c • M) =\n    c • QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b M"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_sub",
+          "note": "Linearity of Split_b: subtraction.",
+          "statement": "theorem splitOp_sub : ∀ {d : ℕ} (b : Fin d → ℕ) (M N : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b (M - N) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b M -\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_trace",
+          "note": "Trace preservation of Split_b: tr(Split_b(M)) = tr(M).",
+          "statement": "theorem splitOp_trace : ∀ {d : ℕ} (b : Fin d → ℕ) (M : Qatlib.Foundations.PureStateMath.Operator d),\n  (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b M).trace = Matrix.trace M"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_two_by_two",
+          "note": "The displayed 6 × 6 splitting of a general 2 × 2 matrix with b = (2,1), entry by entry.",
+          "statement": "theorem splitOp_two_by_two : ∀ (a11 a12 a21 a22 : ℂ) (i j : Fin 6),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.b21\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.m21 a11 a12 a21 a22)\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.enum21 i)\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.enum21 j) =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.split21Expected a11 a12 a21 a22 i j"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_zero",
+          "note": "Split_b(0) = 0.",
+          "statement": "theorem splitOp_zero : ∀ {d : ℕ} (b : Fin d → ℕ), QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b 0 = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.split_eq_sum_kraus",
+          "note": "Entrywise Kraus identity behind claim_D4_split_eq_sum_kraus.",
+          "statement": "theorem split_eq_sum_kraus : ∀ {d B : ℕ} (b : Fin d → ℕ) (hB : ∀ (j : Fin d), b j ≤ B) (M : Qatlib.Foundations.PureStateMath.Operator d)\n  (x y : QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b),\n  ∑ t,\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausSplit b hB t * M *\n          (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausSplit b hB t).conjTranspose)\n        x y =\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp b M x y"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.sum_isPrefixOf_extend",
+          "note": "A length-n string has 2^(B−n) extensions of length B.",
+          "statement": "theorem sum_isPrefixOf_extend : ∀ {n B : ℕ} {R : Type u_1} [inst : CommSemiring R] (h : n ≤ B) (s : Fin n → Bool),\n  (∑ t, if QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf h s t = true then 1 else 0) =\n    2 ^ (B - n)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.sum_isPrefixOf_unique",
+          "note": "A length-B string has exactly one length-n prefix.",
+          "statement": "theorem sum_isPrefixOf_unique : ∀ {n B : ℕ} {R : Type u_1} [inst : AddCommMonoidWithOne R] (h : n ≤ B) (t : Fin B → Bool),\n  (∑ s, if QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf h s t = true then 1 else 0) =\n    1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.sum_ite_const_weight",
+          "note": "Σ (if p t then a else 0) = (Σ if p t then 1 else 0)·a.",
+          "statement": "theorem sum_ite_const_weight : ∀ {ι : Type u_1} [inst : Fintype ι] {R : Type u_2} [inst_1 : CommSemiring R] (p : ι → Prop) [inst_2 : DecidablePred p]\n  (a : R), (∑ t, if p t then a else 0) = (∑ t, if p t then 1 else 0) * a"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.sum_prefixRelated_const",
+          "note": "Constant-weight form of the prefix pair count.",
+          "statement": "theorem sum_prefixRelated_const : ∀ {n m : ℕ} {R : Type u_1} [inst : CommSemiring R] (c : R),\n  (∑ s1,\n      ∑ s2,\n        if QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated s1 s2 = true then c\n        else 0) =\n    c * 2 ^ max n m"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.sum_sigma_split",
+          "note": "A double sum over the index type splits into the j and s summations.",
+          "statement": "theorem sum_sigma_split : ∀ {d : ℕ} (b : Fin d → ℕ) {M : Type u_1} [inst : AddCommMonoid M]\n  (F :\n    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b →\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b → M),\n  ∑ x, ∑ y, F x y = ∑ j1, ∑ s1, ∑ j2, ∑ s2, F ⟨j1, s1⟩ ⟨j2, s2⟩"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.sum_sigma_split_swap",
+          "note": "Swapping the j and s summation order.",
+          "statement": "theorem sum_sigma_split_swap : ∀ {d : ℕ} (b : Fin d → ℕ) {M : Type u_1} [inst : AddCommMonoid M]\n  (G : (j1 : Fin d) → (Fin (b j1) → Bool) → (j2 : Fin d) → (Fin (b j2) → Bool) → M),\n  ∑ j1, ∑ s1, ∑ j2, ∑ s2, G j1 s1 j2 s2 = ∑ j1, ∑ j2, ∑ s1, ∑ s2, G j1 s1 j2 s2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_high_precision_shadows",
+          "note": "Theorem 2.1 for one observable: the median of c ≥ 8 log(1/δ) runs of τ = ⟨O,ρ′⟩ + 4⟨DSplit(O), Ê⟩ is 16ε‖O‖_F-accurate with probability at least 1 − δ, under the per-repetition Theorem C.6 guarantee; ε = O(d^{−12}) enters through d ≥ 10 and the C.6 hypotheses.",
+          "statement": "theorem theorem_2_1_high_precision_shadows : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {d k c : ℕ} (b : Fin d → ℕ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitDim b = k →\n    0 < k →\n      0 < c →\n        ∀ (ρ ρ' O : Qatlib.Foundations.PureStateMath.Operator d) {ε δ : ℝ},\n          0 < ε →\n            0 < δ →\n              8 * Real.log (1 / δ) ≤ ↑c →\n                ∀ (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n                  (Ehat :\n                    Ω →\n                      Matrix (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b)\n                        (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b) ℂ),\n                  ∑ ω with\n                        2 * √2 * ε *\n                              QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx\n                                (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b O) /\n                            √↑k ≤\n                          |QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b O)\n                                (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.rebalancedState b\n                                    (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma\n                                      b k ρ')\n                                    ρ -\n                                  ↑(1 / ↑k) • 1) -\n                              QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b O)\n                                (Ehat ω)|,\n                        p.prob ω ≤\n                      1 / 10 →\n                    ∑ ω with\n                        16 * ε * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm O <\n                          |QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.medianRepetition p\n                                (fun x =>\n                                  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.d6Estimate b O ρ'\n                                    (Ehat x))\n                                ω -\n                              QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ|,\n                        p.probOf ω ≤\n                      δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_many_observables",
+          "note": "Theorem 2.1 for m observables: c ≥ 8 log(m/δ) gives simultaneous 16ε‖O_i‖_F-accuracy with probability at least 1 − δ (union bound).",
+          "statement": "theorem theorem_2_1_many_observables : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {d k c r : ℕ} (b : Fin d → ℕ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitDim b = k →\n    0 < k →\n      0 < c →\n        0 < r →\n          ∀ (ρ ρ' : Qatlib.Foundations.PureStateMath.Operator d)\n            (O : Fin r → Qatlib.Foundations.PureStateMath.Operator d) {ε δ : ℝ},\n            0 < ε →\n              0 < δ →\n                8 * Real.log (↑r / δ) ≤ ↑c →\n                  ∀ (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n                    (Ehat :\n                      Ω →\n                        Matrix (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b)\n                          (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b) ℂ),\n                    (∀ (i : Fin r),\n                        ∑ ω with\n                            2 * √2 * ε *\n                                  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx\n                                    (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b\n                                      (O i)) /\n                                √↑k ≤\n                              |QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                    (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b\n                                      (O i))\n                                    (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.rebalancedState\n                                        b\n                                        (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma\n                                          b k ρ')\n                                        ρ -\n                                      ↑(1 / ↑k) • 1) -\n                                  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                    (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b\n                                      (O i))\n                                    (Ehat ω)|,\n                            p.prob ω ≤\n                          1 / 10) →\n                      ∑ ω with\n                          ∃ i,\n                            16 * ε * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm (O i) <\n                              |QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.medianRepetition p\n                                    (fun x =>\n                                      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.d6Estimate b\n                                        (O i) ρ' (Ehat x))\n                                    ω -\n                                  QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe (O i) ρ|,\n                          p.probOf ω ≤\n                        δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_median_failure",
+          "note": "Median of c ≥ 8 log(1/δ) repetitions of the Theorem D.6 estimate: failure at most δ given per-repetition failure at most 1/10.",
+          "statement": "theorem theorem_2_1_median_failure : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {d k c : ℕ} (b : Fin d → ℕ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitDim b = k →\n    0 < k →\n      0 < c →\n        ∀ (ρ ρ' O : Qatlib.Foundations.PureStateMath.Operator d) (f : Ω → ℝ) (μ : ℝ) {ε δ : ℝ},\n          0 < ε →\n            0 < δ →\n              8 * Real.log (1 / δ) ≤ ↑c →\n                ∀ (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n                  (Ehat :\n                    Ω →\n                      Matrix (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b)\n                        (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b) ℂ),\n                  (∀ (x : Ω),\n                      μ - f x =\n                        4 *\n                          (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                              (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b O)\n                              (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.rebalancedState b\n                                  (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma\n                                    b k ρ')\n                                  ρ -\n                                ↑(1 / ↑k) • 1) -\n                            QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                              (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b O)\n                              (Ehat x))) →\n                    ∑ ω with\n                          2 * √2 * ε *\n                                QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx\n                                  (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b O) /\n                              √↑k ≤\n                            |QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                  (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b O)\n                                  (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.rebalancedState\n                                      b\n                                      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma\n                                        b k ρ')\n                                      ρ -\n                                    ↑(1 / ↑k) • 1) -\n                                QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                  (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b O)\n                                  (Ehat ω)|,\n                          p.prob ω ≤\n                        1 / 10 →\n                      ∑ ω with\n                          16 * ε * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm O <\n                            |QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.medianRepetition p f\n                                  ω -\n                                μ|,\n                          p.probOf ω ≤\n                        δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_total_copies",
+          "note": "c·m·t ≤ (8 log(1/δ)+1)·100001/ε² for d ≥ 10 and ε ≤ 1/d^12: the balanced phase is dimension independent and O(log(1/δ)/ε²).",
+          "statement": "theorem theorem_2_1_total_copies : ∀ {d m t c : ℕ},\n  10 ≤ d →\n    ∀ {ε δ : ℝ},\n      0 < ε →\n        ε ≤ 1 / ↑d ^ 12 →\n          ↑t = ↑d ^ 2 / 100 →\n            ↑m ≤ 10 ^ 7 / (ε ^ 2 * ↑d ^ 2) + 1 →\n              ↑c ≤ 8 * Real.log (1 / δ) + 1 → ↑(c * (m * t)) ≤ (8 * Real.log (1 / δ) + 1) * 100001 / ε ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_C6_general_index",
+          "note": "Theorem C.6 transported to any index type ι ≃ Fin n (n ≥ 10), the form in which it is applied to the k-dimensional rebalanced state; same hypotheses and repaired constants.",
+          "statement": "theorem theorem_C6_general_index : ∀ {Ω : Type} [inst : Fintype Ω] [DecidableEq Ω] {ι : Type} [inst_2 : Fintype ι] [inst_3 : DecidableEq ι] {n : ℕ}\n  (e : ι ≃ Fin n) {m t : ℕ},\n  10 ≤ n →\n    0 < m →\n      ∀ {ε θ : ℝ},\n        0 < ε →\n          ↑t = ↑n ^ 2 / 100 →\n            10 ^ 7 / (ε ^ 2 * ↑n ^ 2) ≤ ↑m →\n              ↑t ^ (3 / 2) / 4 ≤ θ →\n                ∀ (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (Ehat : Ω → Matrix ι ι ℂ)\n                  (E meanEhat : Matrix ι ι ℂ),\n                  E.trace = 0 →\n                    (∀ (ω : Ω), (Ehat ω).trace = 0) →\n                      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx E ≤ √ε / ↑n ^ 5 →\n                        QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx\n                              (meanEhat - E) ≤\n                            10 ^ 5 * ↑t ^ 3 *\n                                QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx E ^ 2 /\n                              θ →\n                          ∀ (O : Matrix ι ι ℂ),\n                            O.conjTranspose = O →\n                              0 < QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx O →\n                                (p.expect fun ω =>\n                                      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                        (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.tracelessPartIdx\n                                          O)\n                                        (Ehat ω)) =\n                                    QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.tracelessPartIdx\n                                        O)\n                                      meanEhat →\n                                  (p.expect fun ω =>\n                                        (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                              (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.tracelessPartIdx\n                                                O)\n                                              (Ehat ω) -\n                                            QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                              (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.tracelessPartIdx\n                                                O)\n                                              meanEhat) ^\n                                          2) ≤\n                                      8 *\n                                            QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormSqIdx\n                                              (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.tracelessPartIdx\n                                                O) /\n                                          (↑m * θ ^ 2) *\n                                        (4 * ↑t ^ (3 / 2)) →\n                                    ∑ ω with\n                                        ε *\n                                              QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx\n                                                O /\n                                            √↑n ≤\n                                          |QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                                O (Ehat ω) -\n                                              QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n                                                O E|,\n                                        p.prob ω ≤\n                                      1 / 10"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_D6_error_decomposition",
+          "note": "|⟨DSplit(O), ρ̃ − I_k/k⟩ − ⟨DSplit(O), Ê⟩| ≤ 4ε‖O‖_F implies |⟨O,ρ⟩ − τ| ≤ 16ε‖O‖_F.",
+          "statement": "theorem theorem_D6_error_decomposition : ∀ {d : ℕ} (b : Fin d → ℕ) (k : ℕ) (ρ ρ' O : Qatlib.Foundations.PureStateMath.Operator d) (ε : ℝ)\n  (Ê :\n    Matrix (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b)\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b) ℂ),\n  |QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n            (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b O)\n            (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.rebalancedState b\n                (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma b k ρ') ρ -\n              ↑(1 / ↑k) • 1) -\n          QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n            (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b O) Ê| ≤\n      4 * ε * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm O →\n    |QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ -\n          QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.d6Estimate b O ρ' Ê| ≤\n      16 * ε * QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm O"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_D6_estimate_identity",
+          "note": "τ − ⟨O,ρ⟩ = 4(⟨DSplit(O), ρ̃ − I_k/k⟩ − ⟨DSplit(O), Ê⟩) for τ = ⟨O,ρ′⟩ + 4⟨DSplit(O), Ê⟩.",
+          "statement": "theorem theorem_D6_estimate_identity : ∀ {d : ℕ} (b : Fin d → ℕ) (k : ℕ) (ρ ρ' O : Qatlib.Foundations.PureStateMath.Operator d)\n  (Ê :\n    Matrix (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b)\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.SplitIndex d b) ℂ),\n  QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInnerRe O ρ -\n      QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.d6Estimate b O ρ' Ê =\n    4 *\n      (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n          (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b O)\n          (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.rebalancedState b\n              (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma b k ρ') ρ -\n            ↑(1 / ↑k) • 1) -\n        QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx\n          (QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp b O) Ê)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_D6_storage_bound",
+          "note": "Classical storage c·k² + d² + d ≤ 146(log(1/δ)+1)d² real numbers for k ≤ 4d and c ≤ 8 log(1/δ)+1: O(d² log(1/δ)).",
+          "statement": "theorem theorem_D6_storage_bound : ∀ {d k c : ℕ},\n  0 < d →\n    k ≤ 4 * d →\n      ∀ {δ : ℝ},\n        0 < δ →\n          δ ≤ 1 → ↑c ≤ 8 * Real.log (1 / δ) + 1 → ↑c * ↑k ^ 2 + ↑d ^ 2 + ↑d ≤ 146 * (Real.log (1 / δ) + 1) * ↑d ^ 2"
+        }
+      ],
+      "ratings": {
+        "math": {
+          "published_rank": "unpublished",
+          "proposed_rank": "B",
+          "source_location": "Theorems 2.1–2.2 (pp. 5–6), Appendices A–E (pp. 11–21)",
+          "reason": "Proves Claim B.1 for every finite unitary 2-design (24-element Clifford instance), Lemma B.4's simulation, Algorithm 1's bias and directional variance steps, Theorem C.6 with repaired constants and Erratum e001, Definitions D.1–D.2 (Erratum e002), Claim D.3 (strengthened), Claim D.4, Theorem D.6's recentering, estimate identity and error decomposition, Theorem 2.1 with median amplification, Definition E.1, Claim E.2 from uncorrelated entries, Corollary E.4's Chebyshev step, and Theorem E.7's estimator, failure budget and copy budget; ranked B because Claims B.2–B.3, Lemma C.4, Corollary C.5, Theorem D.5, Claim E.3 and Claim E.5 enter as explicit hypotheses and Schur–Weyl duality, the Gaussian model and the lower-bound side of Theorem 2.1 are not formalized."
+        },
+        "asymptotic": {
+          "published_rank": "unpublished",
+          "proposed_rank": "B",
+          "source_location": "pp. 3–6 (Theorem 2.1), Theorem C.6 (p. 13), Theorem D.6 (p. 16), Theorem E.7 (p. 20)",
+          "reason": "Proves the explicit copy bounds m·t ≤ 100001/ε², c·m·t ≤ (8 log(1/δ)+1)·100001/ε² and (8 log(1/δ)+1)((1000/9)f + C/ε²), the median repetition count c ≥ 8 log(1/δ), and Filter.Tendsto dominance over the prior O(log²m·log d/ε⁴) and O(d·log m/ε²) rates; ranked B because the bounds hold under the C.4/C.5, D.5 and E.3/E.5 hypotheses and the matching lower bound (tightness) is not formalized."
+        },
+        "circuit": {
+          "published_rank": "unpublished",
+          "proposed_rank": "not_applicable",
+          "source_location": "Whole paper (2407.13874v1)",
+          "reason": "The paper states no explicit quantum circuit, gate count, depth or architecture; its measurement primitives are Keyl's POVM, a random rotation with basis measurement, the two-outcome post-selection POVM of Theorem E.7 and the unentangled tomography of Theorem D.5 cited from [15]."
+        },
+        "resource": {
+          "published_rank": "unpublished",
+          "proposed_rank": "B",
+          "source_location": "Theorem 2.1 (p. 5), Theorem C.6 (pp. 13–14), Theorems D.5–D.6 (pp. 16–17), Theorem E.7 (pp. 20–21)",
+          "reason": "Proves the O(1/ε²) balanced-phase and total-copy bounds, the O(d² log(1/δ)) storage bound c·k² + d² + d ≤ 146(log(1/δ)+1)d², the E.7 per-run budget (1000/9)f + C/ε² with β ≥ 9/1000, and the median repetition count; ranked B because Theorem D.5's tomography cost is an external hypothesis and the inner solver's cost is the abstract f(k, 0.01εk/d, 0.9)."
+        }
+      }
     }
   },
   "local_verification": {

@@ -1,0 +1,2332 @@
+{
+  "id": "HighPrecShad24",
+  "cite_key": "HighPrecShad24",
+  "title": "Optimal high-precision shadow estimation",
+  "authors": [
+    "Sitan Chen",
+    "Jerry Li",
+    "Allen Liu"
+  ],
+  "year": "2024",
+  "arxiv_id": "2407.13874",
+  "source": {
+    "kind": "paper",
+    "sha256": "ad05664965bfec9cfffa14abb2d0dd0502b64f141beea4caa053c66e223dc7c1",
+    "url": "https://arxiv.org/pdf/2407.13874v1",
+    "version": "v1"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "kind": "theorem",
+      "locator": "PDF p. 5, Theorem 2.1; remarks pp. 5–6 and balanced-case discussion p. 6",
+      "statement": "Theorem 2.1. Let m, d ∈ ℤ be fixed, and let ε = O(d^{−12}). Then there is an estimator which takes n = O(log(m)/ε²) copies of an unknown mixed state ρ ∈ ℂ^{d×d} and outputs a classical function F : ℂ^{d×d} → [0, 1] so that for any fixed collection of m observables {O_i}_{i=1}^m, |F(O_i) − tr(O_i ρ)| ≤ ε for all i = 1, …, m with high probability. The rate is tight (it matches the shadow tomography lower bound), dimension independent, and optimally quadratic in 1/ε, whereas the best previous shadow tomography rate is O(log²(m)·log(d)/ε⁴) [3, 31] and the best previous classical shadows rate for general observables is O(d·log(m)/ε²) [19] (pp. 3–5). In the balanced case the estimate needs O(log(1/δ)/ε²) samples for |⟨O, ρ̂⟩ − ⟨O, ρ⟩| ≤ ε with probability 1 − δ; as ρ̂ is oblivious to O it estimates m observables O₁, …, O_m with probability 1 − mδ, and δ = O(1/m) gives Theorem 2.1 (p. 6).",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    },
+    {
+      "id": "c002",
+      "kind": "theorem",
+      "locator": "PDF p. 6, Theorem 2.2 (informal; see Theorem E.7)",
+      "statement": "Theorem 2.2 (informal, see Theorem E.7). Suppose that for all k, ε′ satisfying ε′ ≤ k^{−1/2}, there is an algorithm that solves classical shadows for k-dimensional states to error ε′ (and constant failure probability) with f(k, ε′) copies. Let d, ε satisfy ε ≥ 100/√d. Then there is an algorithm that solves classical shadows for d-dimensional states to error ε (and constant failure probability) that uses f(100√d/ε, 1/√d) copies. By the choice of parameters k = 100√d/ε ≤ d and ε′ = 1/√d ≤ d^{−1/2} ≤ k^{−1/2}, so the new problem is in the medium-accuracy regime; Section E gives a more general reduction that linearly trades off d and ε.",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    },
+    {
+      "id": "c003",
+      "kind": "proposition",
+      "locator": "PDF pp. 11–12, Appendix A, Definitions A.1–A.2, A.6, A.8, A.10–A.12, Facts A.3–A.4, Theorems A.5 and A.7",
+      "statement": "Appendix A (representation theory and Keyl's POVM): Young diagrams, standard and semistandard Young tableaux (Definition A.1); polynomial representations of GL_d (Definition A.2); the irreducible representations of S_n are exactly indexed by partitions λ ⊢ n with dimension equal to the number of standard Young tableaux of shape λ, with corresponding space Sp_λ (Fact A.3); each λ ⊢ n gives a unique irreducible polynomial representation (π_λ, V_λ^d) of GL_d of dimension equal to the number of semistandard tableaux of shape λ with entries in [d], irreducible upon restriction to U_d (Fact A.4); Schur–Weyl duality (ℂ^d)^⊗n = ⊕_{λ ⊢ n, ℓ(λ) ≤ d} Sp_λ ⊗ V_λ^d (Theorem A.5); the λ-Schur subspace and its projector Π^d_λ (Definition A.6); the Gelfand–Tsetlin basis (Theorem A.7) and maximal weight vector v^λ (Definition A.8); weak Schur sampling, the POVM with elements Π^d_λ (Definition A.10); Keyl's POVM, namely weak Schur sampling followed on the remaining subspace by the measurement (dim V_λ^d){π_λ(U)v^λ (v^λ)† π_λ(U)†}_U over Haar random U, with outcome a partition λ ⊢ n and a unitary U (Definition A.11); and the Schur–Weyl distribution SW_n(α) of the partition obtained by weak Schur sampling of diag(α₁, …, α_d)^⊗n (Definition A.12).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c004",
+      "kind": "lemma",
+      "locator": "PDF p. 12, Claim B.1",
+      "statement": "Claim B.1. Let X, Y ∈ ℂ^{d×d} be Hermitian matrices. Then 𝔼_U[(U†XU)⟨U†XU, Y⟩] = (1/(d²−1))(‖X‖²_F − tr(X)²/d)(Y − tr(Y)I/d) + tr(X)² tr(Y) I/d², where the expectation is over a Haar random unitary U.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c005",
+      "kind": "lemma",
+      "locator": "PDF p. 12, Claims B.2 and B.3",
+      "statement": "Claim B.2. Let α = (α₁, …, α_d) be a vector of nonnegative weights summing to 1. Then for λ ∼ SW_n(α), with probability at least 1/2, Σ_{i=1}^d λ_i² ≥ n^{1.5}/4. Claim B.3. Let α = (α₁, …, α_d) be a vector of nonnegative weights summing to 1. Then for λ ∼ SW_n(α), 𝔼[Σ_{i=1}^d λ_i²] ≤ 2((α₁² + ⋯ + α_d²)n² + n^{1.5}).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c006",
+      "kind": "lemma",
+      "locator": "PDF p. 12, Lemma B.4",
+      "statement": "Lemma B.4. Let 0 ≤ λ ≤ 1. Given t copies of an unknown state ρ, and given a description of a density matrix σ, it is possible to simulate any measurement of (λρ + (1 − λ)σ)^⊗t using a measurement of ρ^⊗t.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c007",
+      "kind": "proposition",
+      "locator": "PDF p. 13, Definitions C.1–C.2 and Fact C.3",
+      "statement": "Definition C.1. A POVM {M_z}_{z∈Z} in ℂ^{d×d} is copy-wise rotationally invariant if it is equivalent to {U^⊗t M_z (U†)^⊗t dU}_{z∈Z}, where U is a random unitary drawn from the Haar measure. Definition C.2. For such a POVM, a function f : {M_z}_{z∈Z} → ℂ^{d×d} is rotationally compatible with the POVM if f(U^⊗t M_z (U†)^⊗t) = U f(M_z) U† for all z ∈ Z and unitary U. Fact C.3. Keyl's POVM is copy-wise rotationally invariant and the estimator (λ, U) ↦ U diag(λ₁/t, …, λ_d/t)U† is rotationally compatible with Keyl's POVM (this follows immediately from Theorem A.5).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c008",
+      "kind": "lemma",
+      "locator": "PDF pp. 13–14, Lemma C.4 and Corollary C.5 (both cited from [11])",
+      "statement": "Lemma C.4 [11]. Let {M_z}_{z∈Z} be a copywise rotationally invariant POVM and f : {M_z}_{z∈Z} → ℂ^{d×d} a rotationally compatible estimator with tr(f(M_z)) = 0 for all z ∈ Z. Let X = (I_d/d + E)^⊗t and X′ = (I_d/d)^⊗t + Σ_sym E ⊗ (I_d/d)^⊗(t−1). Assume ‖E‖_F ≤ (0.01/t)^4. Then ‖∫ f(M_z)⟨X − X′, M_z⟩dz‖_F ≤ (10⁵t²‖E‖²_F/d)·√(∫ ‖f(M_z)‖²_F tr(M_z)/d^t dz). Corollary C.5 [11]. For Keyl's POVM {M_{λ,U}} and X′ as above, Σ_{λ⊢t} ∫ U diag(λ₁/t, …, λ_d/t)U†·⟨M_{λ,U}, X′⟩dU = I_d/d + (d/(t(d²−1)))·𝔼_{λ∼SW^t_d}[Σ_{j=1}^d λ_j² − t²/d]·E.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c009",
+      "kind": "theorem",
+      "locator": "PDF p. 13, Theorem C.6; proof pp. 14–15",
+      "statement": "Theorem C.6. Let ρ = I_d/d + E be an unknown quantum state in ℂ^{d×d}. Assume that ‖E‖_F ≤ √ε/d². Then for any target accuracy ε ≤ 1/d^12, there is an algorithm that measures O(1/ε²) copies of ρ and returns Ê ∈ ℂ^{d×d} such that for any Hermitian matrix O ∈ ℂ^{d×d}, Pr[|⟨O, Ê⟩ − ⟨O, E⟩| ≥ ε·‖O‖_F/√d] ≤ 0.1. Proof: run Algorithm 1 with t = 0.01d² and m = 10⁶/(ε²d²) (total copies O(1/ε²)); by Lemma C.4 and Corollary C.5, ‖𝔼[Ê] − E‖_F ≤ 10⁵t³‖E‖²_F/θ; WLOG tr(O) = 0, and since ‖E‖_F ≤ 1/(10d)⁸ gives 0.9(I_d/d)^⊗t ⪯ ρ^⊗t ⪯ 1.1(I_d/d)^⊗t the rotation of Keyl's outcome is approximately uniform up to a factor of 2, so 𝔼⟨O, Ê − 𝔼[Ê]⟩² ≤ (d²t²/(mθ²))𝔼⟨O, D₁ − I_d/d⟩² ≤ (8d²t²‖O‖²_F/(mθ²))𝔼_{λ∼SW^t(ρ)}[Σλ_j²] ≤ 8‖O‖²_F/(mθ²)·𝔼[Σλ_j²]; by Claim B.3 this is at most 4t^{1.5} and by Claim B.2 θ ≥ t^{1.5}/4, whence 𝔼⟨O, Ê − E⟩² ≤ 2·10¹⁰t³‖E‖⁴_F‖O‖²_F + (10‖O‖_F)²/(mt^{1.5}) ≤ ε²‖O‖²_F/(10²d), and Chebyshev's inequality concludes (see Erratum e001).",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    },
+    {
+      "id": "c010",
+      "kind": "algorithm",
+      "locator": "PDF p. 14, Algorithm 1 (Shadows for balanced states)",
+      "statement": "Algorithm 1 (Shadows for balanced states). Input: m copies of ρ^⊗t for an unknown quantum state ρ ∈ ℂ^{d×d}. For j ∈ [m]: measure ρ^⊗t according to Keyl's POVM, let λ ⊢ t be the partition and U the unitary obtained from the measurement, and set D_j = U diag(λ₁/t, …, λ_d/t)U†. Compute θ = 𝔼_{λ∼SW^t_d}[Σ_j λ_j²] − (t²/d) and Ê = (t(d²−1)/(dθ))·((D₁ + ⋯ + D_m)/m − I_d/d). Output Ê. In the proof of Theorem C.6 the estimator is made traceless by subtracting I_d/d, and the rescaling by t(d²−1)/(dθ) turns the Lemma C.4 / Corollary C.5 bias into 10⁵t³‖E‖²_F/θ and the directional variance into 8‖O‖²_F t²‖D₁‖²_F/(mθ²).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c011",
+      "kind": "proposition",
+      "locator": "PDF pp. 15–16, Definitions D.1 and D.2 and the displayed Split_{2,1} example",
+      "statement": "Definition D.1. For b₁, …, b_d ∈ ℤ_{≥0}, Split_{b₁,…,b_d} is the linear map sending M ∈ ℂ^{d×d} to a square matrix of dimension 2^{b₁} + ⋯ + 2^{b_d} whose rows and columns are indexed by pairs (j, s) with j ∈ [d] and s ∈ {0,1}^{b_j}, sorted first by j and then lexicographically by s; the entry indexed by row (j₁, s₁) and column (j₂, s₂) is M_{j₁j₂}/2^{b_{j₂}} if b_{j₁} ≤ b_{j₂} and s₁ is a prefix of s₂, M_{j₁j₂}/2^{b_{j₁}} if b_{j₁} > b_{j₂} and s₂ is a prefix of s₁, and 0 otherwise; the displayed example is the 6 × 6 matrix Split_{2,1} of a general 2 × 2 matrix (a_{ij}). Definition D.2. DSplit_{b₁,…,b_d} sends M ∈ ℂ^{d×d} to a square matrix with the same index set whose (j₁, s₁), (j₂, s₂) entry is M_{j₁j₂} if s₁ is a prefix of s₂ or s₂ is a prefix of s₁, and 0 otherwise (see Erratum e002).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c012",
+      "kind": "lemma",
+      "locator": "PDF p. 16, Claim D.3",
+      "statement": "Claim D.3. Let b₁, …, b_d ∈ ℤ_{≥0}. For any M, N ∈ ℂ^{d×d}: (i) ‖Split_{b₁,…,b_d}(M)‖_F ≤ ‖M‖_F; (ii) ⟨Split_{b₁,…,b_d}(M), DSplit_{b₁,…,b_d}(N)⟩ = ⟨M, N⟩; (iii) ‖DSplit_{b₁,…,b_d}(N)‖_F ≤ 2·√(2^{b₁} + ⋯ + 2^{b_d})·‖N‖. Proof of (iii): each entry N_{j₁j₂} appears 2^{max(b_{j₁},b_{j₂})} times, so ‖DSplit(N)‖²_F = Σ_{j₁,j₂} 2^{max(b_{j₁},b_{j₂})}|N_{j₁j₂}|² ≤ Σ_k 2^k Σ_{j₁∈S_k or j₂∈S_k}|N_{j₁j₂}|² ≤ Σ_k 2^k(2|S_k|‖N‖²) = 2(2^{b₁} + ⋯ + 2^{b_d})‖N‖².",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c013",
+      "kind": "lemma",
+      "locator": "PDF p. 16, Claim D.4 (cited from [11])",
+      "statement": "Claim D.4 [11]. Given measurement access to ρ^⊗t where ρ ∈ ℂ^{d×d} is a state, Split_{b₁,…,b_d}(ρ) is a valid state and one can simulate measurement access to Split_{b₁,…,b_d}(ρ)^⊗t.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c014",
+      "kind": "theorem",
+      "locator": "PDF p. 16, Theorem D.5 (cited from [15])",
+      "statement": "Theorem D.5 [15]. For any δ, ε < 1 and unknown state ρ ∈ ℂ^{d×d}, there is an algorithm that makes unentangled measurements on O(d² log(1/δ)/ε²) copies of ρ and with probability 1 − δ outputs a state ρ̂ such that ‖ρ − ρ̂‖_F ≤ ε.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c015",
+      "kind": "theorem",
+      "locator": "PDF p. 16, Theorem D.6; proof p. 17",
+      "statement": "Theorem D.6. Let ρ be an unknown quantum state in ℂ^{d×d}. Then for any target accuracy ε ≤ 1/d^12 and failure probability δ, there is an algorithm that measures O(log(1/δ)/ε²) copies of ρ and stores classical information (of O(d² log(1/δ)) real numbers) such that given any Hermitian matrix O ∈ ℂ^{d×d}, it can produce an estimate τ (from only this classical information) with Pr[|⟨O, ρ⟩ − τ| ≥ ε‖O‖] ≤ δ. Proof: apply Theorem D.5 to half of the copies to learn ρ′ with ‖ρ − ρ′‖_F ≤ √ε/d^5; in the eigenbasis of ρ′ = diag(λ₁, …, λ_d) let b_j be the smallest nonnegative integer with 2^{b_j} ≥ dλ_j, so that 2^{b₁} + ⋯ + 2^{b_d} ≤ 4d and Split(ρ′) ≤ I/d; with k = 2^{b₁} + ⋯ + 2^{b_d} and σ = (1/3)(4I_k/k − Split(ρ′)), Claim D.4 and Lemma B.4 simulate access to ρ̃ = (3/4)σ + (1/4)Split(ρ), for which ‖ρ̃ − I_k/k‖_F = (1/4)‖Split(ρ − ρ′)‖_F ≤ √ε/(5d⁵); Theorem C.6 then yields Ê with Pr[|⟨DSplit(O), ρ̃ − I_k/k⟩ − ⟨DSplit(O), Ê⟩| ≥ 4ε‖O‖] ≤ 0.1 (Claim D.3), τ = ⟨O, ρ′⟩ + 4⟨DSplit(O), Ê⟩ satisfies |⟨O, ρ⟩ − τ| ≤ 16ε‖O‖, and c = 10 log(1/δ) independent repetitions with the median give success probability 1 − δ.",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    },
+    {
+      "id": "c016",
+      "kind": "proposition",
+      "locator": "PDF p. 17, Definition E.1 and Claim E.2",
+      "statement": "Definition E.1. For k matrices V₁, …, V_k ∈ ℂ^{d×m} and a matrix M ∈ ℂ^{d×d}, M_{V₁,…,V_k} is the k × k matrix whose ij entry is tr(V_i†MV_j) when i ≠ j and 0 otherwise. Claim E.2. Let d, m be integers, M, N ∈ ℂ^{d×d} traceless Hermitian, and V₁, …, V_k ∈ ℂ^{d×m} matrices with entries drawn i.i.d. from N(0, 1/d). Then 𝔼[⟨M_{V₁,…,V_k}, N_{V₁,…,V_k}⟩] = (k(k−1)m/d²)⟨M, N⟩. Proof: for i ≠ j, 𝔼[tr(V_i†MV_j) tr(V_i†NV_j)] = (1/d)𝔼[⟨V_i†M, V_i†N⟩] = (m/d²)⟨M, N⟩, and summing over all ordered pairs i ≠ j gives the claim.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c017",
+      "kind": "bound",
+      "locator": "PDF pp. 17–19, Claim E.3 and Corollary E.4",
+      "statement": "Claim E.3. Let M, N ∈ ℂ^{d×d} be traceless Hermitian and V₁, …, V_k ∈ ℂ^{d×m} with i.i.d. N(0, 1/d) entries. Then Var(⟨M_{V₁,…,V_k}, N_{V₁,…,V_k}⟩) ≤ 6(m²k²‖M‖²_F‖N‖²_F + mk²⟨M², N²⟩ + mk³‖MN‖²_F)/d⁴. Corollary E.4. Let M, N ∈ ℂ^{d×d} be Hermitian with ‖M‖₁ ≤ 1 and ‖N‖_op ≤ 1, and let V₁, …, V_k ∈ ℂ^{d×2d/k} have i.i.d. N(0, 1/d) entries. Then for any γ > 0, Pr[|⟨M, N⟩ − (d/(2(k−1)))⟨M_{V₁,…,V_k}, N_{V₁,…,V_k}⟩| ≥ γ] ≤ 20d/(k²γ²) (by Claims E.2, E.3 and Chebyshev's inequality).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c018",
+      "kind": "lemma",
+      "locator": "PDF p. 19, Claim E.5",
+      "statement": "Claim E.5. Let V₁, …, V_k ∈ ℂ^{d×2d/k} be matrices whose entries are drawn i.i.d. from N(0, 1/d). Then with probability 0.99, 0.1·I_d ⪯ Σ_{i=1}^k V_iV_i† ⪯ 10·I_d. Also, for a fixed matrix N ∈ ℂ^{d×d} with ‖N‖_op ≤ 1, with probability 0.99, ‖N_{V₁,…,V_k}‖_op ≤ 10 (these follow from standard matrix concentration inequalities).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c019",
+      "kind": "theorem",
+      "locator": "PDF pp. 20–21, Definition E.6 and Theorem E.7",
+      "statement": "Definition E.6. An algorithm solves classical shadows with parameters d, ε with probability p using f(d, ε, p) copies if for an arbitrary unknown state ρ it makes measurements on f(d, ε, p) copies, stores classical information, and for any observable O ∈ ℂ^{d×d} can produce from only that classical information an estimate τ with |⟨O, ρ⟩ − τ| ≤ ε‖O‖ with probability p. Theorem E.7. Assume d ≥ k ≥ 100√d/ε. If there is an algorithm solving classical shadows with probability 0.9 for parameters k, 0.1εk/d using f(k, 0.01εk/d, 0.9) samples, then for any δ > 0 there is an algorithm solving classical shadows with parameters d, ε that succeeds with probability 1 − δ and uses f(d, ε, 1 − δ) ≤ O(f(k, 0.01εk/d, 0.9) + 1/ε²)·log(1/δ) samples. Proof: it suffices to take δ = 1/3 and output the median over log(1/δ) independent runs; draw V₁, …, V_k ∈ ℂ^{d×2d/k} with i.i.d. N(0, 1/d) entries, so that with probability 0.99, 0.1I_d ⪯ ΣV_iV_i† ⪯ 10I_d; set Y = I_d − 0.1ΣV_iV_i† and apply the completely positive trace-preserving channel mapping M to the block matrix with d × d block Y^{1/2}MY^{1/2} and k × k block 0.1·tr(V_i†MV_j); measure every copy with the POVM (Π, I_{d+k} − Π) onto the k × k block and keep the copies with outcome Π, for which α = Σ_i tr(V_i†ρV_i) ≥ 0.1 and the kept fraction β satisfies 0.1α − 0.001ε ≤ β ≤ 0.1α + 0.001ε with probability 0.99; the kept copies are in the state ρ′ = (ρ_V + diag(tr(V_1†ρV₁), …, tr(V_k†ρV_k)))/α; run the classical shadows algorithm for parameters k, 0.01εk/d to estimate τ′ for ⟨ρ′, O_V⟩ with |τ′ − ⟨ρ′, O_V⟩| ≤ 0.1εk/d with probability 0.9 (using ‖O_V‖_op ≤ 10, which holds with probability 0.99 by Claim E.5); output τ = (5dβ/(k−1))τ′, for which |τ − (10β/α)⟨ρ, O⟩| ≤ |(10β/α)⟨ρ, O⟩ − (5dβ/(k−1))⟨ρ′, O_V⟩| + 0.6ε = |(d/(2(k−1)))⟨ρ_V, O_V⟩| + 0.6ε is at most 0.8ε with probability 0.9 by Corollary E.4, while |10β/α − 1| ≤ 0.1ε; the total failure probability is less than 1/3.",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    }
+  ],
+  "summary": "Optimal high-precision shadow estimation (2407.13874v1) studies shadow tomography and classical shadows with general observables in the high-accuracy regime ε = O(d^{−12}): Theorem 2.1 measures O(log(m)/ε²) copies of an unknown mixed state ρ ∈ ℂ^{d×d} and outputs a classical description estimating any collection of m observables to additive accuracy ε, the first tight rate for either problem; it matches the classical lower bound, is dimension independent and optimally quadratic in 1/ε, improving the previous O(log²(m)·log(d)/ε⁴) shadow tomography and O(d·log(m)/ε²) classical shadows rates, so that oblivious protocols match adaptive ones. Theorem 2.2 reduces the medium-accuracy regime ε ≥ 100/√d to k = 100√d/ε dimensions by a random Gaussian projection with post-selection. The method runs Keyl's estimator on batches of t copies of a balanced state ρ = I_d/d + E, analyzes it through a linearization borrowed from full state tomography (Lemma C.4, Corollary C.5), amplifies by medians, and reduces general states to balanced ones through a splitting map Split with its dual DSplit. This library formalizes, in three modules with an independent ordinary consumer: Claim B.1 for every finite unitary 2-design with the 24-element single-qubit Clifford instance; Lemma B.4's simulation of convex mixtures as an exact mixture identity; Algorithm 1's tracelessness, bias bound and Claim B.1 directional variance step; Theorem C.6 with repaired explicit constants and the machine-checked Erratum e001 (variance constant 8·4·16 = 512 rather than 10², m = 10⁷/(ε²d²), threshold √ε/d^5) together with the O(1/ε²) copy bound; Definitions D.1–D.2 (Erratum e002) with the displayed 6 × 6 splitting example, Claim D.3 including the stronger bound ‖DSplit(N)‖_F ≤ √(2Σ2^{b_j})‖N‖_op, Claim D.4's Kraus decomposition and trace preservation, Theorem D.6's recentering σ = (4/3)I_k/k − (1/3)Split(ρ′), estimate identity τ = ⟨O,ρ′⟩ + 4⟨DSplit(O), Ê⟩, 16ε‖O‖_F error decomposition, the (3/2)^c median tail, the O(d² log(1/δ)) storage bound and the total-copy bound (8 log(1/δ)+1)·100001/ε²; Theorem 2.1 for c ≥ 8 log(1/δ) repetitions, its m-observable union bound and Filter.Tendsto asymptotic comparisons against the prior rates; Definition E.1, Claim E.2 proved from uncorrelated second-moment entries, Corollary E.4's Chebyshev step, the post-selection channel in Kraus form with trace preservation and complete positivity, the post-selected state, and Theorem E.7's estimator τ = 5dβτ′/(k−1) with its error decomposition, five-event failure budget 0.23 ≤ 1/4, median amplification to failure δ, copy budget O(f + 1/ε²)·log(1/δ) and the parameter arithmetic of Theorem 2.2. Claims B.2–B.3, Lemma C.4, Corollary C.5, Theorem D.5, Claim E.3 and Claim E.5 enter as explicit hypotheses; Schur–Weyl duality, Keyl's POVM as a measurement, the Gaussian distribution and the lower-bound side of Theorem 2.1 are not formalized.",
+  "relations": [],
+  "supplemental_results": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c009"
+      ],
+      "classification": "counterexample",
+      "summary": "Theorem C.6 (p. 13) is stated under the hypothesis ‖E‖_F ≤ √ε/d², and its proof (pp. 14–15) runs Algorithm 1 with t = 0.01d² and m = 10⁶/(ε²d²), concluding 𝔼⟨O, Ê − E⟩² ≤ 2·10¹⁰t³‖E‖⁴_F‖O‖²_F + (10‖O‖_F)²/(mt^{1.5}) ≤ ε²‖O‖²_F/(10²d). The constants asserted in this final display do not follow from the preceding lines of the same proof. (i) Variance: combining the displayed bound 8‖O‖²_F·𝔼[Σλ_j²]/(mθ²) with Claim B.3 (𝔼[Σλ_j²] ≤ 4t^{1.5}) and Claim B.2 (θ ≥ t^{1.5}/4) gives the coefficient 8·4·16 = 512, not 10² = 100. With t = d²/100 (t^{1.5} = d³/1000) and the printed m = 10⁶/(ε²d²), the Chebyshev ratio 512/(m·t^{1.5})·(d/ε²) for the event |⟨O, Ê⟩ − ⟨O,E⟩| ≥ ε‖O‖_F/√d equals 0.512 > 0.1, so the claimed probability 0.1 is not reached; with m = 10⁷/(ε²d²), still m·t = 10⁵/ε² = O(1/ε²) copies, the ratio is 0.0512 < 0.09, leaving room for the bias term. (ii) Bias: under the printed hypothesis ‖E‖_F = √ε/d² at d = 10 (t = 1), the squared bias 16·10¹⁰t³‖E‖⁴_F equals 1600ε², exceeding the budget ε²/(100d) = ε²/1000 by a factor 1.6·10⁶; under the threshold ‖E‖_F ≤ √ε/d^5, which is the bound actually delivered in the proof of Theorem D.6 (p. 17: ‖ρ − ρ′‖_F ≤ √ε/d^5 and ‖ρ̃ − I_k/k‖_F = (1/4)‖Split(ρ − ρ′)‖_F), it is below ε²/(10⁴·100d) for all d ≥ 10. Theorem C.6 therefore holds in the repaired form d ≥ 10, ‖E‖_F ≤ √ε/d^5, m ≥ 10⁷/(ε²d²), with unchanged copy complexity O(1/ε²).",
+      "source": {
+        "locator": "arXiv:2407.13874v1 PDF p. 13, Theorem C.6; pp. 14–15, proof of Theorem C.6 (final display); p. 17, proof of Theorem D.6.",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2407.13874v1",
+          "https://arxiv.org/pdf/2407.13874v1#page=13",
+          "https://arxiv.org/pdf/2407.13874v1#page=15",
+          "https://arxiv.org/pdf/2407.13874v1#page=17"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2407.13874v1: erratum_C6_explicit_constant_audit proves 8·4·16 = 512, 512/1000 > 1/10, 512/10000 < 9/100, 16·10¹⁰·(10²/100)³·(1/10²)⁴ > 1/(100·10) and 16·10¹⁰·(10²/100)³·(1/10⁵)⁴ < 1/(10⁴·10); theorem_C6_balanced_classical_shadows proves the theorem with the repaired constants (d ≥ 10, m ≥ 10⁷/(ε²d²), ‖E‖_F ≤ √ε/d^5), and theorem_C6_total_copies_O_inv_eps_sq proves the repaired copy bound m·t ≤ 100001/ε²."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.erratum_C6_explicit_constant_audit",
+          "file": "QatlibClassicalShadows/Papers/HighPrecShad24/BalancedShadows.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.theorem_C6_balanced_classical_shadows",
+          "file": "QatlibClassicalShadows/Papers/HighPrecShad24/BalancedShadows.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.theorem_C6_total_copies_O_inv_eps_sq",
+          "file": "QatlibClassicalShadows/Papers/HighPrecShad24/BalancedShadows.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c011"
+      ],
+      "classification": "typo",
+      "summary": "Definition D.2 (p. 16) defines DSplit_{b₁,…,b_d} as a linear map that sends M ∈ ℂ^{d×d} 'to a square matrix with dimension 2^{d₁} + ⋯ + 2^{b_d}'. The first exponent d₁ is undefined: d is the dimension of M and the parameters of the map are b₁, …, b_d. The intended dimension, consistent with Definition D.1 on p. 15 and with the index set of pairs (j, s), j ∈ [d], s ∈ {0,1}^{b_j} used in the same sentence, is 2^{b₁} + ⋯ + 2^{b_d}. The entry rule of the same definition also reads 'if s₁ is a prefix of s₂ and or s₂ is a prefix of s₁', where 'and or' is a typographical error for 'or'.",
+      "source": {
+        "locator": "arXiv:2407.13874v1 PDF p. 16, Definition D.2.",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2407.13874v1",
+          "https://arxiv.org/pdf/2407.13874v1#page=16"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2407.13874v1: card_splitIndex proves Fintype.card (SplitIndex d b) = ∑ j, 2 ^ b j for the common index set of the two maps, dsplitOp_apply implements the entry rule of Definition D.2 on that index set, and claim_D3_dual_pairing confirms the pairing ⟨Split(M), DSplit(N)⟩ = ⟨M, N⟩ that requires both maps to have the same dimension 2^{b₁} + ⋯ + 2^{b_d}."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.card_splitIndex",
+          "file": "QatlibClassicalShadows/Papers/HighPrecShad24/SplittingAndMainTheorem.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp_apply",
+          "file": "QatlibClassicalShadows/Papers/HighPrecShad24/SplittingAndMainTheorem.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_dual_pairing",
+          "file": "QatlibClassicalShadows/Papers/HighPrecShad24/SplittingAndMainTheorem.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.abs_hsInner_re_le_frobNorm",
+      "claims": [
+        "c009"
+      ],
+      "note": "Cauchy–Schwarz |⟨A,B⟩| ≤ ‖A‖_F‖B‖_F converting the Frobenius-norm bias of Algorithm 1 into the directional bias of the Theorem C.6 display."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.alg1Estimator_trace_zero",
+      "claims": [
+        "c010"
+      ],
+      "note": "Algorithm 1's output is traceless for unit-trace inputs D_j (the subtraction of I_d/d in the Theorem C.6 proof)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.alg1_bias_bound",
+      "claims": [
+        "c010"
+      ],
+      "note": "Algorithm 1 bias: from the Lemma C.4/Corollary C.5-type input ‖D̄ − I_d/d − (dθ/(t(d²−1)))E‖_F ≤ 10⁵t²‖E‖²_F/d, the rescaled output satisfies ‖Ê − E‖_F ≤ 10⁵t³‖E‖²_F/θ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.alg1_directional_variance_reduction",
+      "claims": [
+        "c010"
+      ],
+      "note": "Directional variance step of Theorem C.6: for a unitary 2-design, Hermitian traceless O and Hermitian unit-trace D₁, (4d²t²/(mθ²))·(11/10)·𝔼⟨U†OU, D₁ − I_d/d⟩² ≤ 8‖O‖²_F t²‖D₁‖²_F/(mθ²) by Claim B.1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.balanced_tensor_factor_bounds",
+      "claims": [
+        "c009"
+      ],
+      "note": "(1 ± δ)^t ∈ [9/10, 11/10] for δ ≤ 1/(20t)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.balanced_tensor_loewner_approx",
+      "claims": [
+        "c009"
+      ],
+      "note": "Loewner sandwich behind 0.9(I_d/d)^⊗t ⪯ ρ^⊗t ⪯ 1.1(I_d/d)^⊗t: every diagonal entry ∏_r eig(x_r) lies in [9/10, 11/10]·d^{−t} when the eigenvalues are within 1/(20td) of 1/d (p. 15)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.bernoulliProb_nonneg",
+      "claims": [
+        "c006"
+      ],
+      "note": "Bernoulli(λ) subset law behind the Lemma B.4 simulation: nonnegativity."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.bernoulliProb_sum_one",
+      "claims": [
+        "c006"
+      ],
+      "note": "Bernoulli(λ) subset law behind the Lemma B.4 simulation: total mass 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.claim_B1_clifford1_instance",
+      "claims": [
+        "c004"
+      ],
+      "note": "Assumption-free d = 2 instance on the 24-element single-qubit Clifford ensemble: 𝔼⟨U†YU,X⟩² = (‖X‖²_F − tr(X)²/2)‖Y‖²_F/3."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.claim_B1_traceless_inner_sq",
+      "claims": [
+        "c004"
+      ],
+      "note": "Claim B.1 for tr(Y) = 0: 𝔼⟨U†YU,X⟩² = (‖X‖²_F − tr(X)²/d)‖Y‖²_F/(d²−1) ≤ ‖X‖²_F‖Y‖²_F/(d²−1), the form used in the Theorem C.6 variance step."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.claim_B1_unitary2Design_second_moment",
+      "claims": [
+        "c004"
+      ],
+      "note": "Claim B.1's matrix moment identity 𝔼_U[(U†XU)⟨U†XU,Y⟩] = (‖X‖²_F − tr(X)²/d)/(d²−1)·(Y − tr(Y)I/d) + tr(X)²tr(Y)I/d², proved for every finite unitary 2-design in place of Haar measure."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.erratum_C6_explicit_constant_audit",
+      "claims": [
+        "c009"
+      ],
+      "note": "Machine-checked constants (Erratum e001): 8·4·16 = 512 rather than 10²; 512/1000 > 1/10 for m = 10⁶/(ε²d²) versus 512/10000 < 9/100 for m = 10⁷/(ε²d²); at d = 10 the squared bias exceeds ε²/(100d) by a factor 1.6·10⁶ under √ε/d² and is below ε²/(10⁴·100d) under √ε/d^5."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.finDist_chebyshev_mse",
+      "claims": [
+        "c009"
+      ],
+      "note": "Chebyshev: 𝔼[(X−μ)²] ≤ M gives Pr[|X−μ| ≥ a] ≤ M/a²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq_eq_sum_normSq",
+      "claims": [
+        "c009"
+      ],
+      "note": "Squared Frobenius norm as the sum of squared entry moduli."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq_nonneg",
+      "claims": [
+        "c009"
+      ],
+      "note": "Nonnegativity of the squared Frobenius norm."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq_smul",
+      "claims": [
+        "c009"
+      ],
+      "note": "‖cA‖²_F = c²‖A‖²_F."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq_sub_maxMixed",
+      "claims": [
+        "c009"
+      ],
+      "note": "‖D − I_d/d‖²_F = ‖D‖²_F − 1/d for Hermitian unit-trace D (the WLOG tr(O) = 0 reduction)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq_sub_maxMixed_le",
+      "claims": [
+        "c009"
+      ],
+      "note": "‖ρ − I_d/d‖²_F ≤ ‖ρ‖²_F, the identity feeding Claim B.3's bound 𝔼[Σλ_j²] ≤ 4t^{1.5}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq_tracelessPart_le",
+      "claims": [
+        "c009"
+      ],
+      "note": "Traceless reduction ‖O − tr(O)I/d‖²_F ≤ ‖O‖²_F for Hermitian O."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm_nonneg",
+      "claims": [
+        "c009"
+      ],
+      "note": "Nonnegativity of the Frobenius norm."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm_smul",
+      "claims": [
+        "c009"
+      ],
+      "note": "‖cA‖_F = |c|·‖A‖_F."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNorm_sq",
+      "claims": [
+        "c009"
+      ],
+      "note": "‖A‖_F² = frobNormSq A: the Frobenius norm is the square root of the summed squared entry moduli."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hermitian_hsInner_im_zero",
+      "claims": [
+        "c009"
+      ],
+      "note": "The Hilbert–Schmidt inner product of Hermitian matrices is real."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hermitian_trace_im_zero",
+      "claims": [
+        "c009"
+      ],
+      "note": "The trace of a Hermitian matrix is real."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInner_eq_sum",
+      "claims": [
+        "c009"
+      ],
+      "note": "Entry formula ⟨A,B⟩ = Σ_ij conj(A_ij)B_ij."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.hsInner_tracelessPart_right",
+      "claims": [
+        "c009"
+      ],
+      "note": "⟨tracelessPart O, E⟩ = ⟨O, E⟩ for traceless E (the WLOG tr(O) = 0 reduction)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.keylEstimator_properties",
+      "claims": [
+        "c003",
+        "c007"
+      ],
+      "note": "Formal Keyl estimator (λ,U) ↦ U diag(λ/t)U† of Definition A.11: trace 1, ‖·‖²_F = Σλ_i²/t² and rotational compatibility f(U^⊗t M (U†)^⊗t) = U f(M) U† (Fact C.3, second part); Keyl's POVM itself, its copy-wise rotational invariance and Schur–Weyl duality are not formalized."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.lemma_B4_convex_mixture_tensor_simulation",
+      "claims": [
+        "c006"
+      ],
+      "note": "Lemma B.4: (λρ + (1−λ)σ)^⊗t equals the Bernoulli-subset mixture Σ_b P(b)·(ρ on the flagged copies and σ elsewhere), the convex-mixture representation behind the simulation."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.lemma_B4_povm_simulation",
+      "claims": [
+        "c006"
+      ],
+      "note": "Lemma B.4: tr(M(λρ + (1−λ)σ)^⊗t) equals the expectation over the Bernoulli-subset law of tr(M·mixed copies), i.e. any measurement of the mixture is simulated by measuring ρ^⊗t copywise with classical post-processing."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.normSq_eq_conj_mul_re",
+      "claims": [
+        "c009"
+      ],
+      "note": "|z|² = Re(conj(z)·z)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.theorem_C6_balanced_classical_shadows",
+      "claims": [
+        "c009"
+      ],
+      "note": "Theorem C.6 in the repaired form (Erratum e001): for d ≥ 10, t = d²/100, m ≥ 10⁷/(ε²d²), ‖E‖_F ≤ √ε/d^5, θ ≥ t^{3/2}/4 and the Lemma C.4/Corollary C.5 bias and Claim B.3 variance bounds as hypotheses, Pr[|⟨O,Ê⟩ − ⟨O,E⟩| ≥ ε‖O‖_F/√d] ≤ 1/10."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.theorem_C6_total_copies_O_inv_eps_sq",
+      "claims": [
+        "c009"
+      ],
+      "note": "m·t ≤ 100001/ε² for d ≥ 10, ε ≤ 1/d^12, t = d²/100 and m ≤ 10⁷/(ε²d²) + 1: the balanced phase uses O(1/ε²) copies."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.trace_maxMixed",
+      "claims": [
+        "c009"
+      ],
+      "note": "tr(I_d/d) = 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.trace_tracelessPart",
+      "claims": [
+        "c009"
+      ],
+      "note": "tracelessPart A has trace zero."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.chebyshev_filter",
+      "claims": [
+        "c017"
+      ],
+      "note": "Finite-distribution Chebyshev inequality in filter form."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.claim_E2_of_pair_moments",
+      "claims": [
+        "c016"
+      ],
+      "note": "Claim E.2 from the per-pair second moment 𝔼[tr(V_i†MV_j)tr(V_i†NV_j)] = (m/d²)⟨M,N⟩ (i ≠ j): 𝔼⟨M_V, N_V⟩ = k(k−1)m/d²·⟨M,N⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.claim_E2_of_uncorrelated_entries",
+      "claims": [
+        "c016"
+      ],
+      "note": "Claim E.2 without the pair-moment hypothesis: 𝔼⟨M_V, N_V⟩ = k(k−1)m/d²·⟨M,N⟩ from the entry-level second-moment, zero-covariance and independence hypotheses (which the Gaussian N(0,1/d) model satisfies)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.corollary_E4",
+      "claims": [
+        "c017"
+      ],
+      "note": "Corollary E.4's Chebyshev bound Pr[|⟨M,N⟩ − scaled pairing| ≥ γ] ≤ 20d/(k²γ²) from unbiasedness and the variance bound 20d/k² of Claim E.3 (taken as a hypothesis)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.corollary_E4_tail",
+      "claims": [
+        "c017"
+      ],
+      "note": "Corollary E.4 at γ = 0.2ε for k ≥ 100√d/ε: tail at most 1/10, from unbiasedness and the Claim E.3 variance bound as hypotheses."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC_const_mul",
+      "claims": [
+        "c016"
+      ],
+      "note": "Linearity of the complex expectation: constant multiples."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC_re",
+      "claims": [
+        "c016"
+      ],
+      "note": "The real part of a complex expectation is the expectation of the real part."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expectC_sum",
+      "claims": [
+        "c016"
+      ],
+      "note": "Linearity of the complex expectation over finite sums."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.expect_finset_sum",
+      "claims": [
+        "c017"
+      ],
+      "note": "Linearity of the real expectation over finite sums."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.filter_not_and_weight_le",
+      "claims": [
+        "c019"
+      ],
+      "note": "Union bound for two events with an arbitrary nonnegative weight, the step iterating the five-event union bound."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.hsInnerIdx_projMatrix_diagonal",
+      "claims": [
+        "c019"
+      ],
+      "note": "⟨M_V, diag(g)⟩ = 0: M_V is orthogonal to diagonal matrices, the step giving ⟨ρ′, O_V⟩ = α⁻¹⟨ρ_V, O_V⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.hsInnerReIdx_keptState",
+      "claims": [
+        "c019"
+      ],
+      "note": "⟨ρ′, X⟩ = α⁻¹⟨ρ_V + diag(tr(V_i†ρV_i)), X⟩ for every k × k matrix X."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.hsInnerReIdx_projMatrix_keptState",
+      "claims": [
+        "c019"
+      ],
+      "note": "⟨ρ′, O_V⟩ = α⁻¹⟨ρ_V, O_V⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptFraction_bias",
+      "claims": [
+        "c019"
+      ],
+      "note": "|10β/α − 1| ≤ 0.1ε from α ≥ 0.1 and |β − 0.1α| ≤ 0.001ε."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptFraction_lower",
+      "claims": [
+        "c019"
+      ],
+      "note": "β ≥ 9/1000 on the good event."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass_conj_self",
+      "claims": [
+        "c019"
+      ],
+      "note": "The kept mass equals its own conjugate for Hermitian ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass_eq_blockTrace",
+      "claims": [
+        "c019"
+      ],
+      "note": "α equals the trace of the full block ρ_V + diag(tr(V_i†ρV_i))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass_eq_ofReal",
+      "claims": [
+        "c019"
+      ],
+      "note": "The kept mass is real for Hermitian ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass_eq_trace",
+      "claims": [
+        "c019"
+      ],
+      "note": "α = tr((ΣV_iV_i†)ρ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass_re_ge",
+      "claims": [
+        "c018"
+      ],
+      "note": "From the Loewner lower bound ΣV_iV_i† ⪰ cI (the first Claim E.5 event with c = 0.1, taken as a hypothesis): α ≥ c; the 0.99 probability of the event for Gaussian entries is not derived."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState_posSemidef",
+      "claims": [
+        "c019"
+      ],
+      "note": "ρ′ = (ρ_V + diag(tr(V_i†ρV_i)))/α is positive semidefinite."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState_trace",
+      "claims": [
+        "c019"
+      ],
+      "note": "ρ′ = (ρ_V + diag(tr(V_i†ρV_i)))/α has unit trace."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.median_repetition_quarter_failure",
+      "claims": [
+        "c019"
+      ],
+      "note": "Median amplification: per-run failure at most 1/4 gives median failure at most δ over c ≥ 8 log(1/δ) independent runs."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.pair_moment_of_uncorrelated_entries",
+      "claims": [
+        "c016"
+      ],
+      "note": "Claim E.2's per-pair identity 𝔼[conj(tr(V_i†MV_j))tr(V_i†NV_j)] = (m/d²)⟨M,N⟩ for i ≠ j, from entries with second moment 1/d, uncorrelated off the diagonal and independent sheets."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.pair_second_moment_of_uncorrelated",
+      "claims": [
+        "c016"
+      ],
+      "note": "Single pair (U, U′): if the entries have common second moment σ, are uncorrelated off the diagonal and the two sheets are independent on pairs of entries, then 𝔼[conj(tr(U†MU′))·tr(U†NU′)] = mσ²⟨M,N⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projBlock_apply",
+      "claims": [
+        "c019"
+      ],
+      "note": "Entries of the block ρ_V + diag(tr(V_i†MV_i))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projBlock_conjTranspose",
+      "claims": [
+        "c019"
+      ],
+      "note": "Hermiticity of the block ρ_V + diag for Hermitian M."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projBlock_eq",
+      "claims": [
+        "c019"
+      ],
+      "note": "ρ_V + diag = M_V + diagonal part."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projBlock_posSemidef",
+      "claims": [
+        "c019"
+      ],
+      "note": "Positive semidefiniteness of the block for positive semidefinite M."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_apply_inl_inl",
+      "claims": [
+        "c019"
+      ],
+      "note": "Top-left d × d block of the post-selection channel is RMR† (R = Y^{1/2} up to a unitary rotation)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_apply_inl_inr",
+      "claims": [
+        "c019"
+      ],
+      "note": "Off-diagonal blocks of the post-selection channel vanish."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_apply_inr_inl",
+      "claims": [
+        "c019"
+      ],
+      "note": "Off-diagonal blocks of the post-selection channel vanish."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_apply_inr_inr",
+      "claims": [
+        "c019"
+      ],
+      "note": "Bottom-right k × k block of the post-selection channel is c·tr(V_i†MV_j) with c = 0.1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_posSemidef",
+      "claims": [
+        "c019"
+      ],
+      "note": "Complete positivity: the channel is a Kraus sum."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_trace_preserving",
+      "claims": [
+        "c019"
+      ],
+      "note": "Trace preservation Σ K†K = 1 of the channel with R†R = c·ΣV_iV_i† (c = 0.1, i.e. Y = I − 0.1ΣV_iV_i†)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projCol_apply",
+      "claims": [
+        "c019"
+      ],
+      "note": "Entries of the column operator V_i e_l."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projCol_mul_mul_conjTranspose_apply",
+      "claims": [
+        "c019"
+      ],
+      "note": "(V_i e_l) M (V_j e_l)† has (i,j) entry (V_i†MV_j)_{ll}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_apply_inl",
+      "claims": [
+        "c019"
+      ],
+      "note": "Kraus operator K_l (l-th column): top block zero."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_apply_inr",
+      "claims": [
+        "c019"
+      ],
+      "note": "Kraus operator K_l: bottom block √c·conj(V)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_block_inr_inr",
+      "claims": [
+        "c019"
+      ],
+      "note": "K_l M K_l† in the bottom block (unsimplified)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_block_inr_inr'",
+      "claims": [
+        "c019"
+      ],
+      "note": "K_l M K_l† in the bottom block equals c·(V_i†MV_j)_{ll}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_block_zero",
+      "claims": [
+        "c019"
+      ],
+      "note": "K_l M K_l† vanishes outside the bottom block (right index)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_block_zero_left",
+      "claims": [
+        "c019"
+      ],
+      "note": "K_l M K_l† vanishes outside the bottom block (left index)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_conjTranspose_mul_apply",
+      "claims": [
+        "c019"
+      ],
+      "note": "Entry formula for K_l†K_l."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausBottom_sum_conjTranspose_mul",
+      "claims": [
+        "c019"
+      ],
+      "note": "Σ_l K_l†K_l = c·Σ_iV_iV_i†."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop_apply_inl",
+      "claims": [
+        "c019"
+      ],
+      "note": "Kraus operator R (top): entries R on the top block."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop_apply_inr",
+      "claims": [
+        "c019"
+      ],
+      "note": "Kraus operator R (top): bottom block zero."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop_block_inl_inl",
+      "claims": [
+        "c019"
+      ],
+      "note": "RMR† in the top block."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop_block_zero_left",
+      "claims": [
+        "c019"
+      ],
+      "note": "RMR† vanishes off the top block (left index)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop_block_zero_right",
+      "claims": [
+        "c019"
+      ],
+      "note": "RMR† vanishes off the top block (right index)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projKrausTop_conjTranspose_mul",
+      "claims": [
+        "c019"
+      ],
+      "note": "R†R."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix_apply",
+      "claims": [
+        "c016"
+      ],
+      "note": "Definition E.1: (M_V)_{ij} = tr(V_i†MV_j) for i ≠ j and 0 on the diagonal."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix_conjTranspose",
+      "claims": [
+        "c016"
+      ],
+      "note": "M_V is Hermitian for Hermitian M."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix_diag_zero",
+      "claims": [
+        "c016"
+      ],
+      "note": "Definition E.1: zero diagonal."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix_offdiag",
+      "claims": [
+        "c016"
+      ],
+      "note": "Definition E.1 off-diagonal entry."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.sum_mul_sum_nested",
+      "claims": [
+        "c016"
+      ],
+      "note": "(Σu)(Σv) = ΣΣuv in a commutative semiring."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.sum_sum_mul_sum_sum",
+      "claims": [
+        "c016"
+      ],
+      "note": "Product of two double sums in a commutative semiring."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_2_2_estimate_accuracy",
+      "claims": [
+        "c002"
+      ],
+      "note": "Theorem 2.2 / E.7 estimator: α ≥ 0.1, |β − 0.1α| ≤ 0.001ε, inner error ≤ 0.1εk/d, pairing deviation ≤ 0.2ε and |⟨ρ,O⟩| ≤ 1 give |5dβτ′/(k−1) − ⟨O,ρ⟩| ≤ ε."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_2_2_inner_accuracy",
+      "claims": [
+        "c002"
+      ],
+      "note": "k ≥ 100√d/ε implies the inner accuracy 0.1εk/d is at least 10/√d."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_2_2_reduced_dimension",
+      "claims": [
+        "c002"
+      ],
+      "note": "ε ≥ 100/√d implies k = 100√d/ε ≤ d."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_error_decomposition",
+      "claims": [
+        "c019"
+      ],
+      "note": "|τ − (10β/α)⟨ρ,O⟩| ≤ (10β/α)γ + 5dβ/(k−1)·η from the inner error η and the pairing deviation γ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_estimate_accuracy",
+      "claims": [
+        "c002",
+        "c019"
+      ],
+      "note": "Single run of Theorem E.7: τ = 5dβτ′/(k−1) is ε-accurate for ⟨ρ,O⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_failure_budget",
+      "claims": [
+        "c019"
+      ],
+      "note": "0.01 + 0.01 + 0.01 + 0.1 + 0.1 ≤ 1/3."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_failure_budget_quarter",
+      "claims": [
+        "c019"
+      ],
+      "note": "0.23 ≤ 1/4, the constant required by the median step."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_median_failure",
+      "claims": [
+        "c002",
+        "c019"
+      ],
+      "note": "Theorem E.7 median form: with the five failure probabilities at most 0.01, 0.01, 0.1, 0.1, 0.01 the median of c ≥ 8 log(1/δ) runs is ε-accurate with probability at least 1 − δ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_run_copies",
+      "claims": [
+        "c002",
+        "c019"
+      ],
+      "note": "n₀ = (1000/9)f + C/ε² copies keep at least f copies and provide C/ε² for the kept-fraction concentration."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_scaled_pairing",
+      "claims": [
+        "c019"
+      ],
+      "note": "Rescaling (5dβ/(k−1))⟨ρ′, O_V⟩ = (10β/α)·(d/(2(k−1)))⟨ρ_V, O_V⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_single_run_failure",
+      "claims": [
+        "c019"
+      ],
+      "note": "Union bound: the failure event of a run is contained in the union of the five failure events (concentration, kept fraction, inner solver, pairing, operator norm)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_total_copies",
+      "claims": [
+        "c002",
+        "c019"
+      ],
+      "note": "c ≤ 8 log(1/δ)+1 runs use at most (8 log(1/δ)+1)((1000/9)f + C/ε²) copies, i.e. O(f + 1/ε²)·log(1/δ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.trace_bilinear_eq_sum",
+      "claims": [
+        "c016"
+      ],
+      "note": "Entry expansion tr(U†MU′) = Σ conj(U_cb)M_ca U′_ab used in Claim E.2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.trace_mul_eq_trace_conjTranspose_mul",
+      "claims": [
+        "c019"
+      ],
+      "note": "tr(AB) = tr((ST)†(ST)) for Hermitian square roots S, T."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.trace_mul_posSemidef_re_nonneg",
+      "claims": [
+        "c018"
+      ],
+      "note": "tr(AB) ≥ 0 for positive semidefinite A, B (reality and sign of the kept mass)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.trace_proj_conj",
+      "claims": [
+        "c016"
+      ],
+      "note": "conj(tr(V_j†MV_i)) = tr(V_i†MV_j) for Hermitian M."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.card_splitIndex",
+      "claims": [
+        "c011"
+      ],
+      "note": "The common index set of Split_b and DSplit_b has cardinality Σ_j 2^{b_j} (Erratum e002)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_dsplit_frobNormSq_le",
+      "claims": [
+        "c012"
+      ],
+      "note": "Claim D.3(iii) proof: ‖DSplit_b(N)‖²_F ≤ 2(Σ_j 2^{b_j})·c from row and column energies at most c."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_dsplit_frobNormSq_le_frobNorm",
+      "claims": [
+        "c012"
+      ],
+      "note": "Claim D.3(iii) proof: ‖DSplit_b(N)‖²_F ≤ 2(Σ_j 2^{b_j})‖N‖²_F, the last line of the printed proof."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_dsplit_opNorm",
+      "claims": [
+        "c012"
+      ],
+      "note": "Claim D.3(iii) strengthened: ‖DSplit_b(N)‖_F ≤ √(2Σ_j 2^{b_j})·‖N‖_op, improving both the printed constant 2 to √2 and the norm."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_dual_pairing",
+      "claims": [
+        "c012"
+      ],
+      "note": "Claim D.3(ii) ⟨Split_b(M), DSplit_b(N)⟩ = ⟨M, N⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_split_frobNormSq_le",
+      "claims": [
+        "c012"
+      ],
+      "note": "Claim D.3(i) ‖Split_b(M)‖_F ≤ ‖M‖_F."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D4_split_eq_sum_kraus",
+      "claims": [
+        "c013"
+      ],
+      "note": "Claim D.4: Split_b(M) = Σ_t K_t M K_t†, so measurement access to Split(ρ)^⊗t is simulated by applying K_t copywise."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.col_energy_le_l2_opNorm_sq",
+      "claims": [
+        "c012"
+      ],
+      "note": "Column energy Σ_j1 |N_j1j|² ≤ ‖N‖²_op."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.const_mul_sq_tendsto_atTop",
+      "claims": [
+        "c001"
+      ],
+      "note": "C·x² → ∞ along atTop for C > 0, the limit lemma behind the tomography comparison."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.cplx_nonneg_ofReal",
+      "claims": [
+        "c015"
+      ],
+      "note": "(0 : ℂ) ≤ ↑r for 0 ≤ r."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.cplx_star_ite",
+      "claims": [
+        "c012"
+      ],
+      "note": "star commutes with if-then-else."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.cplx_star_ofReal",
+      "claims": [
+        "c015"
+      ],
+      "note": "Real scalars are self-adjoint."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp_add",
+      "claims": [
+        "c011"
+      ],
+      "note": "Linearity of DSplit_b: additivity."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp_apply",
+      "claims": [
+        "c011"
+      ],
+      "note": "Definition D.2 entry rule of DSplit_b."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp_conjTranspose",
+      "claims": [
+        "c011"
+      ],
+      "note": "DSplit_b(M)† = DSplit_b(M†)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp_smul",
+      "claims": [
+        "c011"
+      ],
+      "note": "Linearity of DSplit_b: scalar multiples."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp_sub",
+      "claims": [
+        "c011"
+      ],
+      "note": "Linearity of DSplit_b: subtraction."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp_zero",
+      "claims": [
+        "c011"
+      ],
+      "note": "DSplit_b(0) = 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.eq_prefixExtend",
+      "claims": [
+        "c012"
+      ],
+      "note": "A string is recovered from a prefix and its suffix."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.filter_exists_weight_le",
+      "claims": [
+        "c001"
+      ],
+      "note": "Union bound over finitely many events for an arbitrary nonnegative weight: the weight of the union is at most the sum of the individual weights."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.finDist_probOf_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Nonnegativity of the joint weight p.probOf of a tuple of independent draws."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx_nonneg",
+      "claims": [
+        "c015"
+      ],
+      "note": "Nonnegativity of the Frobenius norm on the index type."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx_ofReal_smul",
+      "claims": [
+        "c015"
+      ],
+      "note": "‖cA‖ = c‖A‖ for c ≥ 0 on the index type."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx_rebalanced_le",
+      "claims": [
+        "c015"
+      ],
+      "note": "‖ρ̃ − I_k/k‖_F ≤ (1/4)‖ρ − ρ′‖_F by Claim D.3(i)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx_splitOp_le",
+      "claims": [
+        "c012"
+      ],
+      "note": "Claim D.3(i) in norm form on the index type: ‖splitOp X‖ ≤ ‖X‖_F."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx_sq",
+      "claims": [
+        "c015"
+      ],
+      "note": "Square of the Frobenius norm on the index type."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormSqIdx_eq_sum",
+      "claims": [
+        "c012"
+      ],
+      "note": "Entry formula for the squared Frobenius norm on the index type."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormSqIdx_ofReal_smul",
+      "claims": [
+        "c015"
+      ],
+      "note": "‖cA‖² = c²‖A‖² on the index type."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx_add_right",
+      "claims": [
+        "c015"
+      ],
+      "note": "Additivity of the indexed inner product in the second argument."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx_eq_sum",
+      "claims": [
+        "c012"
+      ],
+      "note": "Entry formula for the indexed inner product."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx_smul_right",
+      "claims": [
+        "c015"
+      ],
+      "note": "Scalar compatibility of the indexed inner product."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerIdx_sub_right",
+      "claims": [
+        "c015"
+      ],
+      "note": "Subtractivity of the indexed inner product in the second argument."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx_add_right",
+      "claims": [
+        "c015"
+      ],
+      "note": "Additivity of the real indexed inner product."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx_dsplit_split",
+      "claims": [
+        "c012"
+      ],
+      "note": "Real form of Claim D.3(ii): ⟨dsplitOp N, splitOp M⟩_ℝ = ⟨N, M⟩_ℝ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx_ofReal_smul_left",
+      "claims": [
+        "c015"
+      ],
+      "note": "Real scalar in the left slot of the indexed inner product."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx_ofReal_smul_right",
+      "claims": [
+        "c015"
+      ],
+      "note": "Real scalar in the right slot of the indexed inner product."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx_sub_right",
+      "claims": [
+        "c015"
+      ],
+      "note": "Subtractivity of the real indexed inner product."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx_swap",
+      "claims": [
+        "c016"
+      ],
+      "note": "Symmetry of the real indexed inner product."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf_eq_true_iff",
+      "claims": [
+        "c012"
+      ],
+      "note": "Characterization of the prefix predicate."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf_prefixExtend",
+      "claims": [
+        "c013"
+      ],
+      "note": "s is a prefix of prefixExtend s u."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf_refl",
+      "claims": [
+        "c012"
+      ],
+      "note": "Reflexivity of the prefix relation."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf_trans",
+      "claims": [
+        "c012"
+      ],
+      "note": "Transitivity of the prefix relation."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.isPrefixOf_truncate",
+      "claims": [
+        "c012"
+      ],
+      "note": "truncate t is a prefix of t."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausScalar_sq",
+      "claims": [
+        "c013"
+      ],
+      "note": "Normalization of the Kraus scalar."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausSplit_apply",
+      "claims": [
+        "c013"
+      ],
+      "note": "Entry formula of the Kraus operators K_t of Claim D.4."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausSplit_apply_mk",
+      "claims": [
+        "c013"
+      ],
+      "note": "Entry formula of K_t on pairs (j, s)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausSplit_tp",
+      "claims": [
+        "c013"
+      ],
+      "note": "Claim D.4: Σ_t K_t†K_t = 1 (trace preservation)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv_apply",
+      "claims": [
+        "c015"
+      ],
+      "note": "Entry formula of the transfer along ι ≃ Fin n."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv_conjTranspose",
+      "claims": [
+        "c015"
+      ],
+      "note": "The transfer commutes with the adjoint."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv_frobNormSq",
+      "claims": [
+        "c015"
+      ],
+      "note": "The transfer preserves the squared Frobenius norm."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv_hsInner",
+      "claims": [
+        "c015"
+      ],
+      "note": "The transfer preserves the inner product."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv_sub",
+      "claims": [
+        "c015"
+      ],
+      "note": "The transfer is additive."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv_trace",
+      "claims": [
+        "c015"
+      ],
+      "note": "The transfer preserves the trace."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mapEquiv_tracelessPartIdx",
+      "claims": [
+        "c015"
+      ],
+      "note": "The transfer commutes with taking the traceless part."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.median_blocks_amplification",
+      "claims": [
+        "c001"
+      ],
+      "note": "Median amplification: per-block failure at most 1/4 gives median failure at most 3^{M/2}/2^M over M independent blocks."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.median_tail_three_halves_pow",
+      "claims": [
+        "c001"
+      ],
+      "note": "Median tail 3^{c/2}/2^c ≤ δ for c ≥ 8 log(1/δ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.mul_ite_zero_right",
+      "claims": [
+        "c012"
+      ],
+      "note": "a·(if p then b else 0) = if p then a·b else 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.one_le_two_pow",
+      "claims": [
+        "c012"
+      ],
+      "note": "1 ≤ 2^k."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixExtend_apply_ge",
+      "claims": [
+        "c013"
+      ],
+      "note": "Values of prefixExtend beyond the prefix."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixExtend_apply_lt",
+      "claims": [
+        "c013"
+      ],
+      "note": "Values of prefixExtend on the prefix."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixExtend_inj",
+      "claims": [
+        "c013"
+      ],
+      "note": "prefixExtend is injective in the suffix."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated_eq_left",
+      "claims": [
+        "c012"
+      ],
+      "note": "prefixRelated for n ≤ m is 's is a prefix of t'."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated_eq_right",
+      "claims": [
+        "c012"
+      ],
+      "note": "prefixRelated for m < n is 't is a prefix of s'."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated_of_le",
+      "claims": [
+        "c012"
+      ],
+      "note": "A prefix implies prefixRelated."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated_of_lt",
+      "claims": [
+        "c012"
+      ],
+      "note": "A prefix on the other side implies prefixRelated."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefixRelated_symm",
+      "claims": [
+        "c012"
+      ],
+      "note": "Symmetry of prefixRelated."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefix_chain",
+      "claims": [
+        "c012"
+      ],
+      "note": "Two prefixes of a common string are prefix-related."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefix_pair_count",
+      "claims": [
+        "c012"
+      ],
+      "note": "Exactly 2^max(n,m) pairs (s₁, s₂) are prefix-related: the counting behind Claim D.3."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prefix_pair_count_ext",
+      "claims": [
+        "c012"
+      ],
+      "note": "Number of common length-B extensions of two strings: 2^(B − max(n,m)) if prefix-related, else 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prior_classical_shadows_bound_ratio_tendsto",
+      "claims": [
+        "c001"
+      ],
+      "note": "Filter.Tendsto: (x·log m/ε²)/(A·log(m/δ)/ε²) → ∞ as the dimension x → ∞, against the prior O(d·log m/ε²) classical shadows bound."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prior_tomography_bound_ratio_tendsto",
+      "claims": [
+        "c001"
+      ],
+      "note": "Filter.Tendsto: (log²m·log d·x⁴)/(A·log(m/δ)·x²) → ∞ as x = 1/ε → ∞, against the prior O(log²m·log d/ε⁴) shadow tomography bound."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.probEvent_fin1",
+      "claims": [
+        "c001"
+      ],
+      "note": "A single-block event probability equals the filter sum."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.rebalancedState_balance",
+      "claims": [
+        "c015"
+      ],
+      "note": "ρ̃ − I_k/k = (1/4)Split_b(ρ − ρ′) for ρ̃ = (3/4)σ + (1/4)Split_b(ρ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma_posSemidef",
+      "claims": [
+        "c015"
+      ],
+      "note": "σ = (4/3)I_k/k − (1/3)Split_b(ρ′) is positive semidefinite for k ≤ 4d and dλ_j ≤ 2^{b_j}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma_trace",
+      "claims": [
+        "c015"
+      ],
+      "note": "σ = (4/3)I_k/k − (1/3)Split_b(ρ′) has unit trace."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.row_energy_le_l2_opNorm_sq",
+      "claims": [
+        "c012"
+      ],
+      "note": "Row energy Σ_j2 |N_jj2|² ≤ ‖N‖²_op."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitDim_le_four_mul_dim",
+      "claims": [
+        "c015"
+      ],
+      "note": "k = Σ_j 2^{b_j} ≤ 4d when 2^{b_j} ≤ 2dλ_j for all b_j ≥ 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitDim_le_four_mul_dim_of_minimal",
+      "claims": [
+        "c015"
+      ],
+      "note": "k = Σ_j 2^{b_j} ≤ 4d for the minimal b_j with 2^{b_j} ≥ dλ_j (Theorem D.6 proof)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_add",
+      "claims": [
+        "c011"
+      ],
+      "note": "Linearity of Split_b: additivity."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_apply",
+      "claims": [
+        "c011"
+      ],
+      "note": "Definition D.1 entry rule of Split_b."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_conjTranspose",
+      "claims": [
+        "c011"
+      ],
+      "note": "Split_b(M)† = Split_b(M†)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_diagonal_apply",
+      "claims": [
+        "c015"
+      ],
+      "note": "Diagonal of Split_b(ρ′): the entry λ_j/2^{b_j} on block j."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_diagonal_loewner",
+      "claims": [
+        "c015"
+      ],
+      "note": "Split_b(ρ′) ≤ I/d for diagonal ρ′ with dλ_j ≤ 2^{b_j}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_smul",
+      "claims": [
+        "c011"
+      ],
+      "note": "Linearity of Split_b: scalar multiples."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_sub",
+      "claims": [
+        "c011"
+      ],
+      "note": "Linearity of Split_b: subtraction."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_trace",
+      "claims": [
+        "c013"
+      ],
+      "note": "Trace preservation of Split_b: tr(Split_b(M)) = tr(M)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_two_by_two",
+      "claims": [
+        "c011"
+      ],
+      "note": "The displayed 6 × 6 splitting of a general 2 × 2 matrix with b = (2,1), entry by entry."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_zero",
+      "claims": [
+        "c011"
+      ],
+      "note": "Split_b(0) = 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.split_eq_sum_kraus",
+      "claims": [
+        "c013"
+      ],
+      "note": "Entrywise Kraus identity behind claim_D4_split_eq_sum_kraus."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.sum_isPrefixOf_extend",
+      "claims": [
+        "c012"
+      ],
+      "note": "A length-n string has 2^(B−n) extensions of length B."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.sum_isPrefixOf_unique",
+      "claims": [
+        "c012"
+      ],
+      "note": "A length-B string has exactly one length-n prefix."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.sum_ite_const_weight",
+      "claims": [
+        "c012"
+      ],
+      "note": "Σ (if p t then a else 0) = (Σ if p t then 1 else 0)·a."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.sum_prefixRelated_const",
+      "claims": [
+        "c012"
+      ],
+      "note": "Constant-weight form of the prefix pair count."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.sum_sigma_split",
+      "claims": [
+        "c012"
+      ],
+      "note": "A double sum over the index type splits into the j and s summations."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.sum_sigma_split_swap",
+      "claims": [
+        "c012"
+      ],
+      "note": "Swapping the j and s summation order."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_high_precision_shadows",
+      "claims": [
+        "c001"
+      ],
+      "note": "Theorem 2.1 for one observable: the median of c ≥ 8 log(1/δ) runs of τ = ⟨O,ρ′⟩ + 4⟨DSplit(O), Ê⟩ is 16ε‖O‖_F-accurate with probability at least 1 − δ, under the per-repetition Theorem C.6 guarantee; ε = O(d^{−12}) enters through d ≥ 10 and the C.6 hypotheses."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_many_observables",
+      "claims": [
+        "c001",
+        "c015"
+      ],
+      "note": "Theorem 2.1 for m observables: c ≥ 8 log(m/δ) gives simultaneous 16ε‖O_i‖_F-accuracy with probability at least 1 − δ (union bound)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_median_failure",
+      "claims": [
+        "c015"
+      ],
+      "note": "Median of c ≥ 8 log(1/δ) repetitions of the Theorem D.6 estimate: failure at most δ given per-repetition failure at most 1/10."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_total_copies",
+      "claims": [
+        "c001",
+        "c015"
+      ],
+      "note": "c·m·t ≤ (8 log(1/δ)+1)·100001/ε² for d ≥ 10 and ε ≤ 1/d^12: the balanced phase is dimension independent and O(log(1/δ)/ε²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_C6_general_index",
+      "claims": [
+        "c015"
+      ],
+      "note": "Theorem C.6 transported to any index type ι ≃ Fin n (n ≥ 10), the form in which it is applied to the k-dimensional rebalanced state; same hypotheses and repaired constants."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_D6_error_decomposition",
+      "claims": [
+        "c015"
+      ],
+      "note": "|⟨DSplit(O), ρ̃ − I_k/k⟩ − ⟨DSplit(O), Ê⟩| ≤ 4ε‖O‖_F implies |⟨O,ρ⟩ − τ| ≤ 16ε‖O‖_F."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_D6_estimate_identity",
+      "claims": [
+        "c015"
+      ],
+      "note": "τ − ⟨O,ρ⟩ = 4(⟨DSplit(O), ρ̃ − I_k/k⟩ − ⟨DSplit(O), Ê⟩) for τ = ⟨O,ρ′⟩ + 4⟨DSplit(O), Ê⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_D6_storage_bound",
+      "claims": [
+        "c001",
+        "c015"
+      ],
+      "note": "Classical storage c·k² + d² + d ≤ 146(log(1/δ)+1)d² real numbers for k ≤ 4d and c ≤ 8 log(1/δ)+1: O(d² log(1/δ))."
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Complete mathematical theory of Optimal high-precision shadow estimation (2407.13874v1: Theorems 2.1–2.2, Appendices A–E): Claim B.1 Haar second moment; Claims B.2–B.3 for the Schur–Weyl distribution; Lemma B.4 simulation of convex mixtures; Definitions C.1–C.2 and Fact C.3; Lemma C.4 and Corollary C.5 from [11]; Theorem C.6 and Algorithm 1 for balanced states; Definitions D.1–D.2, Claims D.3–D.4, Theorem D.5 [15] and Theorem D.6; Definition E.1, Claims E.2, E.3, E.5, Corollary E.4, Definition E.6 and Theorem E.7.",
+      "boundary": "Proved in Lean 4 with only propext, Classical.choice and Quot.sound: Claim B.1 for every finite unitary 2-design (with the 24-element single-qubit Clifford instance), Lemma B.4's simulation as an exact mixture identity, Algorithm 1 (tracelessness, bias bound, Claim B.1 directional variance step), Theorem C.6 with repaired constants and Erratum e001, the O(1/ε²) copy bound, Definitions D.1–D.2 (Erratum e002) with the displayed example, Claim D.3 (strengthened), Claim D.4 (Kraus decomposition, trace preservation), Theorem D.6's recentering, estimate identity and error decomposition, median amplification, Theorem 2.1, Definition E.1, Claim E.2 from uncorrelated entries, Corollary E.4's Chebyshev step, the post-selection channel and post-selected state, and Theorem E.7's estimator, failure budget, median amplification and copy budget. Entering as explicit hypotheses: Claims B.2–B.3 (Schur–Weyl distribution tails and moments), Lemma C.4 and Corollary C.5 (Keyl-estimator linearization from [11]), Theorem D.5 (tomography from [15]), Claim E.3 (Gaussian variance) and Claim E.5 (matrix concentration). Not formalized: Schur–Weyl duality and Keyl's POVM as a measurement (Appendix A), the Gaussian distribution itself, the tightness (lower-bound) side of Theorem 2.1, and the run time of the estimator. Theorem E.7's statement names the inner accuracy 0.1εk/d while calling f(k, 0.01εk/d, 0.9); the proof uses the accuracy 0.1εk/d, which is the form formalized.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.abs_hsInner_re_le_frobNorm",
+          "coverage": "partial_support",
+          "note": "Cauchy–Schwarz |⟨A,B⟩| ≤ ‖A‖_F‖B‖_F converting the Frobenius-norm bias of Algorithm 1 into the directional bias of the Theorem C.6 display."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.alg1Estimator_trace_zero",
+          "coverage": "full",
+          "note": "Algorithm 1's output is traceless for unit-trace inputs D_j (the subtraction of I_d/d in the Theorem C.6 proof)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.alg1_bias_bound",
+          "coverage": "full",
+          "note": "Algorithm 1 bias: from the Lemma C.4/Corollary C.5-type input ‖D̄ − I_d/d − (dθ/(t(d²−1)))E‖_F ≤ 10⁵t²‖E‖²_F/d, the rescaled output satisfies ‖Ê − E‖_F ≤ 10⁵t³‖E‖²_F/θ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.alg1_directional_variance_reduction",
+          "coverage": "full",
+          "note": "Directional variance step of Theorem C.6: for a unitary 2-design, Hermitian traceless O and Hermitian unit-trace D₁, (4d²t²/(mθ²))·(11/10)·𝔼⟨U†OU, D₁ − I_d/d⟩² ≤ 8‖O‖²_F t²‖D₁‖²_F/(mθ²) by Claim B.1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.balanced_tensor_factor_bounds",
+          "coverage": "partial_support",
+          "note": "(1 ± δ)^t ∈ [9/10, 11/10] for δ ≤ 1/(20t)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.balanced_tensor_loewner_approx",
+          "coverage": "partial_support",
+          "note": "Loewner sandwich behind 0.9(I_d/d)^⊗t ⪯ ρ^⊗t ⪯ 1.1(I_d/d)^⊗t: every diagonal entry ∏_r eig(x_r) lies in [9/10, 11/10]·d^{−t} when the eigenvalues are within 1/(20td) of 1/d (p. 15)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.claim_B1_clifford1_instance",
+          "coverage": "full",
+          "note": "Assumption-free d = 2 instance on the 24-element single-qubit Clifford ensemble: 𝔼⟨U†YU,X⟩² = (‖X‖²_F − tr(X)²/2)‖Y‖²_F/3."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.claim_B1_traceless_inner_sq",
+          "coverage": "full",
+          "note": "Claim B.1 for tr(Y) = 0: 𝔼⟨U†YU,X⟩² = (‖X‖²_F − tr(X)²/d)‖Y‖²_F/(d²−1) ≤ ‖X‖²_F‖Y‖²_F/(d²−1), the form used in the Theorem C.6 variance step."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.claim_B1_unitary2Design_second_moment",
+          "coverage": "generalization",
+          "note": "Claim B.1's matrix moment identity 𝔼_U[(U†XU)⟨U†XU,Y⟩] = (‖X‖²_F − tr(X)²/d)/(d²−1)·(Y − tr(Y)I/d) + tr(X)²tr(Y)I/d², proved for every finite unitary 2-design in place of Haar measure."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.erratum_C6_explicit_constant_audit",
+          "coverage": "full",
+          "note": "Machine-checked constants (Erratum e001): 8·4·16 = 512 rather than 10²; 512/1000 > 1/10 for m = 10⁶/(ε²d²) versus 512/10000 < 9/100 for m = 10⁷/(ε²d²); at d = 10 the squared bias exceeds ε²/(100d) by a factor 1.6·10⁶ under √ε/d² and is below ε²/(10⁴·100d) under √ε/d^5."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.finDist_chebyshev_mse",
+          "coverage": "full",
+          "note": "Chebyshev: 𝔼[(X−μ)²] ≤ M gives Pr[|X−μ| ≥ a] ≤ M/a²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq_sub_maxMixed",
+          "coverage": "partial_support",
+          "note": "‖D − I_d/d‖²_F = ‖D‖²_F − 1/d for Hermitian unit-trace D (the WLOG tr(O) = 0 reduction)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq_sub_maxMixed_le",
+          "coverage": "partial_support",
+          "note": "‖ρ − I_d/d‖²_F ≤ ‖ρ‖²_F, the identity feeding Claim B.3's bound 𝔼[Σλ_j²] ≤ 4t^{1.5}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.frobNormSq_tracelessPart_le",
+          "coverage": "partial_support",
+          "note": "Traceless reduction ‖O − tr(O)I/d‖²_F ≤ ‖O‖²_F for Hermitian O."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.keylEstimator_properties",
+          "coverage": "partial_support",
+          "note": "Formal Keyl estimator (λ,U) ↦ U diag(λ/t)U† of Definition A.11: trace 1, ‖·‖²_F = Σλ_i²/t² and rotational compatibility f(U^⊗t M (U†)^⊗t) = U f(M) U† (Fact C.3, second part); Keyl's POVM itself, its copy-wise rotational invariance and Schur–Weyl duality are not formalized."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.lemma_B4_convex_mixture_tensor_simulation",
+          "coverage": "equivalent",
+          "note": "Lemma B.4: (λρ + (1−λ)σ)^⊗t equals the Bernoulli-subset mixture Σ_b P(b)·(ρ on the flagged copies and σ elsewhere), the convex-mixture representation behind the simulation."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.lemma_B4_povm_simulation",
+          "coverage": "full",
+          "note": "Lemma B.4: tr(M(λρ + (1−λ)σ)^⊗t) equals the expectation over the Bernoulli-subset law of tr(M·mixed copies), i.e. any measurement of the mixture is simulated by measuring ρ^⊗t copywise with classical post-processing."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.theorem_C6_balanced_classical_shadows",
+          "coverage": "restricted",
+          "note": "Theorem C.6 in the repaired form (Erratum e001): for d ≥ 10, t = d²/100, m ≥ 10⁷/(ε²d²), ‖E‖_F ≤ √ε/d^5, θ ≥ t^{3/2}/4 and the Lemma C.4/Corollary C.5 bias and Claim B.3 variance bounds as hypotheses, Pr[|⟨O,Ê⟩ − ⟨O,E⟩| ≥ ε‖O‖_F/√d] ≤ 1/10."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.theorem_C6_total_copies_O_inv_eps_sq",
+          "coverage": "full",
+          "note": "m·t ≤ 100001/ε² for d ≥ 10, ε ≤ 1/d^12, t = d²/100 and m ≤ 10⁷/(ε²d²) + 1: the balanced phase uses O(1/ε²) copies."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.chebyshev_filter",
+          "coverage": "partial_support",
+          "note": "Finite-distribution Chebyshev inequality in filter form."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.claim_E2_of_pair_moments",
+          "coverage": "full",
+          "note": "Claim E.2 from the per-pair second moment 𝔼[tr(V_i†MV_j)tr(V_i†NV_j)] = (m/d²)⟨M,N⟩ (i ≠ j): 𝔼⟨M_V, N_V⟩ = k(k−1)m/d²·⟨M,N⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.claim_E2_of_uncorrelated_entries",
+          "coverage": "full",
+          "note": "Claim E.2 without the pair-moment hypothesis: 𝔼⟨M_V, N_V⟩ = k(k−1)m/d²·⟨M,N⟩ from the entry-level second-moment, zero-covariance and independence hypotheses (which the Gaussian N(0,1/d) model satisfies)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.corollary_E4",
+          "coverage": "restricted",
+          "note": "Corollary E.4's Chebyshev bound Pr[|⟨M,N⟩ − scaled pairing| ≥ γ] ≤ 20d/(k²γ²) from unbiasedness and the variance bound 20d/k² of Claim E.3 (taken as a hypothesis)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.corollary_E4_tail",
+          "coverage": "restricted",
+          "note": "Corollary E.4 at γ = 0.2ε for k ≥ 100√d/ε: tail at most 1/10, from unbiasedness and the Claim E.3 variance bound as hypotheses."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.filter_not_and_weight_le",
+          "coverage": "full",
+          "note": "Union bound for two events with an arbitrary nonnegative weight, the step iterating the five-event union bound."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.hsInnerIdx_projMatrix_diagonal",
+          "coverage": "full",
+          "note": "⟨M_V, diag(g)⟩ = 0: M_V is orthogonal to diagonal matrices, the step giving ⟨ρ′, O_V⟩ = α⁻¹⟨ρ_V, O_V⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.hsInnerReIdx_keptState",
+          "coverage": "full",
+          "note": "⟨ρ′, X⟩ = α⁻¹⟨ρ_V + diag(tr(V_i†ρV_i)), X⟩ for every k × k matrix X."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.hsInnerReIdx_projMatrix_keptState",
+          "coverage": "full",
+          "note": "⟨ρ′, O_V⟩ = α⁻¹⟨ρ_V, O_V⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptFraction_bias",
+          "coverage": "full",
+          "note": "|10β/α − 1| ≤ 0.1ε from α ≥ 0.1 and |β − 0.1α| ≤ 0.001ε."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptFraction_lower",
+          "coverage": "full",
+          "note": "β ≥ 9/1000 on the good event."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass_eq_trace",
+          "coverage": "full",
+          "note": "α = tr((ΣV_iV_i†)ρ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptMass_re_ge",
+          "coverage": "partial_support",
+          "note": "From the Loewner lower bound ΣV_iV_i† ⪰ cI (the first Claim E.5 event with c = 0.1, taken as a hypothesis): α ≥ c; the 0.99 probability of the event for Gaussian entries is not derived."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState_posSemidef",
+          "coverage": "full",
+          "note": "ρ′ = (ρ_V + diag(tr(V_i†ρV_i)))/α is positive semidefinite."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.keptState_trace",
+          "coverage": "full",
+          "note": "ρ′ = (ρ_V + diag(tr(V_i†ρV_i)))/α has unit trace."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.median_repetition_quarter_failure",
+          "coverage": "full",
+          "note": "Median amplification: per-run failure at most 1/4 gives median failure at most δ over c ≥ 8 log(1/δ) independent runs."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.pair_moment_of_uncorrelated_entries",
+          "coverage": "full",
+          "note": "Claim E.2's per-pair identity 𝔼[conj(tr(V_i†MV_j))tr(V_i†NV_j)] = (m/d²)⟨M,N⟩ for i ≠ j, from entries with second moment 1/d, uncorrelated off the diagonal and independent sheets."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.pair_second_moment_of_uncorrelated",
+          "coverage": "full",
+          "note": "Single pair (U, U′): if the entries have common second moment σ, are uncorrelated off the diagonal and the two sheets are independent on pairs of entries, then 𝔼[conj(tr(U†MU′))·tr(U†NU′)] = mσ²⟨M,N⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_apply_inl_inl",
+          "coverage": "full",
+          "note": "Top-left d × d block of the post-selection channel is RMR† (R = Y^{1/2} up to a unitary rotation)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_apply_inl_inr",
+          "coverage": "full",
+          "note": "Off-diagonal blocks of the post-selection channel vanish."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_apply_inr_inl",
+          "coverage": "full",
+          "note": "Off-diagonal blocks of the post-selection channel vanish."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_apply_inr_inr",
+          "coverage": "full",
+          "note": "Bottom-right k × k block of the post-selection channel is c·tr(V_i†MV_j) with c = 0.1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_posSemidef",
+          "coverage": "full",
+          "note": "Complete positivity: the channel is a Kraus sum."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projChannel_trace_preserving",
+          "coverage": "full",
+          "note": "Trace preservation Σ K†K = 1 of the channel with R†R = c·ΣV_iV_i† (c = 0.1, i.e. Y = I − 0.1ΣV_iV_i†)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix_apply",
+          "coverage": "full",
+          "note": "Definition E.1: (M_V)_{ij} = tr(V_i†MV_j) for i ≠ j and 0 on the diagonal."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix_diag_zero",
+          "coverage": "full",
+          "note": "Definition E.1: zero diagonal."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.projMatrix_offdiag",
+          "coverage": "full",
+          "note": "Definition E.1 off-diagonal entry."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_2_2_estimate_accuracy",
+          "coverage": "full",
+          "note": "Theorem 2.2 / E.7 estimator: α ≥ 0.1, |β − 0.1α| ≤ 0.001ε, inner error ≤ 0.1εk/d, pairing deviation ≤ 0.2ε and |⟨ρ,O⟩| ≤ 1 give |5dβτ′/(k−1) − ⟨O,ρ⟩| ≤ ε."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_2_2_inner_accuracy",
+          "coverage": "full",
+          "note": "k ≥ 100√d/ε implies the inner accuracy 0.1εk/d is at least 10/√d."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_2_2_reduced_dimension",
+          "coverage": "full",
+          "note": "ε ≥ 100/√d implies k = 100√d/ε ≤ d."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_error_decomposition",
+          "coverage": "full",
+          "note": "|τ − (10β/α)⟨ρ,O⟩| ≤ (10β/α)γ + 5dβ/(k−1)·η from the inner error η and the pairing deviation γ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_estimate_accuracy",
+          "coverage": "full",
+          "note": "Single run of Theorem E.7: τ = 5dβτ′/(k−1) is ε-accurate for ⟨ρ,O⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_failure_budget",
+          "coverage": "full",
+          "note": "0.01 + 0.01 + 0.01 + 0.1 + 0.1 ≤ 1/3."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_failure_budget_quarter",
+          "coverage": "full",
+          "note": "0.23 ≤ 1/4, the constant required by the median step."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_median_failure",
+          "coverage": "full",
+          "note": "Theorem E.7 median form: with the five failure probabilities at most 0.01, 0.01, 0.1, 0.1, 0.01 the median of c ≥ 8 log(1/δ) runs is ε-accurate with probability at least 1 − δ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_scaled_pairing",
+          "coverage": "full",
+          "note": "Rescaling (5dβ/(k−1))⟨ρ′, O_V⟩ = (10β/α)·(d/(2(k−1)))⟨ρ_V, O_V⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_single_run_failure",
+          "coverage": "full",
+          "note": "Union bound: the failure event of a run is contained in the union of the five failure events (concentration, kept fraction, inner solver, pairing, operator norm)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.card_splitIndex",
+          "coverage": "full",
+          "note": "The common index set of Split_b and DSplit_b has cardinality Σ_j 2^{b_j} (Erratum e002)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_dsplit_frobNormSq_le",
+          "coverage": "full",
+          "note": "Claim D.3(iii) proof: ‖DSplit_b(N)‖²_F ≤ 2(Σ_j 2^{b_j})·c from row and column energies at most c."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_dsplit_frobNormSq_le_frobNorm",
+          "coverage": "full",
+          "note": "Claim D.3(iii) proof: ‖DSplit_b(N)‖²_F ≤ 2(Σ_j 2^{b_j})‖N‖²_F, the last line of the printed proof."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_dsplit_opNorm",
+          "coverage": "generalization",
+          "note": "Claim D.3(iii) strengthened: ‖DSplit_b(N)‖_F ≤ √(2Σ_j 2^{b_j})·‖N‖_op, improving both the printed constant 2 to √2 and the norm."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_dual_pairing",
+          "coverage": "full",
+          "note": "Claim D.3(ii) ⟨Split_b(M), DSplit_b(N)⟩ = ⟨M, N⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D3_split_frobNormSq_le",
+          "coverage": "full",
+          "note": "Claim D.3(i) ‖Split_b(M)‖_F ≤ ‖M‖_F."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.claim_D4_split_eq_sum_kraus",
+          "coverage": "full",
+          "note": "Claim D.4: Split_b(M) = Σ_t K_t M K_t†, so measurement access to Split(ρ)^⊗t is simulated by applying K_t copywise."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.dsplitOp_apply",
+          "coverage": "full",
+          "note": "Definition D.2 entry rule of DSplit_b."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.filter_exists_weight_le",
+          "coverage": "full",
+          "note": "Union bound over finitely many events for an arbitrary nonnegative weight: the weight of the union is at most the sum of the individual weights."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.finDist_probOf_nonneg",
+          "coverage": "full",
+          "note": "Nonnegativity of the joint weight p.probOf of a tuple of independent draws."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx_rebalanced_le",
+          "coverage": "full",
+          "note": "‖ρ̃ − I_k/k‖_F ≤ (1/4)‖ρ − ρ′‖_F by Claim D.3(i)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.frobNormIdx_splitOp_le",
+          "coverage": "full",
+          "note": "Claim D.3(i) in norm form on the index type: ‖splitOp X‖ ≤ ‖X‖_F."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.hsInnerReIdx_dsplit_split",
+          "coverage": "full",
+          "note": "Real form of Claim D.3(ii): ⟨dsplitOp N, splitOp M⟩_ℝ = ⟨N, M⟩_ℝ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.krausSplit_tp",
+          "coverage": "full",
+          "note": "Claim D.4: Σ_t K_t†K_t = 1 (trace preservation)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.median_blocks_amplification",
+          "coverage": "full",
+          "note": "Median amplification: per-block failure at most 1/4 gives median failure at most 3^{M/2}/2^M over M independent blocks."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.median_tail_three_halves_pow",
+          "coverage": "full",
+          "note": "Median tail 3^{c/2}/2^c ≤ δ for c ≥ 8 log(1/δ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.rebalancedState_balance",
+          "coverage": "full",
+          "note": "ρ̃ − I_k/k = (1/4)Split_b(ρ − ρ′) for ρ̃ = (3/4)σ + (1/4)Split_b(ρ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma_posSemidef",
+          "coverage": "full",
+          "note": "σ = (4/3)I_k/k − (1/3)Split_b(ρ′) is positive semidefinite for k ≤ 4d and dλ_j ≤ 2^{b_j}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.recenteredSigma_trace",
+          "coverage": "full",
+          "note": "σ = (4/3)I_k/k − (1/3)Split_b(ρ′) has unit trace."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitDim_le_four_mul_dim",
+          "coverage": "full",
+          "note": "k = Σ_j 2^{b_j} ≤ 4d when 2^{b_j} ≤ 2dλ_j for all b_j ≥ 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitDim_le_four_mul_dim_of_minimal",
+          "coverage": "full",
+          "note": "k = Σ_j 2^{b_j} ≤ 4d for the minimal b_j with 2^{b_j} ≥ dλ_j (Theorem D.6 proof)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_apply",
+          "coverage": "full",
+          "note": "Definition D.1 entry rule of Split_b."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_diagonal_loewner",
+          "coverage": "full",
+          "note": "Split_b(ρ′) ≤ I/d for diagonal ρ′ with dλ_j ≤ 2^{b_j}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_trace",
+          "coverage": "full",
+          "note": "Trace preservation of Split_b: tr(Split_b(M)) = tr(M)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.splitOp_two_by_two",
+          "coverage": "full",
+          "note": "The displayed 6 × 6 splitting of a general 2 × 2 matrix with b = (2,1), entry by entry."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_high_precision_shadows",
+          "coverage": "restricted",
+          "note": "Theorem 2.1 for one observable: the median of c ≥ 8 log(1/δ) runs of τ = ⟨O,ρ′⟩ + 4⟨DSplit(O), Ê⟩ is 16ε‖O‖_F-accurate with probability at least 1 − δ, under the per-repetition Theorem C.6 guarantee; ε = O(d^{−12}) enters through d ≥ 10 and the C.6 hypotheses."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_many_observables",
+          "coverage": "full",
+          "note": "Theorem 2.1 for m observables: c ≥ 8 log(m/δ) gives simultaneous 16ε‖O_i‖_F-accuracy with probability at least 1 − δ (union bound)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_median_failure",
+          "coverage": "full",
+          "note": "Median of c ≥ 8 log(1/δ) repetitions of the Theorem D.6 estimate: failure at most δ given per-repetition failure at most 1/10."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_C6_general_index",
+          "coverage": "restricted",
+          "note": "Theorem C.6 transported to any index type ι ≃ Fin n (n ≥ 10), the form in which it is applied to the k-dimensional rebalanced state; same hypotheses and repaired constants."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_D6_error_decomposition",
+          "coverage": "full",
+          "note": "|⟨DSplit(O), ρ̃ − I_k/k⟩ − ⟨DSplit(O), Ê⟩| ≤ 4ε‖O‖_F implies |⟨O,ρ⟩ − τ| ≤ 16ε‖O‖_F."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_D6_estimate_identity",
+          "coverage": "full",
+          "note": "τ − ⟨O,ρ⟩ = 4(⟨DSplit(O), ρ̃ − I_k/k⟩ − ⟨DSplit(O), Ê⟩) for τ = ⟨O,ρ′⟩ + 4⟨DSplit(O), Ê⟩."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "B",
+      "target": "Scaling statements of 2407.13874v1: the O(log(m)/ε²) copy complexity of Theorem 2.1 (p. 5), its dimension independence and optimal quadratic dependence on 1/ε against the prior O(log²(m)·log(d)/ε⁴) and O(d·log(m)/ε²) rates (pp. 3–5), the O(1/ε²) copies of Theorem C.6 (p. 13), the O(log(1/δ)/ε²) copies and O(d²·log(1/δ)) storage of Theorem D.6 (p. 16), and the O(f(k, 0.01εk/d, 0.9) + 1/ε²)·log(1/δ) sample bound of Theorem E.7 (p. 20).",
+      "boundary": "Lean 4 proves the explicit non-asymptotic bounds with constants (m·t ≤ 100001/ε²; c·m·t ≤ (8 log(1/δ)+1)·100001/ε² for d ≥ 10 and ε ≤ 1/d^12; c·k² + d² + d ≤ 146(log(1/δ)+1)d²; (8 log(1/δ)+1)((1000/9)f + C/ε²)), the O(log(1/δ)) repetition count c ≥ 8 log(1/δ) through the (3/2)^c median tail, and Filter.Tendsto proofs that the prior shadow tomography ratio (log²m·log d·x⁴)/(A·log(m/δ)·x²) tends to infinity as x = 1/ε → ∞ and that the prior classical shadows ratio (x·log m)/(A·log(m/δ)) tends to infinity as the dimension x → ∞. The bounds hold in the regime ε ≤ 1/d^12 with d ≥ 10 and under the C.4/C.5, D.5 and E.3/E.5 hypotheses; the matching Ω(log(m)/ε²) lower bound is only cited in the paper and is not formalized, so tightness is not covered.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.erratum_C6_explicit_constant_audit",
+          "coverage": "full",
+          "note": "Machine-checked constants (Erratum e001): 8·4·16 = 512 rather than 10²; 512/1000 > 1/10 for m = 10⁶/(ε²d²) versus 512/10000 < 9/100 for m = 10⁷/(ε²d²); at d = 10 the squared bias exceeds ε²/(100d) by a factor 1.6·10⁶ under √ε/d² and is below ε²/(10⁴·100d) under √ε/d^5."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.theorem_C6_total_copies_O_inv_eps_sq",
+          "coverage": "full",
+          "note": "m·t ≤ 100001/ε² for d ≥ 10, ε ≤ 1/d^12, t = d²/100 and m ≤ 10⁷/(ε²d²) + 1: the balanced phase uses O(1/ε²) copies."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_2_2_reduced_dimension",
+          "coverage": "full",
+          "note": "ε ≥ 100/√d implies k = 100√d/ε ≤ d."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_median_failure",
+          "coverage": "full",
+          "note": "Theorem E.7 median form: with the five failure probabilities at most 0.01, 0.01, 0.1, 0.1, 0.01 the median of c ≥ 8 log(1/δ) runs is ε-accurate with probability at least 1 − δ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_run_copies",
+          "coverage": "full",
+          "note": "n₀ = (1000/9)f + C/ε² copies keep at least f copies and provide C/ε² for the kept-fraction concentration."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_total_copies",
+          "coverage": "full",
+          "note": "c ≤ 8 log(1/δ)+1 runs use at most (8 log(1/δ)+1)((1000/9)f + C/ε²) copies, i.e. O(f + 1/ε²)·log(1/δ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.const_mul_sq_tendsto_atTop",
+          "coverage": "partial_support",
+          "note": "C·x² → ∞ along atTop for C > 0, the limit lemma behind the tomography comparison."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prior_classical_shadows_bound_ratio_tendsto",
+          "coverage": "full",
+          "note": "Filter.Tendsto: (x·log m/ε²)/(A·log(m/δ)/ε²) → ∞ as the dimension x → ∞, against the prior O(d·log m/ε²) classical shadows bound."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.prior_tomography_bound_ratio_tendsto",
+          "coverage": "full",
+          "note": "Filter.Tendsto: (log²m·log d·x⁴)/(A·log(m/δ)·x²) → ∞ as x = 1/ε → ∞, against the prior O(log²m·log d/ε⁴) shadow tomography bound."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_many_observables",
+          "coverage": "full",
+          "note": "Theorem 2.1 for m observables: c ≥ 8 log(m/δ) gives simultaneous 16ε‖O_i‖_F-accuracy with probability at least 1 − δ (union bound)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_median_failure",
+          "coverage": "full",
+          "note": "Median of c ≥ 8 log(1/δ) repetitions of the Theorem D.6 estimate: failure at most δ given per-repetition failure at most 1/10."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_total_copies",
+          "coverage": "full",
+          "note": "c·m·t ≤ (8 log(1/δ)+1)·100001/ε² for d ≥ 10 and ε ≤ 1/d^12: the balanced phase is dimension independent and O(log(1/δ)/ε²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_D6_storage_bound",
+          "coverage": "full",
+          "note": "Classical storage c·k² + d² + d ≤ 146(log(1/δ)+1)d² real numbers for k ≤ 4d and c ≤ 8 log(1/δ)+1: O(d² log(1/δ))."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The paper contains no explicit quantum circuit, gate count, circuit depth or architecture. Its measurement primitives are Keyl's POVM (Definition A.11, an entangled measurement defined through Schur–Weyl projection), a random rotation followed by a basis measurement, the two-outcome post-selection POVM (Π, I − Π) of Theorem E.7, and the unentangled tomography of Theorem D.5 cited from [15]; no circuit-model target is stated, so there is nothing to grade in this dimension."
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Copy and storage budgets of 2407.13874v1: Theorem 2.1's n = O(log(m)/ε²) copies for m observables (p. 5) and O(log(1/δ)/ε²) for one observable (p. 6); Theorem C.6's O(1/ε²) copies with t = 0.01d² and m = 10⁶/(ε²d²) batches (p. 14); Theorem D.5's O(d²·log(1/δ)/ε²) unentangled-measurement copies (p. 16); Theorem D.6's O(log(1/δ)/ε²) copies, O(d²·log(1/δ)) stored real numbers and c = 10 log(1/δ) repetitions (pp. 16–17); Theorem E.7's f(d, ε, 1 − δ) ≤ O(f(k, 0.01εk/d, 0.9) + 1/ε²)·log(1/δ) samples with more than O(1/ε²) samples per run (pp. 20–21).",
+      "boundary": "Lean 4 proves m·t ≤ 100001/ε² and c·m·t ≤ (8 log(1/δ)+1)·100001/ε² (balanced phase and total, with the repaired m = 10⁷/(ε²d²) of Erratum e001), the storage bound c·k² + d² + d ≤ 146(log(1/δ)+1)d² for k ≤ 4d, the E.7 per-run budget n₀ = (1000/9)f + C/ε² with β ≥ 9/1000 keeping at least f copies, the total (8 log(1/δ)+1)((1000/9)f + C/ε²), and the median repetition count c ≥ 8 log(1/δ). Theorem D.5's tomography cost is an external hypothesis and is not formalized; the copies consumed by the inner solver are the abstract f(k, 0.01εk/d, 0.9); no run-time, memory-layout or gate-count analysis is made.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows.theorem_C6_total_copies_O_inv_eps_sq",
+          "coverage": "full",
+          "note": "m·t ≤ 100001/ε² for d ≥ 10, ε ≤ 1/d^12, t = d²/100 and m ≤ 10⁷/(ε²d²) + 1: the balanced phase uses O(1/ε²) copies."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_median_failure",
+          "coverage": "full",
+          "note": "Theorem E.7 median form: with the five failure probabilities at most 0.01, 0.01, 0.1, 0.1, 0.01 the median of c ≥ 8 log(1/δ) runs is ε-accurate with probability at least 1 − δ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_run_copies",
+          "coverage": "full",
+          "note": "n₀ = (1000/9)f + C/ε² copies keep at least f copies and provide C/ε² for the kept-fraction concentration."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction.theorem_E7_total_copies",
+          "coverage": "full",
+          "note": "c ≤ 8 log(1/δ)+1 runs use at most (8 log(1/δ)+1)((1000/9)f + C/ε²) copies, i.e. O(f + 1/ε²)·log(1/δ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_many_observables",
+          "coverage": "full",
+          "note": "Theorem 2.1 for m observables: c ≥ 8 log(m/δ) gives simultaneous 16ε‖O_i‖_F-accuracy with probability at least 1 − δ (union bound)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_median_failure",
+          "coverage": "full",
+          "note": "Median of c ≥ 8 log(1/δ) repetitions of the Theorem D.6 estimate: failure at most δ given per-repetition failure at most 1/10."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_2_1_total_copies",
+          "coverage": "full",
+          "note": "c·m·t ≤ (8 log(1/δ)+1)·100001/ε² for d ≥ 10 and ε ≤ 1/d^12: the balanced phase is dimension independent and O(log(1/δ)/ε²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem.theorem_D6_storage_bound",
+          "coverage": "full",
+          "note": "Classical storage c·k² + d² + d ≤ 146(log(1/δ)+1)d² real numbers for k ≤ 4d and c ≤ 8 log(1/δ)+1: O(d² log(1/δ))."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "70c35ad27c5967488ab4db8aa8bd0d2c3c384f52"
+  }
+}
