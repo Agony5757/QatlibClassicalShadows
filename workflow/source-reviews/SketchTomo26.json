@@ -1,0 +1,291 @@
+{
+  "paper_id": "SketchTomo26",
+  "source_sha256": "f7bab56ed52e86bbc81bd8015ad345112718664c525281506abe7082c1ffc467",
+  "library_commit": "b9afd328845ce9fb232ff317911299f381b047b7",
+  "dimensions": {
+    "math": {
+      "target": "Complete non-asymptotic upper-bound and information-theoretic lower-bound framework for Sketch Tomography (2512.03333v2 §§2.1–2.2, Appendices D and F, Propositions 1–6, Lemmas 1–4, Theorems 7–8, Eqs. (6)–(7), (D20)–(D44), (F48)–(F74)): direct reuse of locked Qatlib 5d52b36c ObservableError / SourceStatements and relative-Frobenius observable error transfer; normalized n-qubit Pauli basis orthonormality, completeness, and Parseval isometry ‖ρ̃ - ρ‖_F = ‖C̃ - C‖₂; sketch linear systems Eqs. (6)–(7)/(D26), shadow-norm bounds Eqs. (D22)–(D23), observable count ≤ 6 n r̃_max², and median-of-means simultaneous sketch estimation Proposition 3 (c_S = 68·16^{D1} D2⁴); perturbed least squares Lemma 1 (exact factor 2), local component error Proposition 4 Eq. (D24) (exact c_Z ≥ 2 / s_min) and Eq. (D25) calibration; Appendix D.4 Eq. (D36) relative perturbation, telescoping recurrence & Lemma 2 tensor-train perturbation stability, Frobenius coin partition n = a L + b(L+1) for n > L², merged-block perturbation Eq. (D41)/(D43)–(D44), and global Proposition 5 / Proposition 1 guarantee Eq. (D42) (pure-state ‖ρ̃ - ρ‖_F ≤ ε and global observable error); and complete from-scratch Appendix F minimax lower bound: complex computational-basis tensor-train class M_n(R, C) (with machine-checked Erratum e001 refuting literal real computational-basis cores in Definition 4 Eq. (F48) via Eq. (F58)'s nonreal Y-component), Lemma 3 tensor-product closure, constructive Lemma 4 universal TT rank ≤ 2^m, Theorem 8 Varshamov–Gilbert packing of size 2^m + 1 in {0,1}^{8m}, finite log-sum / binary KL data-processing & convexity, Theorem 7 exact Fano Eq. (F56) & Eq. (F70) 1/20 bound, single-qubit packing states (σ, ω) Born-rule matching and KL tensorization Eqs. (F58)–(F69), nearest-neighbor reduction Eq. (F72), Proposition 6 Eq. (F50) minimax lower bound (1/40) √(n / (12800 B)), and Proposition 2 sample-complexity lower bound B ≥ n / (20480000 ε²).",
+      "boundary": "All Pauli Parseval identities, sketch linear equations, shadow-norm bounds, simultaneous median-of-means sketch estimation (Proposition 3), perturbed least squares (Lemma 1), local component error and calibration (Proposition 4 Eqs. (D24)–(D25)), matrix relative perturbation (Eq. (D36)), telescoping recurrence and TT perturbation stability (Lemma 2), Frobenius coin partition and merged-block bounds (Eqs. (D41)–(D44)), global sketch tomography (Proposition 5 / Proposition 1) and observable-error transfer, and the entire Appendix F minimax lower-bound chain (Lemmas 3–4, Varshamov–Gilbert Theorem 8, exact Fano Theorem 7, Erratum e001 witness, Born-rule matching, KL tensorization, Proposition 6, and Proposition 2) are proved in Lean 4 using only propext, Classical.choice, and Quot.sound, directly reusing locked Qatlib 5d52b36c ObservableError / SourceStatements, BatchMedianConfidence, and FiniteInformationDivergence. Remaining boundaries: in Proposition 3, the Huang–Kueng–Preskill random-Pauli single-snapshot variance bound 2·16^{D1} D2⁴ derived from the verified shadow-norm bound enters as an explicit finite-distribution variance hypothesis; in Proposition 5, Algorithm 1's truncated-SVD gauge fixing (Assumptions 2–3 and Lemma 2's unfolding singular-value bound c_F) enters as the explicit local-to-global perturbation hypothesis on the estimator C_est; Proposition 6 / Proposition 2 restricts to n = 8m ≥ 8 matching Varshamov–Gilbert divisibility (Remark 1) and uses complex computational-basis cores ComplexTT per Erratum e001; and Section 4 numerical experiments are outside formal theorem scope.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.upstream_observable_error_bridge": {
+              "coverage": "full",
+              "note": "Direct bridge reusing locked Qatlib ObservableErrorBound."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.observable_error_from_relative_frob": {
+              "coverage": "full",
+              "note": "Section 2.1 observable-error transfer |Tr(O(ρ̃ - ρ))| ≤ ‖O‖_F ‖ρ̃ - ρ‖_F ≤ ε ‖O‖_F ‖ρ‖_F."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand_pauliCoeff_of_hermitian": {
+              "coverage": "full",
+              "note": "Exact completeness of the normalized n-qubit Pauli basis on all Hermitian operators."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.frobNormSq_eq_sum_pauliCoeff_sq": {
+              "coverage": "full",
+              "note": "Parseval isometry ‖ρ‖_F² = ∑_α C_α² linking operator Frobenius norm to Pauli coefficient ℓ₂ norm."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand_sub_frobNorm": {
+              "coverage": "full",
+              "note": "Exact Frobenius difference isometry ‖ρ̃ - ρ‖_F = ‖C̃ - C‖₂."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.frobenius_coin_partition": {
+              "coverage": "full",
+              "note": "Appendix D.4 coin partition n = a L + b (L+1) with (a+b)(L+1) ≤ 2n for all n > L²."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_5_global_sketch_tomography": {
+              "coverage": "restricted",
+              "note": "Proposition 5 / Proposition 1 Eqs. (D41)–(D42): joint relative Frobenius error ≤ ε and global observable error ≤ ε ‖O‖_F ‖ρ‖_F with probability ≥ 1 - δ."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.pure_state_relative_to_absolute_frob": {
+              "coverage": "full",
+              "note": "Proposition 1 pure-state specialization: ‖ρ‖_F = 1 converts relative error to ‖ρ̃ - ρ‖_F ≤ ε."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.lemma_3_tt_tensor_product": {
+              "coverage": "full",
+              "note": "Appendix F Lemma 3: tensor-product closure of ComplexTT class M_{n1+n2}(max(R1,R2), C1 C2)."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.lemma_4_unfolding_rank_bound": {
+              "coverage": "full",
+              "note": "Appendix F Lemma 4 unfolding rank bound ≤ min(4^k, 4^(m-k)) ≤ 2^m."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.lemma_4_tt_universal_rank_bound": {
+              "coverage": "full",
+              "note": "Appendix F Lemma 4: constructive ComplexTT.ofOperator placing every m-qubit density matrix in M_m(2^m, ‖ρ‖_F)."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.theorem_8_varshamov_gilbert": {
+              "coverage": "full",
+              "note": "Appendix F Theorem 8: Varshamov–Gilbert packing of 2^m + 1 bitstrings in {0,1}^{8m} at Hamming distance ≥ m."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.theorem_7_fano_method": {
+              "coverage": "full",
+              "note": "Appendix F Theorem 7 Eq. (F56): exact Fano lower bound √M/(1+√M) (1 - 3α/log M - 1/(2 log M))."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.fano_eqF70_one_twentieth": {
+              "coverage": "full",
+              "note": "Appendix F Eq. (F70): uniform 1/20 Fano lower bound for M = 2^m and α = 8m/400."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState_omegaState_eqF58": {
+              "coverage": "full",
+              "note": "Appendix F Eq. (F58): exact Pauli decomposition of packing states σ, ω = (I ∓ √γ X + √(1-γ) Y)/2."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState_nonreal_entry": {
+              "coverage": "full",
+              "note": "Machine-checked Erratum e001 witness: (σ 0 1).im ≠ 0 for γ < 1 refuting literal real computational-basis TT cores in Definition 4 Eq. (F48)."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState_inTTClass": {
+              "coverage": "full",
+              "note": "Appendix F Eq. (F62): every packing state ρ_τ belongs to M_n(r, 1) for r ≥ 2 with ‖ρ_τ‖_F = 1."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState_separation_eqF65": {
+              "coverage": "full",
+              "note": "Appendix F Eq. (F65): Frobenius separation ‖ρ_j - ρ_k‖_F ≥ √(γ n / 8) for all distinct packing indices."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.singleQubitPauliLaw_matches_born": {
+              "coverage": "full",
+              "note": "Exact verification that singleQubitPauliLawSigma/Omega match the quantum Born rule (1/3)(1 ± Re Tr(P_b ρ))/2."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kl_shadowDatasetLaw_eqF69": {
+              "coverage": "full",
+              "note": "Appendix F Eqs. (F66)–(F69): B-shot n-qubit KL bound D_KL(P_τ ‖ P_0) ≤ 4 n B γ."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_6_minimax_lower_bound": {
+              "coverage": "restricted",
+              "note": "Appendix F Proposition 6 Eq. (F50): minimax lower bound 𝔼‖Θ̂ - ρ_τ‖_F ≥ (1/40) √(n / (12800 B)) for n = 8m, B ≥ n, r ≥ 2."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_2_sample_complexity_lower_bound": {
+              "coverage": "restricted",
+              "note": "Section 2.2 Proposition 2 & Remark 2: sample-complexity lower bound B ≥ n / (20480000 ε²) over all estimators."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.shadow_norm_Z_eqD22": {
+              "coverage": "full",
+              "note": "Appendix D.2 Eq. (D22): shadow-norm bound ≤ 4^{D1} D2² for bond-sketch observables Z_k."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.shadow_norm_B_eqD23": {
+              "coverage": "full",
+              "note": "Appendix D.2 Eq. (D23): shadow-norm bound ≤ 4^{D1 + 1/4} D2² and square 2·16^{D1} D2⁴ for core-sketch observables B_k."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_observable_count_le": {
+              "coverage": "full",
+              "note": "Appendix D.2 union-bound observable count (n-1) r̃_max² + 4 n r̃_max² ≤ 6 n r̃_max²."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.medianOfMeans_simultaneous_confidence": {
+              "coverage": "full",
+              "note": "Simultaneous median-of-means concentration over arbitrary finite observable families via locked BatchMedianConfidence."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.proposition_3_sketch_estimation": {
+              "coverage": "restricted",
+              "note": "Appendix D.2 Proposition 3: simultaneous ε-accuracy of all Z_k and B_k sketch entries with W ≥ 2 log(12 n r̃_max² / δ) and B ≥ c_S / ε²."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_linear_system_eq6": {
+              "coverage": "full",
+              "note": "Eq. (6): exact associativity of sketched core equations S_<k C_<k G_k C_>k S_>k."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_bond_factorization_eq7": {
+              "coverage": "full",
+              "note": "Eq. (7): exact associativity of sketched bond equations S_≤k C_≤k C_>k S_>k."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_assumption3_eqD26": {
+              "coverage": "full",
+              "note": "Appendix D.3 Eq. (D26): row-wise linear system G_k Z_k = B_k under Assumption 3 gauge fixing."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.leastSquares_orthogonal_residual": {
+              "coverage": "full",
+              "note": "First-order orthogonality of least-squares residuals."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.lemma_1_perturbed_least_squares": {
+              "coverage": "full",
+              "note": "Appendix D.3 Lemma 1: perturbed least-squares error bound (2 / s_min)(ε₁ ‖v‖ + ‖Δb‖) for ε₁ ≤ s_min / 2."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_4_local_deterministic_eqD24": {
+              "coverage": "full",
+              "note": "Appendix D.3 Proposition 4 Eq. (D24): ‖Ĝ_k - G_k‖_F² ≤ 2 c_Z² (c_G² ε₁² + ε₂²) with exact c_Z ≥ 2 / s_min."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_4_calibration_eqD25": {
+              "coverage": "full",
+              "note": "Appendix D.3 Proposition 4 Eq. (D25) / Theorem 4 calibration ε̃ = ε / √(2 c_Z² r_max² (c_G² + 4))."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD36_matrix_relative_perturbation": {
+              "coverage": "full",
+              "note": "Appendix D.4 Eq. (D36): relative Frobenius perturbation ‖(A - Â) B‖_F ≤ (δ_A / s_min) ‖A B‖_F."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.lemma_2_telescoping_recurrence": {
+              "coverage": "full",
+              "note": "Appendix D.4 Lemma 2 core: discrete Gronwall telescoping recurrence b_k ≤ α(1+α)^k D_norm and linear regime ≤ 2 d α D_norm."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.lemma_2_tt_perturbation_stability": {
+              "coverage": "restricted",
+              "note": "Appendix D.4 Lemma 2: tensor-train global perturbation stability ‖D_d - D_0‖₂ ≤ 2 d c_F ε ‖D_0‖₂ under step-relative perturbations."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD43_chain_frobNorm_le": {
+              "coverage": "full",
+              "note": "Appendix D.4 Eq. (D43): submultiplicative Frobenius bound for rectangular real matrix chains."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD44_binomial_perturbation_bound": {
+              "coverage": "full",
+              "note": "Appendix D.4 Eq. (D44): binomial perturbation amplification (γ + ζ)^K - ζ^K ≤ 2 K γ ζ^(K-1)."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD41_merged_block_bound": {
+              "coverage": "full",
+              "note": "Appendix D.4 Eq. (D41): L-site merged-block perturbation bound ≤ 2 (L+1) c_G^L ε₃."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Sample-complexity scaling in system size n and precision ε across Sections 2.1–2.2 and Appendices D & F: Proposition 1 / Proposition 5 total measurement upper bound W(n) · B(n) = Θ(n² log(n/δ) ε⁻²), Proposition 2 / Proposition 6 minimax error lower bound Ω(√(n/B)) and sample-complexity lower bound Ω(n ε⁻²), and the explicit Θ(n log n) ratio separating the upper and lower bounds in Section 2.2.",
+      "boundary": "Both asymptotic regimes and their ratio are formally proved via Filter.Tendsto and explicit finite-n inequalities: proposition_1_total_sample_asymptotic proves W(n)·B_prop5(n) / (n² log n / ε²) → 2 C_const; proposition_6_minimax_lower_bound and proposition_2_sample_complexity_lower_bound establish exact Ω(√(n/B)) and Ω(n ε⁻²) lower bounds for all n = 8m ≥ 8, B ≥ n, r ≥ 2; and proposition_1_vs_2_asymptotic_gap proves the exact Filter.Tendsto limit showing the upper-to-lower ratio scales as Θ(n log n). Empirical scaling curves in Section 4 are outside formal theorem scope.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_1_total_sample_asymptotic": {
+              "coverage": "full",
+              "note": "Exact Filter.Tendsto scaling: W(n) · prop5BlockBudget(n) / (n² log n / ε²) → 2 C_const, establishing O(n² log(n/δ) ε⁻²)."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_6_minimax_lower_bound": {
+              "coverage": "restricted",
+              "note": "Exact Ω(√(n/B)) minimax Frobenius lower bound with explicit constant 1/(40 √12800) for n = 8m, B ≥ n, r ≥ 2."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_2_sample_complexity_lower_bound": {
+              "coverage": "restricted",
+              "note": "Exact Ω(n/ε²) measurement lower bound n / (20480000 ε²) ≤ B for n = 8m, B ≥ n, r ≥ 2."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_1_vs_2_asymptotic_gap": {
+              "coverage": "full",
+              "note": "Section 2.2 exact Filter.Tendsto ratio quantifying the Θ(n log n) upper-vs-lower sample-complexity gap."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The paper constructs no quantum circuit: it consumes classical-shadow data produced by standard random single-qubit Pauli measurements and performs classical tensor-network postprocessing, so gate-level quantum circuit results (gate counts, circuit depth, ansatz synthesis) are outside its scope (consistent with locked reference Metadata v4.0.4)."
+    },
+    "resource": {
+      "target": "Explicit non-asymptotic measurement-budget and median-block accounting across Propositions 1–6: total sketch observable count ≤ 6 n r̃_max², median-of-means block count W = 2 log(12 n r̃_max² / δ), Proposition 3 sketch block budget B ≥ c_S / ε² (c_S = 68·16^{D1} D2⁴), Proposition 4 local calibration budget B ≥ 2 c_S r_max² c_Z² (c_G² + 4) / ε² (Eq. (D25)), Proposition 5 / Proposition 1 global block budget B ≥ 128 n² c_G^{2L} c_F² c_S r_max² c_Z² (c_G² + 4) / ε² (Eq. (D42)), and Proposition 2 / Remark 2 information-theoretic lower bound B ≥ n / (20480000 ε²).",
+      "boundary": "All explicit finite-sample measurement budgets, median-block counts, observable counts, and lower-bound measurement requirements with exact constants are formally proved across Propositions 1–6. Classical truncated-SVD postprocessing runtime FLOP counts for Algorithm 1 are not theorem-level obligations in the formal model.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_5_global_sketch_tomography": {
+              "coverage": "restricted",
+              "note": "Exact Eq. (D42) block budget prop5BlockBudget = 128 n² c_G^{2L} c_F² c_S r_max² c_Z² (c_G² + 4) / ε² and W ≥ 2 log(12 n r_max² / δ) blocks."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_2_sample_complexity_lower_bound": {
+              "coverage": "restricted",
+              "note": "Explicit measurement lower bound B ≥ n / (20480000 ε²) over all estimators for n = 8m ≥ 8, B ≥ n, r ≥ 2."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_observable_count_le": {
+              "coverage": "full",
+              "note": "Total sketch observable count (n-1) r̃_max² + 4 n r̃_max² ≤ 6 n r̃_max²."
+            },
+            "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.proposition_3_sketch_estimation": {
+              "coverage": "restricted",
+              "note": "Exact Proposition 3 measurement budget W ≥ 2 log(12 n r̃_max² / δ) and B ≥ c_S / ε² with c_S = 68·16^{D1} D2⁴."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_4_calibration_eqD25": {
+              "coverage": "full",
+              "note": "Exact Eq. (D25) calibration factor yielding B ≥ 2 c_S r_max² c_Z² (c_G² + 4) / ε² when combined with Proposition 3."
+            }
+          }
+        }
+      }
+    }
+  }
+}
