@@ -1,0 +1,1490 @@
+{
+  "id": "ModmdShadow25",
+  "cite_key": "ModmdShadow25",
+  "title": "Efficient Measurement-Driven Eigenenergy Estimation with Classical Shadows",
+  "authors": [
+    "Yizhi Shen",
+    "Alex Buzali",
+    "Hong-Ye Hu",
+    "Katherine Klymko",
+    "Daan Camps",
+    "Susanne F. Yelin",
+    "Roel Van Beeumen"
+  ],
+  "year": "2025",
+  "arxiv_id": "2409.13691",
+  "source": {
+    "kind": "paper",
+    "sha256": "56d6cab7014c17bd6d342c1bfdde280ae0966d4fc28a18bb64a8efcb9b6494fb",
+    "url": "https://arxiv.org/pdf/2409.13691v3",
+    "version": "v3"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "kind": "proposition",
+      "locator": "PDF pp. 3–4, Section II.A–II.B, Eqs. (6)–(8); p. 14, Section IV.C.1, Eqs. (50)–(52)",
+      "statement": "The single-ancilla protocol prepares |Φ(t)⟩ = (|0⟩|ϕ⊥⟩ + |1⟩e^{−iHt}|ϕ₀⟩)/√2 (Eq. (6)) and measures the low-rank Hermitian observable Γ_{O_i} = (Id_a ⊗ O_i)|1,ϕ₀⟩⟨0,ϕ⊥| + h.c. (Eq. (7)), whose expectation value is ⟨Φ(t)|Γ_{O_i}|Φ(t)⟩ = ‖ϕ⊥‖² Re⟨ϕ₀|O_i e^{−iHt}|ϕ₀⟩ (Eq. (8)); with a global Clifford measurement ‖Γ_{O_i}‖²_sh = 3Tr[Γ²_{O_i}] (Eq. (51)), Tr[Γ²_P] ≤ 2 for a Pauli string P and V[γ_i] ≤ O(‖κ⃗_i‖₁²) for O_i = Σ_ν κ_{i,ν}P_ν (Eq. (52)), so that Q = O(log(I) max_i ‖κ⃗_i‖₁² ε_noise⁻²) shadow samples estimate all I observables simultaneously (Section IV.C.1, p. 14). See Erratum e002 for Eq. (50).",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c002",
+      "kind": "proposition",
+      "locator": "PDF pp. 21–23, Appendix A (locally perturbed shallow shadows)",
+      "statement": "Appendix A derives the variance of the classical shadow of a low-rank observable under a locally perturbed shallow circuit: the perturbed shallow shadows approximate the global Clifford ensemble up to a locality-dependent factor, so that the shadow norm of Γ_{O_i} stays independent of the system size L when O_i is a sum of Pauli strings (Appendix A).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "kind": "algorithm",
+      "locator": "PDF pp. 5–8, Section III.A–III.B, Algorithm 1, Eqs. (12)–(13), (18), (28)",
+      "statement": "The multi-observable signal has components s_i(t) = ⟨ϕ₀|O_i e^{−iHt}|ϕ₀⟩ = Σ_n c_{n,i} e^{−iE_n t} (Eq. (12)); the block Hankel data matrices X, X′ (Eq. (13)) satisfy X′ = A X for the block companion matrix A (Eq. (28)); Algorithm 1 estimates the eigenenergies Ẽ_n = −ℑ log(λ̃_n)/Δt from the truncated-SVD least-squares system matrix A = X′X⁺ (Eqs. (13), (19)) and the eigenstates from |ψ̃_n⟩ = Σ_{(a,i)} z^*_{(a,i),n} e^{iH_aΔt}O_i|ϕ₀⟩ (Eq. (18); see Erratum e001 for Algorithm 1, Line 7).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c004",
+      "kind": "theorem",
+      "locator": "PDF pp. 8–13, Sections III.B and IV.B, Eqs. (33)–(34), (37), (41)–(46)",
+      "statement": "The Koopman operator K_Δt[f](|ϕ⟩) = f(e^{−iHΔt}|ϕ⟩) (Eq. (33)) has the overlaps f_n(|ϕ⟩) = ⟨ψ_n|ϕ⟩ as eigenfunctions with eigenvalues e^{−iE_nΔt} (Eq. (34)); the empirical L²(µ) Gram matrix B_{mn} = (1/(K+1))Σ_k e^{i(E_n−E_m)kΔt} (Eq. (37)) is Hermitian positive semidefinite, its normalized entries are the Dirichlet kernel |B_mn| = |sin((K+1)θ_mn/2)|/((K+1)|sin(θ_mn/2)|) with θ_mn = (E_n − E_m)Δt (Eq. (46)), B_nn ≡ 1, and B_mn → 0 as K → ∞ so that cond(B) → 1; in practice K + 1 < N, where the relevant notion is the intrinsic condition number ‖B‖₂‖B⁺‖₂ on the identifiable subspace (Eq. (45)).",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c005",
+      "kind": "proposition",
+      "locator": "PDF p. 13, Section IV.B (harmonic oscillator)",
+      "statement": "For the harmonic oscillator E_n − E_m = (n − m)ΔE with Δt = 2π/(NΔE) the Gram matrix B is circulant with exact spectrum {0, N/(K+1)}, so that B is a scaled orthogonal projection and its intrinsic condition number is ‖B‖₂‖B⁺‖₂ = 1 (Section IV.B, p. 13).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c006",
+      "kind": "lemma",
+      "locator": "PDF pp. 36–37, Appendix E, Eq. (E1)",
+      "statement": "For a degenerate energy subspace {n : E_n = E₀} the effective eigenfunction f̃₀ = Σ_{n:E_n=E₀} w_n⟨ψ_n|·⟩ is a Koopman eigenfunction (Eq. (E1)), and the Gram block of the degenerate subspace has rank at most one, so a single-observable signal cannot resolve the individual eigenstates of a degenerate cluster (Appendix E).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c007",
+      "kind": "theorem",
+      "locator": "PDF p. 13, Theorem 1, Eq. (44); pp. 28–30, Appendix D.1, Eqs. (D1)–(D19)",
+      "statement": "Theorem 1. Let Ẽ₀(d) be the approximate ground-state energy extracted in the d-dimensional function subspace spanned by {g₁, K_Δt[g₁], …, K_Δt^{d−1}[g₁]}. For d ≥ 1, there exists a time step Δt so that the error δE₀(d) = Ẽ₀(d) − E₀ is bounded by δE₀(d) ≤ cond(B)^{1/2} sin[(E_{N−1} − E₀)Δt]/(ϵ̃_{0→1}^{2(d−1)}Δt)·tan²Ξ (Eq. (44)), where cos²Ξ = |⟨f₀,g₁⟩_µ|²/(‖f₀‖²_{L²(µ)}‖g₁‖²_{L²(µ)}) and ϵ̃_{0→1} = 1 + 3(E₁ − E₀)Δt/2π ∈ [1, 2]. The proof (Appendix D.1) uses the Rayleigh-quotient variational principle Ẽ₀(d) = −(1/Δt) max_p θ(p(K_Δt)g₁) (Eqs. (D2)–(D3)), the convexity of the circular sector (Eq. (D7)), the excited-state fraction (Eqs. (D9), (D14)–(D15)), the Rogers–Szegő polynomials (Eqs. (D10)–(D11)) with |W_d(L(λ₀))|^{1/d} = √(2 − 2cos(ϑ₁ − ϑ₀ + Ω)) ≥ 1 + Cϵ_{0→1} at Ω = π/3 and C = 1 (Eq. (D16)), and the phase expansion Ẽ₀(d) ≤ E₀ + (sin(ϑ_{N−1} − ϑ₀)/Δt)ζ + O(ζ²) with ζ = ϵ̃_{0→1}^{−2(d−1)}tan²Ξ (Eqs. (D17)–(D19)).",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c008",
+      "kind": "theorem",
+      "locator": "PDF p. 13, Theorem 2, Eq. (49); pp. 30–36, Appendix D.3, Eqs. (D24)–(D37)",
+      "statement": "Theorem 2. Let Ẽ_n(d) be the approximate nth eigenenergy extracted in the dI-dimensional function subspace span{g⃗, K_Δt[g⃗], …, K_Δt^{d−1}[g⃗]} and let ∆_I(d) = diag(δE₀(d), …, δE_{I−1}(d)) (Eq. (D24)). For d ≥ 1, there exists a time step Δt so that ‖∆_I(d)‖₂ ≤ cond(B)^{1/2} sin[(E_{N−1} − E₀)Δt]/(ϵ̃_{I−1→I}^{2(d−1)}Δt)·‖tan²Θ‖₂ (Eq. (49)), where Θ is the canonical angle between span{f_n : 0 ≤ n ≤ I−1} and span{g_i : 1 ≤ i ≤ I} and ϵ̃_{I−1→I} ∈ [1, 2] depends on the Ith spectral gap. The single-observable (ODMD) bound for the Ith lowest eigenenergy carries the additional factor Ω(2^{I−1}ϵ̃_{I−1→I}^{2I−2}), which counteracts the error decay unless d > I.",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c009",
+      "kind": "lemma",
+      "locator": "PDF pp. 30–36, Appendix D.2–D.3, Eqs. (D20)–(D23), (D26)–(D37)",
+      "statement": "The canonical angles θ_ℓ[X,Y] = arccos σ_ℓ(B_X†B_Y) ∈ [0, π/2] between subspaces X, Y with orthonormal bases B_X, B_Y (Eqs. (D20)–(D21)) satisfy θ_ℓ[X,Y] ≤ θ_ℓ[X,Y₀] for Y₀ ⊆ Y (Result C.2.1) and the projection bounds of Result C.2.2 (Eqs. (D22)–(D23)); for the block Krylov subspace, tan Θ[span F_b, K^d_{d,I}] ≤ tan Θ[span F_b, span R_I] ≤ (max_{n∉b}|p(λ_n)|/min_{n∈b}|p(λ_n)|)·tan Θ[span F_b, span B_I] (Eqs. (D29)–(D33)), and with p = W_{d−1}(e^{−iφ}z)/W_{d−1}(e^{−iφ}λ_{n₁}) this gives tan Θ[span F_b, K^d_{d,I}] ≤ ϵ̃_{n₁−1→n₁}^{−(d−1)} tan Θ[span F_b, span{g₁, …, g_I}] (Eq. (D37)).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c010",
+      "kind": "algorithm",
+      "locator": "PDF pp. 3–4, Section II.A, Fig. 1, Eqs. (6), (11)",
+      "statement": "The measurement circuit of Fig. 1 prepares the ancilla in |+⟩, applies the controlled evolution diag(Id, e^{−iHt}) to obtain |Φ(t)⟩ (Eq. (6)), and measures Γ_{O_i} by random global Clifford or shallow rotations followed by single-qubit measurements; with a chiral symmetry P̃ (P̃² = 1, {P̃, H} = 0) the controlled evolution is compiled from uncontrolled half-step evolutions as diag(Id, e^{−iHt}) = e^{−iHt/2}·diag(P̃, Id)·e^{−iHt/2}·diag(P̃, Id) (Eq. (11)), where each factor acts trivially on the ancilla.",
+      "aspects": [
+        "circuit",
+        "math"
+      ]
+    },
+    {
+      "id": "c011",
+      "kind": "bound",
+      "locator": "PDF pp. 15–17, Section V.C, Eqs. (55)–(60)",
+      "statement": "For a p-th order Trotterization of e^{−iHt_max} with t_max = k_maxΔt the depth is O(M(‖κ⃗_H‖₁t_max)^{1+1/p}ϵ₁^{−1/p}), and the number of operator exponentials needed to reach the sampling uncertainty ϵ_noise is Õ(log(I)k_max M(‖κ⃗_H‖₁t_max)^{1+1/p}/(ϵ₁^{1/p}ϵ_noise²)) (Eq. (55)); with t_max = Õ(ϵ^{−2/3}) the MODMD depth is Õ(ϵ^{−2/3−5/3p}) against the QPE depth Ω(ϵ^{−1−1/p}) (Eq. (60)), so higher-order Trotterization p ≥ 3 yields a smaller relative depth overhead for MODMD.",
+      "aspects": [
+        "circuit",
+        "resource",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c012",
+      "kind": "bound",
+      "locator": "PDF pp. 17–18, Section V.B",
+      "statement": "The quantum cost, or total number of shots required by MODMD, is at most 2(K + d)log(I)ϵ_noise⁻², only a factor of 2log(I) < 4 more than that of ODMD in this case (I = 7 observables, Fig. 2); the QMEGS dataset is calibrated as K_QMEGS = (K_MODMD + d_MODMD)log(I)ϵ_noise⁻² to match the MODMD shot budget and the maximal evolution time t_max = (K + d)Δt.",
+      "aspects": [
+        "resource"
+      ]
+    }
+  ],
+  "summary": "Efficient Measurement-Driven Eigenenergy Estimation with Classical Shadows (2409.13691v3) estimates the low-lying eigenenergies of a Hamiltonian from real-time signals ⟨ϕ₀|O_i e^{−iHt}|ϕ₀⟩ collected with single-ancilla low-rank classical shadows, using multi-observable dynamic mode decomposition (MODMD). The low-rank observable Γ_{O_i} = (Id_a ⊗ O_i)|1,ϕ₀⟩⟨0,ϕ⊥| + h.c. has rank at most two, so its shadow norm ‖Γ_{O_i}‖²_sh = 3Tr[Γ²_{O_i}] ≤ 6‖κ⃗_i‖₁² is independent of the system size, and Q = O(log(I) max_i ‖κ⃗_i‖₁² ε_noise⁻²) shadow samples estimate all I observables simultaneously (Sections II and IV.C.1). The signal is a sum of Koopman eigenmodes; the empirical L²(µ) Gram matrix of the Koopman eigenfunctions has Dirichlet-kernel entries that converge to the identity as the number of samples grows (Section IV.B). Theorem 1 bounds the ground-state error by cond(B)^{1/2} sin[(E_{N−1} − E₀)Δt]/(ϵ̃_{0→1}^{2(d−1)}Δt)·tan²Ξ, so the error decays as exp(−ΔE t_max); Theorem 2 gives the same bound for the I lowest energies with the canonical-angle factor ‖tan²Θ‖₂, while the single-observable ODMD bound carries the additional factor Ω(2^{I−1}ϵ̃_{I−1→I}^{2I−2}). This library formalizes, in three modules with an independent ordinary consumer: the single-ancilla control state, the low-rank observable Γ_O, its readout (Eq. (8)), tracelessness, Tr[Γ_O²] = 2‖O ϕ₀‖²‖ϕ⊥‖², rank ≤ 2, the Pauli-pool shadow variance bounds (Eqs. (51)–(52)), the shared median-of-means budget 612·(B/ε²)·log₄(2I/δ) and the chiral decomposition of the controlled evolution (Eq. (11)) with the necessity of its leading uncontrolled factor; the multi-observable signal (Eq. (12)), the block Hankel shift identity X′ = A X (Eqs. (13), (28)), the Koopman eigenfunction property (Eq. (34)) and the invariant-subspace expansion, unitarity of e^{−iHt}, Hermiticity and positive semidefiniteness of the empirical Gram matrix, the Dirichlet-kernel formula for its normalized entries with the K → ∞ limit (Eq. (46)), the harmonic-oscillator circulant Gram matrix as a scaled orthogonal projection with Fourier-mode eigenvalues and intrinsic condition number one, and the rank-one Gram block of a degenerate energy subspace (Appendix E); the Rogers–Szegő recurrence and its q = 1 binomial form (Eqs. (D10)–(D11)) with |W_d(ϑ)| = (2 − 2cos ϑ)^{d/2} ≤ 2^d, Eq. (D16) with C = 1 by concavity of sin, the circular-sector convexity of Eq. (D7), the excited-state fraction bounds of Eqs. (D14)–(D15) and (D17), the trial-phase identity of Eq. (D18) and the two-sided bounds of Eq. (D19) with an explicit O(ζ²) constant, Theorem 1 (Eq. (44)/(D1)) up to the factor 1 + 4ζ, Theorem 2 (Eq. (49)/(D25)) in the scalar trial-phase form with an abstract overlap parameter, the growth of the ODMD prefactor 2^{I−1}ϵ̃^{2(I−1)}, the exponential decay of ϵ̃^{−2(d−1)} with the rate r = 2 log ϵ̃/Δt ≥ 3(E₁ − E₀)/(2π), the machine-checked Errata e001 (Algorithm 1, Line 7 against Eq. (18)) and e002 (Eq. (50) against Eq. (51), and the undefined index j in Eq. (D10)), and the resource statements of Sections V.B–V.C (the shot budget (K + d)·612·(B/ε²)·log₄(2I/δ), 2 log 7 < 4, and the Trotter depth exponents 2/3 + 5/(3p) < 1 + 1/p for p > 2). Not formalized: the Rayleigh-quotient variational principle of Eqs. (D2)–(D3) and the nonnormal-operator amplification by cond(B)^{1/2} (both enter as the hypothesis that the estimate is at most the trial phase), the canonical angles and the block Krylov inequalities of Eqs. (D20)–(D23) and (D26)–(D37), Appendix A's locally perturbed shallow shadows, the Trotter error bounds and gate counts of Section V.C, and the numerical experiments.",
+  "relations": [],
+  "supplemental_results": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Algorithm 1, Line 7 (p. 6) reconstructs the eigenstates as |ψ̃_n⟩ ← Σ_{(a,i)} z_{(a,i),n} O_i e^{−iH_aΔt}|ϕ₀⟩, with unconjugated coefficients, O_i applied before the evolution and a negative evolution time, while Eq. (18) (p. 8) has |ψ̃_n⟩ = Σ_{(a,i)} z^*_{(a,i),n} e^{iH_aΔt}O_i|ϕ₀⟩, with conjugated coefficients, O_i applied after the evolution and a positive evolution time. The two expressions agree only in special cases. With the pool's identity observable O₁ = Id, a single delay (d = 1) and a real coefficient z = 1, the two formulas give e^{−iZΔt}|+⟩ and e^{+iZΔt}|+⟩, which are orthogonal at Δt = π/4: ⟨e^{−iZπ/4}+|e^{+iZπ/4}+⟩ = e^{iπ/2}/2 + e^{−iπ/2}/2 = 0. Eq. (18) is the form consistent with the derivation of Eq. (17) and with the dynamic-mode relation ⟨ϕ₀|e^{iHΔt}|ψ_n⟩ = e^{iE_nΔt}⟨ϕ₀|ψ_n⟩, so Algorithm 1, Line 7 is the inconsistent display.",
+      "source": {
+        "locator": "arXiv:2409.13691v3 PDF p. 6, Algorithm 1, Line 7; p. 8, Eqs. (17)–(18).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2409.13691v3",
+          "https://arxiv.org/pdf/2409.13691v3#page=6",
+          "https://arxiv.org/pdf/2409.13691v3#page=8"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2409.13691v3: erratum_e001_states_orthogonal proves ip (exp(−(I·π/4) • pauliZ2) *ᵥ plusState2) (exp((I·π/4) • pauliZ2) *ᵥ plusState2) = 0, the two states produced by the two printed expressions for O = Id, H = Z, |ϕ₀⟩ = |+⟩, Δt = π/4."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.erratum_e001_states_orthogonal",
+          "file": "QatlibClassicalShadows/Papers/ModmdShadow25/SpectralConvergence.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c001",
+        "c007"
+      ],
+      "classification": "typo",
+      "summary": "Two printed displays are inconsistent with the rest of the paper. (i) Eq. (50) (p. 14) reads ‖Γ_{O_i}‖²_sh = (Tr[Γ_{O_i}]/N)(Id_a ⊗ Id) with the unsquared trace in the numerator, while Eq. (51) reads ‖Γ_{O_i}‖²_sh = 3Tr[Γ²_{O_i}]. The low-rank observable Γ_{O_i} of Eq. (6) is traceless, so the printed Eq. (50) evaluates to the zero operator, contradicting Eq. (51), which is 6‖O_i ϕ₀‖²‖ϕ⊥‖² > 0 as soon as O_i|ϕ₀⟩ ≠ 0; the trace in Eq. (51) is over the ancilla-extended space of dimension 2N, so the two candidate normalizations Tr[Γ²]/N and Tr[Γ²]/(2N) also differ by a factor of two. (ii) The Rogers–Szegő recurrence of Eq. (D10) (p. 29) prints the coefficient 1 − q^{j−1} with an undefined index j; the standard recurrence uses 1 − q^{d−1} for the degree d. At q = 1, the only value used in Eqs. (D11) and (D16), the coefficient vanishes for every exponent, so the conclusions of Appendix D are unaffected.",
+      "source": {
+        "locator": "arXiv:2409.13691v3 PDF p. 14, Eqs. (50)–(51); p. 29, Eq. (D10).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2409.13691v3",
+          "https://arxiv.org/pdf/2409.13691v3#page=14",
+          "https://arxiv.org/pdf/2409.13691v3#page=29"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2409.13691v3: gammaO_trace proves Tr[Γ_O] = 0 and erratum_e002_eq50_printed evaluates the printed Eq. (50) to zero; erratum_e002_eq51_value proves the printed Eq. (51) equals 6‖O ϕ₀‖² and erratum_e002_eq50_eq51_disagree derives the contradiction; erratum_e002_normalization shows the two denominators N and 2N differ on the identity operator of the ancilla-extended space; rogersSzegoGen_q_one_any_exponent proves that at q = 1 the recurrence is independent of the printed exponent."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_trace",
+          "file": "QatlibClassicalShadows/Papers/ModmdShadow25/LowRankShadows.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.erratum_e002_eq50_printed",
+          "file": "QatlibClassicalShadows/Papers/ModmdShadow25/SpectralConvergence.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.erratum_e002_eq51_value",
+          "file": "QatlibClassicalShadows/Papers/ModmdShadow25/SpectralConvergence.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.erratum_e002_eq50_eq51_disagree",
+          "file": "QatlibClassicalShadows/Papers/ModmdShadow25/SpectralConvergence.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.erratum_e002_normalization",
+          "file": "QatlibClassicalShadows/Papers/ModmdShadow25/SpectralConvergence.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzegoGen_q_one_any_exponent",
+          "file": "QatlibClassicalShadows/Papers/ModmdShadow25/SpectralConvergence.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.degenerate_block_rank_le_one",
+      "claims": [
+        "c006"
+      ],
+      "note": "Appendix E: the Gram block of a degenerate energy subspace has rank at most one, so a single-observable signal cannot resolve the individual eigenstates."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.degenerate_gram_entry",
+      "claims": [
+        "c006"
+      ],
+      "note": "Appendix E: the Gram entries of a degenerate energy subspace factor into a single amplitude product."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.empiricalGram_eigenfunction",
+      "claims": [
+        "c004"
+      ],
+      "note": "For Koopman eigenfunctions on the orbit, the Gram entries factor into the initial amplitudes and the geometric sum (1/(K+1))Σ_k(μ_i conj μ_j)^k."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.empiricalGram_eigenfunction_diag",
+      "claims": [
+        "c004"
+      ],
+      "note": "Eq. (46): the diagonal Gram entry of a Koopman eigenfunction is B_nn ≡ 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.empiricalGram_isHermitian",
+      "claims": [
+        "c004"
+      ],
+      "note": "Eq. (37): the empirical L²(µ) Gram matrix Z = (1/(K+1))Σ_k g⃗(|ϕ_k⟩)g⃗†(|ϕ_k⟩) is Hermitian."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.empiricalGram_posSemidef",
+      "claims": [
+        "c004"
+      ],
+      "note": "Eq. (37): the empirical L²(µ) Gram matrix is positive semidefinite."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.evolution_isUnitary",
+      "claims": [
+        "c004",
+        "c010"
+      ],
+      "note": "The time evolution e^{−iHt} is unitary for Hermitian H, the hypothesis of Eq. (34) and of the circuit of Fig. 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.hankel_shift",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eqs. (13) and (28): for a signal obeying the block recurrence, the shifted data matrix is X′ = A X for the block companion matrix A."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.harmonicGram_eq_fourierMat",
+      "claims": [
+        "c005"
+      ],
+      "note": "Section IV.B: the harmonic-oscillator Gram matrix equals (1/(K+1))F F† for the truncated Fourier matrix F."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.harmonicGram_isHermitian",
+      "claims": [
+        "c005"
+      ],
+      "note": "The harmonic-oscillator Gram matrix is Hermitian."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.harmonicGram_l2OpNorm_mul_pinv",
+      "claims": [
+        "c005"
+      ],
+      "note": "Section IV.B: the intrinsic condition number of the harmonic-oscillator Gram matrix is ‖B‖₂‖B⁺‖₂ = 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.harmonicGram_mulVec_fourierMode",
+      "claims": [
+        "c005"
+      ],
+      "note": "The Fourier modes v_j(n) = ω^{−jn} diagonalize the circulant Gram matrix with eigenvalue (N/(K+1))·[j = 0 mod K+1]."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.harmonicGram_mul_self",
+      "claims": [
+        "c005"
+      ],
+      "note": "Section IV.B: for K + 1 ≤ N the harmonic-oscillator Gram matrix is a scaled orthogonal projection, B² = (N/(K+1))B, so its nonzero eigenvalue is N/(K+1)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.harmonicGram_pinv_moorePenrose",
+      "claims": [
+        "c005"
+      ],
+      "note": "B⁺ is the Moore–Penrose pseudoinverse of the harmonic-oscillator Gram matrix (the four defining identities)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.harmonicGram_pinv_mul",
+      "claims": [
+        "c005"
+      ],
+      "note": "The Moore–Penrose pseudoinverse of the harmonic-oscillator Gram matrix satisfies B⁺B = (K+1)/N · B."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.koopman_effectiveEigenfunction",
+      "claims": [
+        "c006"
+      ],
+      "note": "Appendix E: the effective eigenfunction f̃₀ = Σ_{n:E_n=E₀} w_n⟨ψ_n|·⟩ is a Koopman eigenfunction."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.koopman_eigenfunction",
+      "claims": [
+        "c004"
+      ],
+      "note": "Eq. (34): f_n(|ϕ⟩) = ⟨ψ_n|ϕ⟩ is a Koopman eigenfunction with eigenvalue e^{−iE_nΔt}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.koopman_eigenfunction_expansion",
+      "claims": [
+        "c004"
+      ],
+      "note": "Section IV.B: the functions f_{ψ,O}(|ϕ⟩) = ⟨ψ|O|ϕ⟩ lie in the K_Δt-invariant subspace spanned by the Koopman eigenfunctions."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.normalizedGram_entry_norm",
+      "claims": [
+        "c004"
+      ],
+      "note": "Eq. (46): the normalized off-diagonal Gram entry is the Dirichlet kernel |sin((K+1)θ_mn/2)|/((K+1)|sin(θ_mn/2)|) with θ_mn = (E_n − E_m)Δt."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.normalizedGram_entry_tendsto",
+      "claims": [
+        "c004"
+      ],
+      "note": "Eq. (46), limit: the off-diagonal normalized Gram entries tend to 0 as K → ∞, so B → Id and cond(B) → 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.signal_eq_expectation",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eq. (12): for |ϕ₀⟩ = Σ_m α_m|ψ_m⟩ the expectation ⟨ϕ₀|O|ϕ₀(t)⟩ is the multi-frequency signal Σ_n c_n e^{−iE_n t} with c_n = Σ_m α_m* α_n⟨ψ_m|O|ψ_n⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.blockDiag_evolution_ctrlState",
+      "claims": [
+        "c010"
+      ],
+      "note": "Eq. (6): the controlled evolution diag(Id, e^{−iHt}) maps the prepared state |0,ϕ⊥⟩ + |1,ϕ₀⟩ to the control state |Φ(t)⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.chiral_controlled_evolution",
+      "claims": [
+        "c010"
+      ],
+      "note": "Eq. (11) as printed: diag(Id, e^{−iHt}) = e^{−iHt/2}·diag(P̃, Id)·e^{−iHt/2}·diag(P̃, Id), with uncontrolled half-step evolutions."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.chiral_flip",
+      "claims": [
+        "c010"
+      ],
+      "note": "Eq. (11), chiral-symmetry part: P̃ e^{−iHt/2} P̃ = e^{+iHt/2} for P̃² = 1 and {P̃, H} = 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.chiral_without_leading_factor_iff",
+      "claims": [
+        "c010"
+      ],
+      "note": "The leading uncontrolled factor of Eq. (11) is necessary: without it the identity holds only when e^{−iHt/2} = Id."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.ctrlDensity_isDensityOperator",
+      "claims": [
+        "c001"
+      ],
+      "note": "The reindexed control state |Φ(t)⟩⟨Φ(t)| is a density operator, the hypothesis of the variance and median bounds."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.expect_gammaO",
+      "claims": [
+        "c001",
+        "c010"
+      ],
+      "note": "Eq. (8): ⟨Φ(t)|Γ_O|Φ(t)⟩ = ‖ϕ⊥‖² Re⟨ϕ₀|O|ϕ₀(t)⟩, the readout of the single-ancilla protocol."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.expect_gammaOIm",
+      "claims": [
+        "c001"
+      ],
+      "note": "Imaginary-part counterpart of Eq. (8): Γ_O = i(Id_a ⊗ O)|1,ϕ₀⟩⟨0,ϕ⊥| + h.c. reads out ℑ⟨ϕ₀|O|ϕ₀(t)⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaHerm_norm_sq",
+      "claims": [
+        "c001"
+      ],
+      "note": "Squared shadow norm of the reindexed Γ_O: ‖Γ_O‖² = 2‖O ϕ₀‖²‖ϕ⊥‖²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaHerm_pauliSum_norm_sq_le",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (52): the squared shadow norm of Γ_{O_i} with O_i = Σ_ν κ_{i,ν}P_ν is at most 2‖κ⃗_i‖₁²‖ϕ₀‖²‖ϕ⊥‖²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaHerm_trace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Tracelessness of the Hermitian reindexing of Γ_O used in the variance bound."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_isHermitian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (7): Γ_O = (Id_a ⊗ O)|1,ϕ₀⟩⟨0,ϕ⊥| + h.c. is Hermitian."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_pauliSum_shadow_variance",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (52): V[γ_i] ≤ 6‖κ⃗_i‖₁²‖ϕ₀‖²‖ϕ⊥‖² for a Pauli pool O_i = Σ_ν κ_{i,ν}P_ν."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_pauli_trace_mul_self",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (52) for a Pauli string: Tr[Γ_P²] = 2 for a normalized reference state and orthogonal complement."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_rank_le_two",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section IV.C.1: rank(Γ_O) ≤ 2 independently of the rank of O, the low-rank property that makes the shadow norm system-size independent."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_shadow_variance",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (51): for any weighted 3-design measurement the classical-shadow variance of Γ_O is at most 3Tr[Γ_O²] = 6‖O ϕ₀‖²‖ϕ⊥‖²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_trace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Γ_O is traceless, so it is a valid traceless observable for the shadow variance bound of Eq. (51)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_trace_mul_self",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (51) unfolded: Tr[Γ_O²] = 2‖O ϕ₀‖²‖ϕ⊥‖²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.ip_add_left",
+      "claims": [
+        "c001"
+      ],
+      "note": "Additivity of the ℓ² inner product in the left argument."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.ip_add_right",
+      "claims": [
+        "c001"
+      ],
+      "note": "Additivity of the ℓ² inner product in the right argument."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.ip_conj",
+      "claims": [
+        "c001"
+      ],
+      "note": "Conjugate symmetry conj⟨u, v⟩ = ⟨v, u⟩ of the ℓ² inner product."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.ip_mulVec",
+      "claims": [
+        "c001"
+      ],
+      "note": "Adjoint rule ⟨u, A·v⟩ = ⟨Aᴴ·u, v⟩ for matrices, the identity behind the readout of Eq. (8)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.ip_smul_left",
+      "claims": [
+        "c001"
+      ],
+      "note": "Scalar compatibility ⟨c·u, v⟩ = conj(c)⟨u, v⟩ of the ℓ² inner product."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.ip_smul_right",
+      "claims": [
+        "c001"
+      ],
+      "note": "Scalar compatibility ⟨u, c·v⟩ = c⟨u, v⟩ of the ℓ² inner product."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.ip_sum_left",
+      "claims": [
+        "c001"
+      ],
+      "note": "Finite-sum linearity of the ℓ² inner product in the left argument."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.ip_sum_right",
+      "claims": [
+        "c001"
+      ],
+      "note": "Finite-sum linearity of the ℓ² inner product in the right argument."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.lowRankShadow_shared_median",
+      "claims": [
+        "c001"
+      ],
+      "note": "One shared stream of medianShotBudget |Z| (6B) ε δ 3-design shadows estimates every Γ_{O_z} simultaneously within ε with failure probability at most δ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.normSq_ip_le",
+      "claims": [
+        "c001"
+      ],
+      "note": "Cauchy–Schwarz |⟨u, v⟩|² ≤ ‖u‖²‖v‖² for the ℓ² inner product."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.nq_ctrlState",
+      "claims": [
+        "c001",
+        "c010"
+      ],
+      "note": "Eq. (6): the control state |Φ(t)⟩ = (|0,ϕ⊥⟩ + |1,ϕ₀(t)⟩)/√2 has squared norm (‖ϕ⊥‖² + ‖ϕ₀(t)‖²)/2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.nq_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Nonnegativity of the finite-dimensional ℓ² norm nq used for every overlap and readout."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.pauliLowRankShadow_budget_rate",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section IV.C.1: medianShotBudget |Z| (6B) ε δ ≤ 612·(B/ε²)·log₄(2|Z|/δ), i.e. Q = O(log(I) max_z ‖κ⃗_z‖₁² ε⁻²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.pauliLowRankShadow_shared_median",
+      "claims": [
+        "c001"
+      ],
+      "note": "Pauli-pool specialization: one shared stream of medianShotBudget |Z| (6 max_z ‖κ⃗_z‖₁²) ε δ shadows estimates all I = |Z| observables."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.cos_trialPhase_sub",
+      "claims": [
+        "c007"
+      ],
+      "note": "cos(arctan(B/A) − ϑ₀) = (1 − ζ(1 − cos(ϑ₁ − ϑ₀)))/√(A² + B²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.eq_D19_two_sided",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (D19) with an explicit O(ζ²) constant: 0 ≤ δE₀ − ζ sin(ϑ₁ − ϑ₀)/Δt ≤ 4ζ² sin(ϑ₁ − ϑ₀)/Δt."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.erratum_e001_states_orthogonal",
+      "claims": [
+        "c003"
+      ],
+      "note": "Erratum e001: the state of Algorithm 1, Line 7 and the state of Eq. (18) are orthogonal for O = Id, H = Z, |ϕ₀⟩ = |+⟩ and Δt = π/4."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.erratum_e002_eq50_eq51_disagree",
+      "claims": [
+        "c001"
+      ],
+      "note": "Erratum e002 (first part): the printed Eqs. (50) and (51) disagree for the low-rank observable of Eq. (6) as soon as O|ϕ₀⟩ ≠ 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.erratum_e002_eq50_printed",
+      "claims": [
+        "c001"
+      ],
+      "note": "Erratum e002 (first part): Eq. (50) as printed, ‖Γ_{O_i}‖²_sh = (Tr[Γ_{O_i}]/N)(Id_a ⊗ Id), evaluates to zero for the traceless Γ_O of Eq. (6)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.erratum_e002_eq51_value",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (51) as printed, ‖Γ_{O_i}‖²_sh = 3Tr[Γ²_{O_i}], equals 6‖O ϕ₀‖² for normalized ϕ⊥."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.erratum_e002_normalization",
+      "claims": [
+        "c001"
+      ],
+      "note": "The two candidate normalizations of Eq. (50) differ by a factor of two on the identity operator of the ancilla-extended space, whose trace is 2N."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.excitedFraction_D14",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (D14): replacing every excited-state value |W_{d−1}(L(λ_n))| by the window bound |W_{d−1}(Ω)| can only increase the fraction."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.excitedFraction_D15",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (D15): with Σ_n|z_n|² = 1, cos²Ξ = |z_{i₀}|² and |W_{d−1}(Ω)| = 1, the fraction of Eq. (D14) is at most sin²Ξ/(cos²Ξ|W_{d−1}(L(λ_{i₀}))|²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.excitedFraction_D17",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (D17): the bound of Eq. (D15) is at most ϵ̃^{−2m}tan²Ξ as soon as ϵ̃^m ≤ |W_{d−1}(L(λ_{i₀}))|, which is Eq. (D16) with C = 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.excitedFraction_le_of_le",
+      "claims": [
+        "c007"
+      ],
+      "note": "The excited-state fraction of Eq. (D9) is monotone in the excited-state polynomial values."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.modmd_depth_exponent_le_qpe",
+      "claims": [
+        "c011"
+      ],
+      "note": "Section V.C: at p = 2 the MODMD and QPE Trotter depth exponents coincide."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.modmd_depth_exponent_lt_qpe",
+      "claims": [
+        "c011"
+      ],
+      "note": "Section V.C: the MODMD Trotter depth exponent 2/3 + 5/(3p) is strictly smaller than the QPE exponent 1 + 1/p for p > 2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.norm_one_sub_exp",
+      "claims": [
+        "c007"
+      ],
+      "note": "|1 − e^{−iϑ}| = √(2 − 2cos ϑ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.norm_rogersSzegoPhase",
+      "claims": [
+        "c007"
+      ],
+      "note": "|W_d(ϑ)| = (2 − 2cos ϑ)^{d/2}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.norm_rogersSzegoPhase_le",
+      "claims": [
+        "c007"
+      ],
+      "note": "sup_ϑ |W_d(ϑ)| ≤ 2^d, the bound quoted after Eq. (D11)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.norm_rogersSzegoPhase_pi",
+      "claims": [
+        "c007"
+      ],
+      "note": "The supremum 2^d of |W_d(ϑ)| is attained at ϑ = π."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.norm_rogersSzegoPhase_pi_div_three",
+      "claims": [
+        "c007"
+      ],
+      "note": "At the window edge Ω = π/3 the phase polynomial has modulus one, the value used in Eqs. (D14)–(D15)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.odmd_prefactor_ge_one",
+      "claims": [
+        "c008"
+      ],
+      "note": "The ODMD prefactor 2^{I−1}ϵ̃^{2(I−1)} is at least one for ϵ̃ ≥ 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.odmd_prefactor_mul_decay",
+      "claims": [
+        "c008"
+      ],
+      "note": "The ODMD prefactor 2^{I−1}ϵ̃^{2(I−1)} times the single-observable decay ϵ̃^{−2(d−1)} equals 2^{I−1}ϵ̃^{−2(d−I)}: it does not decay unless d > I."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.odmd_prefactor_tendsto_atTop",
+      "claims": [
+        "c008"
+      ],
+      "note": "The ODMD prefactor grows without bound as the target energy index I increases."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.quotedTotalShots_seven_le",
+      "claims": [
+        "c012"
+      ],
+      "note": "For the I = 7 pool the quoted MODMD count 2(K + d) log(I) ε_noise⁻² is less than four times the single-observable count (K + d) ε_noise⁻²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzegoGen_eq_pow",
+      "claims": [
+        "c007"
+      ],
+      "note": "A vanishing recurrence coefficient makes the Rogers–Szegő family the binomial (1 + z)^d."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzegoGen_one",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (D10) for d = 1: W_1(z) = z + 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzegoGen_q_one_any_exponent",
+      "claims": [
+        "c007",
+        "c009"
+      ],
+      "note": "Erratum e002 (second part): at q = 1 the printed index j in the coefficient 1 − q^{j−1} of Eq. (D10) is immaterial, since 1 − 1^e = 0 for every exponent e."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzegoGen_succ_succ",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (D10) for d ≥ 2: W_{d+2} = (1 + z)W_{d+1} − a(d+2) z W_d for the general recurrence coefficient a."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzegoPhase_D16",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (D16) in terms of the phase polynomial: (1 + δ/(2π/3))^d ≤ |W_d(δ + π/3)|."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzegoPhase_eq_binomial",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (D11): W_d(ϑ) = Σ_k C(d,k) e^{−ik(ϑ+π)}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzegoPhase_eq_pow",
+      "claims": [
+        "c007"
+      ],
+      "note": "The phase polynomial of Eq. (D11) is W_d(ϑ) = (1 − e^{−iϑ})^d."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzegoPhase_root",
+      "claims": [
+        "c007"
+      ],
+      "note": "The printed left-hand side of Eq. (D16): |W_d(ϑ)|^{1/d} = √(2 − 2cos ϑ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzego_D16",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (D16) with C = 1: 1 + δ/(2π/3) ≤ √(2 − 2cos(δ + π/3)) for 0 ≤ δ ≤ 2π/3."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzego_D16_printed",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (D16) as printed with C = 1, Ω = π/3 and ϵ_{0→1} = δ/Ω^c: 1 + ϵ_{0→1} ≤ |W_d(ϑ₁ − ϑ₀ + Ω)|^{1/d}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzego_q_one",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (D10) at q = 1: W_d(z|1) = (1 + z)^d."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.sector_convexity",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (D7): a nonnegative combination of points e^{iϑ_n} with ϑ_n ∈ [ϑlo, ϑhi] and ϑhi − ϑlo ≤ π lies in the closed circular sector."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.sin_half_lower_bound",
+      "claims": [
+        "c007"
+      ],
+      "note": "Concavity step of Eq. (D16): 2 sin((δ + π/3)/2) lies above the chord joining its values at δ = 0 and δ = 2π/3."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.sin_trialPhase_sub",
+      "claims": [
+        "c007"
+      ],
+      "note": "sin(arctan(B/A) − ϑ₀) = ζ sin(ϑ₁ − ϑ₀)/√(A² + B²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.sqrt_two_sub_two_cos",
+      "claims": [
+        "c007"
+      ],
+      "note": "For 0 ≤ ϑ ≤ π, √(2 − 2cos ϑ) = 2 sin(ϑ/2)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.tanSqAngle_eq_tan_sq",
+      "claims": [
+        "c007"
+      ],
+      "note": "The coefficient form (1 − |z_{i₀}|²)/|z_{i₀}|² of Eq. (D15) is tan²Ξ under cos²Ξ = |z_{i₀}|² and sin²Ξ = 1 − |z_{i₀}|²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.theorem1_ground_state_error",
+      "claims": [
+        "c007"
+      ],
+      "note": "Theorem 1 (Eq. (44)/(D1)): under the variational bound of Eqs. (D17)–(D18), δE₀(d) ≤ cond(B)^{1/2} sin[(E_{N−1} − E₀)Δt]/(ϵ̃_{0→1}^{2(d−1)}Δt)·tan²Ξ up to the explicit second-order factor 1 + 4ζ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.theorem2_lowest_energies_error",
+      "claims": [
+        "c008"
+      ],
+      "note": "Theorem 2 (Eq. (49)/(D25)) in the scalar trial-phase form: the same bound with ‖tan²Θ‖₂ in place of tan²Ξ and ϵ̃_{I−1→I} in place of ϵ̃_{0→1}; the block Krylov and canonical-angle derivation of Eqs. (D20)–(D23) and (D26)–(D37) is not formalized."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.totalShots_le",
+      "claims": [
+        "c011",
+        "c012"
+      ],
+      "note": "The total shot budget (K + d)·medianShotBudget |Z| (6B) ε δ is at most (K + d)·612·(B/ε²)·log₄(2|Z|/δ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trialDecay_eq_exp",
+      "claims": [
+        "c007"
+      ],
+      "note": "The MODMD decay factor is exponential in the delay count: ϵ̃^{−2(d−1)}T = e^{−2(d−1)log ϵ̃}T."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trialDecay_exp_rate",
+      "claims": [
+        "c007"
+      ],
+      "note": "Exponential convergence in the maximal simulation time t_max = (K + d)Δt: the decay factor is C·exp(−r·t_max) with r = 2 log ϵ̃/Δt ≥ 3(E₁ − E₀)/(2π)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trialDecay_tendsto_zero",
+      "claims": [
+        "c007",
+        "c008"
+      ],
+      "note": "The MODMD decay factor ϵ̃^{−2(d−1)}T tends to zero as the delay count d grows."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trialPhase_sub_bounds",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eqs. (D18)–(D19): on the principal branch and for 0 ≤ ζ ≤ 1/4, ζ sin(ϑ₁ − ϑ₀) ≤ arctan(B/A) − ϑ₀ ≤ ζ sin(ϑ₁ − ϑ₀)/(1 − ζ(1 − cos(ϑ₁ − ϑ₀)))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trialPhase_sub_le_first_order",
+      "claims": [
+        "c007"
+      ],
+      "note": "Leading-order form of Eqs. (D19) and (D1): arctan(B/A) − ϑ₀ ≤ ζ sin(ϑ₁ − ϑ₀)(1 + 4ζ) for 0 ≤ ζ ≤ 1/4."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trial_arg_eq",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (D18): on the branch A > 0 the phase of the trial point is −arctan(B/A)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trial_energy_error_bound",
+      "claims": [
+        "c007"
+      ],
+      "note": "The error bound of Theorems 1 and 2 in the variables of Appendix D: c·δE₀ ≤ c·ζ sin(ϑ₁ − ϑ₀)/Δt·(1 + 4ζ) for the conditioning factor c ≥ 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trial_im_rot",
+      "claims": [
+        "c007"
+      ],
+      "note": "B cos ϑ₀ − A sin ϑ₀ = ζ sin(ϑ₁ − ϑ₀)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trial_norm_sq",
+      "claims": [
+        "c007"
+      ],
+      "note": "A² + B² = 1 − 2ζ(1 − ζ)(1 − cos(ϑ₁ − ϑ₀))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trial_point_parts",
+      "claims": [
+        "c007"
+      ],
+      "note": "The trial point (1 − ζ)λ₀ + ζλ₁ of Eq. (D17) with λ_n = e^{−iϑ_n} has real part A = (1 − ζ)cos ϑ₀ + ζ cos ϑ₁ and imaginary part −B."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trial_re_rot",
+      "claims": [
+        "c007"
+      ],
+      "note": "A cos ϑ₀ + B sin ϑ₀ = 1 − ζ(1 − cos(ϑ₁ − ϑ₀))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.two_log_seven_lt_four",
+      "claims": [
+        "c012"
+      ],
+      "note": "The factor 2 log(I) < 4 quoted in Section V.B for the I = 7 observable pool of Fig. 2."
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "C",
+      "target": "Complete mathematical theory of Efficient Measurement-Driven Eigenenergy Estimation with Classical Shadows (2409.13691v3: Sections II–IV, Appendices A–E): the single-ancilla low-rank shadow protocol of Eqs. (6)–(8) with its shadow variance and sample complexity (Eqs. (50)–(52)); the ODMD/MODMD framework of Eqs. (12)–(13), (28) and Algorithm 1; the Koopman eigenfunctions and the empirical Gram matrix of Eqs. (33)–(34), (37), (41)–(46); the harmonic-oscillator spectrum and Appendix E's degenerate subspaces; Theorem 1 (Eq. (44)/(D1)) and Theorem 2 (Eq. (49)/(D25)) with the Rogers–Szegő machinery of Appendix D.1 and the canonical-angle and block Krylov machinery of Appendices D.2–D.3; Appendix A's locally perturbed shallow shadows.",
+      "boundary": "Proved in Lean 4 with only propext, Classical.choice and Quot.sound: the control state of Eq. (6), the low-rank observable of Eq. (7), its readout (Eq. (8)) and imaginary-part counterpart, tracelessness, Tr[Γ_O²] = 2‖O ϕ₀‖²‖ϕ⊥‖², rank ≤ 2, the Pauli-pool bounds of Eq. (52), the 3-design variance bound of Eq. (51) and the shared median-of-means guarantee; the signal identity of Eq. (12), the block Hankel shift identity of Eqs. (13)/(28), the Koopman eigenfunction property and invariant-subspace expansion, unitarity of e^{−iHt}, Hermiticity and positive semidefiniteness of the empirical Gram matrix, the Dirichlet-kernel entries of Eq. (46) with their K → ∞ limit, the harmonic-oscillator projection identity with Fourier-mode eigenvalues and intrinsic condition number one, and Appendix E's rank-one Gram block; the Rogers–Szegő recurrence and its q = 1 binomial form, Eq. (D16) with C = 1, the sector convexity of Eq. (D7), the excited-state fraction bounds of Eqs. (D14)–(D15) and (D17), the trial-phase identity of Eq. (D18) and the two-sided bounds of Eq. (D19), Theorem 1 up to the explicit factor 1 + 4ζ, Theorem 2 in the scalar trial-phase form with an abstract overlap parameter, the growth of the ODMD prefactor, and Errata e001 and e002. Entering as an explicit hypothesis: the variational bound of Eqs. (D2)–(D3) that identifies the estimate with the trial phase, and the amplification by cond(B)^{1/2}. Not formalized: the canonical angles and the block Krylov inequalities of Eqs. (D20)–(D23) and (D26)–(D37), Appendix A's locally perturbed shallow shadows, the Trotter error analysis of Section V.C, and the numerical experiments. Eq. (D19)'s O(ζ²) term is formalized with the explicit constant 4 for ζ ≤ 1/4, so Theorem 1's printed bound holds up to the factor 1 + 4ζ.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.degenerate_block_rank_le_one",
+          "coverage": "full",
+          "note": "Appendix E: the Gram block of a degenerate energy subspace has rank at most one, so a single-observable signal cannot resolve the individual eigenstates."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.degenerate_gram_entry",
+          "coverage": "full",
+          "note": "Appendix E: the Gram entries of a degenerate energy subspace factor into a single amplitude product."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.empiricalGram_eigenfunction",
+          "coverage": "full",
+          "note": "For Koopman eigenfunctions on the orbit, the Gram entries factor into the initial amplitudes and the geometric sum (1/(K+1))Σ_k(μ_i conj μ_j)^k."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.empiricalGram_eigenfunction_diag",
+          "coverage": "full",
+          "note": "Eq. (46): the diagonal Gram entry of a Koopman eigenfunction is B_nn ≡ 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.empiricalGram_isHermitian",
+          "coverage": "full",
+          "note": "Eq. (37): the empirical L²(µ) Gram matrix Z = (1/(K+1))Σ_k g⃗(|ϕ_k⟩)g⃗†(|ϕ_k⟩) is Hermitian."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.empiricalGram_posSemidef",
+          "coverage": "full",
+          "note": "Eq. (37): the empirical L²(µ) Gram matrix is positive semidefinite."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.evolution_isUnitary",
+          "coverage": "full",
+          "note": "The time evolution e^{−iHt} is unitary for Hermitian H, the hypothesis of Eq. (34) and of the circuit of Fig. 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.hankel_shift",
+          "coverage": "full",
+          "note": "Eqs. (13) and (28): for a signal obeying the block recurrence, the shifted data matrix is X′ = A X for the block companion matrix A."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.harmonicGram_eq_fourierMat",
+          "coverage": "full",
+          "note": "Section IV.B: the harmonic-oscillator Gram matrix equals (1/(K+1))F F† for the truncated Fourier matrix F."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.harmonicGram_isHermitian",
+          "coverage": "full",
+          "note": "The harmonic-oscillator Gram matrix is Hermitian."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.harmonicGram_l2OpNorm_mul_pinv",
+          "coverage": "full",
+          "note": "Section IV.B: the intrinsic condition number of the harmonic-oscillator Gram matrix is ‖B‖₂‖B⁺‖₂ = 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.harmonicGram_mulVec_fourierMode",
+          "coverage": "full",
+          "note": "The Fourier modes v_j(n) = ω^{−jn} diagonalize the circulant Gram matrix with eigenvalue (N/(K+1))·[j = 0 mod K+1]."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.harmonicGram_mul_self",
+          "coverage": "full",
+          "note": "Section IV.B: for K + 1 ≤ N the harmonic-oscillator Gram matrix is a scaled orthogonal projection, B² = (N/(K+1))B, so its nonzero eigenvalue is N/(K+1)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.harmonicGram_pinv_moorePenrose",
+          "coverage": "full",
+          "note": "B⁺ is the Moore–Penrose pseudoinverse of the harmonic-oscillator Gram matrix (the four defining identities)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.harmonicGram_pinv_mul",
+          "coverage": "full",
+          "note": "The Moore–Penrose pseudoinverse of the harmonic-oscillator Gram matrix satisfies B⁺B = (K+1)/N · B."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.koopman_effectiveEigenfunction",
+          "coverage": "full",
+          "note": "Appendix E: the effective eigenfunction f̃₀ = Σ_{n:E_n=E₀} w_n⟨ψ_n|·⟩ is a Koopman eigenfunction."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.koopman_eigenfunction",
+          "coverage": "full",
+          "note": "Eq. (34): f_n(|ϕ⟩) = ⟨ψ_n|ϕ⟩ is a Koopman eigenfunction with eigenvalue e^{−iE_nΔt}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.koopman_eigenfunction_expansion",
+          "coverage": "full",
+          "note": "Section IV.B: the functions f_{ψ,O}(|ϕ⟩) = ⟨ψ|O|ϕ⟩ lie in the K_Δt-invariant subspace spanned by the Koopman eigenfunctions."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.normalizedGram_entry_norm",
+          "coverage": "full",
+          "note": "Eq. (46): the normalized off-diagonal Gram entry is the Dirichlet kernel |sin((K+1)θ_mn/2)|/((K+1)|sin(θ_mn/2)|) with θ_mn = (E_n − E_m)Δt."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.normalizedGram_entry_tendsto",
+          "coverage": "full",
+          "note": "Eq. (46), limit: the off-diagonal normalized Gram entries tend to 0 as K → ∞, so B → Id and cond(B) → 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.signal_eq_expectation",
+          "coverage": "full",
+          "note": "Eq. (12): for |ϕ₀⟩ = Σ_m α_m|ψ_m⟩ the expectation ⟨ϕ₀|O|ϕ₀(t)⟩ is the multi-frequency signal Σ_n c_n e^{−iE_n t} with c_n = Σ_m α_m* α_n⟨ψ_m|O|ψ_n⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.blockDiag_evolution_ctrlState",
+          "coverage": "full",
+          "note": "Eq. (6): the controlled evolution diag(Id, e^{−iHt}) maps the prepared state |0,ϕ⊥⟩ + |1,ϕ₀⟩ to the control state |Φ(t)⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.chiral_controlled_evolution",
+          "coverage": "full",
+          "note": "Eq. (11) as printed: diag(Id, e^{−iHt}) = e^{−iHt/2}·diag(P̃, Id)·e^{−iHt/2}·diag(P̃, Id), with uncontrolled half-step evolutions."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.chiral_flip",
+          "coverage": "full",
+          "note": "Eq. (11), chiral-symmetry part: P̃ e^{−iHt/2} P̃ = e^{+iHt/2} for P̃² = 1 and {P̃, H} = 0."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.chiral_without_leading_factor_iff",
+          "coverage": "full",
+          "note": "The leading uncontrolled factor of Eq. (11) is necessary: without it the identity holds only when e^{−iHt/2} = Id."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.ctrlDensity_isDensityOperator",
+          "coverage": "full",
+          "note": "The reindexed control state |Φ(t)⟩⟨Φ(t)| is a density operator, the hypothesis of the variance and median bounds."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.expect_gammaO",
+          "coverage": "full",
+          "note": "Eq. (8): ⟨Φ(t)|Γ_O|Φ(t)⟩ = ‖ϕ⊥‖² Re⟨ϕ₀|O|ϕ₀(t)⟩, the readout of the single-ancilla protocol."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.expect_gammaOIm",
+          "coverage": "full",
+          "note": "Imaginary-part counterpart of Eq. (8): Γ_O = i(Id_a ⊗ O)|1,ϕ₀⟩⟨0,ϕ⊥| + h.c. reads out ℑ⟨ϕ₀|O|ϕ₀(t)⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaHerm_norm_sq",
+          "coverage": "full",
+          "note": "Squared shadow norm of the reindexed Γ_O: ‖Γ_O‖² = 2‖O ϕ₀‖²‖ϕ⊥‖²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaHerm_pauliSum_norm_sq_le",
+          "coverage": "full",
+          "note": "Eq. (52): the squared shadow norm of Γ_{O_i} with O_i = Σ_ν κ_{i,ν}P_ν is at most 2‖κ⃗_i‖₁²‖ϕ₀‖²‖ϕ⊥‖²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaHerm_trace",
+          "coverage": "full",
+          "note": "Tracelessness of the Hermitian reindexing of Γ_O used in the variance bound."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_isHermitian",
+          "coverage": "full",
+          "note": "Eq. (7): Γ_O = (Id_a ⊗ O)|1,ϕ₀⟩⟨0,ϕ⊥| + h.c. is Hermitian."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_pauliSum_shadow_variance",
+          "coverage": "full",
+          "note": "Eq. (52): V[γ_i] ≤ 6‖κ⃗_i‖₁²‖ϕ₀‖²‖ϕ⊥‖² for a Pauli pool O_i = Σ_ν κ_{i,ν}P_ν."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_pauli_trace_mul_self",
+          "coverage": "full",
+          "note": "Eq. (52) for a Pauli string: Tr[Γ_P²] = 2 for a normalized reference state and orthogonal complement."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_rank_le_two",
+          "coverage": "full",
+          "note": "Section IV.C.1: rank(Γ_O) ≤ 2 independently of the rank of O, the low-rank property that makes the shadow norm system-size independent."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_shadow_variance",
+          "coverage": "full",
+          "note": "Eq. (51): for any weighted 3-design measurement the classical-shadow variance of Γ_O is at most 3Tr[Γ_O²] = 6‖O ϕ₀‖²‖ϕ⊥‖²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_trace",
+          "coverage": "full",
+          "note": "Γ_O is traceless, so it is a valid traceless observable for the shadow variance bound of Eq. (51)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_trace_mul_self",
+          "coverage": "full",
+          "note": "Eq. (51) unfolded: Tr[Γ_O²] = 2‖O ϕ₀‖²‖ϕ⊥‖²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.nq_ctrlState",
+          "coverage": "full",
+          "note": "Eq. (6): the control state |Φ(t)⟩ = (|0,ϕ⊥⟩ + |1,ϕ₀(t)⟩)/√2 has squared norm (‖ϕ⊥‖² + ‖ϕ₀(t)‖²)/2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.eq_D19_two_sided",
+          "coverage": "full",
+          "note": "Eq. (D19) with an explicit O(ζ²) constant: 0 ≤ δE₀ − ζ sin(ϑ₁ − ϑ₀)/Δt ≤ 4ζ² sin(ϑ₁ − ϑ₀)/Δt."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.erratum_e001_states_orthogonal",
+          "coverage": "full",
+          "note": "Erratum e001: the state of Algorithm 1, Line 7 and the state of Eq. (18) are orthogonal for O = Id, H = Z, |ϕ₀⟩ = |+⟩ and Δt = π/4."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.erratum_e002_eq50_eq51_disagree",
+          "coverage": "full",
+          "note": "Erratum e002 (first part): the printed Eqs. (50) and (51) disagree for the low-rank observable of Eq. (6) as soon as O|ϕ₀⟩ ≠ 0."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.erratum_e002_eq50_printed",
+          "coverage": "full",
+          "note": "Erratum e002 (first part): Eq. (50) as printed, ‖Γ_{O_i}‖²_sh = (Tr[Γ_{O_i}]/N)(Id_a ⊗ Id), evaluates to zero for the traceless Γ_O of Eq. (6)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.erratum_e002_eq51_value",
+          "coverage": "full",
+          "note": "Eq. (51) as printed, ‖Γ_{O_i}‖²_sh = 3Tr[Γ²_{O_i}], equals 6‖O ϕ₀‖² for normalized ϕ⊥."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.erratum_e002_normalization",
+          "coverage": "partial_support",
+          "note": "The two candidate normalizations of Eq. (50) differ by a factor of two on the identity operator of the ancilla-extended space, whose trace is 2N."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.excitedFraction_D14",
+          "coverage": "full",
+          "note": "Eq. (D14): replacing every excited-state value |W_{d−1}(L(λ_n))| by the window bound |W_{d−1}(Ω)| can only increase the fraction."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.excitedFraction_D15",
+          "coverage": "full",
+          "note": "Eq. (D15): with Σ_n|z_n|² = 1, cos²Ξ = |z_{i₀}|² and |W_{d−1}(Ω)| = 1, the fraction of Eq. (D14) is at most sin²Ξ/(cos²Ξ|W_{d−1}(L(λ_{i₀}))|²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.excitedFraction_D17",
+          "coverage": "full",
+          "note": "Eq. (D17): the bound of Eq. (D15) is at most ϵ̃^{−2m}tan²Ξ as soon as ϵ̃^m ≤ |W_{d−1}(L(λ_{i₀}))|, which is Eq. (D16) with C = 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.norm_rogersSzegoPhase",
+          "coverage": "full",
+          "note": "|W_d(ϑ)| = (2 − 2cos ϑ)^{d/2}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.norm_rogersSzegoPhase_le",
+          "coverage": "full",
+          "note": "sup_ϑ |W_d(ϑ)| ≤ 2^d, the bound quoted after Eq. (D11)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.norm_rogersSzegoPhase_pi",
+          "coverage": "full",
+          "note": "The supremum 2^d of |W_d(ϑ)| is attained at ϑ = π."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.norm_rogersSzegoPhase_pi_div_three",
+          "coverage": "full",
+          "note": "At the window edge Ω = π/3 the phase polynomial has modulus one, the value used in Eqs. (D14)–(D15)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.odmd_prefactor_mul_decay",
+          "coverage": "full",
+          "note": "The ODMD prefactor 2^{I−1}ϵ̃^{2(I−1)} times the single-observable decay ϵ̃^{−2(d−1)} equals 2^{I−1}ϵ̃^{−2(d−I)}: it does not decay unless d > I."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzegoGen_q_one_any_exponent",
+          "coverage": "full",
+          "note": "Erratum e002 (second part): at q = 1 the printed index j in the coefficient 1 − q^{j−1} of Eq. (D10) is immaterial, since 1 − 1^e = 0 for every exponent e."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzegoPhase_eq_binomial",
+          "coverage": "full",
+          "note": "Eq. (D11): W_d(ϑ) = Σ_k C(d,k) e^{−ik(ϑ+π)}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzego_D16",
+          "coverage": "full",
+          "note": "Eq. (D16) with C = 1: 1 + δ/(2π/3) ≤ √(2 − 2cos(δ + π/3)) for 0 ≤ δ ≤ 2π/3."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzego_D16_printed",
+          "coverage": "full",
+          "note": "Eq. (D16) as printed with C = 1, Ω = π/3 and ϵ_{0→1} = δ/Ω^c: 1 + ϵ_{0→1} ≤ |W_d(ϑ₁ − ϑ₀ + Ω)|^{1/d}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.rogersSzego_q_one",
+          "coverage": "full",
+          "note": "Eq. (D10) at q = 1: W_d(z|1) = (1 + z)^d."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.sector_convexity",
+          "coverage": "full",
+          "note": "Eq. (D7): a nonnegative combination of points e^{iϑ_n} with ϑ_n ∈ [ϑlo, ϑhi] and ϑhi − ϑlo ≤ π lies in the closed circular sector."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.tanSqAngle_eq_tan_sq",
+          "coverage": "full",
+          "note": "The coefficient form (1 − |z_{i₀}|²)/|z_{i₀}|² of Eq. (D15) is tan²Ξ under cos²Ξ = |z_{i₀}|² and sin²Ξ = 1 − |z_{i₀}|²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.theorem1_ground_state_error",
+          "coverage": "full",
+          "note": "Theorem 1 (Eq. (44)/(D1)): under the variational bound of Eqs. (D17)–(D18), δE₀(d) ≤ cond(B)^{1/2} sin[(E_{N−1} − E₀)Δt]/(ϵ̃_{0→1}^{2(d−1)}Δt)·tan²Ξ up to the explicit second-order factor 1 + 4ζ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.theorem2_lowest_energies_error",
+          "coverage": "restricted",
+          "note": "Theorem 2 (Eq. (49)/(D25)) in the scalar trial-phase form: the same bound with ‖tan²Θ‖₂ in place of tan²Ξ and ϵ̃_{I−1→I} in place of ϵ̃_{0→1}; the block Krylov and canonical-angle derivation of Eqs. (D20)–(D23) and (D26)–(D37) is not formalized."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trialDecay_tendsto_zero",
+          "coverage": "full",
+          "note": "The MODMD decay factor ϵ̃^{−2(d−1)}T tends to zero as the delay count d grows."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trialPhase_sub_bounds",
+          "coverage": "full",
+          "note": "Eqs. (D18)–(D19): on the principal branch and for 0 ≤ ζ ≤ 1/4, ζ sin(ϑ₁ − ϑ₀) ≤ arctan(B/A) − ϑ₀ ≤ ζ sin(ϑ₁ − ϑ₀)/(1 − ζ(1 − cos(ϑ₁ − ϑ₀)))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trialPhase_sub_le_first_order",
+          "coverage": "full",
+          "note": "Leading-order form of Eqs. (D19) and (D1): arctan(B/A) − ϑ₀ ≤ ζ sin(ϑ₁ − ϑ₀)(1 + 4ζ) for 0 ≤ ζ ≤ 1/4."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trial_arg_eq",
+          "coverage": "full",
+          "note": "Eq. (D18): on the branch A > 0 the phase of the trial point is −arctan(B/A)."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "B",
+      "target": "Scaling statements of 2409.13691v3: the convergence B_mn → 0 and cond(B) → 1 as K → ∞ (Eq. (46), p. 12), the exponential decay exp(−ΔE t_max) of the spectral error (abstract, p. 1; Theorem 1, p. 13), the favorable scaling of MODMD over single-observable ODMD for excited states through the prefactor Ω(2^{I−1}ϵ̃_{I−1→I}^{2I−2}) (p. 13), and the Trotter depth Õ(ϵ^{−2/3−5/3p}) against QPE's Ω(ϵ^{−1−1/p}) (Section V.C, p. 16).",
+      "boundary": "Lean 4 proves the Filter.Tendsto limit of the normalized off-diagonal Gram entries, the convergence of the MODMD decay factor ϵ̃^{−2(d−1)}T to zero, its exponential form e^{−2(d−1)log ϵ̃}T and the rate r = 2 log ϵ̃/Δt ≥ 3(E₁ − E₀)/(2π) for ϵ̃ = 1 + 3(E₁ − E₀)Δt/(2π) and ΔE·Δt ≤ 2π/3, the unbounded growth of the ODMD prefactor 2^{I−1}ϵ̃^{2(I−1)} and its product 2^{I−1}ϵ̃^{−2(d−I)} with the single-observable decay, and the strict inequality 2/3 + 5/(3p) < 1 + 1/p for p > 2. The rate is bounded below by 3(E₁ − E₀)/(2π) rather than by ΔE itself, and the prefactor comparison is stated for the product with the single-observable decay rather than inside a full ODMD error bound; the total runtime Õ(ϵ^{−4/3}), the Heisenberg-limit comparison under adaptive time steps and the QMEGS/ODMD numerical scalings are not formalized.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.normalizedGram_entry_norm",
+          "coverage": "full",
+          "note": "Eq. (46): the normalized off-diagonal Gram entry is the Dirichlet kernel |sin((K+1)θ_mn/2)|/((K+1)|sin(θ_mn/2)|) with θ_mn = (E_n − E_m)Δt."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.normalizedGram_entry_tendsto",
+          "coverage": "full",
+          "note": "Eq. (46), limit: the off-diagonal normalized Gram entries tend to 0 as K → ∞, so B → Id and cond(B) → 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.eq_D19_two_sided",
+          "coverage": "full",
+          "note": "Eq. (D19) with an explicit O(ζ²) constant: 0 ≤ δE₀ − ζ sin(ϑ₁ − ϑ₀)/Δt ≤ 4ζ² sin(ϑ₁ − ϑ₀)/Δt."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.modmd_depth_exponent_le_qpe",
+          "coverage": "full",
+          "note": "Section V.C: at p = 2 the MODMD and QPE Trotter depth exponents coincide."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.modmd_depth_exponent_lt_qpe",
+          "coverage": "full",
+          "note": "Section V.C: the MODMD Trotter depth exponent 2/3 + 5/(3p) is strictly smaller than the QPE exponent 1 + 1/p for p > 2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.odmd_prefactor_ge_one",
+          "coverage": "full",
+          "note": "The ODMD prefactor 2^{I−1}ϵ̃^{2(I−1)} is at least one for ϵ̃ ≥ 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.odmd_prefactor_mul_decay",
+          "coverage": "full",
+          "note": "The ODMD prefactor 2^{I−1}ϵ̃^{2(I−1)} times the single-observable decay ϵ̃^{−2(d−1)} equals 2^{I−1}ϵ̃^{−2(d−I)}: it does not decay unless d > I."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.odmd_prefactor_tendsto_atTop",
+          "coverage": "full",
+          "note": "The ODMD prefactor grows without bound as the target energy index I increases."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.theorem1_ground_state_error",
+          "coverage": "full",
+          "note": "Theorem 1 (Eq. (44)/(D1)): under the variational bound of Eqs. (D17)–(D18), δE₀(d) ≤ cond(B)^{1/2} sin[(E_{N−1} − E₀)Δt]/(ϵ̃_{0→1}^{2(d−1)}Δt)·tan²Ξ up to the explicit second-order factor 1 + 4ζ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.theorem2_lowest_energies_error",
+          "coverage": "restricted",
+          "note": "Theorem 2 (Eq. (49)/(D25)) in the scalar trial-phase form: the same bound with ‖tan²Θ‖₂ in place of tan²Ξ and ϵ̃_{I−1→I} in place of ϵ̃_{0→1}; the block Krylov and canonical-angle derivation of Eqs. (D20)–(D23) and (D26)–(D37) is not formalized."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trialDecay_eq_exp",
+          "coverage": "full",
+          "note": "The MODMD decay factor is exponential in the delay count: ϵ̃^{−2(d−1)}T = e^{−2(d−1)log ϵ̃}T."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trialDecay_exp_rate",
+          "coverage": "full",
+          "note": "Exponential convergence in the maximal simulation time t_max = (K + d)Δt: the decay factor is C·exp(−r·t_max) with r = 2 log ϵ̃/Δt ≥ 3(E₁ − E₀)/(2π)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.trialDecay_tendsto_zero",
+          "coverage": "full",
+          "note": "The MODMD decay factor ϵ̃^{−2(d−1)}T tends to zero as the delay count d grows."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Circuit statements of 2409.13691v3: the single-ancilla measurement circuit of Fig. 1 and Section II.A (state preparation, controlled evolution diag(Id, e^{−iHt}) of Eq. (6), chiral reduction of Eq. (11), randomized global Clifford or shallow rotations with single-qubit readout), and the Trotterized implementation of Section V.C (Eqs. (55)–(60)) with its depth and gate-count scalings.",
+      "boundary": "Lean 4 verifies the controlled-evolution circuit at the operator level: the block-diagonal evolution maps the prepared state to the control state |Φ(t)⟩ (Eq. (6)), the half-step evolution is unitary for Hermitian H, the chiral symmetry P̃² = 1, {P̃, H} = 0 gives P̃e^{−iHt/2}P̃ = e^{+iHt/2} and the decomposition of Eq. (11) into uncontrolled evolutions and controlled chiral Paulis, and the leading uncontrolled factor cannot be dropped. The readout identity of Eq. (8) and the control-state normalization are proved. The randomized rotation layer is represented by an abstract weighted 3-design POVM rather than by a gate-level circuit, the ancilla preparation is written as the state |0,ϕ⊥⟩ + |1,ϕ₀⟩, and the Trotter circuit of Section V.C is covered only by the depth-exponent comparison.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD.evolution_isUnitary",
+          "coverage": "full",
+          "note": "The time evolution e^{−iHt} is unitary for Hermitian H, the hypothesis of Eq. (34) and of the circuit of Fig. 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.blockDiag_evolution_ctrlState",
+          "coverage": "full",
+          "note": "Eq. (6): the controlled evolution diag(Id, e^{−iHt}) maps the prepared state |0,ϕ⊥⟩ + |1,ϕ₀⟩ to the control state |Φ(t)⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.chiral_controlled_evolution",
+          "coverage": "full",
+          "note": "Eq. (11) as printed: diag(Id, e^{−iHt}) = e^{−iHt/2}·diag(P̃, Id)·e^{−iHt/2}·diag(P̃, Id), with uncontrolled half-step evolutions."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.chiral_flip",
+          "coverage": "full",
+          "note": "Eq. (11), chiral-symmetry part: P̃ e^{−iHt/2} P̃ = e^{+iHt/2} for P̃² = 1 and {P̃, H} = 0."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.chiral_without_leading_factor_iff",
+          "coverage": "full",
+          "note": "The leading uncontrolled factor of Eq. (11) is necessary: without it the identity holds only when e^{−iHt/2} = Id."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.expect_gammaO",
+          "coverage": "full",
+          "note": "Eq. (8): ⟨Φ(t)|Γ_O|Φ(t)⟩ = ‖ϕ⊥‖² Re⟨ϕ₀|O|ϕ₀(t)⟩, the readout of the single-ancilla protocol."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.nq_ctrlState",
+          "coverage": "full",
+          "note": "Eq. (6): the control state |Φ(t)⟩ = (|0,ϕ⊥⟩ + |1,ϕ₀(t)⟩)/√2 has squared norm (‖ϕ⊥‖² + ‖ϕ₀(t)‖²)/2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.modmd_depth_exponent_le_qpe",
+          "coverage": "full",
+          "note": "Section V.C: at p = 2 the MODMD and QPE Trotter depth exponents coincide."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.modmd_depth_exponent_lt_qpe",
+          "coverage": "full",
+          "note": "Section V.C: the MODMD Trotter depth exponent 2/3 + 5/(3p) is strictly smaller than the QPE exponent 1 + 1/p for p > 2."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Resource statements of 2409.13691v3: the sample complexity Q = O(log(I) max_i ‖κ⃗_i‖₁² ε_noise⁻²) of the low-rank shadow protocol (Section IV.C.1, p. 14), the Trotter depth and operator-exponential counts of Eqs. (55)–(60) (Section V.C, pp. 15–16), and the total shot count 2(K + d)log(I)ε_noise⁻² with the factor 2log(I) < 4 against ODMD (Section V.B, p. 17).",
+      "boundary": "Lean 4 proves the shared median-of-means guarantee for the low-rank shadow protocol and the explicit budget medianShotBudget |Z| (6B) ε δ ≤ 612·(B/ε²)·log₄(2|Z|/δ), the total budget (K + d)·612·(B/ε²)·log₄(2|Z|/δ), the inequality 2 log 7 < 4, the comparison quotedTotalShots K d 7 ε ≤ 4(K + d)/ε², and the Trotter depth exponents 2/3 + 5/(3p) < 1 + 1/p for p > 2 and equality at p = 2. The printed constant 2(K + d)log(I)ε_noise⁻² is quoted rather than proved (the proved bound carries 612·B·log₄(2I/δ) and the failure probability δ), the Trotter error bounds and gate counts of Eq. (55) are not formalized, and the median-of-means concentration is taken from the locked upstream Qatlib infrastructure.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_pauliSum_shadow_variance",
+          "coverage": "full",
+          "note": "Eq. (52): V[γ_i] ≤ 6‖κ⃗_i‖₁²‖ϕ₀‖²‖ϕ⊥‖² for a Pauli pool O_i = Σ_ν κ_{i,ν}P_ν."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.gammaO_shadow_variance",
+          "coverage": "full",
+          "note": "Eq. (51): for any weighted 3-design measurement the classical-shadow variance of Γ_O is at most 3Tr[Γ_O²] = 6‖O ϕ₀‖²‖ϕ⊥‖²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.lowRankShadow_shared_median",
+          "coverage": "full",
+          "note": "One shared stream of medianShotBudget |Z| (6B) ε δ 3-design shadows estimates every Γ_{O_z} simultaneously within ε with failure probability at most δ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.pauliLowRankShadow_budget_rate",
+          "coverage": "full",
+          "note": "Section IV.C.1: medianShotBudget |Z| (6B) ε δ ≤ 612·(B/ε²)·log₄(2|Z|/δ), i.e. Q = O(log(I) max_z ‖κ⃗_z‖₁² ε⁻²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows.pauliLowRankShadow_shared_median",
+          "coverage": "full",
+          "note": "Pauli-pool specialization: one shared stream of medianShotBudget |Z| (6 max_z ‖κ⃗_z‖₁²) ε δ shadows estimates all I = |Z| observables."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.modmd_depth_exponent_le_qpe",
+          "coverage": "full",
+          "note": "Section V.C: at p = 2 the MODMD and QPE Trotter depth exponents coincide."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.modmd_depth_exponent_lt_qpe",
+          "coverage": "full",
+          "note": "Section V.C: the MODMD Trotter depth exponent 2/3 + 5/(3p) is strictly smaller than the QPE exponent 1 + 1/p for p > 2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.quotedTotalShots_seven_le",
+          "coverage": "full",
+          "note": "For the I = 7 pool the quoted MODMD count 2(K + d) log(I) ε_noise⁻² is less than four times the single-observable count (K + d) ε_noise⁻²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.totalShots_le",
+          "coverage": "partial_support",
+          "note": "The total shot budget (K + d)·medianShotBudget |Z| (6B) ε δ is at most (K + d)·612·(B/ε²)·log₄(2|Z|/δ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence.two_log_seven_lt_four",
+          "coverage": "full",
+          "note": "The factor 2 log(I) < 4 quoted in Section V.B for the I = 7 observable pool of Fig. 2."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "462ec8379a117899877057d6e1c51b25215fc3c8"
+  }
+}

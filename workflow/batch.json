@@ -207,6 +207,24 @@
       ]
     },
     {
+      "paper_id": "ModmdShadow25",
+      "arxiv_id": "2409.13691",
+      "qatlas_id": "qa_01m0qvgx64wmr1mrq4yfk24p17",
+      "title": "Efficient Measurement-Driven Eigenenergy Estimation with Classical Shadows",
+      "source": {
+        "url": "https://arxiv.org/pdf/2409.13691v3",
+        "versioned_arxiv_id": "2409.13691v3",
+        "sha256": "56d6cab7014c17bd6d342c1bfdde280ae0966d4fc28a18bb64a8efcb9b6494fb"
+      },
+      "source_target": "Main Text §§II–IV, Algorithm 1, Table II, Theorems 1–2, Eqs. (1)–(66), Appendices A–E: single-ancilla controlled-evolution superposition circuit |Φ(t)⟩ = (|0,ϕ⊥⟩ + |1,e^{-iHt}ϕ₀⟩)/√2, symmetry-simplified chiral controlled-evolution identity Eq. (11), rank-≤2 Hermitian observables Γ_O (real and imaginary parts Eqs. (7)–(9)), trace-zero and exact Tr(Γ_O²) = 2‖ϕ⊥‖²‖Oϕ₀‖² (2 for Pauli strings, ≤ 2‖κ_i‖₁² for Pauli sums), global Clifford shadow variance ≤ 6‖κ_i‖₁² (Eqs. (50)–(52)) with simultaneous median-of-means O(log(I) max‖κ_i‖₁² ε_noise⁻²) sample complexity, ancilla-projected expectation Eq. (25), depolarizing / Pauli / general mixture noise laws Eqs. (61)–(66); ODMD and MODMD block Hankel / companion matrices Eqs. (5), (12)–(18), (28)–(32), Appendix C characteristic polynomial factorization and decoupled residual bounds, machine-checked Erratum e001 refuting Algorithm 1 Line 7 vs. Eq. (18) on H = Z, O = X, |ϕ₀⟩ = |+⟩ (fidelity 0 vs. 1), and Erratum e002 on Eq. (50) 1/N vs. 1/(2N) and Eq. (D10) q^{j-1} vs. q^{d-1}; Koopman operator K_{Δt} eigenfunctions, empirical L²(μ) Gram matrix B_{mn} exact Dirichlet kernel Eq. (46) and Filter.Tendsto off-diagonal vanishing, harmonic-oscillator circulant Gram eigenvalues {0, N/(K+1)} with intrinsic condition number 1, Appendix E degenerate-subspace effective Gram reduction; Rogers–Szegő q = 1 polynomials W_d(ϑ) = (1 − e^{-iϑ})^d (|W_d| ≤ 1 on [-π/3, π/3] and concavity lower bound ≥ (1 + 3ΔEΔt/(2π))^d), Appendix D.1 exact Theorem 1 ground-state energy error bound Eq. (44)/(D1) and exponential exp(-ΔE t_max) convergence, Appendix D.2–D.3 canonical-angle subspace and Theorem 2 block-Krylov multi-eigenenergy error bound Eq. (49)/(D25) with asymptotic separation over single-observable ODMD; and Trotter / QPE / shadow shot-and-gate resource comparisons Eqs. (53)–(60) & Table II",
+      "module": "QatlibClassicalShadows.Papers.ModmdShadow25.LowRankShadows",
+      "status": "candidate",
+      "supporting_modules": [
+        "QatlibClassicalShadows.Papers.ModmdShadow25.KoopmanGramAndDMD",
+        "QatlibClassicalShadows.Papers.ModmdShadow25.SpectralConvergence"
+      ]
+    },
+    {
       "paper_id": "ProjectedCS25",
       "arxiv_id": "2501.03144",
       "qatlas_id": "qa_01m0qvhfjta9h0qyjb0tsxrn77",
