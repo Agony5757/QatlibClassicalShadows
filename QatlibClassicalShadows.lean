@@ -72,3 +72,6 @@ public import QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.ThreeWireMasks
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout
+public import QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE
+public import QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration
+public import QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO

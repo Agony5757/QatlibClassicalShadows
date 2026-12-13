@@ -73,6 +73,9 @@ import all QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
 import all QatlibClassicalShadows.Papers.MinCliffMUB24.StabilizerAndAlgorithm
 import all QatlibClassicalShadows.Papers.MinCliffMUB24.ThreeWireMasks
 import all QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout
+import all QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE
+import all QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration
+import all QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO
 
 open Lean in
 #eval show CoreM Unit from do
