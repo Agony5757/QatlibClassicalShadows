@@ -55,6 +55,9 @@ import all QatlibClassicalShadows.Papers.EquatStabSh25.UniformDiagonal
 import all QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples
 import all QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals
 import all QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds
+import all QatlibClassicalShadows.Papers.HighPrecShad24.BalancedShadows
+import all QatlibClassicalShadows.Papers.HighPrecShad24.RandomProjectionReduction
+import all QatlibClassicalShadows.Papers.HighPrecShad24.SplittingAndMainTheorem
 import all QatlibClassicalShadows.Papers.HuHamShad21.ChannelAndReconstruction
 import all QatlibClassicalShadows.Papers.HuHamShad21.SampleComplexityAndNonlinear
 import all QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors
