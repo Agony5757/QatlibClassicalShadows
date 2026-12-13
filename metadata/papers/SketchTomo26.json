@@ -1,0 +1,1263 @@
+{
+  "id": "SketchTomo26",
+  "cite_key": "SketchTomo26",
+  "title": "Sketch Tomography: Hybridizing Classical Shadow and Matrix Product State",
+  "authors": [
+    "Xun Tang",
+    "Haoxuan Chen",
+    "Yuehaw Khoo",
+    "Lexing Ying"
+  ],
+  "year": "2026",
+  "arxiv_id": "2512.03333",
+  "source": {
+    "kind": "paper",
+    "sha256": "f7bab56ed52e86bbc81bd8015ad345112718664c525281506abe7082c1ffc467",
+    "url": "https://arxiv.org/pdf/2512.03333v2",
+    "version": "v2"
+  },
+  "claims": [
+    {
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "id": "c001",
+      "kind": "proposition",
+      "locator": "PDF p. 4, Sec. 2.1, Proposition 1; formal version in Appendix D, Eqs. (D41)-(D42) (Proposition 5), with the observable-error reading of the following paragraph",
+      "statement": "Upper bound: let ρ be the density matrix of a matrix product state on n qubits (tensor-train coefficients per Definition 1/Assumption 1, sketch tensors per Definition 2 satisfying Assumptions 2-3) with n sufficiently large (n > L², L = ⌈log2 r_max⌉), and let ρ̃ be the output of the sketch-tomography procedure (Algorithm 1) whose observable estimates come from B random Pauli measurements with W = 2 log(12 n r̃²_max/δ) median blocks. For ε, δ ∈ (0, 1), a sample size B ≥ O(n² log(n/δ) ε^{−2}) (the formal constant of (D42): 128 n² c_G^{2L} c_F² c_S r²_max c_Z² (c_G² + 4) ε^{−2}) ensures ∥ρ − ρ̃∥_F / ∥ρ∥_F ≤ ε with probability 1 − δ (for pure states ∥ρ∥_F = 1, so ∥ρ − ρ̃∥_F < ε as in Proposition 1); consequently ρ̃ enjoys an accurate approximation on global observables: |tr(O(ρ̃ − ρ))| ≤ ∥O∥_F ∥ρ̃ − ρ∥_F ≤ ε∥O∥_F∥ρ∥_F regardless of whether O is local or global."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "id": "c002",
+      "kind": "proposition",
+      "locator": "PDF p. 5, Sec. 2.2, Proposition 2; formal version in Appendix F, Proposition 6, Eq. (F50) with the reading of Remark 2",
+      "statement": "Information-theoretic lower bound: consider estimating a quantum state using the classical shadow protocol based on random Pauli measurements. For the class M_n(r, 1) of n-qubit density matrices admitting a tensor-train representation (Definition 4, Eq. (F48)) with bounded internal ranks r_k ≤ r (r ≥ 2 a constant) and ∥ρ∥_F ≤ 1, and any estimator Θ̂ mapping B shadow estimations {ρ̂(i)}_{i=1}^B to a 2^n × 2^n matrix, the minimax expected Frobenius error satisfies inf_Θ̂ sup_{ρ ∈ M_n(r,1)} E‖Θ̂ − ρ‖_F ≳ √(n/B) under the assumption B ≥ n (Eq. (F50)); hence for any error tolerance ε there exists a matrix product state requiring at least (order) n/ε² measurements to obtain an estimator ρ̃ with ∥ρ̃ − ρ‖_F ≤ ε (Proposition 2 with Remark 2)."
+    },
+    {
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "id": "c003",
+      "kind": "proposition",
+      "locator": "PDF p. 19-21, Appendix D.2, Proposition 3 with Eqs. (D20)-(D23) and the shadow-norm constant",
+      "statement": "Sketch-estimation error (Proposition 3): let δ, ε ∈ (0, 1), r̃_max = max_k r̃_k, W = 2 log(12 n r̃²_max/δ) median blocks, each ρ̂_w a classical-shadow approximator formed from B measurements, and {S_<k, S_>k} sketch tensors satisfying Assumption 2. Then there exists a problem-independent constant c_S (the derivation gives ∥L^ζ_k σ^i_k R^µ_k∥_shadow ≤ 4^{D1+1/4} D2² and c_S = 68·16^{D1} D2⁴) such that B ≥ c_S/ε² ensures that, jointly with probability 1 − δ, every sketch entry is estimated to accuracy ε: |Z_k(ζ,µ) − Ẑ_k(ζ,µ)| ≤ ε for all k = 1..n−1 and |B_k(ζ,i_k,µ) − B̂_k(ζ,i_k,µ)| ≤ ε for all k = 1..n."
+    },
+    {
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "id": "c004",
+      "kind": "proposition",
+      "locator": "PDF p. 21-23, Appendix D.3, Proposition 4 with Eqs. (D24)-(D25) (Theorem 4), via Lemma 1",
+      "statement": "Local (component-wise) error bound (Proposition 4): let ρ satisfy Assumption 1 with sketch tensors satisfying Assumption 2 and Algorithm 1 satisfying Assumption 3. If the classical-shadow sketch estimates satisfy max_k ∥Z_k − Ẑ_k∥ ≤ ε₁, max_k ∥B_k − B̂_k∥_F ≤ ε₂ with ε₁ ≤ (1/2)min_k s_{r_k}(Z_k) (the smallest nonzero singular values), then the recovered tensor components satisfy ∥Ĝ_k − G_k∥²_F ≤ 2c²_Z (c²_G ε₁² + ε₂²) for every k, with c_Z = max(1, max_k 2/s_{r_k}(Z_k)) (PDF p. 22 Eq. (D24)) and c_G = max(1, max_k ∥G_k∥_F); in particular B ≥ 2 c_S r²_max c²_Z (c_G² + 4) ε^{−2} gives max_k ∥Ĝ_k − G_k∥_F ≤ ε with probability 1 − δ (Eq. (D25)/Theorem 4)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c005",
+      "kind": "lemma",
+      "locator": "PDF p. 24-26, Appendix D.4, Lemma 2 with Eq. (D36) and the c_F condition",
+      "statement": "Tensor-train perturbation stability (Lemma 2): let (F_k)_{k=1}^d be tensor components with bounded Frobenius norms (∥F_k∥_F ≤ c_F) whose ranks are controlled so that the smallest nonzero singular value of each gauge-fixing matrix is at least c_L^{-1} (conditions (1)-(2) of the lemma); then for perturbed components (F̂_k) with max_k ∥F̂_k − F_k∥_F small enough, the full tensor-train Frobenius error is controlled by the component errors with the stated amplification constants (the merging step (D41) uses L = ⌈log2 r_max⌉ consecutive components, giving the final global bound (D42))."
+    }
+  ],
+  "summary": "Full Lean 4 formalization of Sketch Tomography (2512.03333v2), directly importing and extending locked Qatlib 5d52b36c ObservableError / SourceStatements, BatchMedianConfidence, and FiniteInformationDivergence: establishes normalized n-qubit Pauli basis orthonormality, completeness, and Parseval isometry; sketched core/bond linear equations (Eqs. (6)–(7), (D26)); Appendix D.2 shadow-norm bounds (Eqs. (D22)–(D23)), observable count ≤ 6 n r̃_max², and simultaneous median-of-means Proposition 3 (c_S = 68·16^{D1} D2⁴); Appendix D.3 perturbed least squares Lemma 1 (exact factor 2), Proposition 4 local error Eq. (D24) (exact c_Z ≥ 2/s_min) and Eq. (D25) calibration; Appendix D.4 Eq. (D36) matrix relative perturbation, discrete Gronwall telescoping recurrence and Lemma 2 TT perturbation stability, Frobenius coin partition n = a L + b(L+1) for n > L², merged-block perturbation Eqs. (D41)–(D44), global Proposition 5 / Proposition 1 guarantee Eq. (D42) (pure-state Frobenius and global observable error), and Filter.Tendsto O(n² log(n/δ) ε⁻²) asymptotic scaling. Formalizes the complete Appendix F minimax lower-bound chain from scratch: complex computational-basis TT class M_n(R, C) with machine-checked Erratum e001 refuting literal real computational-basis cores in Definition 4 Eq. (F48) via Eq. (F58)'s nonreal Y-entry, Lemma 3 tensor-product closure, constructive Lemma 4 universal TT rank ≤ 2^m, Theorem 8 Varshamov–Gilbert packing of 2^m + 1 bitstrings in {0,1}^{8m}, finite log-sum / binary KL data-processing & convexity, Theorem 7 exact Fano Eq. (F56) & Eq. (F70) 1/20 bound, single-qubit packing states (σ, ω) Born-rule matching and KL tensorization Eqs. (F58)–(F69), nearest-neighbor reduction Eq. (F72), Proposition 6 Eq. (F50) minimax lower bound (1/40) √(n / (12800 B)), Proposition 2 lower bound B ≥ n / (20480000 ε²), and the Section 2.2 Filter.Tendsto Θ(n log n) upper-vs-lower scaling gap.",
+  "relations": [],
+  "supplemental_results": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix F Definition 4 (p. 32, Eq. (F48)) defines the bounded-rank tensor-train density-matrix class M_n(r, C) using real-valued computational-basis cores G_k ∈ ℝ^{r_{k-1} × 2 × 2 × r_k}, so every operator represented literally by Eq. (F48) has purely real entries in the computational basis. However, the proof of Proposition 6 constructs the single-qubit packing states σ, ω = (I ∓ √γ X + √(1 - γ) Y)/2 (p. 35, Eq. (F58)), whose Pauli-Y component produces strictly nonzero imaginary off-diagonal entries (σ_{0,1}).im = -(1/2)√(1 - γ) ≠ 0 and (ω_{0,1}).im = -(1/2)√(1 - γ) ≠ 0 for all γ < 1 (and in particular at γ = 1/(1600 B) < 1), so σ and ω cannot admit a literal real computational-basis tensor-train factorization. Allowing complex computational-basis cores G_k ∈ ℂ^{r_{k-1} × 2 × 2 × r_k} (equivalently real Pauli-basis cores as in Section 2.1 Definition 1 / Assumption 1) restores membership ρ_τ ∈ M_n(r, 1) with rank 1 ≤ r for all r ≥ 2 while preserving Lemmas 3–4, Proposition 6, and Proposition 2 (and additionally Lemma 3 is invoked at C_1 = C_2 = 1 in Eq. (F62), outside the strict open interval (0, 1) stated in Lemma 3's prose).",
+      "source": {
+        "locator": "arXiv:2512.03333v2 PDF p. 32, Appendix F, Definition 4 Eq. (F48), vs. p. 35, Eq. (F58).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2512.03333v2",
+          "https://arxiv.org/pdf/2512.03333v2#page=32",
+          "https://arxiv.org/pdf/2512.03333v2#page=35"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2512.03333v2: sigmaState_nonreal_entry proves (sigmaState γ 0 1).im ≠ 0 and (omegaState γ 0 1).im ≠ 0 for every γ < 1; sigmaState_omegaState_eqF58 verifies exact Eq. (F58); and packingState_inTTClass / proposition_6_minimax_lower_bound establish the full Appendix F lower bound over complex computational-basis TT cores ComplexTT."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState_nonreal_entry",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState_omegaState_eqF58",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState_inTTClass",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.dotProduct_le_realVecNorm",
+      "claims": [
+        "c004"
+      ],
+      "note": "Real Cauchy–Schwarz inequality |u · v| ≤ ‖u‖₂ ‖v‖₂ for finite vectors."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD36_matrix_relative_perturbation",
+      "claims": [
+        "c005"
+      ],
+      "note": "Appendix D.4 Eq. (D36): relative Frobenius perturbation ‖(A - Â) B‖_F ≤ (δ_A / s_min) ‖A B‖_F."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD41_merged_block_bound",
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "note": "Appendix D.4 Eq. (D41): L-site merged-block perturbation bound ≤ 2 (L+1) c_G^L ε₃."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD43_chain_frobNorm_le",
+      "claims": [
+        "c005"
+      ],
+      "note": "Appendix D.4 Eq. (D43): submultiplicative Frobenius bound for rectangular real matrix chains."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD44_binomial_perturbation_bound",
+      "claims": [
+        "c005"
+      ],
+      "note": "Appendix D.4 Eq. (D44): binomial perturbation bound (γ + ζ)^K - ζ^K ≤ 2 K γ ζ^(K-1)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.exp_le_one_add_two_mul",
+      "claims": [
+        "c005"
+      ],
+      "note": "Analytic inequality exp(x) ≤ 1 + 2x on [0, 1] used in Lemma 2 linear regime."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.frobenius_coin_partition",
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "note": "Appendix D.4 coin partition n = a L + b(L+1) with (a+b)(L+1) ≤ 2n for n > L²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.leastSquares_orthogonal_residual",
+      "claims": [
+        "c004"
+      ],
+      "note": "First-order orthogonality of real least-squares residuals."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.lemma_1_perturbed_least_squares",
+      "claims": [
+        "c004"
+      ],
+      "note": "Appendix D.3 Lemma 1: perturbed least-squares bound (2/s_min)(ε₁ ‖v‖ + ‖Δb‖)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.lemma_2_telescoping_recurrence",
+      "claims": [
+        "c005"
+      ],
+      "note": "Appendix D.4 Lemma 2 discrete Gronwall telescoping recurrence and linear bound."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.lemma_2_tt_perturbation_stability",
+      "claims": [
+        "c005"
+      ],
+      "note": "Appendix D.4 Lemma 2: tensor-train global perturbation stability."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_1_total_sample_asymptotic",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section 2.1 Proposition 1 Filter.Tendsto scaling W(n) · B(n) = Θ(n² log(n/δ) ε⁻²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_4_calibration_eqD25",
+      "claims": [
+        "c004"
+      ],
+      "note": "Appendix D.3 Proposition 4 Eq. (D25) / Theorem 4 error calibration."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_4_local_deterministic_eqD24",
+      "claims": [
+        "c004"
+      ],
+      "note": "Appendix D.3 Proposition 4 Eq. (D24): local component error ‖Ĝ_k - G_k‖_F² ≤ 2 c_Z² (c_G² ε₁² + ε₂²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_5_global_sketch_tomography",
+      "claims": [
+        "c001"
+      ],
+      "note": "Appendix D.4 Proposition 5 / Proposition 1 Eqs. (D41)–(D42): global Frobenius and observable recovery guarantee."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.pure_state_relative_to_absolute_frob",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proposition 1 pure-state specialization converting relative to absolute Frobenius error."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNormSq_nonneg",
+      "claims": [
+        "c004"
+      ],
+      "note": "Nonnegativity of real matrix squared Frobenius norm."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm_le_of_entrywise",
+      "claims": [
+        "c004"
+      ],
+      "note": "Entrywise-to-Frobenius bound for real matrices."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm_mul_le",
+      "claims": [
+        "c005"
+      ],
+      "note": "Submultiplicativity ‖A B‖_F ≤ ‖A‖_F ‖B‖_F for real matrices."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm_mul_le_of_opBound",
+      "claims": [
+        "c005"
+      ],
+      "note": "Operator-to-Frobenius product bound ‖A B‖_F ≤ C ‖B‖_F."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm_nonneg",
+      "claims": [
+        "c004"
+      ],
+      "note": "Nonnegativity of real matrix Frobenius norm."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm_sq",
+      "claims": [
+        "c004"
+      ],
+      "note": "Squared real matrix Frobenius norm identity."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq_add",
+      "claims": [
+        "c004"
+      ],
+      "note": "Squared Euclidean norm expansion for vector sum."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq_nonneg",
+      "claims": [
+        "c004"
+      ],
+      "note": "Nonnegativity of squared Euclidean vector norm."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq_sub",
+      "claims": [
+        "c004"
+      ],
+      "note": "Squared Euclidean norm expansion for vector difference."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm_add_le",
+      "claims": [
+        "c004"
+      ],
+      "note": "Triangle inequality for real Euclidean vector norm."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm_mulVec_le_frob",
+      "claims": [
+        "c004"
+      ],
+      "note": "Operator norm bounded by Frobenius norm ‖M x‖₂ ≤ ‖M‖_F ‖x‖₂."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm_nonneg",
+      "claims": [
+        "c004"
+      ],
+      "note": "Nonnegativity of real Euclidean vector norm."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm_sq",
+      "claims": [
+        "c004"
+      ],
+      "note": "Squared Euclidean vector norm identity."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm_sub_le",
+      "claims": [
+        "c004"
+      ],
+      "note": "Difference triangle inequality for real Euclidean vector norm."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT.concat_eval",
+      "claims": [
+        "c002"
+      ],
+      "note": "Concatenating two ComplexTT factorizations evaluates to their Kronecker product."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT.ofOperator_eval",
+      "claims": [
+        "c002"
+      ],
+      "note": "Constructive ComplexTT.ofOperator reproduces any m-qubit operator exactly."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT.ofOperator_rank_le",
+      "claims": [
+        "c002"
+      ],
+      "note": "Every internal bond rank of ComplexTT.ofOperator is at most 2^m."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT.rank_last",
+      "claims": [
+        "c002"
+      ],
+      "note": "Boundary TT bond rank condition r_n = 1 in Appendix F Definition 4."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT.rank_zero",
+      "claims": [
+        "c002"
+      ],
+      "note": "Boundary TT bond rank condition r_0 = 1 in Appendix F Definition 4."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_avg_le",
+      "claims": [
+        "c002"
+      ],
+      "note": "Joint convexity (averaging) of binary KL divergence over M pairs."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_convex_two",
+      "claims": [
+        "c002"
+      ],
+      "note": "Two-point joint convexity of binary KL divergence."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_eqF68",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix F Eq. (F68): D_KL(Ber((1-√γ)/2) ‖ Ber((1+√γ)/2)) ≤ 2γ/(1-γ) ≤ 4γ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_fano_decomp",
+      "claims": [
+        "c002"
+      ],
+      "note": "Binary KL decomposition underlying Fano's inequality."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_ge_sq_sub",
+      "claims": [
+        "c002"
+      ],
+      "note": "Binary Pinsker bound (a - b)² ≤ bernoulliKL a b via locked tv_sq_le_kl."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_le_kl",
+      "claims": [
+        "c002"
+      ],
+      "note": "Data processing inequality for binary events: D_KL(Ber(P(E)) ‖ Ber(Q(E))) ≤ D_KL(P ‖ Q)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_mono_inward",
+      "claims": [
+        "c002"
+      ],
+      "note": "Inward monotonicity of binary KL divergence."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_self",
+      "claims": [
+        "c002"
+      ],
+      "note": "Vanishing of binary KL divergence on equal probabilities."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.binary_neg_entropy_ge_neg_log_two",
+      "claims": [
+        "c002"
+      ],
+      "note": "Binary entropy bound h_2(p) ≤ log 2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bitHammingDist_comm",
+      "claims": [
+        "c002"
+      ],
+      "note": "Symmetry of Hamming distance on bitstrings."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bitHammingDist_self",
+      "claims": [
+        "c002"
+      ],
+      "note": "Zero self-distance for Hamming distance."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.card_hammingBall_eq_sum_choose",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact Hamming ball volume ∑_{k < m} C(D, k)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.card_hammingSphere_eq_choose",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact Hamming sphere cardinality C(D, k)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass_compl",
+      "claims": [
+        "c002"
+      ],
+      "note": "Complement probability law P(¬E) = 1 - P(E)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass_eq_one_of_forall",
+      "claims": [
+        "c002"
+      ],
+      "note": "Certain event probability equals 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass_eq_zero_of_forall_not",
+      "claims": [
+        "c002"
+      ],
+      "note": "Impossible event probability equals 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass_le_one",
+      "claims": [
+        "c002"
+      ],
+      "note": "Event probability upper bound P(E) ≤ 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass_mono",
+      "claims": [
+        "c002"
+      ],
+      "note": "Monotonicity of finite event probabilities."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass_nonneg",
+      "claims": [
+        "c002"
+      ],
+      "note": "Nonnegativity of finite event probabilities."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.fano_core_bernoulliKL",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact binary-KL Fano core inequality bernoulliKL(1 - p_err, p_err / M) ≤ α."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.fano_eqF70_one_twentieth",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix F Eq. (F70): uniform 1/20 Fano lower bound at M = 2^m and α = 8m/400."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.fano_standard_lower",
+      "claims": [
+        "c002"
+      ],
+      "note": "Standard Fano minimax error lower bound 1 - (α + log 2) / log M."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.finDist_markov",
+      "claims": [
+        "c002"
+      ],
+      "note": "Markov's inequality for nonnegative observables on FinDist."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.frobNormSq_kronOp",
+      "claims": [
+        "c002"
+      ],
+      "note": "Multiplicativity of squared Frobenius norm under Kronecker products."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.frobNorm_kronOp",
+      "claims": [
+        "c002"
+      ],
+      "note": "Multiplicativity of Frobenius norm under Kronecker products."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.hsInner_kronOp",
+      "claims": [
+        "c002"
+      ],
+      "note": "Multiplicativity of Hilbert–Schmidt inner product under Kronecker products."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.hsInner_productDensity",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact product formula for Hilbert–Schmidt inner product of n-qubit product states."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.hsInner_sigma_omega",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact overlap ⟨σ, ω⟩ = 1 - γ for Appendix F Eq. (F58) packing states."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.isDensityOperator_kronOp",
+      "claims": [
+        "c002"
+      ],
+      "note": "Kronecker product preserves density operators."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kl_independentSampleLaw",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact tensorization D_KL(⊗_ℓ p_ℓ ‖ ⊗_ℓ q_ℓ) = ∑_ℓ D_KL(p_ℓ ‖ q_ℓ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kl_shadowDatasetLaw_eqF69",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix F Eqs. (F66)–(F69): B-shot n-qubit KL bound D_KL(P_τ ‖ P_0) ≤ 4 n B γ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kl_singleQubitPauli_sigma_omega",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix F Eq. (F68): single-qubit random Pauli KL divergence D_KL(P_σ ‖ P_ω) ≤ 4γ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kronOp_apply",
+      "claims": [
+        "c002"
+      ],
+      "note": "Entrywise Kronecker product identity aligned with bitEquiv."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.lemma_3_tt_tensor_product",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix F Lemma 3: tensor-product closure of ComplexTT class M_{n1+n2}(max(R1,R2), C1 C2)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.lemma_4_tt_universal_rank_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix F Lemma 4: every m-qubit density matrix belongs to M_m(2^m, ‖ρ‖_F)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.lemma_4_unfolding_rank_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix F Lemma 4 unfolding matrix rank bound ≤ 2^m."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.log_one_add_div_one_sub_le",
+      "claims": [
+        "c002"
+      ],
+      "note": "Analytic inequality log((1+t)/(1-t)) ≤ 2t/(1 - t²) on [0, 1)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.log_sum_ineq",
+      "claims": [
+        "c002"
+      ],
+      "note": "Finite log-sum inequality for klTerm."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.matCast_apply",
+      "claims": [
+        "c002"
+      ],
+      "note": "Entrywise evaluation of index-cast matrices."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.matCast_mul",
+      "claims": [
+        "c002"
+      ],
+      "note": "Multiplicativity of index-cast matrices."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.matCast_one",
+      "claims": [
+        "c002"
+      ],
+      "note": "Identity preservation under matrix index cast."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.nearestNeighbor_reduction_eqF72",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix F Eq. (F72): nearest-neighbor reduction from Frobenius estimation to hypothesis testing."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.omegaState_isPureDensityOperator",
+      "claims": [
+        "c002"
+      ],
+      "note": "Purity and unit Frobenius norm of single-qubit packing state ω(γ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState_frobNormSq_sub",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact squared Frobenius separation ‖ρ_τ1 - ρ_τ2‖_F² = 2 - 2 (1 - γ)^{d_H(τ1, τ2)}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState_inTTClass",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix F Eq. (F62): packing states ρ_τ lie in M_n(r, 1) with ‖ρ_τ‖_F = 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState_separation_eqF65",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix F Eq. (F65): Frobenius separation ‖ρ_j - ρ_k‖_F ≥ √(γ n / 8)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.pow_one_sub_le_one_sub_half_mul",
+      "claims": [
+        "c002"
+      ],
+      "note": "Elementary Bernoulli-type upper bound (1 - t)^k ≤ 1 - k t / 2 for k t ≤ 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.prob_le_eventMass",
+      "claims": [
+        "c002"
+      ],
+      "note": "Single-outcome lower bound on finite event mass."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity_inTTClass",
+      "claims": [
+        "c002"
+      ],
+      "note": "Every n-qubit product of unit-Frobenius density matrices lies in M_n(R, 1) for R ≥ 2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity_one_eq_submatrix",
+      "claims": [
+        "c002"
+      ],
+      "note": "Single-qubit product density matrix identification."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity_one_inTTClass",
+      "claims": [
+        "c002"
+      ],
+      "note": "Base-case TT class membership for 1-qubit product densities."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity_succ",
+      "claims": [
+        "c002"
+      ],
+      "note": "Inductive Kronecker-product decomposition of n-qubit product densities."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_1_vs_2_asymptotic_gap",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Section 2.2 Filter.Tendsto ratio quantifying the Θ(n log n) gap between Propositions 1 and 2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_2_sample_complexity_lower_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section 2.2 Proposition 2 & Remark 2: sample-complexity lower bound B ≥ n / (20480000 ε²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_6_minimax_lower_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix F Proposition 6 Eq. (F50): minimax lower bound (1/40) √(n / (12800 B))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.shadowDatasetLaw_pos",
+      "claims": [
+        "c002"
+      ],
+      "note": "Strict positivity of B-shot n-qubit random-Pauli dataset distributions for 0 < γ < 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState_isPureDensityOperator",
+      "claims": [
+        "c002"
+      ],
+      "note": "Purity and unit Frobenius norm of single-qubit packing state σ(γ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState_nonreal_entry",
+      "claims": [
+        "c002"
+      ],
+      "note": "Machine-checked Erratum e001 witness: strictly nonzero imaginary entry in σ(γ) and ω(γ) for γ < 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState_omegaState_eqF58",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix F Eq. (F58): exact Pauli-basis expansion of packing states σ(γ), ω(γ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.singleQubitPauliLaw_matches_born",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact agreement of single-qubit measurement laws with the quantum Born rule."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.singleQubitPauliLaw_pos",
+      "claims": [
+        "c002"
+      ],
+      "note": "Strict positivity of single-qubit Pauli outcome laws for 0 < γ < 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sum_choose_lt_two_pow_seven_mul",
+      "claims": [
+        "c002"
+      ],
+      "note": "Binomial tail bound ∑_{k < m} C(8m, k) < 2^{7m} driving Varshamov–Gilbert."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.theorem_7_fano_method",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix F Theorem 7 Eq. (F56): exact Fano lower bound √M/(1+√M) (1 - 3α/log M - 1/(2 log M))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.theorem_8_varshamov_gilbert",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix F Theorem 8: Varshamov–Gilbert packing of 2^m + 1 bitstrings in {0,1}^{8m} at Hamming distance ≥ m."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.batchMass_exists_le_sum",
+      "claims": [
+        "c003"
+      ],
+      "note": "Finite union bound over indexed failure events on batch median-of-means records."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.frobNormSq_eq_sum_pauliCoeff_sq",
+      "claims": [
+        "c001"
+      ],
+      "note": "Parseval isometry ‖ρ‖_F² = ∑_α C_α² for Hermitian n-qubit operators."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.medianOfMeans_simultaneous_confidence",
+      "claims": [
+        "c003"
+      ],
+      "note": "Simultaneous median-of-means concentration via locked Qatlib BatchMedianConfidence."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli_conjTranspose_mul_self",
+      "claims": [
+        "c001"
+      ],
+      "note": "Normalized single-qubit Pauli square identity (P_a)† P_a = (1/2) I."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli_entry_completeness",
+      "claims": [
+        "c001"
+      ],
+      "note": "Single-qubit normalized Pauli entrywise completeness identity."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli_frobNormSq",
+      "claims": [
+        "c001"
+      ],
+      "note": "Unit Frobenius norm squared of normalized single-qubit Paulis."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli_hsInner",
+      "claims": [
+        "c001"
+      ],
+      "note": "Hilbert–Schmidt orthonormality of single-qubit normalized Paulis."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli_isHermitian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Hermiticity of single-qubit normalized Pauli operators."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.observable_error_from_relative_frob",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section 2.1 observable-error transfer |Tr(O(ρ̃ - ρ))| ≤ ε ‖O‖_F ‖ρ‖_F."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliBasis_hsInner",
+      "claims": [
+        "c001"
+      ],
+      "note": "Hilbert–Schmidt orthonormality of the 4^n n-qubit Pauli basis."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliBasis_isHermitian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Hermiticity of all n-qubit normalized Pauli basis elements."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand_frobNormSq",
+      "claims": [
+        "c001"
+      ],
+      "note": "Frobenius norm squared equals sum of squared Pauli coefficients."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand_isHermitian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Real Pauli expansions yield Hermitian n-qubit operators."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand_pauliCoeff_of_hermitian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Completeness of the normalized n-qubit Pauli expansion on Hermitian matrices."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand_sub",
+      "claims": [
+        "c001"
+      ],
+      "note": "Linearity of Pauli expansion under subtraction."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand_sub_frobNorm",
+      "claims": [
+        "c001"
+      ],
+      "note": "Frobenius difference isometry ‖pauliExpand C₁ - pauliExpand C₂‖_F = ‖C₁ - C₂‖₂."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.proposition_3_sketch_estimation",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix D.2 Proposition 3: simultaneous ε-accuracy of all sketch entries with probability ≥ 1 - δ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.shadow_norm_B_eqD23",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix D.2 Eq. (D23): core-sketch shadow-norm bound 4^{D1 + 1/4} D2² and variance constant 2·16^{D1} D2⁴."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.shadow_norm_Z_eqD22",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix D.2 Eq. (D22): bond-sketch shadow-norm bound 4^{D1} D2²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_assumption3_eqD26",
+      "claims": [
+        "c004"
+      ],
+      "note": "Appendix D.3 Eq. (D26): row-wise linear system G_k Z_k = B_k under Assumption 3."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_bond_factorization_eq7",
+      "claims": [
+        "c004"
+      ],
+      "note": "Eq. (7): exact associativity of sketched bond equations."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_linear_system_eq6",
+      "claims": [
+        "c004"
+      ],
+      "note": "Eq. (6): exact associativity of sketched core equations."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_observable_count_le",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix D.2 total sketch observable count bound ≤ 6 n r̃_max²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.ttChainPrefix_succ",
+      "claims": [
+        "c004"
+      ],
+      "note": "Recursive prefix contraction step for real Pauli-basis tensor trains."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.upstream_observable_error_bridge",
+      "claims": [
+        "c001"
+      ],
+      "note": "Direct bridge importing locked upstream Qatlib ObservableErrorBound."
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Complete non-asymptotic upper-bound and information-theoretic lower-bound framework for Sketch Tomography (2512.03333v2 §§2.1–2.2, Appendices D and F, Propositions 1–6, Lemmas 1–4, Theorems 7–8, Eqs. (6)–(7), (D20)–(D44), (F48)–(F74)): direct reuse of locked Qatlib 5d52b36c ObservableError / SourceStatements and relative-Frobenius observable error transfer; normalized n-qubit Pauli basis orthonormality, completeness, and Parseval isometry ‖ρ̃ - ρ‖_F = ‖C̃ - C‖₂; sketch linear systems Eqs. (6)–(7)/(D26), shadow-norm bounds Eqs. (D22)–(D23), observable count ≤ 6 n r̃_max², and median-of-means simultaneous sketch estimation Proposition 3 (c_S = 68·16^{D1} D2⁴); perturbed least squares Lemma 1 (exact factor 2), local component error Proposition 4 Eq. (D24) (exact c_Z ≥ 2 / s_min) and Eq. (D25) calibration; Appendix D.4 Eq. (D36) relative perturbation, telescoping recurrence & Lemma 2 tensor-train perturbation stability, Frobenius coin partition n = a L + b(L+1) for n > L², merged-block perturbation Eq. (D41)/(D43)–(D44), and global Proposition 5 / Proposition 1 guarantee Eq. (D42) (pure-state ‖ρ̃ - ρ‖_F ≤ ε and global observable error); and complete from-scratch Appendix F minimax lower bound: complex computational-basis tensor-train class M_n(R, C) (with machine-checked Erratum e001 refuting literal real computational-basis cores in Definition 4 Eq. (F48) via Eq. (F58)'s nonreal Y-component), Lemma 3 tensor-product closure, constructive Lemma 4 universal TT rank ≤ 2^m, Theorem 8 Varshamov–Gilbert packing of size 2^m + 1 in {0,1}^{8m}, finite log-sum / binary KL data-processing & convexity, Theorem 7 exact Fano Eq. (F56) & Eq. (F70) 1/20 bound, single-qubit packing states (σ, ω) Born-rule matching and KL tensorization Eqs. (F58)–(F69), nearest-neighbor reduction Eq. (F72), Proposition 6 Eq. (F50) minimax lower bound (1/40) √(n / (12800 B)), and Proposition 2 sample-complexity lower bound B ≥ n / (20480000 ε²).",
+      "boundary": "All Pauli Parseval identities, sketch linear equations, shadow-norm bounds, simultaneous median-of-means sketch estimation (Proposition 3), perturbed least squares (Lemma 1), local component error and calibration (Proposition 4 Eqs. (D24)–(D25)), matrix relative perturbation (Eq. (D36)), telescoping recurrence and TT perturbation stability (Lemma 2), Frobenius coin partition and merged-block bounds (Eqs. (D41)–(D44)), global sketch tomography (Proposition 5 / Proposition 1) and observable-error transfer, and the entire Appendix F minimax lower-bound chain (Lemmas 3–4, Varshamov–Gilbert Theorem 8, exact Fano Theorem 7, Erratum e001 witness, Born-rule matching, KL tensorization, Proposition 6, and Proposition 2) are proved in Lean 4 using only propext, Classical.choice, and Quot.sound, directly reusing locked Qatlib 5d52b36c ObservableError / SourceStatements, BatchMedianConfidence, and FiniteInformationDivergence. Remaining boundaries: in Proposition 3, the Huang–Kueng–Preskill random-Pauli single-snapshot variance bound 2·16^{D1} D2⁴ derived from the verified shadow-norm bound enters as an explicit finite-distribution variance hypothesis; in Proposition 5, Algorithm 1's truncated-SVD gauge fixing (Assumptions 2–3 and Lemma 2's unfolding singular-value bound c_F) enters as the explicit local-to-global perturbation hypothesis on the estimator C_est; Proposition 6 / Proposition 2 restricts to n = 8m ≥ 8 matching Varshamov–Gilbert divisibility (Remark 1) and uses complex computational-basis cores ComplexTT per Erratum e001; and Section 4 numerical experiments are outside formal theorem scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD36_matrix_relative_perturbation",
+          "coverage": "full",
+          "note": "Appendix D.4 Eq. (D36): relative Frobenius perturbation ‖(A - Â) B‖_F ≤ (δ_A / s_min) ‖A B‖_F."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD41_merged_block_bound",
+          "coverage": "full",
+          "note": "Appendix D.4 Eq. (D41): L-site merged-block perturbation bound ≤ 2 (L+1) c_G^L ε₃."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD43_chain_frobNorm_le",
+          "coverage": "full",
+          "note": "Appendix D.4 Eq. (D43): submultiplicative Frobenius bound for rectangular real matrix chains."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD44_binomial_perturbation_bound",
+          "coverage": "full",
+          "note": "Appendix D.4 Eq. (D44): binomial perturbation amplification (γ + ζ)^K - ζ^K ≤ 2 K γ ζ^(K-1)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.frobenius_coin_partition",
+          "coverage": "full",
+          "note": "Appendix D.4 coin partition n = a L + b (L+1) with (a+b)(L+1) ≤ 2n for all n > L²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.leastSquares_orthogonal_residual",
+          "coverage": "full",
+          "note": "First-order orthogonality of least-squares residuals."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.lemma_1_perturbed_least_squares",
+          "coverage": "full",
+          "note": "Appendix D.3 Lemma 1: perturbed least-squares error bound (2 / s_min)(ε₁ ‖v‖ + ‖Δb‖) for ε₁ ≤ s_min / 2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.lemma_2_telescoping_recurrence",
+          "coverage": "full",
+          "note": "Appendix D.4 Lemma 2 core: discrete Gronwall telescoping recurrence b_k ≤ α(1+α)^k D_norm and linear regime ≤ 2 d α D_norm."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.lemma_2_tt_perturbation_stability",
+          "coverage": "restricted",
+          "note": "Appendix D.4 Lemma 2: tensor-train global perturbation stability ‖D_d - D_0‖₂ ≤ 2 d c_F ε ‖D_0‖₂ under step-relative perturbations."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_4_calibration_eqD25",
+          "coverage": "full",
+          "note": "Appendix D.3 Proposition 4 Eq. (D25) / Theorem 4 calibration ε̃ = ε / √(2 c_Z² r_max² (c_G² + 4))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_4_local_deterministic_eqD24",
+          "coverage": "full",
+          "note": "Appendix D.3 Proposition 4 Eq. (D24): ‖Ĝ_k - G_k‖_F² ≤ 2 c_Z² (c_G² ε₁² + ε₂²) with exact c_Z ≥ 2 / s_min."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_5_global_sketch_tomography",
+          "coverage": "restricted",
+          "note": "Proposition 5 / Proposition 1 Eqs. (D41)–(D42): joint relative Frobenius error ≤ ε and global observable error ≤ ε ‖O‖_F ‖ρ‖_F with probability ≥ 1 - δ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.pure_state_relative_to_absolute_frob",
+          "coverage": "full",
+          "note": "Proposition 1 pure-state specialization: ‖ρ‖_F = 1 converts relative error to ‖ρ̃ - ρ‖_F ≤ ε."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.fano_eqF70_one_twentieth",
+          "coverage": "full",
+          "note": "Appendix F Eq. (F70): uniform 1/20 Fano lower bound for M = 2^m and α = 8m/400."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kl_shadowDatasetLaw_eqF69",
+          "coverage": "full",
+          "note": "Appendix F Eqs. (F66)–(F69): B-shot n-qubit KL bound D_KL(P_τ ‖ P_0) ≤ 4 n B γ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.lemma_3_tt_tensor_product",
+          "coverage": "full",
+          "note": "Appendix F Lemma 3: tensor-product closure of ComplexTT class M_{n1+n2}(max(R1,R2), C1 C2)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.lemma_4_tt_universal_rank_bound",
+          "coverage": "full",
+          "note": "Appendix F Lemma 4: constructive ComplexTT.ofOperator placing every m-qubit density matrix in M_m(2^m, ‖ρ‖_F)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.lemma_4_unfolding_rank_bound",
+          "coverage": "full",
+          "note": "Appendix F Lemma 4 unfolding rank bound ≤ min(4^k, 4^(m-k)) ≤ 2^m."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState_inTTClass",
+          "coverage": "full",
+          "note": "Appendix F Eq. (F62): every packing state ρ_τ belongs to M_n(r, 1) for r ≥ 2 with ‖ρ_τ‖_F = 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState_separation_eqF65",
+          "coverage": "full",
+          "note": "Appendix F Eq. (F65): Frobenius separation ‖ρ_j - ρ_k‖_F ≥ √(γ n / 8) for all distinct packing indices."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_2_sample_complexity_lower_bound",
+          "coverage": "restricted",
+          "note": "Section 2.2 Proposition 2 & Remark 2: sample-complexity lower bound B ≥ n / (20480000 ε²) over all estimators."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_6_minimax_lower_bound",
+          "coverage": "restricted",
+          "note": "Appendix F Proposition 6 Eq. (F50): minimax lower bound 𝔼‖Θ̂ - ρ_τ‖_F ≥ (1/40) √(n / (12800 B)) for n = 8m, B ≥ n, r ≥ 2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState_nonreal_entry",
+          "coverage": "full",
+          "note": "Machine-checked Erratum e001 witness: (σ 0 1).im ≠ 0 for γ < 1 refuting literal real computational-basis TT cores in Definition 4 Eq. (F48)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState_omegaState_eqF58",
+          "coverage": "full",
+          "note": "Appendix F Eq. (F58): exact Pauli decomposition of packing states σ, ω = (I ∓ √γ X + √(1-γ) Y)/2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.singleQubitPauliLaw_matches_born",
+          "coverage": "full",
+          "note": "Exact verification that singleQubitPauliLawSigma/Omega match the quantum Born rule (1/3)(1 ± Re Tr(P_b ρ))/2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.theorem_7_fano_method",
+          "coverage": "full",
+          "note": "Appendix F Theorem 7 Eq. (F56): exact Fano lower bound √M/(1+√M) (1 - 3α/log M - 1/(2 log M))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.theorem_8_varshamov_gilbert",
+          "coverage": "full",
+          "note": "Appendix F Theorem 8: Varshamov–Gilbert packing of 2^m + 1 bitstrings in {0,1}^{8m} at Hamming distance ≥ m."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.frobNormSq_eq_sum_pauliCoeff_sq",
+          "coverage": "full",
+          "note": "Parseval isometry ‖ρ‖_F² = ∑_α C_α² linking operator Frobenius norm to Pauli coefficient ℓ₂ norm."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.medianOfMeans_simultaneous_confidence",
+          "coverage": "full",
+          "note": "Simultaneous median-of-means concentration over arbitrary finite observable families via locked BatchMedianConfidence."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.observable_error_from_relative_frob",
+          "coverage": "full",
+          "note": "Section 2.1 observable-error transfer |Tr(O(ρ̃ - ρ))| ≤ ‖O‖_F ‖ρ̃ - ρ‖_F ≤ ε ‖O‖_F ‖ρ‖_F."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand_pauliCoeff_of_hermitian",
+          "coverage": "full",
+          "note": "Exact completeness of the normalized n-qubit Pauli basis on all Hermitian operators."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand_sub_frobNorm",
+          "coverage": "full",
+          "note": "Exact Frobenius difference isometry ‖ρ̃ - ρ‖_F = ‖C̃ - C‖₂."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.proposition_3_sketch_estimation",
+          "coverage": "restricted",
+          "note": "Appendix D.2 Proposition 3: simultaneous ε-accuracy of all Z_k and B_k sketch entries with W ≥ 2 log(12 n r̃_max² / δ) and B ≥ c_S / ε²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.shadow_norm_B_eqD23",
+          "coverage": "full",
+          "note": "Appendix D.2 Eq. (D23): shadow-norm bound ≤ 4^{D1 + 1/4} D2² and square 2·16^{D1} D2⁴ for core-sketch observables B_k."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.shadow_norm_Z_eqD22",
+          "coverage": "full",
+          "note": "Appendix D.2 Eq. (D22): shadow-norm bound ≤ 4^{D1} D2² for bond-sketch observables Z_k."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_assumption3_eqD26",
+          "coverage": "full",
+          "note": "Appendix D.3 Eq. (D26): row-wise linear system G_k Z_k = B_k under Assumption 3 gauge fixing."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_bond_factorization_eq7",
+          "coverage": "full",
+          "note": "Eq. (7): exact associativity of sketched bond equations S_≤k C_≤k C_>k S_>k."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_linear_system_eq6",
+          "coverage": "full",
+          "note": "Eq. (6): exact associativity of sketched core equations S_<k C_<k G_k C_>k S_>k."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_observable_count_le",
+          "coverage": "full",
+          "note": "Appendix D.2 union-bound observable count (n-1) r̃_max² + 4 n r̃_max² ≤ 6 n r̃_max²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.upstream_observable_error_bridge",
+          "coverage": "full",
+          "note": "Direct bridge reusing locked Qatlib ObservableErrorBound."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "B",
+      "target": "Sample-complexity scaling in system size n and precision ε across Sections 2.1–2.2 and Appendices D & F: Proposition 1 / Proposition 5 total measurement upper bound W(n) · B(n) = Θ(n² log(n/δ) ε⁻²), Proposition 2 / Proposition 6 minimax error lower bound Ω(√(n/B)) and sample-complexity lower bound Ω(n ε⁻²), and the explicit Θ(n log n) ratio separating the upper and lower bounds in Section 2.2.",
+      "boundary": "Both asymptotic regimes and their ratio are formally proved via Filter.Tendsto and explicit finite-n inequalities: proposition_1_total_sample_asymptotic proves W(n)·B_prop5(n) / (n² log n / ε²) → 2 C_const; proposition_6_minimax_lower_bound and proposition_2_sample_complexity_lower_bound establish exact Ω(√(n/B)) and Ω(n ε⁻²) lower bounds for all n = 8m ≥ 8, B ≥ n, r ≥ 2; and proposition_1_vs_2_asymptotic_gap proves the exact Filter.Tendsto limit showing the upper-to-lower ratio scales as Θ(n log n). Empirical scaling curves in Section 4 are outside formal theorem scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_1_total_sample_asymptotic",
+          "coverage": "full",
+          "note": "Exact Filter.Tendsto scaling: W(n) · prop5BlockBudget(n) / (n² log n / ε²) → 2 C_const, establishing O(n² log(n/δ) ε⁻²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_1_vs_2_asymptotic_gap",
+          "coverage": "full",
+          "note": "Section 2.2 exact Filter.Tendsto ratio quantifying the Θ(n log n) upper-vs-lower sample-complexity gap."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_2_sample_complexity_lower_bound",
+          "coverage": "restricted",
+          "note": "Exact Ω(n/ε²) measurement lower bound n / (20480000 ε²) ≤ B for n = 8m, B ≥ n, r ≥ 2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_6_minimax_lower_bound",
+          "coverage": "restricted",
+          "note": "Exact Ω(√(n/B)) minimax Frobenius lower bound with explicit constant 1/(40 √12800) for n = 8m, B ≥ n, r ≥ 2."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The paper constructs no quantum circuit: it consumes classical-shadow data produced by standard random single-qubit Pauli measurements and performs classical tensor-network postprocessing, so gate-level quantum circuit results (gate counts, circuit depth, ansatz synthesis) are outside its scope (consistent with locked reference Metadata v4.0.4)."
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Explicit non-asymptotic measurement-budget and median-block accounting across Propositions 1–6: total sketch observable count ≤ 6 n r̃_max², median-of-means block count W = 2 log(12 n r̃_max² / δ), Proposition 3 sketch block budget B ≥ c_S / ε² (c_S = 68·16^{D1} D2⁴), Proposition 4 local calibration budget B ≥ 2 c_S r_max² c_Z² (c_G² + 4) / ε² (Eq. (D25)), Proposition 5 / Proposition 1 global block budget B ≥ 128 n² c_G^{2L} c_F² c_S r_max² c_Z² (c_G² + 4) / ε² (Eq. (D42)), and Proposition 2 / Remark 2 information-theoretic lower bound B ≥ n / (20480000 ε²).",
+      "boundary": "All explicit finite-sample measurement budgets, median-block counts, observable counts, and lower-bound measurement requirements with exact constants are formally proved across Propositions 1–6. Classical truncated-SVD postprocessing runtime FLOP counts for Algorithm 1 are not theorem-level obligations in the formal model.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_4_calibration_eqD25",
+          "coverage": "full",
+          "note": "Exact Eq. (D25) calibration factor yielding B ≥ 2 c_S r_max² c_Z² (c_G² + 4) / ε² when combined with Proposition 3."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_5_global_sketch_tomography",
+          "coverage": "restricted",
+          "note": "Exact Eq. (D42) block budget prop5BlockBudget = 128 n² c_G^{2L} c_F² c_S r_max² c_Z² (c_G² + 4) / ε² and W ≥ 2 log(12 n r_max² / δ) blocks."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_2_sample_complexity_lower_bound",
+          "coverage": "restricted",
+          "note": "Explicit measurement lower bound B ≥ n / (20480000 ε²) over all estimators for n = 8m ≥ 8, B ≥ n, r ≥ 2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.proposition_3_sketch_estimation",
+          "coverage": "restricted",
+          "note": "Exact Proposition 3 measurement budget W ≥ 2 log(12 n r̃_max² / δ) and B ≥ c_S / ε² with c_S = 68·16^{D1} D2⁴."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_observable_count_le",
+          "coverage": "full",
+          "note": "Total sketch observable count (n-1) r̃_max² + 4 n r̃_max² ≤ 6 n r̃_max²."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "b9afd328845ce9fb232ff317911299f381b047b7"
+  }
+}

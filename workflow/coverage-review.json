@@ -6330,6 +6330,663 @@
           "reason": "Proves explicit finite-sample copy-complexity budgets with exact constants across unprojected CS, general PCS, simplex PCS (Frobenius 4^n & trace 8^n), LR-PCS (Frobenius 2^n r & trace 2^n r²), approximate TT-SVD MPO-PCS (n² D² log n), and optimal MPO-PCS (n D² log n)."
         }
       }
+    },
+    "SketchTomo26": {
+      "source": {
+        "url": "https://arxiv.org/pdf/2512.03333v2",
+        "versioned_arxiv_id": "2512.03333v2",
+        "sha256": "f7bab56ed52e86bbc81bd8015ad345112718664c525281506abe7082c1ffc467"
+      },
+      "source_file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+      "source_file_sha256": "0c49f5265d0104d7a1beff533a31970bbdc70f81d201b99d8d3ee9f2f36070c8",
+      "candidate_bindings": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.dotProduct_le_realVecNorm",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem dotProduct_le_realVecNorm : ∀ {ι : Type u_1} [inst : Fintype ι] (u v : ι → ℝ),\n  |u ⬝ᵥ v| ≤\n    QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm u *\n      QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm v"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD36_matrix_relative_perturbation",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem eqD36_matrix_relative_perturbation : ∀ {m : Type u_1} {r : Type u_2} {L : Type u_3} [inst : Fintype m] [inst_1 : Fintype r] [inst_2 : Fintype L]\n  (A Ahat : Matrix m r ℝ) (B : Matrix r L ℝ) {s_min δ_A : ℝ},\n  0 < s_min →\n    0 ≤ δ_A →\n      (∀ (v : r → ℝ),\n          s_min * QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm v ≤\n            QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm (A.mulVec v)) →\n        (∀ (v : r → ℝ),\n            QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm\n                ((A - Ahat).mulVec v) ≤\n              δ_A * QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm v) →\n          QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm ((A - Ahat) * B) ≤\n            δ_A / s_min *\n              QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm (A * B)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD41_merged_block_bound",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem eqD41_merged_block_bound : ∀ {K L : ℕ},\n  1 ≤ K →\n    K ≤ L + 1 →\n      ∀ {c_G ε₃ : ℝ}, 1 ≤ c_G → 0 ≤ ε₃ → ε₃ ≤ c_G / ↑(L + 1) → (ε₃ + c_G) ^ K - c_G ^ K ≤ 2 * ↑(L + 1) * c_G ^ L * ε₃"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD43_chain_frobNorm_le",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem eqD43_chain_frobNorm_le : ∀ (r : ℕ → ℕ) (M : (k : ℕ) → Matrix (Fin (r k)) (Fin (r (k + 1))) ℝ) (m : ℕ),\n  QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm\n      (QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realRectChainProd r M (m + 1)) ≤\n    ∏ k, QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm (M ↑k)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.eqD44_binomial_perturbation_bound",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem eqD44_binomial_perturbation_bound : ∀ {K : ℕ}, 1 ≤ K → ∀ {ζ γ : ℝ}, 0 < ζ → 0 ≤ γ → γ ≤ ζ / ↑K → (γ + ζ) ^ K - ζ ^ K ≤ 2 * ↑K * γ * ζ ^ (K - 1)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.exp_le_one_add_two_mul",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem exp_le_one_add_two_mul : ∀ {x : ℝ}, 0 ≤ x → x ≤ 1 → Real.exp x ≤ 1 + 2 * x"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.frobenius_coin_partition",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem frobenius_coin_partition : ∀ {L n : ℕ}, 1 ≤ L → L ^ 2 < n → ∃ a b, n = a * L + b * (L + 1) ∧ 1 ≤ a + b ∧ (a + b) * (L + 1) ≤ 2 * n"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.leastSquares_orthogonal_residual",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem leastSquares_orthogonal_residual : ∀ {m : Type u_1} {r : Type u_2} [inst : Fintype m] [inst_1 : Fintype r] (M : Matrix m r ℝ) (vhat : r → ℝ)\n  (yvec : m → ℝ),\n  (∀ (x : r → ℝ),\n      QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq (M.mulVec vhat - yvec) ≤\n        QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq (M.mulVec x - yvec)) →\n    ∀ (u : r → ℝ), M.mulVec u ⬝ᵥ (M.mulVec vhat - yvec) = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.lemma_1_perturbed_least_squares",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem lemma_1_perturbed_least_squares : ∀ {m : Type u_1} {r : Type u_2} [inst : Fintype m] [inst_1 : Fintype r] (A ΔA : Matrix m r ℝ) (b Δb : m → ℝ)\n  (v vhat : r → ℝ) {s_min ε₁ : ℝ},\n  0 < s_min →\n    ε₁ ≤ s_min / 2 →\n      (∀ (x : r → ℝ),\n          s_min * QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm x ≤\n            QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm (A.mulVec x)) →\n        (∀ (x : r → ℝ),\n            QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm (ΔA.mulVec x) ≤\n              ε₁ * QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm x) →\n          A.mulVec v = b →\n            (∀ (x : r → ℝ),\n                QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq\n                    ((A + ΔA).mulVec vhat - (b + Δb)) ≤\n                  QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq\n                    ((A + ΔA).mulVec x - (b + Δb))) →\n              QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm (vhat - v) ≤\n                2 / s_min *\n                  (ε₁ * QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm v +\n                    QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm Δb)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.lemma_2_telescoping_recurrence",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem lemma_2_telescoping_recurrence : ∀ {d : ℕ} (b : Fin d → ℝ) {α D_norm : ℝ},\n  0 ≤ α →\n    0 ≤ D_norm →\n      (∀ (k : Fin d), b k ≤ α * (∑ j with ↑j < ↑k, b j + D_norm)) →\n        (∀ (k : Fin d), b k ≤ α * (1 + α) ^ ↑k * D_norm) ∧\n          ∑ k, b k ≤ ((1 + α) ^ d - 1) * D_norm ∧ (↑d * α ≤ 1 → ∑ k, b k ≤ 2 * ↑d * α * D_norm)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.lemma_2_tt_perturbation_stability",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem lemma_2_tt_perturbation_stability : ∀ {ι : Type u_1} [inst : Fintype ι] {d : ℕ} (D : Fin (d + 1) → ι → ℝ) {c_F ε : ℝ},\n  0 ≤ c_F →\n    0 ≤ ε →\n      (∀ (k : Fin d),\n          QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm\n              (D k.succ - D k.castSucc) ≤\n            c_F * ε *\n              (QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm\n                  (D k.castSucc - D 0) +\n                QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm (D 0))) →\n        QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm (D (Fin.last d) - D 0) ≤\n            ((1 + c_F * ε) ^ d - 1) *\n              QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm (D 0) ∧\n          (↑d * (c_F * ε) ≤ 1 →\n            QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm\n                (D (Fin.last d) - D 0) ≤\n              2 * ↑d * c_F * ε *\n                QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm (D 0))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_1_total_sample_asymptotic",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem proposition_1_total_sample_asymptotic : ∀ {L r_max D1 : ℕ},\n  1 ≤ r_max →\n    ∀ {D2 c_G c_F c_Z ε δ : ℝ},\n      0 < ε →\n        0 < δ →\n          have C_const :=\n            128 * c_G ^ (2 * L) * c_F ^ 2 *\n                    QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.cSConst D1 D2 *\n                  ↑r_max ^ 2 *\n                c_Z ^ 2 *\n              (c_G ^ 2 + 4);\n          Filter.Tendsto\n            (fun n =>\n              2 * Real.log (12 * ↑n * ↑r_max ^ 2 / δ) *\n                  QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.prop5BlockBudget n L r_max\n                    D1 D2 c_G c_F c_Z ε /\n                (↑n ^ 2 * Real.log ↑n / ε ^ 2))\n            Filter.atTop (nhds (2 * C_const))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_4_calibration_eqD25",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem proposition_4_calibration_eqD25 : ∀ {r_max : ℕ},\n  1 ≤ r_max →\n    ∀ {s_min c_Z c_G ε : ℝ},\n      0 < s_min →\n        1 ≤ c_Z →\n          2 / s_min ≤ c_Z →\n            1 ≤ c_G →\n              0 < ε →\n                ε ≤ 1 →\n                  have ε_tilde := ε / √(2 * c_Z ^ 2 * ↑r_max ^ 2 * (c_G ^ 2 + 4));\n                  0 < ε_tilde ∧\n                    ↑r_max * ε_tilde ≤ s_min / 2 ∧\n                      2 * c_Z ^ 2 * (c_G ^ 2 * (↑r_max * ε_tilde) ^ 2 + (2 * ↑r_max * ε_tilde) ^ 2) = ε ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_4_local_deterministic_eqD24",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem proposition_4_local_deterministic_eqD24 : ∀ {rL rR : ℕ} (G_k Ghat_k B_k Bhat_k : Matrix (Fin rL × Fin 4) (Fin rR) ℝ) (Z_k Zhat_k : Matrix (Fin rR) (Fin rR) ℝ)\n  {s_min ε₁ ε₂ c_Z c_G : ℝ},\n  0 < s_min →\n    ε₁ ≤ s_min / 2 →\n      2 / s_min ≤ c_Z →\n        QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm G_k ≤ c_G →\n          (∀ (x : Fin rR → ℝ),\n              s_min * QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm x ≤\n                QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm\n                  (Z_k.transpose.mulVec x)) →\n            (∀ (x : Fin rR → ℝ),\n                QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm\n                    ((Zhat_k.transpose - Z_k.transpose).mulVec x) ≤\n                  ε₁ * QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm x) →\n              QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm (Bhat_k - B_k) ≤\n                  ε₂ →\n                (∀ (row : Fin rL × Fin 4), Z_k.transpose.mulVec (G_k row) = B_k row) →\n                  (∀ (row : Fin rL × Fin 4) (x : Fin rR → ℝ),\n                      QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq\n                          (Zhat_k.transpose.mulVec (Ghat_k row) - Bhat_k row) ≤\n                        QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq\n                          (Zhat_k.transpose.mulVec x - Bhat_k row)) →\n                    QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNormSq\n                        (Ghat_k - G_k) ≤\n                      2 * c_Z ^ 2 * (c_G ^ 2 * ε₁ ^ 2 + ε₂ ^ 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.proposition_5_global_sketch_tomography",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem proposition_5_global_sketch_tomography : ∀ {X : Type} [inst : Fintype X] [inst_1 : DecidableEq X] {n L r_max D1 : ℕ},\n  1 ≤ L →\n    L ^ 2 < n →\n      1 ≤ r_max →\n        ∀ {D2 : ℝ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n          (zObs : Fin (n - 1) → Fin r_max → Fin r_max → X → ℝ) (bObs : Fin n → Fin r_max → Fin 4 → Fin r_max → X → ℝ),\n          (∀ (k : Fin (n - 1)) (ζ μ : Fin r_max), p.variance (zObs k ζ μ) ≤ 2 * 16 ^ D1 * D2 ^ 4) →\n            (∀ (k : Fin n) (ζ : Fin r_max) (i : Fin 4) (μ : Fin r_max),\n                p.variance (bObs k ζ i μ) ≤ 2 * 16 ^ D1 * D2 ^ 4) →\n              ∀ (C_true : (Fin n → Fin 4) → ℝ) {W B : ℕ},\n                0 < W →\n                  0 < B →\n                    ∀ (C_est : (Fin W → Fin B → X) → (Fin n → Fin 4) → ℝ) {c_G c_F c_Z ε δ : ℝ},\n                      1 ≤ c_G →\n                        1 ≤ c_F →\n                          1 ≤ c_Z →\n                            0 < ε →\n                              ε ≤ 1 →\n                                0 < δ →\n                                  2 * Real.log (12 * ↑n * ↑r_max ^ 2 / δ) ≤ ↑W →\n                                    QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.prop5BlockBudget\n                                          n L r_max D1 D2 c_G c_F c_Z ε ≤\n                                        ↑B →\n                                      (∀ (ω : Fin W → Fin B → X) (ε_sketch : ℝ),\n                                          0 < ε_sketch →\n                                            (∀ (k : Fin (n - 1)) (ζ μ : Fin r_max),\n                                                |p.medianOfMeans (zObs k ζ μ) ω - p.expect (zObs k ζ μ)| ≤ ε_sketch) →\n                                              (∀ (k : Fin n) (ζ : Fin r_max) (i : Fin 4) (μ : Fin r_max),\n                                                  |p.medianOfMeans (bObs k ζ i μ) ω - p.expect (bObs k ζ i μ)| ≤\n                                                    ε_sketch) →\n                                                ∀ (a b : ℕ),\n                                                  n = a * L + b * (L + 1) →\n                                                    have ε_loc :=\n                                                      √(2 * c_Z ^ 2 * ↑r_max ^ 2 * (c_G ^ 2 + 4)) * ε_sketch;\n                                                    ε_loc ≤ c_G / ↑(L + 1) →\n                                                      ↑(a + b) * (c_F * (2 * ↑(L + 1) * c_G ^ L * ε_loc)) ≤ 1 →\n                                                        QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm\n                                                            (C_est ω - C_true) ≤\n                                                          2 * ↑(a + b) * c_F * (2 * ↑(L + 1) * c_G ^ L * ε_loc) *\n                                                            QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm\n                                                              C_true) →\n                                        have ρ :=\n                                          QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand\n                                            n C_true;\n                                        1 - δ ≤\n                                          Qatlib.Concepts.MonteCarloMean.FinDistBounds.batchMass p fun ω =>\n                                            have ρt :=\n                                              QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand\n                                                n (C_est ω);\n                                            QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                                  (ρt - ρ) ≤\n                                                ε *\n                                                  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                                    ρ ∧\n                                              ∀ (O : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)),\n                                                Matrix.IsHermitian O →\n                                                  ‖(O * (ρt - ρ)).trace‖ ≤\n                                                    ε *\n                                                        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                                          O *\n                                                      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                                        ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.pure_state_relative_to_absolute_frob",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem pure_state_relative_to_absolute_frob : ∀ {d : ℕ} {ρ ρt : Qatlib.Foundations.PureStateMath.Operator d},\n  Qatlib.Foundations.PureStateMath.IsPureDensityOperator ρ →\n    ∀ {ε : ℝ},\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (ρt - ρ) ≤\n          ε * QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm ρ →\n        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (ρt - ρ) ≤ ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNormSq_nonneg",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem realFrobNormSq_nonneg : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] (M : Matrix m n ℝ),\n  0 ≤ QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNormSq M"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm_le_of_entrywise",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem realFrobNorm_le_of_entrywise : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] (M : Matrix m n ℝ) {ε : ℝ},\n  0 ≤ ε →\n    (∀ (i : m) (j : n), |M i j| ≤ ε) →\n      QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm M ≤\n        √(↑(Fintype.card m) * ↑(Fintype.card n)) * ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm_mul_le",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem realFrobNorm_mul_le : ∀ {m : Type u_1} {r : Type u_2} {p : Type u_3} [inst : Fintype m] [inst_1 : Fintype r] [inst_2 : Fintype p]\n  (A : Matrix m r ℝ) (B : Matrix r p ℝ),\n  QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm (A * B) ≤\n    QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm A *\n      QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm_mul_le_of_opBound",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem realFrobNorm_mul_le_of_opBound : ∀ {m : Type u_1} {r : Type u_2} {p : Type u_3} [inst : Fintype m] [inst_1 : Fintype r] [inst_2 : Fintype p]\n  (A : Matrix m r ℝ) (B : Matrix r p ℝ) {c : ℝ},\n  0 ≤ c →\n    (∀ (v : r → ℝ),\n        QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm (A.mulVec v) ≤\n          c * QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm v) →\n      QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm (A * B) ≤\n        c * QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm_nonneg",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem realFrobNorm_nonneg : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] (M : Matrix m n ℝ),\n  0 ≤ QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm M"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm_sq",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem realFrobNorm_sq : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] (M : Matrix m n ℝ),\n  QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm M ^ 2 =\n    QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNormSq M"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq_add",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem realVecNormSq_add : ∀ {ι : Type u_1} [inst : Fintype ι] (u v : ι → ℝ),\n  QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq (u + v) =\n    QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq u + 2 * u ⬝ᵥ v +\n      QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq v"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq_nonneg",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem realVecNormSq_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] (v : ι → ℝ),\n  0 ≤ QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq v"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq_sub",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem realVecNormSq_sub : ∀ {ι : Type u_1} [inst : Fintype ι] (u v : ι → ℝ),\n  QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq (u - v) =\n    QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq u - 2 * u ⬝ᵥ v +\n      QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq v"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm_add_le",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem realVecNorm_add_le : ∀ {ι : Type u_1} [inst : Fintype ι] (u v : ι → ℝ),\n  QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm (u + v) ≤\n    QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm u +\n      QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm v"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm_mulVec_le_frob",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem realVecNorm_mulVec_le_frob : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] (M : Matrix m n ℝ) (v : n → ℝ),\n  QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm (M.mulVec v) ≤\n    QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realFrobNorm M *\n      QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm v"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm_nonneg",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem realVecNorm_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] (v : ι → ℝ),\n  0 ≤ QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm v"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm_sq",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem realVecNorm_sq : ∀ {ι : Type u_1} [inst : Fintype ι] (v : ι → ℝ),\n  QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm v ^ 2 =\n    QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNormSq v"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm_sub_le",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/LocalPerturbationAndGlobalBound.lean",
+          "statement": "theorem realVecNorm_sub_le : ∀ {ι : Type u_1} [inst : Fintype ι] (u v : ι → ℝ),\n  QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm (u - v) ≤\n    QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm u +\n      QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.realVecNorm v"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT.concat_eval",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem concat_eval : ∀ {n1 n2 : ℕ} (T1 : QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT n1)\n  (T2 : QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT n2),\n  (T1.concat T2).eval = QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kronOp T1.eval T2.eval"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT.ofOperator_eval",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem ofOperator_eval : ∀ {m : ℕ} (hm : 1 ≤ m) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ m)),\n  (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT.ofOperator hm ρ).eval = ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT.ofOperator_rank_le",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem ofOperator_rank_le : ∀ {m : ℕ} (hm : 1 ≤ m) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ m)),\n  ∀ k ≤ m, (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT.ofOperator hm ρ).rank k ≤ 2 ^ m"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT.rank_last",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem rank_last : ∀ {n : ℕ} (self : QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT n), self.rank n = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT.rank_zero",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem rank_zero : ∀ {n : ℕ} (self : QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.ComplexTT n), self.rank 0 = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_avg_le",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem bernoulliKL_avg_le : ∀ {M : ℕ},\n  0 < M →\n    ∀ (a b : Fin M → ℝ),\n      (∀ (j : Fin M), 0 ≤ a j) →\n        (∀ (j : Fin M), a j ≤ 1) →\n          (∀ (j : Fin M), 0 ≤ b j) →\n            (∀ (j : Fin M), b j ≤ 1) →\n              (∀ (j : Fin M), 0 < a j → 0 < b j) →\n                (∀ (j : Fin M), a j < 1 → b j < 1) →\n                  QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL ((∑ j, a j) / ↑M)\n                      ((∑ j, b j) / ↑M) ≤\n                    (∑ j, QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL (a j) (b j)) / ↑M"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_convex_two",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem bernoulliKL_convex_two : ∀ {a₁ b₁ a₂ b₂ t : ℝ},\n  0 ≤ t →\n    t ≤ 1 →\n      0 ≤ a₁ →\n        a₁ ≤ 1 →\n          0 ≤ b₁ →\n            b₁ ≤ 1 →\n              0 ≤ a₂ →\n                a₂ ≤ 1 →\n                  0 ≤ b₂ →\n                    b₂ ≤ 1 →\n                      (0 < a₁ → 0 < b₁) →\n                        (a₁ < 1 → b₁ < 1) →\n                          (0 < a₂ → 0 < b₂) →\n                            (a₂ < 1 → b₂ < 1) →\n                              QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL\n                                  (t * a₁ + (1 - t) * a₂) (t * b₁ + (1 - t) * b₂) ≤\n                                t * QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL a₁ b₁ +\n                                  (1 - t) *\n                                    QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL a₂ b₂"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_eqF68",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem bernoulliKL_eqF68 : ∀ {γ : ℝ},\n  0 < γ →\n    γ ≤ 1 / 2 →\n      QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL ((1 - √γ) / 2) ((1 + √γ) / 2) =\n          √γ * Real.log ((1 + √γ) / (1 - √γ)) ∧\n        QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL ((1 - √γ) / 2) ((1 + √γ) / 2) ≤\n            2 * γ / (1 - γ) ∧\n          2 * γ / (1 - γ) ≤ 4 * γ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_fano_decomp",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem bernoulliKL_fano_decomp : ∀ {p : ℝ} {M : ℕ},\n  2 ≤ M →\n    0 < p →\n      p < 1 →\n        (1 - p) * Real.log ↑M + (1 - p) * Real.log (1 - p) + (2 * p - 1) * Real.log p ≤\n            QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL (1 - p) (p / ↑M) ∧\n          (1 - p) * Real.log ↑M - Real.log 2 ≤\n            QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL (1 - p) (p / ↑M)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_ge_sq_sub",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem bernoulliKL_ge_sq_sub : ∀ {a b : ℝ},\n  0 < a →\n    a < 1 → 0 < b → b < 1 → (a - b) ^ 2 ≤ QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL a b"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_le_kl",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem bernoulliKL_le_kl : ∀ {Ω : Type} [inst : Fintype Ω] [DecidableEq Ω] (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω),\n  (∀ (ω : Ω), 0 < p.prob ω) →\n    (∀ (ω : Ω), 0 < q.prob ω) →\n      ∀ (E : Ω → Prop),\n        QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL\n            (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass p E)\n            (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass q E) ≤\n          Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteInformationDivergence.kl p q"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_mono_inward",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem bernoulliKL_mono_inward : ∀ {a a' b b' : ℝ},\n  0 < b →\n    b ≤ b' →\n      b' ≤ a' →\n        a' ≤ a →\n          a ≤ 1 →\n            b' < 1 →\n              QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL a' b' ≤\n                QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL a b"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL_self",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem bernoulliKL_self : ∀ (a : ℝ), QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL a a = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.binary_neg_entropy_ge_neg_log_two",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem binary_neg_entropy_ge_neg_log_two : ∀ {p : ℝ}, 0 < p → p < 1 → -Real.log 2 ≤ p * Real.log p + (1 - p) * Real.log (1 - p)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bitHammingDist_comm",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem bitHammingDist_comm : ∀ {D : ℕ} (x y : Fin D → Bool),\n  QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bitHammingDist x y =\n    QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bitHammingDist y x"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bitHammingDist_self",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem bitHammingDist_self : ∀ {D : ℕ} (x : Fin D → Bool), QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bitHammingDist x x = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.card_hammingBall_eq_sum_choose",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem card_hammingBall_eq_sum_choose : ∀ {D : ℕ} (c : Fin D → Bool) (m : ℕ),\n  {y | QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bitHammingDist c y < m}.card =\n    ∑ k ∈ Finset.range m, D.choose k"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.card_hammingSphere_eq_choose",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem card_hammingSphere_eq_choose : ∀ {D : ℕ} (c : Fin D → Bool) (k : ℕ),\n  {y | QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bitHammingDist c y = k}.card = D.choose k"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass_compl",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem eventMass_compl : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (E : Ω → Prop),\n  (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass p fun ω => ¬E ω) =\n    1 - QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass p E"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass_eq_one_of_forall",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem eventMass_eq_one_of_forall : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) {E : Ω → Prop},\n  (∀ (ω : Ω), E ω) → QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass p E = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass_eq_zero_of_forall_not",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem eventMass_eq_zero_of_forall_not : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) {E : Ω → Prop},\n  (∀ (ω : Ω), ¬E ω) → QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass p E = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass_le_one",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem eventMass_le_one : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (E : Ω → Prop),\n  QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass p E ≤ 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass_mono",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem eventMass_mono : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) {E₁ E₂ : Ω → Prop},\n  (∀ (ω : Ω), E₁ ω → E₂ ω) →\n    QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass p E₁ ≤\n      QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass p E₂"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass_nonneg",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem eventMass_nonneg : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (E : Ω → Prop),\n  0 ≤ QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass p E"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.fano_core_bernoulliKL",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem fano_core_bernoulliKL : ∀ {Ω : Type} [inst : Fintype Ω] [DecidableEq Ω] {M : ℕ},\n  2 ≤ M →\n    ∀ (P : Fin (M + 1) → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω),\n      (∀ (j : Fin (M + 1)) (ω : Ω), 0 < (P j).prob ω) →\n        ∀ {α : ℝ},\n          (∑ j, Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteInformationDivergence.kl (P j.succ) (P 0)) / ↑M ≤ α →\n            ∀ (Ψ : Ω → Fin (M + 1)),\n              have p_err :=\n                (Finset.image\n                      (fun j =>\n                        QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass (P j) fun ω => Ψ ω ≠ j)\n                      Finset.univ).max'\n                  ⋯;\n              (∀ (j : Fin (M + 1)),\n                  (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass (P j) fun ω => Ψ ω ≠ j) ≤\n                    p_err) ∧\n                (∃ j,\n                    (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass (P j) fun ω => Ψ ω ≠ j) =\n                      p_err) ∧\n                  0 < p_err ∧\n                    p_err ≤ 1 ∧\n                      (p_err < ↑M / (↑M + 1) →\n                        QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL (1 - p_err)\n                            (p_err / ↑M) ≤\n                          α)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.fano_eqF70_one_twentieth",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem fano_eqF70_one_twentieth : ∀ {m : ℕ},\n  1 ≤ m →\n    have M := 2 ^ m;\n    have α := ↑(8 * m) / 400;\n    1 / 20 ≤ √↑M / (1 + √↑M) * (1 - 3 * α / Real.log ↑M - 1 / (2 * Real.log ↑M))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.fano_standard_lower",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem fano_standard_lower : ∀ {Ω : Type} [inst : Fintype Ω] [DecidableEq Ω] {M : ℕ},\n  2 ≤ M →\n    ∀ (P : Fin (M + 1) → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω),\n      (∀ (j : Fin (M + 1)) (ω : Ω), 0 < (P j).prob ω) →\n        ∀ {α : ℝ},\n          0 ≤ α →\n            (∑ j, Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteInformationDivergence.kl (P j.succ) (P 0)) / ↑M ≤\n                α →\n              ∀ (Ψ : Ω → Fin (M + 1)),\n                ∃ j,\n                  1 - (α + Real.log 2) / Real.log ↑M ≤\n                    QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass (P j) fun ω => Ψ ω ≠ j"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.finDist_markov",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem finDist_markov : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (f : Ω → ℝ),\n  (∀ (ω : Ω), 0 ≤ f ω) →\n    ∀ (t : ℝ),\n      (t * QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass p fun ω => t ≤ f ω) ≤ p.expect f"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.frobNormSq_kronOp",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem frobNormSq_kronOp : ∀ {n1 n2 : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator (2 ^ n1))\n  (B : Qatlib.Foundations.PureStateMath.Operator (2 ^ n2)),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq\n      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kronOp A B) =\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq A *\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.frobNorm_kronOp",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem frobNorm_kronOp : ∀ {n1 n2 : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator (2 ^ n1))\n  (B : Qatlib.Foundations.PureStateMath.Operator (2 ^ n2)),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kronOp A B) =\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm A *\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.hsInner_kronOp",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem hsInner_kronOp : ∀ {n1 n2 : ℕ} (A1 A2 : Qatlib.Foundations.PureStateMath.Operator (2 ^ n1))\n  (B1 B2 : Qatlib.Foundations.PureStateMath.Operator (2 ^ n2)),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kronOp A1 B1)\n      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kronOp A2 B2) =\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A1 A2 *\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner B1 B2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.hsInner_productDensity",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem hsInner_productDensity : ∀ {n : ℕ} (u v : Fin n → Qatlib.Foundations.PureStateMath.Operator 2),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity n u)\n      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity n v) =\n    ∏ ℓ, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner (u ℓ) (v ℓ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.hsInner_sigma_omega",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem hsInner_sigma_omega : ∀ {γ : ℝ},\n  0 ≤ γ →\n    γ ≤ 1 →\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n            (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState γ)\n            (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.omegaState γ) =\n          ↑(1 - γ) ∧\n        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n            (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.omegaState γ)\n            (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState γ) =\n          ↑(1 - γ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.isDensityOperator_kronOp",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem isDensityOperator_kronOp : ∀ {n1 n2 : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator (2 ^ n1)}\n  {B : Qatlib.Foundations.PureStateMath.Operator (2 ^ n2)},\n  Qatlib.Foundations.PureStateMath.IsDensityOperator A →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator B →\n      Qatlib.Foundations.PureStateMath.IsDensityOperator\n        (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kronOp A B)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kl_independentSampleLaw",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem kl_independentSampleLaw : ∀ {n : ℕ} {X : Type} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  (∀ (ℓ : Fin n) (x : X), 0 < (p ℓ).prob x) →\n    (∀ (ℓ : Fin n) (x : X), 0 < (q ℓ).prob x) →\n      Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteInformationDivergence.kl\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw p)\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw q) =\n        ∑ ℓ, Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteInformationDivergence.kl (p ℓ) (q ℓ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kl_shadowDatasetLaw_eqF69",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem kl_shadowDatasetLaw_eqF69 : ∀ (n B : ℕ) {γ : ℝ} (hγ0 : 0 < γ) (hγ_half : γ ≤ 1 / 2) (τ : Fin n → Bool),\n  Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteInformationDivergence.kl\n      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.shadowDatasetLaw n B ⋯ ⋯ τ)\n      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.shadowDatasetLaw n B ⋯ ⋯ fun x => false) ≤\n    4 * ↑n * ↑B * γ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kl_singleQubitPauli_sigma_omega",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem kl_singleQubitPauli_sigma_omega : ∀ {γ : ℝ} (hγ0 : 0 < γ) (hγ_half : γ ≤ 1 / 2),\n  Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteInformationDivergence.kl\n        (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.singleQubitPauliLawSigma γ ⋯ ⋯)\n        (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.singleQubitPauliLawOmega γ ⋯ ⋯) =\n      1 / 3 * QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bernoulliKL ((1 - √γ) / 2) ((1 + √γ) / 2) ∧\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteInformationDivergence.kl\n        (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.singleQubitPauliLawSigma γ ⋯ ⋯)\n        (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.singleQubitPauliLawOmega γ ⋯ ⋯) ≤\n      4 * γ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kronOp_apply",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem kronOp_apply : ∀ {n1 n2 : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator (2 ^ n1))\n  (B : Qatlib.Foundations.PureStateMath.Operator (2 ^ n2)) (r c : Fin (2 ^ (n1 + n2))),\n  QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kronOp A B r c =\n    A ((QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.splitBitsEquiv n1 n2) r).1\n        ((QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.splitBitsEquiv n1 n2) c).1 *\n      B ((QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.splitBitsEquiv n1 n2) r).2\n        ((QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.splitBitsEquiv n1 n2) c).2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.lemma_3_tt_tensor_product",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem lemma_3_tt_tensor_product : ∀ {n1 n2 R1 R2 : ℕ} {C1 C2 : ℝ},\n  0 ≤ C1 →\n    ∀ {ρ1 : Qatlib.Foundations.PureStateMath.Operator (2 ^ n1)}\n      {ρ2 : Qatlib.Foundations.PureStateMath.Operator (2 ^ n2)},\n      QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.InTTClass n1 R1 C1 ρ1 →\n        QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.InTTClass n2 R2 C2 ρ2 →\n          QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.InTTClass (n1 + n2) (max R1 R2) (C1 * C2)\n            (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kronOp ρ1 ρ2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.lemma_4_tt_universal_rank_bound",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem lemma_4_tt_universal_rank_bound : ∀ {m : ℕ},\n  1 ≤ m →\n    ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ m)},\n      Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n        QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.InTTClass m (2 ^ m)\n          (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm ρ) ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.lemma_4_unfolding_rank_bound",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem lemma_4_unfolding_rank_bound : ∀ {m k : ℕ},\n  k ≤ m →\n    ∀ (A : Matrix (Fin (4 ^ k)) (Fin (4 ^ (m - k))) ℂ),\n      A.rank ≤ min (4 ^ k) (4 ^ (m - k)) ∧ min (4 ^ k) (4 ^ (m - k)) ≤ 2 ^ m"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.log_one_add_div_one_sub_le",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem log_one_add_div_one_sub_le : ∀ {t : ℝ}, 0 ≤ t → t < 1 → Real.log ((1 + t) / (1 - t)) ≤ 2 * t / (1 - t ^ 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.log_sum_ineq",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem log_sum_ineq : ∀ {ι : Type u_1} (s : Finset ι) (a b : ι → ℝ),\n  (∀ i ∈ s, 0 ≤ a i) →\n    (∀ i ∈ s, 0 ≤ b i) →\n      (∀ i ∈ s, 0 < a i → 0 < b i) →\n        QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.klTerm (∑ i ∈ s, a i) (∑ i ∈ s, b i) ≤\n          ∑ i ∈ s, QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.klTerm (a i) (b i)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.matCast_apply",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem matCast_apply : ∀ {a b c d : ℕ} (ha : a = c) (hb : b = d) (M : Matrix (Fin a) (Fin b) ℂ) (i : Fin c) (j : Fin d),\n  QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.matCast ha hb M i j = M (Fin.cast ⋯ i) (Fin.cast ⋯ j)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.matCast_mul",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem matCast_mul : ∀ {a b c a' b' c' : ℕ} (ha : a = a') (hb : b = b') (hc : c = c') (M : Matrix (Fin a) (Fin b) ℂ)\n  (N : Matrix (Fin b) (Fin c) ℂ),\n  QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.matCast ha hb M *\n      QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.matCast hb hc N =\n    QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.matCast ha hc (M * N)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.matCast_one",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem matCast_one : ∀ {a a' : ℕ} (ha : a = a'), QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.matCast ha ha 1 = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.nearestNeighbor_reduction_eqF72",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem nearestNeighbor_reduction_eqF72 : ∀ {Ω : Type u_1} {d M : ℕ} (ρ : Fin (M + 1) → Qatlib.Foundations.PureStateMath.Operator d) {δ : ℝ},\n  (∀ (j k : Fin (M + 1)),\n      j ≠ k → δ ≤ QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (ρ j - ρ k)) →\n    ∀ (Θ_hat : Ω → Qatlib.Foundations.PureStateMath.Operator d),\n      ∃ Ψ,\n        ∀ (D : Ω) (j : Fin (M + 1)),\n          Ψ D ≠ j → δ / 2 ≤ QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Θ_hat D - ρ j)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.omegaState_isPureDensityOperator",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem omegaState_isPureDensityOperator : ∀ {γ : ℝ},\n  0 ≤ γ →\n    γ ≤ 1 →\n      Qatlib.Foundations.PureStateMath.IsPureDensityOperator\n          (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.omegaState γ) ∧\n        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n            (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.omegaState γ) =\n          1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState_frobNormSq_sub",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem packingState_frobNormSq_sub : ∀ {n : ℕ} {γ : ℝ},\n  0 ≤ γ →\n    γ ≤ 1 →\n      ∀ (τ₁ τ₂ : Fin n → Bool),\n        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq\n            (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState n γ τ₁ -\n              QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState n γ τ₂) =\n          2 - 2 * (1 - γ) ^ QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bitHammingDist τ₁ τ₂"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState_inTTClass",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem packingState_inTTClass : ∀ {n r : ℕ},\n  1 ≤ n →\n    2 ≤ r →\n      ∀ {γ : ℝ},\n        0 ≤ γ →\n          γ ≤ 1 →\n            ∀ (τ : Fin n → Bool),\n              QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.InTTClass n r 1\n                  (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState n γ τ) ∧\n                QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                    (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState n γ τ) =\n                  1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState_separation_eqF65",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem packingState_separation_eqF65 : ∀ {m B : ℕ},\n  1 ≤ m →\n    8 * m ≤ B →\n      ∀ {τ₁ τ₂ : Fin (8 * m) → Bool},\n        m ≤ QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bitHammingDist τ₁ τ₂ →\n          have γ := 1 / (1600 * ↑B);\n          γ * ↑(8 * m) / 8 ≤\n              QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq\n                (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState (8 * m) γ τ₁ -\n                  QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState (8 * m) γ τ₂) ∧\n            √(γ * ↑(8 * m) / 8) ≤\n              QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState (8 * m) γ τ₁ -\n                  QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState (8 * m) γ τ₂)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.pow_one_sub_le_one_sub_half_mul",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem pow_one_sub_le_one_sub_half_mul : ∀ (k : ℕ) {t : ℝ}, 0 ≤ t → ↑k * t ≤ 1 → (1 - t) ^ k ≤ 1 - ↑k * t / 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.prob_le_eventMass",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem prob_le_eventMass : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) {E : Ω → Prop} {ω : Ω},\n  E ω → p.prob ω ≤ QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass p E"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity_inTTClass",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem productDensity_inTTClass : ∀ {n R : ℕ},\n  1 ≤ n →\n    2 ≤ R →\n      ∀ (v : Fin n → Qatlib.Foundations.PureStateMath.Operator 2),\n        (∀ (ℓ : Fin n), Qatlib.Foundations.PureStateMath.IsDensityOperator (v ℓ)) →\n          (∀ (ℓ : Fin n), QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (v ℓ) ≤ 1) →\n            QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.InTTClass n R 1\n              (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity n v)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity_one_eq_submatrix",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem productDensity_one_eq_submatrix : ∀ (σ : Qatlib.Foundations.PureStateMath.Operator 2),\n  (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity 1 fun x => σ) =\n    Matrix.submatrix σ (fun i => (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.bitEquiv 1) i 0)\n      fun i => (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.bitEquiv 1) i 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity_one_inTTClass",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem productDensity_one_inTTClass : ∀ {σ : Qatlib.Foundations.PureStateMath.Operator 2} {R : ℕ},\n  2 ≤ R →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator σ →\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm σ ≤ 1 →\n        QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.InTTClass 1 R 1\n          (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity 1 fun x => σ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity_succ",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem productDensity_succ : ∀ (n : ℕ) (v : Fin (n + 1) → Qatlib.Foundations.PureStateMath.Operator 2),\n  QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity (n + 1) v =\n    QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.kronOp\n      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity n fun i => v i.castSucc)\n      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.productDensity 1 fun x => v (Fin.last n))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_1_vs_2_asymptotic_gap",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem proposition_1_vs_2_asymptotic_gap : ∀ {L r_max D1 : ℕ},\n  1 ≤ r_max →\n    ∀ {D2 c_G c_F c_Z ε δ : ℝ},\n      0 < ε →\n        0 < δ →\n          have C_const :=\n            128 * c_G ^ (2 * L) * c_F ^ 2 *\n                    QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.cSConst D1 D2 *\n                  ↑r_max ^ 2 *\n                c_Z ^ 2 *\n              (c_G ^ 2 + 4);\n          Filter.Tendsto\n            (fun n =>\n              2 * Real.log (12 * ↑n * ↑r_max ^ 2 / δ) *\n                    QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound.prop5BlockBudget n L\n                      r_max D1 D2 c_G c_F c_Z ε /\n                  QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.prop2LowerBudget n ε /\n                (↑n * Real.log ↑n))\n            Filter.atTop (nhds (40960000 * C_const))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_2_sample_complexity_lower_bound",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem proposition_2_sample_complexity_lower_bound : ∀ {m B r : ℕ},\n  1 ≤ m →\n    8 * m ≤ B →\n      2 ≤ r →\n        ∀ {ε : ℝ},\n          0 < ε →\n            ∀ (Θ_hat : (Fin B → Fin (8 * m) → Fin 3 × Bool) → Qatlib.Foundations.PureStateMath.Operator (2 ^ (8 * m))),\n              (∀ (τ : Fin (8 * m) → Bool) (hγ0 : 0 ≤ 1 / (1600 * ↑B)) (hγ1 : 1 / (1600 * ↑B) ≤ 1),\n                  QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.InTTClass (8 * m) r 1\n                      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState (8 * m)\n                        (1 / (1600 * ↑B)) τ) →\n                    ((QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.shadowDatasetLaw (8 * m) B hγ0 hγ1\n                            τ).expect\n                        fun D =>\n                        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                          (Θ_hat D -\n                            QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState (8 * m)\n                              (1 / (1600 * ↑B)) τ)) ≤\n                      ε) →\n                ↑(8 * m) / (20480000 * ε ^ 2) ≤ ↑B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.proposition_6_minimax_lower_bound",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem proposition_6_minimax_lower_bound : ∀ {m B r : ℕ},\n  1 ≤ m →\n    8 * m ≤ B →\n      2 ≤ r →\n        ∀ (Θ_hat : (Fin B → Fin (8 * m) → Fin 3 × Bool) → Qatlib.Foundations.PureStateMath.Operator (2 ^ (8 * m))),\n          let n := 8 * m;\n          have γ := 1 / (1600 * ↑B);\n          ∃ τ,\n            ∃ (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1),\n              QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.InTTClass n r 1\n                  (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState n γ τ) ∧\n                1 / 40 * √(↑n / (12800 * ↑B)) ≤\n                  (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.shadowDatasetLaw n B hγ0 hγ1 τ).expect\n                    fun D =>\n                    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                      (Θ_hat D - QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.packingState n γ τ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.shadowDatasetLaw_pos",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem shadowDatasetLaw_pos : ∀ (n B : ℕ) {γ : ℝ} (hγ0 : 0 < γ) (hγ1 : γ < 1) (τ : Fin n → Bool) (D : Fin B → Fin n → Fin 3 × Bool),\n  0 < (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.shadowDatasetLaw n B ⋯ ⋯ τ).prob D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState_isPureDensityOperator",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem sigmaState_isPureDensityOperator : ∀ {γ : ℝ},\n  0 ≤ γ →\n    γ ≤ 1 →\n      Qatlib.Foundations.PureStateMath.IsPureDensityOperator\n          (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState γ) ∧\n        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n            (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState γ) =\n          1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState_nonreal_entry",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem sigmaState_nonreal_entry : ∀ {γ : ℝ},\n  γ < 1 →\n    (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState γ 0 1).im ≠ 0 ∧\n      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.omegaState γ 0 1).im ≠ 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState_omegaState_eqF58",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem sigmaState_omegaState_eqF58 : ∀ (γ : ℝ),\n  QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState γ =\n      ↑(√2 / 2) • QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli 0 -\n          ↑(√2 * √γ / 2) • QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli 1 +\n        ↑(√2 * √(1 - γ) / 2) • QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli 2 ∧\n    QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.omegaState γ =\n      ↑(√2 / 2) • QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli 0 +\n          ↑(√2 * √γ / 2) • QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli 1 +\n        ↑(√2 * √(1 - γ) / 2) • QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.singleQubitPauliLaw_matches_born",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem singleQubitPauliLaw_matches_born : ∀ {γ : ℝ} (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1),\n  (∀ (b : Fin 3) (s : Bool),\n      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.singleQubitPauliLawSigma γ hγ0 hγ1).prob (b, s) =\n        1 / 3 *\n          ((1 +\n              (if s = true then -1 else 1) *\n                (√2 *\n                  (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n                      (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli b.succ)\n                      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sigmaState γ)).re)) /\n            2)) ∧\n    ∀ (b : Fin 3) (s : Bool),\n      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.singleQubitPauliLawOmega γ hγ0 hγ1).prob (b, s) =\n        1 / 3 *\n          ((1 +\n              (if s = true then -1 else 1) *\n                (√2 *\n                  (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n                      (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli b.succ)\n                      (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.omegaState γ)).re)) /\n            2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.singleQubitPauliLaw_pos",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem singleQubitPauliLaw_pos : ∀ {γ : ℝ} (hγ0 : 0 < γ) (hγ1 : γ < 1),\n  (∀ (bs : Fin 3 × Bool),\n      0 < (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.singleQubitPauliLawSigma γ ⋯ ⋯).prob bs) ∧\n    ∀ (bs : Fin 3 × Bool),\n      0 < (QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.singleQubitPauliLawOmega γ ⋯ ⋯).prob bs"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.sum_choose_lt_two_pow_seven_mul",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem sum_choose_lt_two_pow_seven_mul : ∀ {m : ℕ}, 1 ≤ m → ∑ k ∈ Finset.range m, (8 * m).choose k < 2 ^ (7 * m)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.theorem_7_fano_method",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem theorem_7_fano_method : ∀ {Ω : Type} [inst : Fintype Ω] [DecidableEq Ω] {M : ℕ},\n  2 ≤ M →\n    ∀ (P : Fin (M + 1) → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω),\n      (∀ (j : Fin (M + 1)) (ω : Ω), 0 < (P j).prob ω) →\n        ∀ {α : ℝ},\n          0 < α →\n            (∑ j, Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteInformationDivergence.kl (P j.succ) (P 0)) / ↑M ≤\n                α →\n              ∀ (Ψ : Ω → Fin (M + 1)),\n                ∃ j,\n                  √↑M / (1 + √↑M) * (1 - 3 * α / Real.log ↑M - 1 / (2 * Real.log ↑M)) ≤\n                    QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.eventMass (P j) fun ω => Ψ ω ≠ j"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.theorem_8_varshamov_gilbert",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/MinimaxLowerBound.lean",
+          "statement": "theorem theorem_8_varshamov_gilbert : ∀ {m : ℕ},\n  1 ≤ m →\n    ∃ τ,\n      (τ 0 = fun x => false) ∧\n        ∀ (j k : Fin (2 ^ m + 1)),\n          j ≠ k → m ≤ QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound.bitHammingDist (τ j) (τ k)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.batchMass_exists_le_sum",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem batchMass_exists_le_sum : ∀ {X : Type} [inst : Fintype X] [inst_1 : DecidableEq X] {Q : Type u_1} [inst_2 : Fintype Q]\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) {W B : ℕ} (E : Q → (Fin W → Fin B → X) → Prop),\n  (Qatlib.Concepts.MonteCarloMean.FinDistBounds.batchMass p fun ω => ∃ q, E q ω) ≤\n    ∑ q, Qatlib.Concepts.MonteCarloMean.FinDistBounds.batchMass p (E q)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.frobNormSq_eq_sum_pauliCoeff_sq",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem frobNormSq_eq_sum_pauliCoeff_sq : ∀ {n : ℕ} {ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n  Matrix.IsHermitian ρ →\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq ρ =\n      ∑ idx, QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliCoeff n ρ idx ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.medianOfMeans_simultaneous_confidence",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem medianOfMeans_simultaneous_confidence : ∀ {X : Type} [inst : Fintype X] [inst_1 : DecidableEq X] {Q : Type u_1} [inst_2 : Fintype Q]\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (f : Q → X → ℝ) {M_bound : ℕ},\n  Fintype.card Q ≤ M_bound →\n    0 < M_bound →\n      ∀ {V_max ε δ : ℝ},\n        0 ≤ V_max →\n          0 < ε →\n            0 < δ →\n              (∀ (q : Q), p.variance (f q) ≤ V_max) →\n                ∀ {W B : ℕ},\n                  0 < W →\n                    0 < B →\n                      2 * Real.log (2 * ↑M_bound / δ) ≤ ↑W →\n                        34 * V_max / ε ^ 2 ≤ ↑B →\n                          1 - δ ≤\n                            Qatlib.Concepts.MonteCarloMean.FinDistBounds.batchMass p fun ω =>\n                              ∀ (q : Q), |p.medianOfMeans (f q) ω - p.expect (f q)| ≤ ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli_conjTranspose_mul_self",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem normPauli_conjTranspose_mul_self : ∀ (a : Fin 4),\n  Matrix.conjTranspose (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli a) *\n      QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli a =\n    ↑(1 / 2) • 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli_entry_completeness",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem normPauli_entry_completeness : ∀ (r₁ c₁ r₂ c₂ : Fin 2),\n  ∑ a,\n      QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli a r₁ c₁ *\n        star (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli a r₂ c₂) =\n    if r₁ = r₂ ∧ c₁ = c₂ then 1 else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli_frobNormSq",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem normPauli_frobNormSq : ∀ (a : Fin 4),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq\n      (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli a) =\n    1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli_hsInner",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem normPauli_hsInner : ∀ (a b : Fin 4),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n      (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli a)\n      (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli b) =\n    if a = b then 1 else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli_isHermitian",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem normPauli_isHermitian : ∀ (a : Fin 4), Matrix.IsHermitian (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.normPauli a)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.observable_error_from_relative_frob",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem observable_error_from_relative_frob : ∀ {d : ℕ} (O ρt ρ : Qatlib.Foundations.PureStateMath.Operator d),\n  Matrix.IsHermitian O →\n    ∀ {ε : ℝ},\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (ρt - ρ) ≤\n          ε * QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm ρ →\n        ‖(O * (ρt - ρ)).trace‖ ≤\n            QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm O *\n              QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (ρt - ρ) ∧\n          ‖(O * (ρt - ρ)).trace‖ ≤\n            ε * QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm O *\n              QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliBasis_hsInner",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem pauliBasis_hsInner : ∀ (n : ℕ) (idx₁ idx₂ : Fin n → Fin 4),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n      (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliBasis n idx₁)\n      (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliBasis n idx₂) =\n    if idx₁ = idx₂ then 1 else 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliBasis_isHermitian",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem pauliBasis_isHermitian : ∀ (n : ℕ) (idx : Fin n → Fin 4),\n  Matrix.IsHermitian (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliBasis n idx)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand_frobNormSq",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem pauliExpand_frobNormSq : ∀ (n : ℕ) (C : (Fin n → Fin 4) → ℝ),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq\n      (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand n C) =\n    ∑ idx, C idx ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand_isHermitian",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem pauliExpand_isHermitian : ∀ (n : ℕ) (C : (Fin n → Fin 4) → ℝ),\n  Matrix.IsHermitian (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand n C)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand_pauliCoeff_of_hermitian",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem pauliExpand_pauliCoeff_of_hermitian : ∀ {n : ℕ} {ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n  Matrix.IsHermitian ρ →\n    QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand n\n        (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliCoeff n ρ) =\n      ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand_sub",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem pauliExpand_sub : ∀ (n : ℕ) (C₁ C₂ : (Fin n → Fin 4) → ℝ),\n  QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand n C₁ -\n      QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand n C₂ =\n    QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand n fun idx => C₁ idx - C₂ idx"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand_sub_frobNorm",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem pauliExpand_sub_frobNorm : ∀ (n : ℕ) (C₁ C₂ : (Fin n → Fin 4) → ℝ),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n      (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand n C₁ -\n        QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.pauliExpand n C₂) =\n    √(∑ idx, (C₁ idx - C₂ idx) ^ 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.proposition_3_sketch_estimation",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem proposition_3_sketch_estimation : ∀ {X : Type} [inst : Fintype X] [inst_1 : DecidableEq X] {n rtilde_max D1 : ℕ},\n  0 < n →\n    0 < rtilde_max →\n      ∀ {D2 : ℝ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n        (zObs : Fin (n - 1) → Fin rtilde_max → Fin rtilde_max → X → ℝ)\n        (bObs : Fin n → Fin rtilde_max → Fin 4 → Fin rtilde_max → X → ℝ),\n        (∀ (k : Fin (n - 1)) (ζ μ : Fin rtilde_max), p.variance (zObs k ζ μ) ≤ 2 * 16 ^ D1 * D2 ^ 4) →\n          (∀ (k : Fin n) (ζ : Fin rtilde_max) (i : Fin 4) (μ : Fin rtilde_max),\n              p.variance (bObs k ζ i μ) ≤ 2 * 16 ^ D1 * D2 ^ 4) →\n            ∀ {ε δ : ℝ},\n              0 < ε →\n                0 < δ →\n                  ∀ {W B : ℕ},\n                    0 < W →\n                      0 < B →\n                        2 * Real.log (12 * ↑n * ↑rtilde_max ^ 2 / δ) ≤ ↑W →\n                          QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.cSConst D1 D2 / ε ^ 2 ≤\n                              ↑B →\n                            1 - δ ≤\n                              Qatlib.Concepts.MonteCarloMean.FinDistBounds.batchMass p fun ω =>\n                                (∀ (k : Fin (n - 1)) (ζ μ : Fin rtilde_max),\n                                    |p.medianOfMeans (zObs k ζ μ) ω - p.expect (zObs k ζ μ)| ≤ ε) ∧\n                                  ∀ (k : Fin n) (ζ : Fin rtilde_max) (i : Fin 4) (μ : Fin rtilde_max),\n                                    |p.medianOfMeans (bObs k ζ i μ) ω - p.expect (bObs k ζ i μ)| ≤ ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.shadow_norm_B_eqD23",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem shadow_norm_B_eqD23 : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : Fintype ι₂] (D1 : ℕ) {D2 : ℝ},\n  0 ≤ D2 →\n    ∀ (a : ι₁ → ℝ) (b : ι₂ → ℝ),\n      (∀ (l' : ι₂), 0 ≤ b l') →\n        ∑ l, a l ≤ D2 →\n          ∑ l', b l' ≤ D2 →\n            ∑ l, ∑ l', 2 ^ (2 * D1 + 1) * (a l * (1 / √2) * b l') ≤ 4 ^ (↑D1 + 1 / 4) * D2 ^ 2 ∧\n              (4 ^ (↑D1 + 1 / 4) * D2 ^ 2) ^ 2 = 2 * 16 ^ D1 * D2 ^ 4"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.shadow_norm_Z_eqD22",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem shadow_norm_Z_eqD22 : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : Fintype ι₂] (D1 : ℕ) {D2 : ℝ},\n  0 ≤ D2 →\n    ∀ (a : ι₁ → ℝ) (b : ι₂ → ℝ),\n      (∀ (l' : ι₂), 0 ≤ b l') →\n        ∑ l, a l ≤ D2 → ∑ l', b l' ≤ D2 → ∑ l, ∑ l', 2 ^ (2 * D1) * (a l * b l') ≤ 4 ^ D1 * D2 ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_assumption3_eqD26",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem sketch_assumption3_eqD26 : ∀ {rL rR : ℕ} (G_k : Fin 4 → Matrix (Fin rL) (Fin rR) ℝ) (Z_k : Matrix (Fin rR) (Fin rR) ℝ)\n  (B_k : Fin 4 → Matrix (Fin rL) (Fin rR) ℝ),\n  (∀ (i : Fin 4), 1 * G_k i * Z_k = B_k i) →\n    ∀ (α : Fin rL) (i : Fin 4) (μ : Fin rR), ∑ β, G_k i α β * Z_k β μ = B_k i α μ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_bond_factorization_eq7",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem sketch_bond_factorization_eq7 : ∀ {ιL : Type u_1} {ιR : Type u_2} [inst : Fintype ιL] [inst_1 : Fintype ιR] {rK sL sR : ℕ} (C_le : Matrix ιL (Fin rK) ℝ)\n  (C_gt : Matrix (Fin rK) ιR ℝ) (S_le : Matrix (Fin sL) ιL ℝ) (S_gt : Matrix ιR (Fin sR) ℝ),\n  S_le * C_le * (C_gt * S_gt) = S_le * (C_le * C_gt) * S_gt"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_linear_system_eq6",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem sketch_linear_system_eq6 : ∀ {ιL : Type u_1} {ιR : Type u_2} [inst : Fintype ιL] [inst_1 : Fintype ιR] {rL rR sL sR : ℕ}\n  (C_left : Matrix ιL (Fin rL) ℝ) (G_k : Fin 4 → Matrix (Fin rL) (Fin rR) ℝ) (C_right : Matrix (Fin rR) ιR ℝ)\n  (S_left : Matrix (Fin sL) ιL ℝ) (S_right : Matrix ιR (Fin sR) ℝ) (i : Fin 4),\n  S_left * C_left * G_k i * (C_right * S_right) = S_left * (C_left * G_k i * C_right) * S_right"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.sketch_observable_count_le",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem sketch_observable_count_le : ∀ (n rtilde_max : ℕ), (n - 1) * rtilde_max ^ 2 + 4 * n * rtilde_max ^ 2 ≤ 6 * n * rtilde_max ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.ttChainPrefix_succ",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem ttChainPrefix_succ : ∀ (r : ℕ → ℕ) (G : (k : ℕ) → Fin 4 → Matrix (Fin (r k)) (Fin (r (k + 1))) ℝ) (m : ℕ) (idx : Fin (m + 1) → Fin 4),\n  QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.ttChainPrefix r G (m + 1) idx =\n    (QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.ttChainPrefix r G m fun j => idx j.castSucc) *\n      G m (idx (Fin.last m))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation.upstream_observable_error_bridge",
+          "file": "QatlibClassicalShadows/Papers/SketchTomo26/PauliSketchAndEstimation.lean",
+          "statement": "theorem upstream_observable_error_bridge : Qatlib.Papers.SketchTomo26.SourceStatements.ObservableErrorBound"
+        }
+      ],
+      "ratings": {
+        "math": {
+          "published_rank": "C-",
+          "proposed_rank": "B",
+          "source_location": "§§2.1–2.2, Appendices D and F, Propositions 1–6, Lemmas 1–4, Theorems 7–8",
+          "reason": "Proves Pauli Parseval isometry, sketched linear systems Eqs. (6)–(7)/(D26), shadow-norm bounds Eqs. (D22)–(D23), simultaneous median-of-means Proposition 3, perturbed least squares Lemma 1, Proposition 4 Eqs. (D24)–(D25), Eq. (D36) relative perturbation, Lemma 2 telescoping stability, Frobenius coin partition and merged-block bounds Eqs. (D41)–(D44), global Proposition 5 / Proposition 1 guarantee Eq. (D42) and observable error transfer, plus the complete from-scratch Appendix F minimax lower bound (ComplexTT class with Erratum e001 refuting literal real computational-basis cores, Lemmas 3–4, Varshamov–Gilbert Theorem 8, exact Fano Theorem 7 Eq. (F56) & Eq. (F70), Born-rule matching and KL tensorization Eqs. (F58)–(F69), Proposition 6 Eq. (F50), and Proposition 2)."
+        },
+        "asymptotic": {
+          "published_rank": "D",
+          "proposed_rank": "B",
+          "source_location": "§§2.1–2.2, Propositions 1–2, Appendices D and F, Propositions 5–6",
+          "reason": "Proves Filter.Tendsto O(n² log(n/δ) ε⁻²) upper-bound scaling for Proposition 1 / Proposition 5, explicit Ω(√(n/B)) and Ω(n ε⁻²) lower bounds for Proposition 6 / Proposition 2, and the exact Filter.Tendsto Θ(n log n) ratio quantifying the linear-vs-quadratic n gap in Section 2.2."
+        },
+        "circuit": {
+          "published_rank": "not_applicable",
+          "proposed_rank": "not_applicable",
+          "source_location": "Whole paper (2512.03333v2)",
+          "reason": "The paper constructs no quantum circuit: it consumes random-Pauli classical-shadow measurements and performs classical tensor-network postprocessing."
+        },
+        "resource": {
+          "published_rank": "D",
+          "proposed_rank": "B",
+          "source_location": "Propositions 1–6, Eqs. (D22)–(D25), (D42), (F50), Remark 2",
+          "reason": "Proves explicit non-asymptotic measurement budgets, median-block counts W = 2 log(12 n r̃_max² / δ), observable count ≤ 6 n r̃_max², Proposition 3 block budget c_S / ε² (c_S = 68·16^{D1} D2⁴), Proposition 4 calibration Eq. (D25), Proposition 5 Eq. (D42) block budget, and Proposition 2 measurement lower bound B ≥ n / (20480000 ε²)."
+        }
+      }
     }
   },
   "local_verification": {
