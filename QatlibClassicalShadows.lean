@@ -75,3 +75,6 @@ public import QatlibClassicalShadows.Papers.MinCliffMUB24.WalshReadout
 public import QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE
 public import QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration
 public import QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO
+public import QatlibClassicalShadows.Papers.SketchTomo26.LocalPerturbationAndGlobalBound
+public import QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound
+public import QatlibClassicalShadows.Papers.SketchTomo26.PauliSketchAndEstimation
