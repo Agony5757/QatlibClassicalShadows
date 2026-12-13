@@ -1,0 +1,601 @@
+{
+  "paper_id": "ProjectedCS25",
+  "source_sha256": "169e9f0a76d23093a250979208a0642d8918cb0c94e18b2f10ce3ffaf0a42b5a",
+  "library_commit": "24a3b0d852d1d2cdbd4829ce68d0a963c5c66516",
+  "dimensions": {
+    "math": {
+      "target": "Complete analytical and probabilistic framework for structured Projected Classical Shadows (2501.03144v2 §§I–III, Appendices A–E, Eqs. (1)–(18), (A1), (B1)–(B10), (C1)–(C6), (D1)–(D6), (E1)–(E7), Corollary 1, Theorems 1–4, Lemmas 1–3): Hilbert–Schmidt / Frobenius geometry and purity bounds 1/d ≤ ‖ρ‖_F² ≤ 1, Born probabilities Eq. (1), snapshots Eq. (2), unbiasedness Eq. (3), exact Frobenius MSE Eq. (4)/(A1) and Eq. (5) convergence; restricted Frobenius norm Eq. (7)/(B1), exact convex factor-1 and universal nonconvex factor-2 Eq. (B2) (with machine-checked Erratum e001 refuting nonconvex factor 1), ε-net reduction Eqs. (B3)–(B4), from-scratch Appendix E Lemma 1 Bernstein tail Eq. (E1), Eqs. (B6)–(B9) symmetric-subspace moment constants and net union bound, Theorem 1 Eq. (8), repaired restricted-norm Theorem 2 Eq. (10) (with machine-checked Erratum e002 separating ambient Eq. (9) from restricted norm); simplex convexity and Corollary 1 Eq. (11)–(12), Hermitian spectral Schatten-1 vs Frobenius rank inequality ‖A‖_1 ≤ √(rank A) ‖A‖_F, LR-PCS two-step bound Eq. (C3) and Theorem 3 Eq. (14); Appendix E Lemma 2 arbitrary rectangular matrix-chain telescoping Eq. (E2), MPO contraction perturbation bound [30, Eq. (47)], Lemma 3 explicit product ε-net Eq. (E3)–(E7) of size ≤ ((4n + ε)/ε)^(4 n D²), and Appendix D / Theorem 4 MPO-PCS Eq. (17)–(18).",
+      "boundary": "All Hilbert–Schmidt / Frobenius identities, projective measurements, exact MSE Eq. (4)/(A1) and Eq. (5), convex variational inequality, universal nonconvex factor-2 Eq. (B2), Erratum e001 nonconvex factor-1 counterexample, ε-net reduction, from-scratch Appendix E Lemma 1 Bernstein inequality, Eq. (B6)–(B9) moment constants and union bound, Theorems 1–2, Erratum e002 ambient Eq. (9) orthogonal-noise counterexample, simplex convexity, spectral Schatten-1 vs Frobenius rank inequality, explicit Hermitian rank truncation, Corollary 1, Theorem 3, Appendix E Lemma 2 telescoping, MPO contraction and perturbation bounds, Lemma 3 product ε-net construction, and Theorem 4 are proved in Lean 4 using only propext, Classical.choice, and Quot.sound, directly reusing locked Qatlib 5d52b36c ProjectionError / SourceStatements. Remaining boundaries: continuous Haar-measure integration over U(2^n) (and Ref. [55] symmetric-subspace integral evaluating to (d+1)^a / C(d+a-1, a)) is parameterized via finite distributions satisfying the unbiasedness and exact Eq. (B7) raw moment bounds; external metric-entropy existence bounds (Ref. [57] rank-2r net, simplex 4^n net, and Ref. [60] site-core nets) and TT-SVD algorithmic quasi-optimality [40] enter as explicit hypotheses; and Section IV numerical experiments (Figs. 2–5) are outside formal theorem scope.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.born_prob_eq1": {
+              "coverage": "full",
+              "note": "Eq. (1): exact projective Born probability ⟨ϕ_k ϕ_k†, ρ⟩ = (U† ρ U)_{kk}."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.unitary_rankOneProj_complete": {
+              "coverage": "full",
+              "note": "Resolution of identity ∑_k (U e_k)(U e_k)† = I for unitary bases."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.unitary_col_isUnitKet": {
+              "coverage": "full",
+              "note": "Unit-norm column states ϕ_k = U e_k."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj_posSemidef": {
+              "coverage": "full",
+              "note": "Positive semidefiniteness of rank-one projectors ϕ ϕ†."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj_trace_of_unit": {
+              "coverage": "full",
+              "note": "Unit trace of ϕ ϕ† for normalized kets."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot_isHermitian": {
+              "coverage": "full",
+              "note": "Eq. (2): Hermiticity of single-shot snapshot (d+1) ϕ ϕ† - I."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot_trace_of_unit": {
+              "coverage": "full",
+              "note": "Eq. (2): unit trace of every normalized snapshot."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator_trace_one": {
+              "coverage": "full",
+              "note": "Eq. (3): unit trace of the M-copy empirical classical shadow ρ_CS."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator_unbiased": {
+              "coverage": "full",
+              "note": "Eq. (3): unbiasedness 𝔼[ρ_CS] = ρ⋆ for i.i.d. unbiased snapshots."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq_density_bounds": {
+              "coverage": "full",
+              "note": "p. 3 purity bounds 1/d ≤ ‖ρ⋆‖_F² ≤ 1 for every density operator."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot_frobNormSq_of_unit": {
+              "coverage": "full",
+              "note": "Appendix A Eq. (A1) step: exact ‖ρ_1‖_F² = d² + d - 1."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.cs_single_shot_mse": {
+              "coverage": "full",
+              "note": "Exact single-shot Frobenius MSE 𝔼‖ρ_1 - ρ⋆‖_F² = d² + d - 1 - ‖ρ⋆‖_F²."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.independent_avg_frobNormSq": {
+              "coverage": "full",
+              "note": "Exact 1/M variance reduction for i.i.d. zero-mean operator sums."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.cs_estimator_mse_eq4": {
+              "coverage": "full",
+              "note": "Eq. (4) / Appendix A Eq. (A1): exact 𝔼‖ρ_CS - ρ⋆‖_F² = (d² + d - 1 - ‖ρ⋆‖_F²)/M."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.cs_estimator_mse_n_qubit": {
+              "coverage": "full",
+              "note": "n-qubit Eq. (4): exact (4^n + 2^n - 1 - ‖ρ⋆‖_F²)/M."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.cs_estimator_mse_asymptotic_eq5": {
+              "coverage": "full",
+              "note": "Eq. (5): Filter.Tendsto convergence (M·𝔼‖ρ_CS - ρ⋆‖_F²)/4^n → 1."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.cs_full_state_chebyshev_copies": {
+              "coverage": "full",
+              "note": "Chebyshev copy bound M ≥ 2·4^n/(δ ξ²) for unprojected full-state CS."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.upstream_projection_twice_bridge": {
+              "coverage": "full",
+              "note": "Direct bridge reusing locked Qatlib ProjectionTwiceLaw."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.mem_normalizedDiffSet_unit": {
+              "coverage": "full",
+              "note": "Eq. (7): normalized difference directions (ρ_1 - ρ_2)/‖ρ_1 - ρ_2‖_F ∈ X̂."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.frobNorm_le_one_of_mem_normalizedDiffSet": {
+              "coverage": "full",
+              "note": "Every direction Z ∈ X̂ satisfies ‖Z‖_F ≤ 1."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm_bddAbove": {
+              "coverage": "full",
+              "note": "Boundedness above of ⟨A, Z⟩ over unit-Frobenius sets S."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm_nonneg": {
+              "coverage": "full",
+              "note": "Nonnegativity of restricted Frobenius norm ‖A‖_{F, S} ≥ 0."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.frobNorm_eq_restrictedFrobNorm_diff": {
+              "coverage": "full",
+              "note": "Eq. (B1): exact duality ‖ρ_1 - ρ_2‖_F = ‖ρ_1 - ρ_2‖_{F, X̂} for ρ_1, ρ_2 ∈ X."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restricted_frobNorm_concentration": {
+              "coverage": "restricted",
+              "note": "Master Appendix B Eq. (B9)–(B10) concentration bound for ‖ρ_CS - ρ⋆‖_{F, S}."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.theorem_1_pcs_recovery": {
+              "coverage": "restricted",
+              "note": "Theorem 1 Eq. (8): ‖ρ_PCS - ρ⋆‖_F ≤ 2 √(112(c+1) log(2|N_{1/2}|)/M) with prob ≥ 1 - exp(-c log(2|N_{1/2}|))."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.theorem_1_pcs_sample_complexity": {
+              "coverage": "restricted",
+              "note": "Theorem 1 copy inversion: M ≥ 448(c+1) log(2|N_{1/2}|)/ξ² suffices for ξ-closeness in Frobenius norm."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.theorem_2_approx_pcs_recovery": {
+              "coverage": "restricted",
+              "note": "Repaired Theorem 2 Eq. (10): restricted-norm α-quasi-optimality yields 2 √(112(c+1) α log(2|N_{1/2}|)/M)."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.ambient_eq9_orthogonal_noise_boundary": {
+              "coverage": "full",
+              "note": "Machine-checked Erratum e002 witness showing ambient Eq. (9) alone fails to suppress noise orthogonal to span(X)."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet_convex": {
+              "coverage": "full",
+              "note": "Eq. (11): convexity of physical state simplex X_simplex = {ρ ⪰ 0, Tr(ρ) = 1}."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplex_projection_nonexpansive": {
+              "coverage": "full",
+              "note": "Exact factor-1 nonexpansiveness of P_simplex via convex variational inequality."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.schattenOne_le_sqrt_dim_mul_frobNorm": {
+              "coverage": "full",
+              "note": "Full-dimension Hermitian Schatten-1 vs Frobenius inequality ‖A‖_1 ≤ √d ‖A‖_F."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.corollary_1_simplex_pcs_recovery": {
+              "coverage": "restricted",
+              "note": "Corollary 1 Eq. (12): factor-1 simplex PCS bound √(112(c+1)(log 2 + 4^n log C)/M)."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.corollary_1_simplex_trace_copies": {
+              "coverage": "restricted",
+              "note": "Table I: Ω(8^n/ξ²) trace-distance copy complexity for simplex PCS."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermSpectralTruncate_isHermitian": {
+              "coverage": "full",
+              "note": "Explicit rank-r Hermitian eigenvalue truncation preserves Hermiticity."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermSpectralTruncate_rank_le": {
+              "coverage": "full",
+              "note": "Explicit rank-r spectral truncation achieves rank ≤ |S|."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lrpcs_two_step_restricted_bound": {
+              "coverage": "full",
+              "note": "Appendix C Eq. (C3): two-step LR-PCS reduction ‖P_simplex(P_rank(A)) - ρ⋆‖_F ≤ 2‖A - ρ⋆‖_{F, X̂_r}."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.schattenOne_sub_le_sqrt_two_rank_mul_frobNorm": {
+              "coverage": "full",
+              "note": "p. 4 Frobenius-to-trace-norm conversion ‖ρ_1 - ρ_2‖_1 ≤ √(2r) ‖ρ_1 - ρ_2‖_F for rank-r states."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_3_lrpcs_recovery": {
+              "coverage": "restricted",
+              "note": "Theorem 3 Eq. (14): O(√(2^n r / M)) Frobenius recovery for two-step LR-PCS."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_3_lrpcs_frob_copies": {
+              "coverage": "restricted",
+              "note": "Theorem 3 Frobenius copy complexity Ω(2^n r / ξ²)."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_3_lrpcs_trace_copies": {
+              "coverage": "restricted",
+              "note": "Theorem 3 & Table I trace-distance copy complexity Ω(2^n r² / ξ²)."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoOperator_frobNorm_le": {
+              "coverage": "full",
+              "note": "MPO contraction bound ‖mpoOperator X‖_F ≤ (∏ ‖L(X_ℓ)‖_op) ‖L(X_{n-1})‖_F."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpo_perturbation_bound": {
+              "coverage": "full",
+              "note": "Appendix E Eq. (E6)–(E7) & [30, Eq. (47)] MPO telescoping perturbation bound."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lemma_3_mpo_covering_number": {
+              "coverage": "restricted",
+              "note": "Lemma 3 Eq. (E3)/(E7): explicit product ε-net of size ≤ ((4n + ε)/ε)^(4 n D²)."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpopcs_two_step_restricted_bound": {
+              "coverage": "full",
+              "note": "Appendix D Eq. (D3): two-step MPO-PCS reduction with factor 1 + √(n - 1)."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_4_mpopcs_recovery": {
+              "coverage": "restricted",
+              "note": "Theorem 4 Eq. (18): O(√(n² D² log n / M)) Frobenius recovery for TT-SVD + simplex MPO-PCS."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_4_mpopcs_copies": {
+              "coverage": "restricted",
+              "note": "Table II row 1: Ω(n² D² log n / ζ²) copy complexity for approximate MPO-PCS."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.optimal_mpopcs_copies": {
+              "coverage": "restricted",
+              "note": "Table II row 2 & p. 5: Ω(n D² log n / ζ²) copy complexity under optimal MPO projection."
+            }
+          }
+        },
+        "c010": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.frobNorm_eq_restrictedFrobNorm_diff": {
+              "coverage": "full",
+              "note": "Eq. (B1): exact duality ‖ρ_1 - ρ_2‖_F = ‖ρ_1 - ρ_2‖_{F, X̂} for ρ_1, ρ_2 ∈ X."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.convex_frobProjection_variational": {
+              "coverage": "full",
+              "note": "Convex variational inequality Re⟨A - P A, Y - P A⟩ ≤ 0."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.convex_projection_restricted_le": {
+              "coverage": "full",
+              "note": "Exact factor-1 Eq. (B2) proved for every convex target set X."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.general_projection_restricted_le": {
+              "coverage": "full",
+              "note": "Universal factor-2 Eq. (B2) repair valid for arbitrary (possibly nonconvex) X."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.nonconvex_eqB2_factor_one_counterexample": {
+              "coverage": "full",
+              "note": "Machine-checked Erratum e001 2-state counterexample refuting factor-1 Eq. (B2) for nonconvex X."
+            }
+          }
+        },
+        "c011": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.eps_net_restricted_norm_le": {
+              "coverage": "full",
+              "note": "Appendix B Eq. (B3)–(B4): general ε-net reduction with factor (1 - ε)⁻¹."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.half_net_restricted_norm_le": {
+              "coverage": "full",
+              "note": "Appendix B Eq. (B4): factor-2 specialization at ε = 1/2."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.bernstein_moment_mgf_le": {
+              "coverage": "full",
+              "note": "Exact MGF series bound exp(θ² σ²/(2(1 - θR))) from raw moment growth."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.lemma_1_bernstein_moment_tail": {
+              "coverage": "full",
+              "note": "Appendix E Lemma 1 Eq. (E1): classical Bernstein tail 2 exp(-(t²/2)/(M σ² + R t))."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.cs_inner_rewrite_eqB6": {
+              "coverage": "full",
+              "note": "Appendix B Eq. (B6): exact traceless rewrite ⟨ρ_m - ρ⋆, Z⟩ = (d+1) ⟨ϕ ϕ†, D⟩."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.frobNorm_D_le_two": {
+              "coverage": "full",
+              "note": "Appendix B Eq. (B7) step: ‖D‖_F ≤ 2 for ‖ρ⋆‖_F ≤ 1, ‖Z‖_F ≤ 1."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.sym_binomial_moment_bound": {
+              "coverage": "full",
+              "note": "Appendix B Eq. (B7) step: (d+1)^a / C(d+a-1, a) ≤ (3/2) a! for all d ≥ 2, a ≥ 1."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.eqB7_moment_constant": {
+              "coverage": "full",
+              "note": "Exact Eq. (B7) raw moment constant 6 · 2^(a - 2) · a!."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.cs_scalar_bernstein_eqB8": {
+              "coverage": "full",
+              "note": "Exact Appendix B Eq. (B8): Pr(|(1/M)∑ s_m| ≥ t) ≤ 2 exp(-M t²/28) for t ∈ (0, 1]."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.net_max_tail_eqB9": {
+              "coverage": "full",
+              "note": "Exact Appendix B Eq. (B9): union bound 2 |N_{1/2}| exp(-M t²/112) over the 1/2-net."
+            }
+          }
+        },
+        "c012": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermitian_schattenOne_eq_sum_abs_eigenvalues": {
+              "coverage": "full",
+              "note": "Exact spectral formula ‖A‖_1 = ∑ |λ_i| for Hermitian operators."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermitian_frobNormSq_eq_sum_sq_eigenvalues": {
+              "coverage": "full",
+              "note": "Exact spectral formula ‖A‖_F² = ∑ λ_i² for Hermitian operators."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermitian_rank_eq_nonzero_eig_card": {
+              "coverage": "full",
+              "note": "Exact Hermitian rank identity rank(A) = #{i | λ_i ≠ 0}."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.rank_sub_le": {
+              "coverage": "full",
+              "note": "Rank subadditivity rank(A - B) ≤ rank(A) + rank(B)."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.schattenOne_le_sqrt_rank_mul_frobNorm": {
+              "coverage": "full",
+              "note": "General Hermitian rank-k bound ‖A‖_1 ≤ √k ‖A‖_F."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.schattenOne_sub_le_sqrt_two_rank_mul_frobNorm": {
+              "coverage": "full",
+              "note": "p. 4 Frobenius-to-trace-norm conversion ‖ρ_1 - ρ_2‖_1 ≤ √(2r) ‖ρ_1 - ρ_2‖_F for rank-r states."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lrpcs_two_step_restricted_bound": {
+              "coverage": "full",
+              "note": "Appendix C Eq. (C3): two-step LR-PCS reduction ‖P_simplex(P_rank(A)) - ρ⋆‖_F ≤ 2‖A - ρ⋆‖_{F, X̂_r}."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.eqC4_covering_log_bound": {
+              "coverage": "full",
+              "note": "Appendix C Eq. (C4)–(C5): log(2 · 18^((2^(n+2)+2)r)) ≤ (1 + 6 log 18)(2^n r)."
+            }
+          }
+        },
+        "c013": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lemma_2_matrix_chain_telescoping": {
+              "coverage": "full",
+              "note": "Appendix E Lemma 2 Eq. (E2): exact telescoping for arbitrary rectangular matrix chains."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lemma_2_square_chain_telescoping": {
+              "coverage": "full",
+              "note": "Explicit square-matrix product form of Lemma 2 Eq. (E2)."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoColSliceNormSq_le": {
+              "coverage": "full",
+              "note": "Right-to-left MPO column-slice contraction bound via left-unfolding operator norms."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoOperator_frobNorm_le": {
+              "coverage": "full",
+              "note": "MPO contraction bound ‖mpoOperator X‖_F ≤ (∏ ‖L(X_ℓ)‖_op) ‖L(X_{n-1})‖_F."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoOperator_sub_eq_sum": {
+              "coverage": "full",
+              "note": "MPO operator-level telescoping identity."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpo_perturbation_bound": {
+              "coverage": "full",
+              "note": "Appendix E Eq. (E6)–(E7) & [30, Eq. (47)] MPO telescoping perturbation bound."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lemma_3_mpo_covering_number": {
+              "coverage": "restricted",
+              "note": "Lemma 3 Eq. (E3)/(E7): explicit product ε-net of size ≤ ((4n + ε)/ε)^(4 n D²)."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.traceOneSet_convex": {
+              "coverage": "full",
+              "note": "Appendix D: convexity of the unit-trace hyperplane {ρ : Tr(ρ) = 1}."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpopcs_two_step_restricted_bound": {
+              "coverage": "full",
+              "note": "Appendix D Eq. (D3): two-step MPO-PCS reduction with factor 1 + √(n - 1)."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.eqD5_mpo_covering_log_bound": {
+              "coverage": "full",
+              "note": "Appendix D Eq. (D5): log(2 · (8n+1)^(4 n D²)) ≤ 21 n D² log n for n ≥ 2, D ≥ 1."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Large-n asymptotic scalings across all four regimes and Tables I–II: unprojected CS MSE (M · 𝔼‖ρ_CS - ρ⋆‖_F²)/4^n → 1 (Eq. (5)); general PCS O(√(log N_{1/2}(X)/M)) and α-approximate PCS O(√(α log N_{1/2}(X)/M)) (Theorems 1–2); simplex PCS O(√(4^n/M)) and Ω(8^n/ξ²) trace copies (Corollary 1, Table I); LR-PCS O(√(2^n r/M)) Frobenius, O(√(2^n r²/M)) trace, and exponential speedup 2^n r / 4^n → 0 (Theorem 3, Table I); MPO-PCS O(√(n² D² log n / M)) and Table II dominance ratios n²/(n³) = 1/n → 0 over Haar QST [30], n/(n²) = 1/n → 0 for optimal vs TT-SVD MPO-PCS, and n² D² log n / (2^n r) → 0 over LR-PCS.",
+      "boundary": "All explicit scaling theorems and Filter.Tendsto asymptotic limits are formally proved: Eq. (5) convergence to 1, Theorems 1–4 and Corollary 1 explicit finite-n scalings with exact constants, Table I Ω(8^n/ξ²) and Ω(2^n r²/ξ²) trace scalings, Table II Ω(n² D² log n / ζ²) and optimal Ω(n D² log n / ζ²) scalings, and all four Filter.Tendsto asymptotic dominance comparisons across CS, LR-PCS, approximate/optimal MPO-PCS, and Haar QST [30]. Matching information-theoretic lower bounds from Haah et al. [6] and empirical scaling plots (Figs. 2–5) are external references rather than re-proved theorems.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.cs_estimator_mse_asymptotic_eq5": {
+              "coverage": "full",
+              "note": "Eq. (5): exact Filter.Tendsto convergence (4^n + 2^n - 1 - ‖ρ⋆‖_F²)/4^n → 1."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.cs_full_state_chebyshev_copies": {
+              "coverage": "full",
+              "note": "Unprojected Θ(4^n/ξ²) Frobenius copy scaling."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.theorem_1_pcs_recovery": {
+              "coverage": "restricted",
+              "note": "Theorem 1 Eq. (8): O(√(log N_{1/2}(X) / M)) recovery with failure prob exp(-c log(2|N_{1/2}|))."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.theorem_1_pcs_sample_complexity": {
+              "coverage": "restricted",
+              "note": "Theorem 1 Ω(log N_{1/2}(X) / ξ²) Frobenius copy scaling."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.theorem_2_approx_pcs_recovery": {
+              "coverage": "restricted",
+              "note": "Theorem 2 Eq. (10): O(√(α log N_{1/2}(X) / M)) scaling under restricted-norm α-quasi-optimality."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.corollary_1_simplex_pcs_recovery": {
+              "coverage": "restricted",
+              "note": "Corollary 1 Eq. (12): O(√(4^n / M)) Frobenius scaling."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.corollary_1_simplex_trace_copies": {
+              "coverage": "restricted",
+              "note": "Table I: Ω(8^n / ξ²) trace-distance copy scaling."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.eqC4_covering_log_bound": {
+              "coverage": "full",
+              "note": "Exact O(2^n r) log-covering scaling from Eq. (C4)."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_3_lrpcs_recovery": {
+              "coverage": "restricted",
+              "note": "Theorem 3 Eq. (14): O(√(2^n r / M)) Frobenius scaling."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_3_lrpcs_trace_copies": {
+              "coverage": "restricted",
+              "note": "Table I: Ω(2^n r² / ξ²) trace-distance scaling."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lrpcs_exponentially_beats_simplex_asymptotic": {
+              "coverage": "full",
+              "note": "Filter.Tendsto proof that (2^n r) / 4^n → 0 for any fixed rank r."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.eqD5_mpo_covering_log_bound": {
+              "coverage": "full",
+              "note": "Exact O(n D² log n) log-covering scaling from Lemma 3 / Eq. (D5)."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_4_mpopcs_recovery": {
+              "coverage": "restricted",
+              "note": "Theorem 4 Eq. (18): O(√(n² D² log n / M)) Frobenius scaling."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_4_mpopcs_copies": {
+              "coverage": "restricted",
+              "note": "Table II row 1: Ω(n² D² log n / ζ²) copy scaling."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.optimal_mpopcs_copies": {
+              "coverage": "restricted",
+              "note": "Table II row 2: Ω(n D² log n / ζ²) optimal MPO-PCS scaling."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpopcs_beats_haar_qst_asymptotic": {
+              "coverage": "full",
+              "note": "Table II Filter.Tendsto proof: (n² D² log n)/(n³ D² log n) = 1/n → 0 vs Haar QST [30]."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.optimal_mpopcs_beats_approx_mpopcs_asymptotic": {
+              "coverage": "full",
+              "note": "Table II Filter.Tendsto proof: optimal MPO-PCS beats TT-SVD MPO-PCS by 1/n → 0."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpopcs_exponentially_beats_lrpcs_asymptotic": {
+              "coverage": "full",
+              "note": "Fig. 5 Filter.Tendsto proof: (n² D² log n)/(2^n r) → 0 exponentially as n → ∞."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The paper analyzes measurement statistics, projection error, and copy complexity of Haar-random single-shot projective measurements; it makes no gate-level quantum circuit construction, gate-count, or depth claim (consistent with locked reference Metadata v4.0.4)."
+    },
+    "resource": {
+      "target": "Explicit finite-sample state-copy budgets M across unprojected CS (2·4^n/(δ ξ²)), general PCS (448(c+1) log(2|N_{1/2}|)/ξ², Theorem 1), approximate PCS (Theorem 2), simplex PCS in Frobenius and trace norm (Corollary 1 & Table I Ω(8^n/ξ²)), low-rank PCS in Frobenius and trace norm (Theorem 3 & Table I Ω(2^n r/ξ²) and Ω(2^n r²/ξ²)), and approximate vs optimal MPO-PCS (Theorem 4 & Table II Ω(n² D² log n / ζ²) and Ω(n D² log n / ζ²)).",
+      "boundary": "All explicit finite-sample copy-complexity budgets with exact numerical constants, confidence exponents c, and Frobenius/trace precision thresholds ξ, ζ are formally proved for unprojected CS, general PCS, simplex PCS, low-rank PCS, approximate TT-SVD MPO-PCS, and optimal MPO-PCS. Classical post-processing runtime counts for eigendecomposition, Smolin simplex projection [44], and TT-SVD [40] (not given theorem-level operation counts in the source) and external QST benchmarks [6, 30, 31] are outside the formal resource model.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.cs_full_state_chebyshev_copies": {
+              "coverage": "full",
+              "note": "Explicit unprojected CS copy budget M ≥ 2·4^n/(δ ξ²)."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.theorem_1_pcs_sample_complexity": {
+              "coverage": "restricted",
+              "note": "Explicit general PCS copy budget M ≥ 448(c+1) log(2|N_{1/2}|)/ξ²."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.theorem_2_approx_pcs_recovery": {
+              "coverage": "restricted",
+              "note": "Approximate PCS α-scaled copy/error relation under restricted-norm quasi-optimality."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.corollary_1_simplex_pcs_recovery": {
+              "coverage": "restricted",
+              "note": "Simplex PCS Frobenius error budget scaling as 4^n / M."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.corollary_1_simplex_trace_copies": {
+              "coverage": "restricted",
+              "note": "Table I explicit trace-distance copy budget Ω(8^n / ξ²)."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_3_lrpcs_frob_copies": {
+              "coverage": "restricted",
+              "note": "Explicit LR-PCS Frobenius copy budget 448(c+1)(1+6 log 18)(2^n r)/ξ²."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_3_lrpcs_trace_copies": {
+              "coverage": "restricted",
+              "note": "Table I explicit LR-PCS trace-distance copy budget 896(c+1)(1+6 log 18)(2^n r²)/ξ²."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_4_mpopcs_copies": {
+              "coverage": "restricted",
+              "note": "Table II row 1 explicit approximate MPO-PCS budget 9408(c+1)(n² D² log n)/ζ²."
+            },
+            "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.optimal_mpopcs_copies": {
+              "coverage": "restricted",
+              "note": "Table II row 2 explicit optimal MPO-PCS budget 9408(c+1)(n D² log n)/ζ²."
+            }
+          }
+        }
+      }
+    }
+  }
+}

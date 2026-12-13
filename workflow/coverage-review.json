@@ -5679,6 +5679,657 @@
           "reason": "Proves explicit finite-sample copy budgets with exact constants and confidence factors for Lemma II.1, Theorem III.1, PNR/parity Eq. (24) & Eq. (A5), Theorem IV.1, Corollary IV.1.1 (fixed and all binom(M,k) subsystems), and repaired quadratic-‖O_i‖_1² Corollary IV.1.2, plus finite-sample Erratum e001 refutation of printed linear Eq. (34)."
         }
       }
+    },
+    "ProjectedCS25": {
+      "arxiv_id": "2501.03144",
+      "versioned_arxiv_id": "2501.03144v2",
+      "source_sha256": "169e9f0a76d23093a250979208a0642d8918cb0c94e18b2f10ce3ffaf0a42b5a",
+      "library_commit": "24a3b0d852d1d2cdbd4829ce68d0a963c5c66516",
+      "source_file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+      "source_file_sha256": "661d253b117303c7104344af5055bd614a974868a950734ee67b44c7e2966016",
+      "additional_source_files": [
+        {
+          "path": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "sha256": "59a6b37f93a4ff017f70d6acfcfab614c31424d8d5cf5b099dc734f37ff9d456"
+        },
+        {
+          "path": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "sha256": "763e631916b289daace052735880e172d831eba8b708ff7e6b36739a828747f4"
+        }
+      ],
+      "declarations": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.born_prob_eq1",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem born_prob_eq1 : ∀ {d : ℕ} (U ρ : Qatlib.Foundations.PureStateMath.Operator d) (k : Fin d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n      (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj\n        (Matrix.mulVec U (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.stdKet k)))\n      ρ =\n    (Matrix.conjTranspose U * ρ * U) k k"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator_trace_one",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem csEstimator_trace_one : ∀ {d : ℕ} {Ω : Type u_1} (S : Ω → Qatlib.Foundations.PureStateMath.Operator d),\n  (∀ (o : Ω), Matrix.trace (S o) = 1) →\n    ∀ {M : ℕ},\n      0 < M →\n        ∀ (z : Fin M → Ω),\n          Matrix.trace (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator S z) = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator_unbiased",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem csEstimator_unbiased : ∀ {d : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (S : Ω → Qatlib.Foundations.PureStateMath.Operator d) (ρ : Qatlib.Foundations.PureStateMath.Operator d),\n  ∑ o, p.prob o • S o = ρ →\n    ∀ {M : ℕ},\n      0 < M → ∑ z, p.probOf z • QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator S z = ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot_frobNormSq_of_unit",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem csSnapshot_frobNormSq_of_unit : ∀ {d : ℕ} {v : Fin d → ℂ},\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.IsUnitKet v →\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq\n        (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot d v) =\n      ↑d ^ 2 + ↑d - 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot_isHermitian",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem csSnapshot_isHermitian : ∀ {d : ℕ} (v : Fin d → ℂ),\n  Matrix.IsHermitian (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot d v)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot_trace_of_unit",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem csSnapshot_trace_of_unit : ∀ {d : ℕ} {v : Fin d → ℂ},\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.IsUnitKet v →\n    Matrix.trace (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot d v) = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.cs_estimator_mse_asymptotic_eq5",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem cs_estimator_mse_asymptotic_eq5 : ∀ (p : ℕ → ℝ),\n  (∀ (n : ℕ), 0 ≤ p n) →\n    (∀ (n : ℕ), p n ≤ 1) → Filter.Tendsto (fun n => (4 ^ n + 2 ^ n - 1 - p n) / 4 ^ n) Filter.atTop (nhds 1)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.cs_estimator_mse_eq4",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem cs_estimator_mse_eq4 : ∀ {d : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (v : Ω → Fin d → ℂ)\n  (ρ : Qatlib.Foundations.PureStateMath.Operator d),\n  (∀ (o : Ω), QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.IsUnitKet (v o)) →\n    ∑ o, p.prob o • QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot d (v o) = ρ →\n      ∀ {M : ℕ},\n        0 < M →\n          ∑ z,\n              p.probOf z *\n                QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq\n                  (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator\n                      (fun o => QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot d (v o)) z -\n                    ρ) =\n            (↑d ^ 2 + ↑d - 1 - QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq ρ) / ↑M"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.cs_estimator_mse_n_qubit",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem cs_estimator_mse_n_qubit : ∀ {n : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (v : Ω → Fin (2 ^ n) → ℂ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)),\n  (∀ (o : Ω), QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.IsUnitKet (v o)) →\n    ∑ o, p.prob o • QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot (2 ^ n) (v o) = ρ →\n      ∀ {M : ℕ},\n        0 < M →\n          ∑ z,\n              p.probOf z *\n                QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq\n                  (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator\n                      (fun o => QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot (2 ^ n) (v o))\n                      z -\n                    ρ) =\n            (4 ^ n + 2 ^ n - 1 - QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq ρ) / ↑M"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.cs_full_state_chebyshev_copies",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem cs_full_state_chebyshev_copies : ∀ {n : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (v : Ω → Fin (2 ^ n) → ℂ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)),\n  (∀ (o : Ω), QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.IsUnitKet (v o)) →\n    ∑ o, p.prob o • QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot (2 ^ n) (v o) = ρ →\n      ∀ {M : ℕ},\n        0 < M →\n          ∀ {ξ δ : ℝ},\n            0 < ξ →\n              0 < δ →\n                2 * 4 ^ n / (δ * ξ ^ 2) ≤ ↑M →\n                  (p.probEvent fun z =>\n                      ξ ≤\n                        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                          (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator\n                              (fun o =>\n                                QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot (2 ^ n) (v o))\n                              z -\n                            ρ)) ≤\n                    δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.cs_single_shot_mse",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem cs_single_shot_mse : ∀ {d : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (v : Ω → Fin d → ℂ)\n  (ρ : Qatlib.Foundations.PureStateMath.Operator d),\n  (∀ (o : Ω), QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.IsUnitKet (v o)) →\n    ∑ o, p.prob o • QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot d (v o) = ρ →\n      ∑ o,\n          p.prob o *\n            QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq\n              (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot d (v o) - ρ) =\n        ↑d ^ 2 + ↑d - 1 - QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq ρ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq_add",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNormSq_add : ∀ {d : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq (A + B) =\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq A +\n        2 * (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A B).re +\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq_density_bounds",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNormSq_density_bounds : ∀ {d : ℕ},\n  0 < d →\n    ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator d),\n      Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n        1 / ↑d ≤ QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq ρ ∧\n          QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq ρ ≤ 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq_eq_sum_normSq",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNormSq_eq_sum_normSq : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq A = ∑ i, ∑ j, ‖A i j‖ ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq_eq_zero_iff",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNormSq_eq_zero_iff : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq A = 0 ↔ A = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq_neg",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNormSq_neg : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq (-A) =\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq_nonneg",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNormSq_nonneg : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d),\n  0 ≤ QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq_one",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNormSq_one : ∀ (d : ℕ), QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq 1 = ↑d"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq_smul",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNormSq_smul : ∀ {d : ℕ} (c : ℝ) (A : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq (c • A) =\n    c ^ 2 * QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq_sub",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNormSq_sub : ∀ {d : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq (A - B) =\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq A -\n        2 * (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A B).re +\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq_zero",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNormSq_zero : ∀ {d : ℕ}, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq 0 = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm_add_le",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNorm_add_le : ∀ {d : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (A + B) ≤\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm A +\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm_eq_zero_iff",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNorm_eq_zero_iff : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm A = 0 ↔ A = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm_neg",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNorm_neg : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (-A) =\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm_nonneg",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNorm_nonneg : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d),\n  0 ≤ QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm_smul",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNorm_smul : ∀ {d : ℕ} (c : ℝ) (A : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (c • A) =\n    |c| * QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm_sq",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNorm_sq : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm A ^ 2 =\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm_sub_comm",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNorm_sub_comm : ∀ {d : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (A - B) =\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (B - A)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm_sub_le",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNorm_sub_le : ∀ {d : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (A - B) ≤\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm A +\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm_zero",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem frobNorm_zero : ∀ {d : ℕ}, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm 0 = 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner_add_left",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem hsInner_add_left : ∀ {d : ℕ} (A B C : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner (A + B) C =\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A C +\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner B C"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner_add_right",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem hsInner_add_right : ∀ {d : ℕ} (A B C : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A (B + C) =\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A B +\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A C"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner_conj_symm",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem hsInner_conj_symm : ∀ {d : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  star (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A B) =\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner B A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner_eq_sum",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem hsInner_eq_sum : ∀ {d : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A B = ∑ i, ∑ j, star (A i j) * B i j"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner_hermitian_re",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem hsInner_hermitian_re : ∀ {d : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  Matrix.IsHermitian A → QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A B = (A * B).trace"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner_real_smul_left",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem hsInner_real_smul_left : ∀ {d : ℕ} (c : ℝ) (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner (c • A) B =\n    ↑c * QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner_real_smul_right",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem hsInner_real_smul_right : ∀ {d : ℕ} (c : ℝ) (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A (c • B) =\n    ↑c * QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner_smul_left",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem hsInner_smul_left : ∀ {d : ℕ} (c : ℂ) (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner (c • A) B =\n    star c * QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner_smul_right",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem hsInner_smul_right : ∀ {d : ℕ} (c : ℂ) (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A (c • B) =\n    c * QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner_sub_left",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem hsInner_sub_left : ∀ {d : ℕ} (A B C : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner (A - B) C =\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A C -\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner B C"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner_sub_right",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem hsInner_sub_right : ∀ {d : ℕ} (A B C : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A (B - C) =\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A B -\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A C"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner_sum_left",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem hsInner_sum_left : ∀ {d : ℕ} {ι : Type u_1} (s : Finset ι) (A : ι → Qatlib.Foundations.PureStateMath.Operator d)\n  (B : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner (∑ i ∈ s, A i) B =\n    ∑ i ∈ s, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner (A i) B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner_sum_right",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem hsInner_sum_right : ∀ {d : ℕ} {ι : Type u_1} (s : Finset ι) (A : Qatlib.Foundations.PureStateMath.Operator d)\n  (B : ι → Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A (∑ i ∈ s, B i) =\n    ∑ i ∈ s, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A (B i)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.independent_avg_frobNormSq",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem independent_avg_frobNormSq : ∀ {d : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (X : Ω → Qatlib.Foundations.PureStateMath.Operator d),\n  ∑ o, p.prob o • X o = 0 →\n    ∀ {M : ℕ},\n      0 < M →\n        ∑ z,\n            p.probOf z *\n              QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq ((↑M)⁻¹ • ∑ m, X (z m)) =\n          (∑ o, p.prob o * QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq (X o)) / ↑M"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.norm_hsInner_le_frobNorm",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem norm_hsInner_le_frobNorm : ∀ {d : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  ‖QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A B‖ ≤\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm A *\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj_frobNormSq_of_unit",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem rankOneProj_frobNormSq_of_unit : ∀ {d : ℕ} {v : Fin d → ℂ},\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.IsUnitKet v →\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq\n        (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj v) =\n      1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj_isHermitian",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem rankOneProj_isHermitian : ∀ {d : ℕ} (v : Fin d → ℂ),\n  Matrix.IsHermitian (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj v)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj_mul_self_of_unit",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem rankOneProj_mul_self_of_unit : ∀ {d : ℕ} {v : Fin d → ℂ},\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.IsUnitKet v →\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj v *\n        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj v =\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj v"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj_posSemidef",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem rankOneProj_posSemidef : ∀ {d : ℕ} (v : Fin d → ℂ),\n  Matrix.PosSemidef (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj v)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj_trace",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem rankOneProj_trace : ∀ {d : ℕ} (v : Fin d → ℂ),\n  Matrix.trace (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj v) = ↑(∑ i, ‖v i‖ ^ 2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj_trace_of_unit",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem rankOneProj_trace_of_unit : ∀ {d : ℕ} {v : Fin d → ℂ},\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.IsUnitKet v →\n    Matrix.trace (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj v) = 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.re_hsInner_le_frobNorm",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem re_hsInner_le_frobNorm : ∀ {d : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator d),\n  |(QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A B).re| ≤\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm A *\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.unitary_col_isUnitKet",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem unitary_col_isUnitKet : ∀ {d : ℕ},\n  ∀ U ∈ Matrix.unitaryGroup (Fin d) ℂ,\n    ∀ (k : Fin d),\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.IsUnitKet\n        (Matrix.mulVec U (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.stdKet k))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.unitary_rankOneProj_complete",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/ClassicalShadowMSE.lean",
+          "statement": "theorem unitary_rankOneProj_complete : ∀ {d : ℕ},\n  ∀ U ∈ Matrix.unitaryGroup (Fin d) ℂ,\n    ∑ k,\n        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj\n          (Matrix.mulVec U (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.stdKet k)) =\n      1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.ambient_eq9_orthogonal_noise_boundary",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem ambient_eq9_orthogonal_noise_boundary : have e0 := Matrix.diagonal fun i => if i = 0 then 1 else 0;\nhave e1 := Matrix.diagonal fun i => if i = 1 then 1 else 0;\nhave eta := Matrix.diagonal fun i => if i = 2 then 1 else if i = 3 then -1 else 0;\nhave X := {e0, e1};\nhave A := e0 + eta;\ne0 ∈ X ∧\n  e1 ∈ X ∧\n    (∀ Y ∈ X,\n        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (e0 - A) ≤\n          QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Y - A)) ∧\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (e1 - A) ≤\n          √2 * QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (e0 - A) ∧\n        QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm\n              (QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet X) (A - e0) =\n            0 ∧\n          QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (e1 - e0) = √2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.bernstein_moment_mgf_le",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem bernstein_moment_mgf_le : ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (s : Ω → ℝ) {R σsq θ : ℝ},\n  0 < R →\n    0 < σsq →\n      0 ≤ θ →\n        θ * R < 1 →\n          ∑ o, p.prob o * s o = 0 →\n            (∀ (k : ℕ), 2 ≤ k → ∑ o, p.prob o * |s o| ^ k ≤ ↑k.factorial * R ^ (k - 2) * σsq / 2) →\n              ∑ o, p.prob o * Real.exp (θ * s o) ≤ Real.exp (θ ^ 2 * σsq / (2 * (1 - θ * R)))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.convex_frobProjection_variational",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem convex_frobProjection_variational : ∀ {d : ℕ} {X : Set (Qatlib.Foundations.PureStateMath.Operator d)}\n  {P : Qatlib.Foundations.PureStateMath.Operator d → Qatlib.Foundations.PureStateMath.Operator d},\n  Convex ℝ X →\n    QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection X P →\n      ∀ (A : Qatlib.Foundations.PureStateMath.Operator d) {Y : Qatlib.Foundations.PureStateMath.Operator d},\n        Y ∈ X → (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner (A - P A) (Y - P A)).re ≤ 0"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.convex_projection_restricted_le",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem convex_projection_restricted_le : ∀ {d : ℕ} {X : Set (Qatlib.Foundations.PureStateMath.Operator d)}\n  {P : Qatlib.Foundations.PureStateMath.Operator d → Qatlib.Foundations.PureStateMath.Operator d},\n  Convex ℝ X →\n    QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection X P →\n      ∀ (A : Qatlib.Foundations.PureStateMath.Operator d) {ρ : Qatlib.Foundations.PureStateMath.Operator d},\n        ρ ∈ X →\n          QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (P A - ρ) ≤\n              QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm\n                (QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet X) (A - ρ) ∧\n            QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (P A - ρ) ≤\n              QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (A - ρ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.cs_inner_rewrite_eqB6",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem cs_inner_rewrite_eqB6 : ∀ {d : ℕ} {v : Fin d → ℂ},\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.IsUnitKet v →\n    ∀ (ρ Z : Qatlib.Foundations.PureStateMath.Operator d),\n      Matrix.trace Z = 0 →\n        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n            (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csSnapshot d v - ρ) Z =\n          ↑(↑d + 1) *\n            QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n              (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.rankOneProj v)\n              (Z - (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner ρ Z / ↑(↑d + 1)) • 1)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.cs_scalar_bernstein_eqB8",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem cs_scalar_bernstein_eqB8 : ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (s : Ω → ℝ),\n  ∑ o, p.prob o * s o = 0 →\n    (∀ (k : ℕ), 2 ≤ k → ∑ o, p.prob o * |s o| ^ k ≤ 6 * 2 ^ (k - 2) * ↑k.factorial) →\n      ∀ {M : ℕ},\n        0 < M →\n          ∀ {t : ℝ},\n            0 < t → t ≤ 1 → (p.probEvent fun z => t ≤ |(↑M)⁻¹ * ∑ m, s (z m)|) ≤ 2 * Real.exp (-↑M * t ^ 2 / 28)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.eps_net_restricted_norm_le",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem eps_net_restricted_norm_le : ∀ {d : ℕ} {S : Set (Qatlib.Foundations.PureStateMath.Operator d)},\n  0 ∈ S →\n    (∀ Z ∈ S, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm Z ≤ 1) →\n      ∀ {N_eps : Finset (Qatlib.Foundations.PureStateMath.Operator d)} (hN_nonempty : N_eps.Nonempty) {ε : ℝ},\n        0 ≤ ε →\n          ε < 1 →\n            (∀ Z ∈ S,\n                ∃ Z' ∈ N_eps, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z') ≤ ε) →\n              (∀ Z ∈ S,\n                  ∀ Z' ∈ N_eps,\n                    Z ≠ Z' →\n                      (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z'))⁻¹ • (Z - Z') ∈\n                        S) →\n                ∀ (A : Qatlib.Foundations.PureStateMath.Operator d),\n                  QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm S A ≤\n                    (1 - ε)⁻¹ *\n                      N_eps.sup' hN_nonempty fun Z' =>\n                        (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A Z').re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.eqB7_moment_constant",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem eqB7_moment_constant : ∀ {d : ℕ}, 2 ≤ d → ∀ {a : ℕ}, 2 ≤ a → (↑d + 1) ^ a / ↑((d + a - 1).choose a) * 2 ^ a ≤ 6 * 2 ^ (a - 2) * ↑a.factorial"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.frobNorm_D_le_two",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem frobNorm_D_le_two : ∀ {d : ℕ} (ρ Z : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm ρ ≤ 1 →\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm Z ≤ 1 →\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n          (Z - (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner ρ Z / ↑(↑d + 1)) • 1) ≤\n        2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.frobNorm_eq_restrictedFrobNorm_diff",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem frobNorm_eq_restrictedFrobNorm_diff : ∀ {d : ℕ} {X : Set (Qatlib.Foundations.PureStateMath.Operator d)} {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator d},\n  ρ₁ ∈ X →\n    ρ₂ ∈ X →\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (ρ₁ - ρ₂) =\n        QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm\n          (QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet X) (ρ₁ - ρ₂)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.frobNorm_le_one_of_mem_normalizedDiffSet",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem frobNorm_le_one_of_mem_normalizedDiffSet : ∀ {d : ℕ} {X : Set (Qatlib.Foundations.PureStateMath.Operator d)} {Z : Qatlib.Foundations.PureStateMath.Operator d},\n  Z ∈ QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet X →\n    QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm Z ≤ 1"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.general_projection_restricted_le",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem general_projection_restricted_le : ∀ {d : ℕ} {X : Set (Qatlib.Foundations.PureStateMath.Operator d)}\n  {P : Qatlib.Foundations.PureStateMath.Operator d → Qatlib.Foundations.PureStateMath.Operator d},\n  QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection X P →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator d) {ρ : Qatlib.Foundations.PureStateMath.Operator d},\n      ρ ∈ X →\n        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (P A - ρ) ≤\n          2 *\n            QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm\n              (QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet X) (A - ρ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.half_net_restricted_norm_le",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem half_net_restricted_norm_le : ∀ {d : ℕ} {S : Set (Qatlib.Foundations.PureStateMath.Operator d)},\n  0 ∈ S →\n    (∀ Z ∈ S, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm Z ≤ 1) →\n      ∀ {N_half : Finset (Qatlib.Foundations.PureStateMath.Operator d)} (hN_nonempty : N_half.Nonempty),\n        (∀ Z ∈ S,\n            ∃ Z' ∈ N_half, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z') ≤ 1 / 2) →\n          (∀ Z ∈ S,\n              ∀ Z' ∈ N_half,\n                Z ≠ Z' →\n                  (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z'))⁻¹ • (Z - Z') ∈ S) →\n            ∀ (A : Qatlib.Foundations.PureStateMath.Operator d),\n              QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm S A ≤\n                2 *\n                  N_half.sup' hN_nonempty fun Z' =>\n                    (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A Z').re"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.le_restrictedFrobNorm",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem le_restrictedFrobNorm : ∀ {d : ℕ} {S : Set (Qatlib.Foundations.PureStateMath.Operator d)},\n  (∀ Z ∈ S, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm Z ≤ 1) →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator d) {Z : Qatlib.Foundations.PureStateMath.Operator d},\n      Z ∈ S →\n        (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A Z).re ≤\n          QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm S A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.lemma_1_bernstein_moment_tail",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem lemma_1_bernstein_moment_tail : ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (s : Ω → ℝ) {R σsq : ℝ},\n  0 < R →\n    0 < σsq →\n      ∑ o, p.prob o * s o = 0 →\n        (∀ (k : ℕ), 2 ≤ k → ∑ o, p.prob o * |s o| ^ k ≤ ↑k.factorial * R ^ (k - 2) * σsq / 2) →\n          ∀ {M : ℕ},\n            0 < M →\n              ∀ {t : ℝ},\n                0 < t → (p.probEvent fun z => t ≤ |∑ m, s (z m)|) ≤ 2 * Real.exp (-(t ^ 2 / 2) / (↑M * σsq + R * t))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.mem_normalizedDiffSet_unit",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem mem_normalizedDiffSet_unit : ∀ {d : ℕ} {X : Set (Qatlib.Foundations.PureStateMath.Operator d)} {ρ₁ ρ₂ : Qatlib.Foundations.PureStateMath.Operator d},\n  ρ₁ ∈ X →\n    ρ₂ ∈ X →\n      ρ₁ ≠ ρ₂ →\n        (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (ρ₁ - ρ₂))⁻¹ • (ρ₁ - ρ₂) ∈\n          QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet X"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.net_max_tail_eqB9",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem net_max_tail_eqB9 : ∀ {d : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (S : Ω → Qatlib.Foundations.PureStateMath.Operator d) (ρ : Qatlib.Foundations.PureStateMath.Operator d)\n  (N_half : Finset (Qatlib.Foundations.PureStateMath.Operator d)),\n  ∑ o, p.prob o • S o = ρ →\n    (∀ Z ∈ N_half,\n        ∀ (k : ℕ),\n          2 ≤ k →\n            ∑ o,\n                p.prob o *\n                  |(QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner (S o - ρ) Z).re| ^ k ≤\n              6 * 2 ^ (k - 2) * ↑k.factorial) →\n      ∀ {M : ℕ},\n        0 < M →\n          ∀ {t : ℝ},\n            0 < t →\n              t ≤ 2 →\n                (p.probEvent fun z =>\n                    ∃ Z ∈ N_half,\n                      t / 2 ≤\n                        |(QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n                              (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator S z - ρ)\n                              Z).re|) ≤\n                  2 * ↑N_half.card * Real.exp (-↑M * t ^ 2 / 112)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.nonconvex_eqB2_factor_one_counterexample",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem nonconvex_eqB2_factor_one_counterexample : have e0 := Matrix.diagonal fun i => if i = 0 then 1 else 0;\nhave e1 := Matrix.diagonal fun i => if i = 1 then 1 else 0;\nhave X := {e0, e1};\nhave A := (2 / 5) • e0 + (3 / 5) • e1;\ne0 ∈ X ∧\n  e1 ∈ X ∧\n    (∀ Y ∈ X,\n        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (e1 - A) ≤\n          QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Y - A)) ∧\n      QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm\n          (QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet X) (A - e0) <\n        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (e1 - e0)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm_bddAbove",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem restrictedFrobNorm_bddAbove : ∀ {d : ℕ} {S : Set (Qatlib.Foundations.PureStateMath.Operator d)},\n  (∀ Z ∈ S, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm Z ≤ 1) →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator d),\n      BddAbove ((fun Z => (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner A Z).re) '' S)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm_nonneg",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem restrictedFrobNorm_nonneg : ∀ {d : ℕ} {S : Set (Qatlib.Foundations.PureStateMath.Operator d)},\n  0 ∈ S →\n    (∀ Z ∈ S, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm Z ≤ 1) →\n      ∀ (A : Qatlib.Foundations.PureStateMath.Operator d),\n        0 ≤ QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm S A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restricted_frobNorm_concentration",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem restricted_frobNorm_concentration : ∀ {d : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (S_snap : Ω → Qatlib.Foundations.PureStateMath.Operator d) (ρ : Qatlib.Foundations.PureStateMath.Operator d)\n  (S_dir : Set (Qatlib.Foundations.PureStateMath.Operator d)),\n  0 ∈ S_dir →\n    (∀ Z ∈ S_dir, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm Z ≤ 1) →\n      ∀ {N_half : Finset (Qatlib.Foundations.PureStateMath.Operator d)},\n        N_half.Nonempty →\n          (∀ Z ∈ S_dir,\n              ∃ Z' ∈ N_half, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z') ≤ 1 / 2) →\n            (∀ Z ∈ S_dir,\n                ∀ Z' ∈ N_half,\n                  Z ≠ Z' →\n                    (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z'))⁻¹ • (Z - Z') ∈\n                      S_dir) →\n              ∑ o, p.prob o • S_snap o = ρ →\n                (∀ Z ∈ N_half,\n                    ∀ (k : ℕ),\n                      2 ≤ k →\n                        ∑ o,\n                            p.prob o *\n                              |(QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner (S_snap o - ρ)\n                                      Z).re| ^\n                                k ≤\n                          6 * 2 ^ (k - 2) * ↑k.factorial) →\n                  ∀ {c : ℝ},\n                    0 < c →\n                      ∀ {M : ℕ},\n                        0 < M →\n                          112 * (c + 1) * Real.log (2 * ↑N_half.card) ≤ ↑M →\n                            have t := √(112 * (c + 1) * Real.log (2 * ↑N_half.card) / ↑M);\n                            1 - Real.exp (-c * Real.log (2 * ↑N_half.card)) ≤\n                              p.probEvent fun z =>\n                                QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm\n                                    S_dir\n                                    (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator S_snap\n                                        z -\n                                      ρ) ≤\n                                  t"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.sym_binomial_moment_bound",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem sym_binomial_moment_bound : ∀ {d : ℕ}, 2 ≤ d → ∀ {a : ℕ}, 1 ≤ a → (↑d + 1) ^ a / ↑((d + a - 1).choose a) ≤ 3 / 2 * ↑a.factorial"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.theorem_1_pcs_recovery",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem theorem_1_pcs_recovery : ∀ {d : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (S_snap : Ω → Qatlib.Foundations.PureStateMath.Operator d) {X : Set (Qatlib.Foundations.PureStateMath.Operator d)}\n  {P : Qatlib.Foundations.PureStateMath.Operator d → Qatlib.Foundations.PureStateMath.Operator d},\n  QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection X P →\n    ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator d},\n      ρ ∈ X →\n        ∀ {N_half : Finset (Qatlib.Foundations.PureStateMath.Operator d)},\n          N_half.Nonempty →\n            (∀ Z ∈ QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet X,\n                ∃ Z' ∈ N_half,\n                  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z') ≤ 1 / 2) →\n              (∀ Z ∈ QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet X,\n                  ∀ Z' ∈ N_half,\n                    Z ≠ Z' →\n                      (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z'))⁻¹ • (Z - Z') ∈\n                        QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet X) →\n                ∑ o, p.prob o • S_snap o = ρ →\n                  (∀ Z ∈ N_half,\n                      ∀ (k : ℕ),\n                        2 ≤ k →\n                          ∑ o,\n                              p.prob o *\n                                |(QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner (S_snap o - ρ)\n                                        Z).re| ^\n                                  k ≤\n                            6 * 2 ^ (k - 2) * ↑k.factorial) →\n                    ∀ {c : ℝ},\n                      0 < c →\n                        ∀ {M : ℕ},\n                          0 < M →\n                            112 * (c + 1) * Real.log (2 * ↑N_half.card) ≤ ↑M →\n                              1 - Real.exp (-c * Real.log (2 * ↑N_half.card)) ≤\n                                p.probEvent fun z =>\n                                  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                      (P\n                                          (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator\n                                            S_snap z) -\n                                        ρ) ≤\n                                    2 * √(112 * (c + 1) * Real.log (2 * ↑N_half.card) / ↑M)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.theorem_1_pcs_sample_complexity",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem theorem_1_pcs_sample_complexity : ∀ {d : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (S_snap : Ω → Qatlib.Foundations.PureStateMath.Operator d) {X : Set (Qatlib.Foundations.PureStateMath.Operator d)}\n  {P : Qatlib.Foundations.PureStateMath.Operator d → Qatlib.Foundations.PureStateMath.Operator d},\n  QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection X P →\n    ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator d},\n      ρ ∈ X →\n        ∀ {N_half : Finset (Qatlib.Foundations.PureStateMath.Operator d)},\n          N_half.Nonempty →\n            (∀ Z ∈ QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet X,\n                ∃ Z' ∈ N_half,\n                  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z') ≤ 1 / 2) →\n              (∀ Z ∈ QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet X,\n                  ∀ Z' ∈ N_half,\n                    Z ≠ Z' →\n                      (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z'))⁻¹ • (Z - Z') ∈\n                        QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet X) →\n                ∑ o, p.prob o • S_snap o = ρ →\n                  (∀ Z ∈ N_half,\n                      ∀ (k : ℕ),\n                        2 ≤ k →\n                          ∑ o,\n                              p.prob o *\n                                |(QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner (S_snap o - ρ)\n                                        Z).re| ^\n                                  k ≤\n                            6 * 2 ^ (k - 2) * ↑k.factorial) →\n                    ∀ {c ξ : ℝ},\n                      0 < c →\n                        0 < ξ →\n                          ξ ≤ 2 →\n                            ∀ {M : ℕ},\n                              0 < M →\n                                448 * (c + 1) * Real.log (2 * ↑N_half.card) / ξ ^ 2 ≤ ↑M →\n                                  1 - Real.exp (-c * Real.log (2 * ↑N_half.card)) ≤\n                                    p.probEvent fun z =>\n                                      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                          (P\n                                              (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator\n                                                S_snap z) -\n                                            ρ) ≤\n                                        ξ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.theorem_2_approx_pcs_recovery",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem theorem_2_approx_pcs_recovery : ∀ {d : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (S_snap : Ω → Qatlib.Foundations.PureStateMath.Operator d)\n  (Ptilde : Qatlib.Foundations.PureStateMath.Operator d → Qatlib.Foundations.PureStateMath.Operator d)\n  (ρ : Qatlib.Foundations.PureStateMath.Operator d) (S_dir : Set (Qatlib.Foundations.PureStateMath.Operator d)),\n  0 ∈ S_dir →\n    (∀ Z ∈ S_dir, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm Z ≤ 1) →\n      ∀ {α : ℝ},\n        1 ≤ α →\n          (∀ (A : Qatlib.Foundations.PureStateMath.Operator d),\n              QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Ptilde A - ρ) ≤\n                (1 + √α) *\n                  QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm S_dir\n                    (A - ρ)) →\n            ∀ {N_half : Finset (Qatlib.Foundations.PureStateMath.Operator d)},\n              N_half.Nonempty →\n                (∀ Z ∈ S_dir,\n                    ∃ Z' ∈ N_half,\n                      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z') ≤ 1 / 2) →\n                  (∀ Z ∈ S_dir,\n                      ∀ Z' ∈ N_half,\n                        Z ≠ Z' →\n                          (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z'))⁻¹ •\n                              (Z - Z') ∈\n                            S_dir) →\n                    ∑ o, p.prob o • S_snap o = ρ →\n                      (∀ Z ∈ N_half,\n                          ∀ (k : ℕ),\n                            2 ≤ k →\n                              ∑ o,\n                                  p.prob o *\n                                    |(QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n                                            (S_snap o - ρ) Z).re| ^\n                                      k ≤\n                                6 * 2 ^ (k - 2) * ↑k.factorial) →\n                        ∀ {c : ℝ},\n                          0 < c →\n                            ∀ {M : ℕ},\n                              0 < M →\n                                112 * (c + 1) * Real.log (2 * ↑N_half.card) ≤ ↑M →\n                                  1 - Real.exp (-c * Real.log (2 * ↑N_half.card)) ≤\n                                    p.probEvent fun z =>\n                                      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                          (Ptilde\n                                              (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator\n                                                S_snap z) -\n                                            ρ) ≤\n                                        2 * √(112 * (c + 1) * α * Real.log (2 * ↑N_half.card) / ↑M)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.upstream_projection_twice_bridge",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/RestrictedNetConcentration.lean",
+          "statement": "theorem upstream_projection_twice_bridge : Qatlib.Papers.ProjectedCS25.SourceStatements.ProjectionTwiceLaw"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.corollary_1_simplex_pcs_recovery",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem corollary_1_simplex_pcs_recovery : ∀ {n : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (S_snap : Ω → Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  {P_simplex : Qatlib.Foundations.PureStateMath.Operator (2 ^ n) → Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n  QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection\n      (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet (2 ^ n)) P_simplex →\n    ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n      Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n        ∀ {N_half : Finset (Qatlib.Foundations.PureStateMath.Operator (2 ^ n))},\n          N_half.Nonempty →\n            (∀\n                Z ∈\n                  QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                    (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet (2 ^ n)),\n                ∃ Z' ∈ N_half,\n                  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z') ≤ 1 / 2) →\n              (∀\n                  Z ∈\n                    QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                      (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet (2 ^ n)),\n                  ∀ Z' ∈ N_half,\n                    Z ≠ Z' →\n                      (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z'))⁻¹ • (Z - Z') ∈\n                        QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                          (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet\n                            (2 ^ n))) →\n                ∀ {C_net : ℝ},\n                  ↑N_half.card ≤ C_net ^ 4 ^ n →\n                    ∑ o, p.prob o • S_snap o = ρ →\n                      (∀ Z ∈ N_half,\n                          ∀ (k : ℕ),\n                            2 ≤ k →\n                              ∑ o,\n                                  p.prob o *\n                                    |(QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n                                            (S_snap o - ρ) Z).re| ^\n                                      k ≤\n                                6 * 2 ^ (k - 2) * ↑k.factorial) →\n                        ∀ {c : ℝ},\n                          0 < c →\n                            ∀ {M : ℕ},\n                              0 < M →\n                                112 * (c + 1) * (Real.log 2 + 4 ^ n * Real.log C_net) ≤ ↑M →\n                                  1 - Real.exp (-c * Real.log (2 * ↑N_half.card)) ≤\n                                    p.probEvent fun z =>\n                                      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                          (P_simplex\n                                              (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator\n                                                S_snap z) -\n                                            ρ) ≤\n                                        √(112 * (c + 1) * (Real.log 2 + 4 ^ n * Real.log C_net) / ↑M)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.corollary_1_simplex_trace_copies",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem corollary_1_simplex_trace_copies : ∀ {n : ℕ} {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (S_snap : Ω → Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  {P_simplex : Qatlib.Foundations.PureStateMath.Operator (2 ^ n) → Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n  QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection\n      (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet (2 ^ n)) P_simplex →\n    ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n      Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n        ∀ {N_half : Finset (Qatlib.Foundations.PureStateMath.Operator (2 ^ n))},\n          N_half.Nonempty →\n            (∀\n                Z ∈\n                  QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                    (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet (2 ^ n)),\n                ∃ Z' ∈ N_half,\n                  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z') ≤ 1 / 2) →\n              (∀\n                  Z ∈\n                    QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                      (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet (2 ^ n)),\n                  ∀ Z' ∈ N_half,\n                    Z ≠ Z' →\n                      (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z'))⁻¹ • (Z - Z') ∈\n                        QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                          (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet\n                            (2 ^ n))) →\n                ∀ {C_net : ℝ},\n                  1 < C_net →\n                    ↑N_half.card ≤ C_net ^ 4 ^ n →\n                      ∑ o, p.prob o • S_snap o = ρ →\n                        (∀ Z ∈ N_half,\n                            ∀ (k : ℕ),\n                              2 ≤ k →\n                                ∑ o,\n                                    p.prob o *\n                                      |(QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n                                              (S_snap o - ρ) Z).re| ^\n                                        k ≤\n                                  6 * 2 ^ (k - 2) * ↑k.factorial) →\n                          ∀ {c ξ : ℝ},\n                            0 < c →\n                              0 < ξ →\n                                ξ ≤ √↑(2 ^ n) →\n                                  ∀ {M : ℕ},\n                                    0 < M →\n                                      112 * (c + 1) * (2 ^ n * Real.log 2 + 8 ^ n * Real.log C_net) / ξ ^ 2 ≤ ↑M →\n                                        1 - Real.exp (-c * Real.log (2 * ↑N_half.card)) ≤\n                                          p.probEvent fun z =>\n                                            Qatlib.Foundations.PureStateMath.SchattenOne\n                                                (P_simplex\n                                                    (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator\n                                                      S_snap z) -\n                                                  ρ) ≤\n                                              ξ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.eqC4_covering_log_bound",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem eqC4_covering_log_bound : ∀ {n r : ℕ},\n  1 ≤ r →\n    ∀ {N : ℕ}, 0 < N → ↑N ≤ 18 ^ ((2 ^ (n + 2) + 2) * r) → Real.log (2 * ↑N) ≤ (1 + 6 * Real.log 18) * (2 ^ n * ↑r)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.eqD5_mpo_covering_log_bound",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem eqD5_mpo_covering_log_bound : ∀ {n D : ℕ},\n  2 ≤ n →\n    1 ≤ D →\n      ∀ {N : ℕ},\n        0 < N → ↑N ≤ ((4 * ↑n + 1 / 2) / (1 / 2)) ^ (4 * n * D ^ 2) → Real.log (2 * ↑N) ≤ 21 * ↑n * ↑D ^ 2 * Real.log ↑n"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermSpectralTruncate_isHermitian",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem hermSpectralTruncate_isHermitian : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d) (hH : Matrix.IsHermitian A) (S : Finset (Fin d)),\n  Matrix.IsHermitian\n    (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermSpectralTruncate A hH S)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermSpectralTruncate_rank_le",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem hermSpectralTruncate_rank_le : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d) (hH : Matrix.IsHermitian A) (S : Finset (Fin d)),\n  Matrix.rank (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermSpectralTruncate A hH S) ≤\n    S.card"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermitian_frobNormSq_eq_sum_sq_eigenvalues",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem hermitian_frobNormSq_eq_sum_sq_eigenvalues : ∀ {d : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator d} (hH : Matrix.IsHermitian A),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq A = ∑ i, hH.eigenvalues i ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermitian_rank_eq_nonzero_eig_card",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem hermitian_rank_eq_nonzero_eig_card : ∀ {d : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator d} (hH : Matrix.IsHermitian A),\n  Matrix.rank A = {i | hH.eigenvalues i ≠ 0}.card"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermitian_schattenOne_eq_sum_abs_eigenvalues",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem hermitian_schattenOne_eq_sum_abs_eigenvalues : ∀ {d : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator d} (hH : Matrix.IsHermitian A),\n  Qatlib.Foundations.PureStateMath.SchattenOne A = ∑ i, |hH.eigenvalues i|"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lemma_2_matrix_chain_telescoping",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem lemma_2_matrix_chain_telescoping : ∀ (r : ℕ → ℕ) (A B : (k : ℕ) → Matrix (Fin (r k)) (Fin (r (k + 1))) ℂ) (N : ℕ),\n  QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.rectChainProd r A N -\n      QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.rectChainProd r B N =\n    ∑ k, QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.rectTelescopeTerm r A B N k"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lemma_2_square_chain_telescoping",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem lemma_2_square_chain_telescoping : ∀ {D : ℕ} (A B : ℕ → Matrix (Fin D) (Fin D) ℂ) (N : ℕ),\n  QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.squareChainProd A N -\n      QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.squareChainProd B N =\n    ∑ k,\n      QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.squareChainProd\n        (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hybridChain A B ↑k) N"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lemma_3_mpo_covering_number",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem lemma_3_mpo_covering_number : ∀ {m D : ℕ} (hD : 0 < D) {ε : ℝ},\n  0 < ε →\n    ∀\n      (siteNets :\n        Fin (m + 1) → Finset (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.MPOCore D)),\n      (∀ (ℓ : Fin m),\n          ∀ Y ∈ siteNets ℓ.castSucc,\n            QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.rectOpNorm\n                (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLeftUnfold Y) ≤\n              1) →\n        (∀ Y ∈ siteNets (Fin.last m),\n            QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.vecFrobNorm\n                (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLastUnfold hD Y) ≤\n              1) →\n          (∀ (ℓ : Fin m) (X : QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.MPOCore D),\n              QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.rectOpNorm\n                    (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLeftUnfold X) ≤\n                  1 →\n                ∃ Y ∈ siteNets ℓ.castSucc,\n                  QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.rectOpNorm\n                      (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLeftUnfold X -\n                        QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLeftUnfold Y) ≤\n                    ε / ↑(m + 1)) →\n            (∀ (X : QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.MPOCore D),\n                QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.vecFrobNorm\n                      (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLastUnfold hD X) ≤\n                    1 →\n                  ∃ Y ∈ siteNets (Fin.last m),\n                    QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.vecFrobNorm\n                        (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLastUnfold hD X -\n                          QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLastUnfold hD Y) ≤\n                      ε / ↑(m + 1)) →\n              (∀ (ℓ : Fin m), ↑(siteNets ℓ.castSucc).card ≤ ((4 + ε / ↑(m + 1)) / (ε / ↑(m + 1))) ^ (4 * D ^ 2)) →\n                ↑(siteNets (Fin.last m)).card ≤ ((2 + ε / ↑(m + 1)) / (ε / ↑(m + 1))) ^ (4 * D) →\n                  ∃ N_MPO,\n                    ↑N_MPO.card ≤ ((4 * ↑(m + 1) + ε) / ε) ^ (4 * (m + 1) * D ^ 2) ∧\n                      ∀\n                        (X :\n                          Fin (m + 1) →\n                            QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.MPOCore D),\n                        QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.IsLeftContractiveMPO hD\n                            X →\n                          ∃ ρ_net ∈ N_MPO,\n                            QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoOperator hD\n                                    X -\n                                  ρ_net) ≤\n                              ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lrpcs_exponentially_beats_simplex_asymptotic",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem lrpcs_exponentially_beats_simplex_asymptotic : ∀ (r : ℕ), Filter.Tendsto (fun n => 2 ^ n * ↑r / 4 ^ n) Filter.atTop (nhds 0)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lrpcs_two_step_restricted_bound",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem lrpcs_two_step_restricted_bound : ∀ {d r : ℕ}\n  {P_simplex P_rank : Qatlib.Foundations.PureStateMath.Operator d → Qatlib.Foundations.PureStateMath.Operator d},\n  QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection\n      (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet d) P_simplex →\n    QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection\n        (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermRankLeSet d r) P_rank →\n      ∀ (A : Qatlib.Foundations.PureStateMath.Operator d) {ρ : Qatlib.Foundations.PureStateMath.Operator d},\n        ρ ∈ QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lowRankDensitySet d r →\n          QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n              (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lrpcsEstimator P_simplex P_rank\n                  A -\n                ρ) ≤\n            2 *\n              QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm\n                (QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                  (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermRankLeSet d r))\n                (A - ρ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoBondChain_sub_eq_sum",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem mpoBondChain_sub_eq_sum : ∀ {D : ℕ} (n : ℕ) (X Y : Fin n → QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.MPOCore D)\n  (idx : Fin n → Fin 2 × Fin 2),\n  QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoBondChain n X idx -\n      QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoBondChain n Y idx =\n    ∑ k,\n      QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoBondChain n\n        (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoHybridCores X Y k) idx"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoColSliceNormSq_le",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem mpoColSliceNormSq_le : ∀ {D : ℕ} (hD : 0 < D) (m : ℕ)\n  (X : Fin (m + 1) → QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.MPOCore D),\n  QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoColSliceNormSq hD (m + 1) X ≤\n    (∏ ℓ,\n        QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.rectOpNorm\n            (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLeftUnfold (X ℓ.castSucc)) ^\n          2) *\n      QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.vecFrobNorm\n          (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLastUnfold hD (X (Fin.last m))) ^\n        2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoOperator_frobNormSq_le_colSlice",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem mpoOperator_frobNormSq_le_colSlice : ∀ {n D : ℕ} (hD : 0 < D)\n  (X : Fin n → QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.MPOCore D),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNormSq\n      (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoOperator hD X) ≤\n    QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoColSliceNormSq hD n X"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoOperator_frobNorm_le",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem mpoOperator_frobNorm_le : ∀ {m D : ℕ} (hD : 0 < D)\n  (X : Fin (m + 1) → QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.MPOCore D),\n  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n      (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoOperator hD X) ≤\n    (∏ ℓ,\n        QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.rectOpNorm\n          (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLeftUnfold (X ℓ.castSucc))) *\n      QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.vecFrobNorm\n        (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLastUnfold hD (X (Fin.last m)))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoOperator_sub_eq_sum",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem mpoOperator_sub_eq_sum : ∀ {n D : ℕ} (hD : 0 < D)\n  (X Y : Fin n → QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.MPOCore D),\n  QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoOperator hD X -\n      QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoOperator hD Y =\n    ∑ k,\n      QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoOperator hD\n        (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoHybridCores X Y k)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpo_perturbation_bound",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem mpo_perturbation_bound : ∀ {m D : ℕ} (hD : 0 < D)\n  (X Y : Fin (m + 1) → QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.MPOCore D),\n  QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.IsLeftContractiveMPO hD X →\n    QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.IsLeftContractiveMPO hD Y →\n      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n          (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoOperator hD X -\n            QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoOperator hD Y) ≤\n        ∑ ℓ,\n            QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.rectOpNorm\n              (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLeftUnfold (X ℓ.castSucc) -\n                QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLeftUnfold (Y ℓ.castSucc)) +\n          QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.vecFrobNorm\n            (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLastUnfold hD (X (Fin.last m)) -\n              QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoLastUnfold hD (Y (Fin.last m)))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpopcs_beats_haar_qst_asymptotic",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem mpopcs_beats_haar_qst_asymptotic : ∀ {D : ℕ},\n  1 ≤ D →\n    ∀ {ζ : ℝ},\n      0 < ζ →\n        Filter.Tendsto (fun n => ↑n ^ 2 * ↑D ^ 2 * Real.log ↑n / ζ ^ 2 / (↑n ^ 3 * ↑D ^ 2 * Real.log ↑n / ζ ^ 2))\n          Filter.atTop (nhds 0)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpopcs_exponentially_beats_lrpcs_asymptotic",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem mpopcs_exponentially_beats_lrpcs_asymptotic : ∀ (D : ℕ) {r : ℕ}, 1 ≤ r → Filter.Tendsto (fun n => ↑n ^ 2 * ↑D ^ 2 * Real.log ↑n / (2 ^ n * ↑r)) Filter.atTop (nhds 0)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpopcs_two_step_restricted_bound",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem mpopcs_two_step_restricted_bound : ∀ {n : ℕ}\n  {P_simplex SVD_tt :\n    Qatlib.Foundations.PureStateMath.Operator (2 ^ n) → Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n  QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection\n      (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet (2 ^ n)) P_simplex →\n    ∀ (S_2D : Set (Qatlib.Foundations.PureStateMath.Operator (2 ^ n)))\n      (A : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)) {ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n      Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (SVD_tt A - ρ) ≤\n            (1 + √↑(n - 1)) *\n              QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm S_2D (A - ρ) →\n          QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n              (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpopcsEstimator P_simplex SVD_tt\n                  A -\n                ρ) ≤\n            (1 + √↑(n - 1)) *\n              QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm S_2D (A - ρ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.optimal_mpopcs_beats_approx_mpopcs_asymptotic",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem optimal_mpopcs_beats_approx_mpopcs_asymptotic : ∀ {D : ℕ},\n  1 ≤ D →\n    ∀ {ζ : ℝ},\n      0 < ζ →\n        Filter.Tendsto (fun n => ↑n * ↑D ^ 2 * Real.log ↑n / ζ ^ 2 / (↑n ^ 2 * ↑D ^ 2 * Real.log ↑n / ζ ^ 2))\n          Filter.atTop (nhds 0)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.optimal_mpopcs_copies",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem optimal_mpopcs_copies : ∀ {n D : ℕ},\n  2 ≤ n →\n    1 ≤ D →\n      ∀ (hD0 : 0 < D) {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n        (S_snap : Ω → Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n        {P_mpo : Qatlib.Foundations.PureStateMath.Operator (2 ^ n) → Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n        QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection\n            (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoDensitySet n D hD0) P_mpo →\n          ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n            ρ ∈ QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoDensitySet n D hD0 →\n              ∀ {N_half : Finset (Qatlib.Foundations.PureStateMath.Operator (2 ^ n))},\n                N_half.Nonempty →\n                  (∀\n                      Z ∈\n                        QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                          (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoDensitySet n D\n                            hD0),\n                      ∃ Z' ∈ N_half,\n                        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z') ≤ 1 / 2) →\n                    (∀\n                        Z ∈\n                          QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                            (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoDensitySet n D\n                              hD0),\n                        ∀ Z' ∈ N_half,\n                          Z ≠ Z' →\n                            (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z'))⁻¹ •\n                                (Z - Z') ∈\n                              QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                                (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpoDensitySet n\n                                  D hD0)) →\n                      ↑N_half.card ≤ ((4 * ↑n + 1 / 2) / (1 / 2)) ^ (4 * n * D ^ 2) →\n                        ∑ o, p.prob o • S_snap o = ρ →\n                          (∀ Z ∈ N_half,\n                              ∀ (k : ℕ),\n                                2 ≤ k →\n                                  ∑ o,\n                                      p.prob o *\n                                        |(QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n                                                (S_snap o - ρ) Z).re| ^\n                                          k ≤\n                                    6 * 2 ^ (k - 2) * ↑k.factorial) →\n                            ∀ {c ζ : ℝ},\n                              0 < c →\n                                0 < ζ →\n                                  ζ ≤ 2 →\n                                    ∀ {M : ℕ},\n                                      0 < M →\n                                        9408 * (c + 1) * ↑n * ↑D ^ 2 * Real.log ↑n / ζ ^ 2 ≤ ↑M →\n                                          1 - Real.exp (-c * Real.log (2 * ↑N_half.card)) ≤\n                                            p.probEvent fun z =>\n                                              QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                                  (P_mpo\n                                                      (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator\n                                                        S_snap z) -\n                                                    ρ) ≤\n                                                ζ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.rank_sub_le",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem rank_sub_le : ∀ {d : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator d), Matrix.rank (A - B) ≤ Matrix.rank A + Matrix.rank B"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.rectOpNorm_mulVec_sq_le",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem rectOpNorm_mulVec_sq_le : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] [inst_2 : DecidableEq m]\n  [inst_3 : DecidableEq n] (M : Matrix m n ℂ) (v : n → ℂ),\n  ∑ a, ‖M.mulVec v a‖ ^ 2 ≤\n    QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.rectOpNorm M ^ 2 * ∑ b, ‖v b‖ ^ 2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.rectOpNorm_nonneg",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem rectOpNorm_nonneg : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] [inst_2 : DecidableEq m]\n  [inst_3 : DecidableEq n] (M : Matrix m n ℂ),\n  0 ≤ QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.rectOpNorm M"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.schattenOne_le_sqrt_dim_mul_frobNorm",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem schattenOne_le_sqrt_dim_mul_frobNorm : ∀ {d : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.IsHermitian A →\n    Qatlib.Foundations.PureStateMath.SchattenOne A ≤\n      √↑d * QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.schattenOne_le_sqrt_rank_mul_frobNorm",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem schattenOne_le_sqrt_rank_mul_frobNorm : ∀ {d : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.IsHermitian A →\n    ∀ {k : ℕ},\n      Matrix.rank A ≤ k →\n        Qatlib.Foundations.PureStateMath.SchattenOne A ≤\n          √↑k * QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm A"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.schattenOne_sub_le_sqrt_two_rank_mul_frobNorm",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem schattenOne_sub_le_sqrt_two_rank_mul_frobNorm : ∀ {d r : ℕ} {A B : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.IsHermitian A →\n    Matrix.IsHermitian B →\n      Matrix.rank A ≤ r →\n        Matrix.rank B ≤ r →\n          Qatlib.Foundations.PureStateMath.SchattenOne (A - B) ≤\n            √↑(2 * r) * QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (A - B)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet_convex",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem simplexSet_convex : ∀ (d : ℕ), Convex ℝ (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet d)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplex_projection_nonexpansive",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem simplex_projection_nonexpansive : ∀ {d : ℕ} {P : Qatlib.Foundations.PureStateMath.Operator d → Qatlib.Foundations.PureStateMath.Operator d},\n  QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection\n      (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet d) P →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator d) {ρ : Qatlib.Foundations.PureStateMath.Operator d},\n      Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (P A - ρ) ≤\n            QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm\n              (QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet d))\n              (A - ρ) ∧\n          QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (P A - ρ) ≤\n            QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (A - ρ)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_3_lrpcs_frob_copies",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem theorem_3_lrpcs_frob_copies : ∀ {n r : ℕ},\n  1 ≤ r →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n      (S_snap : Ω → Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n      {P_simplex P_rank :\n        Qatlib.Foundations.PureStateMath.Operator (2 ^ n) → Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n      QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection\n          (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet (2 ^ n)) P_simplex →\n        QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection\n            (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermRankLeSet (2 ^ n) r) P_rank →\n          ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n            ρ ∈ QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lowRankDensitySet (2 ^ n) r →\n              ∀ {N_half : Finset (Qatlib.Foundations.PureStateMath.Operator (2 ^ n))},\n                N_half.Nonempty →\n                  (∀\n                      Z ∈\n                        QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                          (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermRankLeSet (2 ^ n)\n                            r),\n                      ∃ Z' ∈ N_half,\n                        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z') ≤ 1 / 2) →\n                    (∀\n                        Z ∈\n                          QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                            (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermRankLeSet\n                              (2 ^ n) r),\n                        ∀ Z' ∈ N_half,\n                          Z ≠ Z' →\n                            (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z'))⁻¹ •\n                                (Z - Z') ∈\n                              QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                                (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermRankLeSet\n                                  (2 ^ n) r)) →\n                      ↑N_half.card ≤ 18 ^ ((2 ^ (n + 2) + 2) * r) →\n                        ∑ o, p.prob o • S_snap o = ρ →\n                          (∀ Z ∈ N_half,\n                              ∀ (k : ℕ),\n                                2 ≤ k →\n                                  ∑ o,\n                                      p.prob o *\n                                        |(QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n                                                (S_snap o - ρ) Z).re| ^\n                                          k ≤\n                                    6 * 2 ^ (k - 2) * ↑k.factorial) →\n                            ∀ {c ξ : ℝ},\n                              0 < c →\n                                0 < ξ →\n                                  ξ ≤ 2 →\n                                    ∀ {M : ℕ},\n                                      0 < M →\n                                        448 * (c + 1) * (1 + 6 * Real.log 18) * (2 ^ n * ↑r) / ξ ^ 2 ≤ ↑M →\n                                          1 - Real.exp (-c * Real.log (2 * ↑N_half.card)) ≤\n                                            p.probEvent fun z =>\n                                              QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                                  (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lrpcsEstimator\n                                                      P_simplex P_rank\n                                                      (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator\n                                                        S_snap z) -\n                                                    ρ) ≤\n                                                ξ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_3_lrpcs_recovery",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem theorem_3_lrpcs_recovery : ∀ {n r : ℕ},\n  1 ≤ r →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n      (S_snap : Ω → Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n      {P_simplex P_rank :\n        Qatlib.Foundations.PureStateMath.Operator (2 ^ n) → Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n      QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection\n          (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet (2 ^ n)) P_simplex →\n        QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection\n            (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermRankLeSet (2 ^ n) r) P_rank →\n          ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n            ρ ∈ QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lowRankDensitySet (2 ^ n) r →\n              ∀ {N_half : Finset (Qatlib.Foundations.PureStateMath.Operator (2 ^ n))},\n                N_half.Nonempty →\n                  (∀\n                      Z ∈\n                        QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                          (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermRankLeSet (2 ^ n)\n                            r),\n                      ∃ Z' ∈ N_half,\n                        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z') ≤ 1 / 2) →\n                    (∀\n                        Z ∈\n                          QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                            (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermRankLeSet\n                              (2 ^ n) r),\n                        ∀ Z' ∈ N_half,\n                          Z ≠ Z' →\n                            (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z'))⁻¹ •\n                                (Z - Z') ∈\n                              QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                                (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermRankLeSet\n                                  (2 ^ n) r)) →\n                      ↑N_half.card ≤ 18 ^ ((2 ^ (n + 2) + 2) * r) →\n                        ∑ o, p.prob o • S_snap o = ρ →\n                          (∀ Z ∈ N_half,\n                              ∀ (k : ℕ),\n                                2 ≤ k →\n                                  ∑ o,\n                                      p.prob o *\n                                        |(QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n                                                (S_snap o - ρ) Z).re| ^\n                                          k ≤\n                                    6 * 2 ^ (k - 2) * ↑k.factorial) →\n                            ∀ {c : ℝ},\n                              0 < c →\n                                ∀ {M : ℕ},\n                                  0 < M →\n                                    112 * (c + 1) * (1 + 6 * Real.log 18) * (2 ^ n * ↑r) ≤ ↑M →\n                                      1 - Real.exp (-c * Real.log (2 * ↑N_half.card)) ≤\n                                        p.probEvent fun z =>\n                                          QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                              (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lrpcsEstimator\n                                                  P_simplex P_rank\n                                                  (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator\n                                                    S_snap z) -\n                                                ρ) ≤\n                                            2 * √(112 * (c + 1) * (1 + 6 * Real.log 18) * (2 ^ n * ↑r) / ↑M)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_3_lrpcs_trace_copies",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem theorem_3_lrpcs_trace_copies : ∀ {n r : ℕ},\n  1 ≤ r →\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n      (S_snap : Ω → Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n      {P_simplex P_rank :\n        Qatlib.Foundations.PureStateMath.Operator (2 ^ n) → Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n      QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection\n          (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet (2 ^ n)) P_simplex →\n        QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection\n            (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermRankLeSet (2 ^ n) r) P_rank →\n          (∀ (A : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)),\n              Matrix.rank\n                  (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lrpcsEstimator P_simplex\n                    P_rank A) ≤\n                r) →\n            ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n              ρ ∈ QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lowRankDensitySet (2 ^ n) r →\n                ∀ {N_half : Finset (Qatlib.Foundations.PureStateMath.Operator (2 ^ n))},\n                  N_half.Nonempty →\n                    (∀\n                        Z ∈\n                          QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                            (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermRankLeSet\n                              (2 ^ n) r),\n                        ∃ Z' ∈ N_half,\n                          QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z') ≤ 1 / 2) →\n                      (∀\n                          Z ∈\n                            QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                              (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermRankLeSet\n                                (2 ^ n) r),\n                          ∀ Z' ∈ N_half,\n                            Z ≠ Z' →\n                              (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z'))⁻¹ •\n                                  (Z - Z') ∈\n                                QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.normalizedDiffSet\n                                  (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.hermRankLeSet\n                                    (2 ^ n) r)) →\n                        ↑N_half.card ≤ 18 ^ ((2 ^ (n + 2) + 2) * r) →\n                          ∑ o, p.prob o • S_snap o = ρ →\n                            (∀ Z ∈ N_half,\n                                ∀ (k : ℕ),\n                                  2 ≤ k →\n                                    ∑ o,\n                                        p.prob o *\n                                          |(QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n                                                  (S_snap o - ρ) Z).re| ^\n                                            k ≤\n                                      6 * 2 ^ (k - 2) * ↑k.factorial) →\n                              ∀ {c ξ : ℝ},\n                                0 < c →\n                                  0 < ξ →\n                                    ξ ≤ 2 * √↑(2 * r) →\n                                      ∀ {M : ℕ},\n                                        0 < M →\n                                          896 * (c + 1) * (1 + 6 * Real.log 18) * (2 ^ n * ↑r ^ 2) / ξ ^ 2 ≤ ↑M →\n                                            1 - Real.exp (-c * Real.log (2 * ↑N_half.card)) ≤\n                                              p.probEvent fun z =>\n                                                Qatlib.Foundations.PureStateMath.SchattenOne\n                                                    (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.lrpcsEstimator\n                                                        P_simplex P_rank\n                                                        (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator\n                                                          S_snap z) -\n                                                      ρ) ≤\n                                                  ξ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_4_mpopcs_copies",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem theorem_4_mpopcs_copies : ∀ {n D : ℕ},\n  2 ≤ n →\n    1 ≤ D →\n      ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n        (S_snap : Ω → Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n        {P_simplex SVD_tt :\n          Qatlib.Foundations.PureStateMath.Operator (2 ^ n) → Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n        QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection\n            (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet (2 ^ n)) P_simplex →\n          ∀ (S_2D : Set (Qatlib.Foundations.PureStateMath.Operator (2 ^ n))),\n            0 ∈ S_2D →\n              (∀ Z ∈ S_2D, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm Z ≤ 1) →\n                ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n                  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n                    (∀ (A : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)),\n                        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (SVD_tt A - ρ) ≤\n                          (1 + √↑(n - 1)) *\n                            QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm\n                              S_2D (A - ρ)) →\n                      ∀ {N_half : Finset (Qatlib.Foundations.PureStateMath.Operator (2 ^ n))},\n                        N_half.Nonempty →\n                          (∀ Z ∈ S_2D,\n                              ∃ Z' ∈ N_half,\n                                QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z') ≤\n                                  1 / 2) →\n                            (∀ Z ∈ S_2D,\n                                ∀ Z' ∈ N_half,\n                                  Z ≠ Z' →\n                                    (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                            (Z - Z'))⁻¹ •\n                                        (Z - Z') ∈\n                                      S_2D) →\n                              ↑N_half.card ≤ ((4 * ↑n + 1 / 2) / (1 / 2)) ^ (4 * n * D ^ 2) →\n                                ∑ o, p.prob o • S_snap o = ρ →\n                                  (∀ Z ∈ N_half,\n                                      ∀ (k : ℕ),\n                                        2 ≤ k →\n                                          ∑ o,\n                                              p.prob o *\n                                                |(QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n                                                        (S_snap o - ρ) Z).re| ^\n                                                  k ≤\n                                            6 * 2 ^ (k - 2) * ↑k.factorial) →\n                                    ∀ {c ζ : ℝ},\n                                      0 < c →\n                                        0 < ζ →\n                                          ζ ≤ 2 * √↑n →\n                                            ∀ {M : ℕ},\n                                              0 < M →\n                                                9408 * (c + 1) * ↑n ^ 2 * ↑D ^ 2 * Real.log ↑n / ζ ^ 2 ≤ ↑M →\n                                                  1 - Real.exp (-c * Real.log (2 * ↑N_half.card)) ≤\n                                                    p.probEvent fun z =>\n                                                      QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                                          (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpopcsEstimator\n                                                              P_simplex SVD_tt\n                                                              (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator\n                                                                S_snap z) -\n                                                            ρ) ≤\n                                                        ζ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.theorem_4_mpopcs_recovery",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem theorem_4_mpopcs_recovery : ∀ {n D : ℕ},\n  2 ≤ n →\n    1 ≤ D →\n      ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n        (S_snap : Ω → Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n        {P_simplex SVD_tt :\n          Qatlib.Foundations.PureStateMath.Operator (2 ^ n) → Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n        QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.IsFrobProjection\n            (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.simplexSet (2 ^ n)) P_simplex →\n          ∀ (S_2D : Set (Qatlib.Foundations.PureStateMath.Operator (2 ^ n))),\n            0 ∈ S_2D →\n              (∀ Z ∈ S_2D, QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm Z ≤ 1) →\n                ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)},\n                  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n                    (∀ (A : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)),\n                        QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (SVD_tt A - ρ) ≤\n                          (1 + √↑(n - 1)) *\n                            QatlibClassicalShadows.Papers.ProjectedCS25.RestrictedNetConcentration.restrictedFrobNorm\n                              S_2D (A - ρ)) →\n                      ∀ {N_half : Finset (Qatlib.Foundations.PureStateMath.Operator (2 ^ n))},\n                        N_half.Nonempty →\n                          (∀ Z ∈ S_2D,\n                              ∃ Z' ∈ N_half,\n                                QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm (Z - Z') ≤\n                                  1 / 2) →\n                            (∀ Z ∈ S_2D,\n                                ∀ Z' ∈ N_half,\n                                  Z ≠ Z' →\n                                    (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                            (Z - Z'))⁻¹ •\n                                        (Z - Z') ∈\n                                      S_2D) →\n                              ↑N_half.card ≤ ((4 * ↑n + 1 / 2) / (1 / 2)) ^ (4 * n * D ^ 2) →\n                                ∑ o, p.prob o • S_snap o = ρ →\n                                  (∀ Z ∈ N_half,\n                                      ∀ (k : ℕ),\n                                        2 ≤ k →\n                                          ∑ o,\n                                              p.prob o *\n                                                |(QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.hsInner\n                                                        (S_snap o - ρ) Z).re| ^\n                                                  k ≤\n                                            6 * 2 ^ (k - 2) * ↑k.factorial) →\n                                    ∀ {c : ℝ},\n                                      0 < c →\n                                        ∀ {M : ℕ},\n                                          0 < M →\n                                            2352 * (c + 1) * ↑n * ↑D ^ 2 * Real.log ↑n ≤ ↑M →\n                                              1 - Real.exp (-c * Real.log (2 * ↑N_half.card)) ≤\n                                                p.probEvent fun z =>\n                                                  QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.frobNorm\n                                                      (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.mpopcsEstimator\n                                                          P_simplex SVD_tt\n                                                          (QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE.csEstimator\n                                                            S_snap z) -\n                                                        ρ) ≤\n                                                    2 * √(2352 * (c + 1) * ↑n ^ 2 * ↑D ^ 2 * Real.log ↑n / ↑M)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.traceOneSet_convex",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem traceOneSet_convex : ∀ (d : ℕ), Convex ℝ (QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.traceOneSet d)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.vecFrobNorm_nonneg",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem vecFrobNorm_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] (v : ι → ℂ),\n  0 ≤ QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.vecFrobNorm v"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.vecFrobNorm_sq",
+          "file": "QatlibClassicalShadows/Papers/ProjectedCS25/StructuredProjectionsAndMPO.lean",
+          "statement": "theorem vecFrobNorm_sq : ∀ {ι : Type u_1} [inst : Fintype ι] (v : ι → ℂ),\n  QatlibClassicalShadows.Papers.ProjectedCS25.StructuredProjectionsAndMPO.vecFrobNorm v ^ 2 = ∑ a, ‖v a‖ ^ 2"
+        }
+      ],
+      "ratings": {
+        "math": {
+          "published_rank": "D",
+          "proposed_rank": "B",
+          "source_location": "§§I–III Eqs. (1)–(18), Corollary 1, Theorems 1–4, Appendices A–E Lemmas 1–3",
+          "reason": "Proves Hilbert–Schmidt/Frobenius geometry and purity bounds, projective Born probabilities, unbiased snapshots and exact Frobenius MSE Eq. (4)/(A1) & Eq. (5), restricted Frobenius norm, exact convex factor-1 and universal nonconvex factor-2 Eq. (B2) with Erratum e001 counterexample, ε-net reduction, from-scratch Lemma 1 Bernstein tail, Eqs. (B6)–(B9) moment constants and union bound, Theorem 1, repaired restricted-norm Theorem 2 with Erratum e002 ambient Eq. (9) counterexample, simplex convexity and Corollary 1, spectral Schatten-1 vs Frobenius rank inequality, LR-PCS Theorem 3, from-scratch Lemma 2 rectangular telescoping, MPO contraction/perturbation bounds, explicit Lemma 3 product ε-net ((4n+ε)/ε)^(4 n D²), and MPO-PCS Theorem 4."
+        },
+        "asymptotic": {
+          "published_rank": "D",
+          "proposed_rank": "B",
+          "source_location": "Eq. (5), Theorems 1–4, Corollary 1, Tables I–II, Fig. 5",
+          "reason": "Proves exact Filter.Tendsto Eq. (5) convergence to 1, Theorems 1–4 & Corollary 1 finite-n scaling with explicit constants, Table I Ω(8^n/ξ²) and Ω(2^n r²/ξ²) trace scalings, Table II Ω(n² D² log n/ζ²) and optimal Ω(n D² log n/ζ²), and all four Filter.Tendsto asymptotic dominance comparisons across CS, LR-PCS, approximate/optimal MPO-PCS, and Haar QST [30]."
+        },
+        "circuit": {
+          "published_rank": "not_applicable",
+          "proposed_rank": "not_applicable",
+          "source_location": "Whole paper (2501.03144v2)",
+          "reason": "The paper analyzes measurement statistics, projection error, and copy complexity with no gate-level circuit construction."
+        },
+        "resource": {
+          "published_rank": "D",
+          "proposed_rank": "B",
+          "source_location": "Eq. (4)–(5), Theorems 1–4, Corollary 1, Tables I–II",
+          "reason": "Proves explicit finite-sample copy-complexity budgets with exact constants across unprojected CS, general PCS, simplex PCS (Frobenius 4^n & trace 8^n), LR-PCS (Frobenius 2^n r & trace 2^n r²), approximate TT-SVD MPO-PCS (n² D² log n), and optimal MPO-PCS (n D² log n)."
+        }
+      }
     }
   },
   "local_verification": {
