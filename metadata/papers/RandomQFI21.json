@@ -1,0 +1,1353 @@
+{
+  "id": "RandomQFI21",
+  "cite_key": "RandomQFI21",
+  "title": "Experimental estimation of the quantum Fisher information from randomized measurements",
+  "authors": [
+    "Min Yu",
+    "Dongxiao Li",
+    "Jingcheng Wang",
+    "Yaoming Chu",
+    "Pengcheng Yang",
+    "Musang Gong",
+    "Nathan Goldman",
+    "Jianming Cai"
+  ],
+  "year": "2021",
+  "arxiv_id": "2104.00519",
+  "doi": "10.1103/physrevresearch.3.043122",
+  "venue": "Physical Review Research 3, 043122 (2021)",
+  "source": {
+    "kind": "paper",
+    "sha256": "0da98aea2551fff9753aeb3a2181bf29c978f61495d22df2c1211db4682d55e5",
+    "url": "https://arxiv.org/pdf/2104.00519v1",
+    "version": "v1"
+  },
+  "claims": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c001",
+      "kind": "proposition",
+      "locator": "PDF p. 2, Eq. (1) and entanglement-witness discussion",
+      "statement": "For a general mixed state spectrally decomposed as ρ_θ = ∑_λ p_λ |λ⟩⟨λ|, the quantum Fisher information is F_θ(ρ_θ) = ∑_{p_λ + p_{λ'} ≠ 0} 2 |⟨λ|∂_θ ρ_θ|λ'⟩|² / (p_λ + p_{λ'}), reducing to 4 Var(H) for pure unitary encoding; the ultimate estimation precision obeys the quantum Cramér–Rao bound δθ = 1 / √F_θ, and F_θ / N > m witnesses (m+1)-partite entanglement (separating the SQL N from GHZ Heisenberg scaling N²)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c002",
+      "kind": "proposition",
+      "locator": "PDF p. 3, Eq. (2) and pure-state / single-qubit properties",
+      "statement": "Define the superfidelity g(ρ₁, ρ₂) = Tr(ρ₁ ρ₂) + √((1 − Tr ρ₁²)(1 − Tr ρ₂²)). It is symmetric, unitarily invariant, satisfies g(ρ, ρ) = 1, reduces to the overlap Tr(ρ₁ ρ₂) whenever either state is pure, upper-bounds the Uhlmann–Jozsa fidelity F_UJ(ρ₁, ρ₂) = (Tr √(√ρ₁ ρ₂ √ρ₁))² ≤ g(ρ₁, ρ₂) in arbitrary finite dimension, and coincides with F_UJ(ρ₁, ρ₂) for all single-qubit (D = 2) states."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c003",
+      "kind": "bound",
+      "locator": "PDF p. 3, Eq. (3) with printed D_G(ρ₁, ρ₂) = 8[1 − g(ρ₁, ρ₂)] (repaired per Cerezo et al. [41] to 8[1 − √g] / 4[1 − g]; see Erratum e001)",
+      "statement": "Introduce the sub-quantum Fisher information lower bound F_θ(ρ_θ) ≥ F_G(ρ_θ) = D_G(ρ_θ, ρ_{θ+dθ}) / (dθ)², saturating to F_θ = F_G for pure states and single-qubit states. In the printed formula D_G = 8(1 − g) a missing square root (factor of 2) violates the bound on pure states (Erratum e001); with the repaired Cerezo et al. [41] modified Bures distance D_G^corr = 8(1 − √g) (equivalently second-order coefficient 4(1 − g)/(dθ)²), F_G^corr ≤ F_θ holds for all finite-dimensional mixed states and general (including non-unitary) evolutions, saturating for pure and single-qubit states."
+    },
+    {
+      "aspects": [
+        "math",
+        "circuit",
+        "resource"
+      ],
+      "id": "c004",
+      "kind": "circuit",
+      "locator": "PDF pp. 3–4, Eqs. (4)–(5) and Fig. 1(a)",
+      "statement": "Realize the NV-center Ramsey sensing protocol: prepare |ψ_φ(0)⟩ = cos(φ/2)|0⟩ + sin(φ/2)|−1⟩ by a microwave rotation Ŷ_φ, evolve ρ(t) with phase θ = Δt and Gaussian dephasing of time T₂*, and implement randomized measurements by three microwave pulses giving U = R_x(α) R_y(β) R_x(γ) ∈ SU(2) drawn from a unitary 2-design (4 single-qubit gates, 0 entangling gates, depth 4; n = 400 random unitaries in experiment), with spin-dependent fluorescence readout p(t) = ⟨u|ρ(t)|u⟩."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c005",
+      "kind": "proposition",
+      "locator": "PDF pp. 4–5, Figs. 1(b)–(c) and single-qubit Ramsey QFI extraction",
+      "statement": "Estimate single-qubit overlaps via Tr(ρ₁ ρ₂) = 6 ⟨p₁ p₂⟩ − 1 (including fidelity F(t) = Tr(ρ(t) ρ(0)) = 6 ⟨p(t) p(0)⟩ − 1) and purities from randomized measurements, assemble the modified Bures distance, and extract the exact single-qubit QFI F_θ = F_G = sin²(φ) exp(−2(t / T₂*)²) = 4 C² from the quadratic expansion in dθ."
+    },
+    {
+      "aspects": [
+        "math",
+        "circuit",
+        "resource"
+      ],
+      "id": "c006",
+      "kind": "circuit",
+      "locator": "PDF pp. 5–6, Eq. (6), Figs. 2(a)–(b), and Supplementary S.3",
+      "statement": "Implement the 4-qubit GHZ randomized-measurement circuit on IBM Quantum (ibmq_belem): prepare (|0000⟩ + |1111⟩)/√2 via Hadamard and 3 CNOT gates, apply parallel single-qubit phase encoding R_z(θ)^⊗4 yielding (e^{-2iθ}|0000⟩ + e^{2iθ}|1111⟩)/√2, and apply 4 local random unitaries U3(θ_j, φ_j, λ_j) (12 gates total, 3 CNOTs, depth 6); for noisy depolarized GHZ states (N ≥ 2, 0 < p < 1), the repaired sub-QFI is strictly below the exact QFI: 0 < F_G^corr < F_θ < N²."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "id": "c007",
+      "kind": "bound",
+      "locator": "PDF pp. 6–7, Eq. (7) and Figs. 3(a)–(b)",
+      "statement": "Analyze an open N-qubit GHZ state under local dephasing ∂_t ρ = γ ∑_{j=1}^N (σ_j^z ρ σ_j^z − ρ): the exact solution yields F_θ(t) = N² e^{−4 N γ t}, certifying m-partite entanglement for t < ln(N/m) / (4 N γ). Compare randomized-measurement resource cost against full quantum state tomography (4^N = 2^{2N} parameters), establishing finite-sample variance and median-of-means confidence bounds for global overlap estimation and verifying that any scaling 2^{a + b N} with b < 2 (in particular the Fig. 3(a) empirical fits 2^{6.57 + 0.54 N} for pure states and 2^{5.37 + 0.29 N} for mixed states) vanishes relative to 2^{2N} with crossover thresholds N ≥ 5 (pure) and N ≥ 4 (mixed)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c010",
+      "kind": "proposition",
+      "locator": "Supplementary S.1, Eqs. (S.1)–(S.12)",
+      "statement": "Derive the unitary 1-design and 2-design (CUE) moment identities ⟨U*_{kl} U_{mn}⟩ = δ_{km} δ_{ln} / N and the fourth-order Weingarten identity Eq. (S.5), yielding ⟨P_1(k)⟩ = 1/N, ⟨P_1(k) P_2(k)⟩ = (1 + Tr(ρ₁ ρ₂)) / (N(N+1)), and the global overlap/purity inverse formula Tr(ρ₁ ρ₂) = N(N+1) ⟨P₁ P₂⟩ − 1. Contrary to the prose claim on S.1 p. 7, global Eq. (S.12) fails under local product 2-designs (Erratum e002)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c011",
+      "kind": "proposition",
+      "locator": "Supplementary S.1, Eqs. (S.13)–(S.18) and Fig. S1",
+      "statement": "Extend the randomized-measurement overlap estimator to collective K-qudit observables ŝ_α = (1/K) ∑_k |α⟩⟨α|_k, proving the exact combinatorial multiplicities, closed-form constants C₁ = (d−1+K) d^{K−2}/K and C₁ + C₂ = d^{2(K−1)}, strict positivity of the inversion denominator C₁ N − (C₁ + C₂) = N²(d−1)/(K d²) > 0, the inverse overlap formula Eq. (S.17), and the 8-ion Eq. (S.18) constants (C₁ = 72, C₂ = 16312, denominator 2048)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c012",
+      "kind": "proposition",
+      "locator": "Supplementary S.2, Eqs. (S.19)–(S.27)",
+      "statement": "Derive the Bures-metric quadratic expansion D_B²(ρ_θ, ρ_{θ+dθ}) = 2[1 − f(ρ_θ, ρ_{θ+dθ})] = (F_θ / 4)(dθ)² + O(dθ³) via the Sylvester square-root expansion ρ^{1/2} W + W ρ^{1/2} = ∂_θ ρ (Tr W = 0) and ρ^{1/2} Y + Y ρ^{1/2} = ∂²ρ/2 − W² (Tr Y = −F_θ / 8), documenting both the Eq. (S.19) factor-1/4 typo (Erratum e003) and the S.2 p. 10 f ≤ g / missing-square-root error repaired by f ≤ √g (Erratum e001)."
+    }
+  ],
+  "summary": "Full Lean 4 formalization of Experimental Estimation of the Quantum Fisher Information from Randomized Measurements (2104.00519v1), directly importing and extending locked Qatlib 5d52b36c RandomQFI21.Superfidelity / SourceStatements, PureStateMath, FidelityMetric, BatchMedianConfidence, and BrickShad23 24-element single-qubit Clifford 2-design: establishes the general mixed-state spectral QFI (Eq. (1)), pure-state 4 Var(H), quantum Cramér–Rao bound, SQL-vs-Heisenberg separation, and multipartite entanglement criterion; Eq. (2) matrix superfidelity properties, the general finite-dimensional Miszczak inequality F_UJ = f² ≤ g via the antisymmetric projector (I − SWAP)/2 and polar decomposition, and exact single-qubit equality F_UJ = g; Supplementary S.2 Sylvester equations Eqs. (S.20)–(S.26) proving Tr(W) = 0, Tr(Y) = −F_θ/8, and Bures quadratic coefficient F_θ/4; machine-checked Erratum e001 counterexamples refuting S.2 p. 10's f ≤ g (f(|0⟩,|+⟩) = 1/√2 > 1/2 = g) and printed Eq. (3)'s D_G = 8(1 − g) (giving 2 > 1 = F_θ on a noiseless Ramsey probe), together with the repaired Cerezo et al. [41] sub-QFI lower bound F_G^corr ≤ F_θ for arbitrary finite-dimensional mixed states and general (including non-unitary) evolutions, plus pure-state and single-qubit saturation; Erratum e003 witnessing the Eq. (S.19) factor-1/4 contradiction; Supplementary S.1 Eqs. (S.1)–(S.12) unitary 1/2-design moments, global overlap/purity inversion, single-qubit 6⟨p₁ p₂⟩ − 1 with an assumption-free 24-element Clifford witness, and Erratum e002 refuting local-unitary applicability of Eq. (S.12) on |00⟩, |11⟩ (−4/9 ≠ 0); Eqs. (S.13)–(S.18) collective K-qudit observable inversion and 8-ion constants; finite-sample unbiasedness, Popoviciu variance, median-of-means confidence, NV n = 400 error bound, 4^N = 2^{2N} tomography parameter count, Filter.Tendsto 2^{a+bN}/2^{2N} → 0 asymptotic separation for all b < 2, and Fig. 3(a) crossover thresholds; and explicit quantum circuits and dynamics for NV Ramsey (Eqs. (4)–(5), Fig. 1, exact F_θ = sin²φ e^{−2(t/T₂*)²}), 4-qubit IBM Quantum GHZ (Eq. (6), Fig. 2, S.3 Qiskit U3, strict depolarized gap 0 < F_G^corr < F_θ < N²), N-qubit local dephasing Lindblad master equation Eq. (7) (exact HasDerivAt solution, F_θ(t) = N² e^{−4 N γ t}, entanglement window), and experimental gate/depth resource ledger.",
+  "relations": [],
+  "supplemental_results": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003",
+        "c012"
+      ],
+      "classification": "counterexample",
+      "summary": "Main Text Eq. (3) (PDF p. 3) and Supplementary S.2 Eq. (S.27) (PDF p. 10) define the modified Bures distance as D_G(ρ₁, ρ₂) = 8[1 − g(ρ₁, ρ₂)] and assert F_θ(ρ_θ) ≥ F_G(ρ_θ) = D_G(ρ_θ, ρ_{θ+dθ})/(dθ)² (with equality for pure states), relying on the S.2 p. 10 assertion f(ρ₁, ρ₂) ≤ g(ρ₁, ρ₂) where f = Tr√(√ρ₁ ρ₂ √ρ₁) is the root fidelity. In fact Miszczak et al. [42] prove F_UJ = f² ≤ g (so f ≤ √g, not f ≤ g). On pure states |0⟩ and |+⟩, f(|0⟩, |+⟩) = 1/√2 > 1/2 = g(|0⟩, |+⟩). Consequently, on a noiseless equatorial Ramsey probe ρ_θ with exact QFI F_θ = 1, the printed quotient 8(1 − g(ρ_θ, ρ_{θ+h}))/h² converges to 2 > 1 = F_θ (and strictly exceeds 1 for all 0 < |h| ≤ 1), violating the sub-QFI lower bound by a factor of 2. Replacing D_G with the Cerezo et al. [41] repaired formula D_G^corr = 8(1 − √g) (whose quadratic expansion matches 4(1 − g)/(dθ)²) restores F_G^corr ≤ F_θ for all finite-dimensional states and general evolutions, with equality for pure and single-qubit states.",
+      "source": {
+        "locator": "arXiv:2104.00519v1 PDF p. 3, Eq. (3) and p. 10, Supplementary S.2 Eq. (S.27) and the inequality f ≤ g.",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2104.00519v1",
+          "https://arxiv.org/pdf/2104.00519v1#page=3",
+          "https://arxiv.org/pdf/2104.00519v1#page=10"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2104.00519v1: erratum_e001_root_fidelity_gt_superfidelity_counterexample proves f(|0⟩, |+⟩) = 1/√2 > 1/2 = g(|0⟩, |+⟩); erratum_e001_printed_DG_violates_subQFI_bound proves exact F_θ = 1 while 8(1 − g)/h² → 2 > 1 (and > 1 for all 0 < |h| ≤ 1) and that both 4(1 − g)/h² and 8(1 − √g)/h² converge to 1; uhlmannJozsaFidelity_le_matrixSuperfidelity and correctedSubQFIGeneral_le_spectralQFI establish the repaired universal bound."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.erratum_e001_root_fidelity_gt_superfidelity_counterexample",
+          "file": "QatlibClassicalShadows/Papers/RandomQFI21/SuperfidelityAndQFI.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.erratum_e001_printed_DG_violates_subQFI_bound",
+          "file": "QatlibClassicalShadows/Papers/RandomQFI21/SuperfidelityAndQFI.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIGeneral_le_spectralQFI",
+          "file": "QatlibClassicalShadows/Papers/RandomQFI21/SuperfidelityAndQFI.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c010"
+      ],
+      "classification": "counterexample",
+      "summary": "Supplementary S.1 (PDF p. 7) states that the CUE moment identity Eq. (S.5) and the resulting single-group overlap inversion formula Eq. (S.12), Tr(ρ₁ ρ₂) = N(N+1) ⟨P₁ P₂⟩ − 1, are valid for both local and nonlocal random unitaries. However, for two-qubit orthogonal product states ρ₁ = |00⟩⟨00| and ρ₂ = |11⟩⟨11| (Tr(ρ₁ ρ₂) = 0) under independent local single-qubit unitary 2-designs U₁ ⊗ U₂ (N = 4), ⟨P₁(00) P₂(00)⟩ = (1/6)² = 1/36, so the global Eq. (S.12) formula evaluates to 4 · 5 · (1/36) − 1 = −4/9 ≠ 0. Local random unitaries require the multi-outcome Hamming-weight kernel inversion (as in Elben et al.), not global Eq. (S.12).",
+      "source": {
+        "locator": "arXiv:2104.00519v1 PDF p. 7–8, Supplementary S.1 prose introducing Eqs. (S.5) and (S.12).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2104.00519v1",
+          "https://arxiv.org/pdf/2104.00519v1#page=7",
+          "https://arxiv.org/pdf/2104.00519v1#page=8"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2104.00519v1: erratum_e002_global_eqS12_fails_for_local_product_2design proves that for any single-qubit unitary 2-design ensemble, evaluating N(N+1) ⟨P₁(00) P₂(00)⟩ − 1 on |00⟩⟨00| and |11⟩⟨11| gives −4/9 ≠ 0 = Tr(|00⟩⟨00| |11⟩⟨11|)."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.erratum_e002_global_eqS12_fails_for_local_product_2design",
+          "file": "QatlibClassicalShadows/Papers/RandomQFI21/RandomUnitaryEstimators.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c012"
+      ],
+      "classification": "counterexample",
+      "summary": "Supplementary S.2 Eq. (S.19) (PDF p. 9) prints the Bures-metric QFI relation with a prefactor 1/4 instead of 4 (writing F_θ = (1/4) ∂² D_B² / ∂(dθ)² while Eq. (S.26) on p. 10 derives D_B² = (F_θ / 4)(dθ)² + O(dθ³)). Multiplying the Eq. (S.26) quadratic coefficient F_θ/4 by 1/4 yields F_θ/16 ≠ F_θ for every F_θ > 0; the consistent multiplier is 4 (so 4 · (F_θ/4) = F_θ, or equivalently 2 ∂² D_B² / ∂(dθ)²).",
+      "source": {
+        "locator": "arXiv:2104.00519v1 PDF p. 9, Supplementary S.2 Eq. (S.19), vs. p. 10, Eq. (S.26).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2104.00519v1",
+          "https://arxiv.org/pdf/2104.00519v1#page=9",
+          "https://arxiv.org/pdf/2104.00519v1#page=10"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2104.00519v1: bures_quadratic_coeff_eq_qfi_div_four proves the exact Eq. (S.26) quadratic coefficient is F_θ/4, and erratum_e002_eqS19_factor_contradiction proves (1/4) · (F_θ/4) ≠ F_θ while 4 · (F_θ/4) = F_θ for all F_θ > 0."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.erratum_e002_eqS19_factor_contradiction",
+          "file": "QatlibClassicalShadows/Papers/RandomQFI21/SuperfidelityAndQFI.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.bures_quadratic_coeff_eq_qfi_div_four",
+          "file": "QatlibClassicalShadows/Papers/RandomQFI21/SuperfidelityAndQFI.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.dephasingLindbladian_apply",
+      "claims": [
+        "c007"
+      ],
+      "note": "Entrywise action of the local dephasing Lindbladian Eq. (7) counting disagreeing bits."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.dephasingLindbladian_trace_and_hermitian",
+      "claims": [
+        "c007"
+      ],
+      "note": "Trace preservation and Hermiticity preservation of the Eq. (7) Lindbladian."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.depolarized_ghz_subQFI_strictly_lt_exactQFI",
+      "claims": [
+        "c006"
+      ],
+      "note": "Fig. 2(b): strict separation 0 < F_G^corr < F_θ < N² for depolarized N-qubit GHZ states (N ≥ 2, 0 < p < 1)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.experimental_circuit_resource_ledger",
+      "claims": [
+        "c004",
+        "c006"
+      ],
+      "note": "Gate-count and depth resource ledger for NV Ramsey (4 gates, 0 entangling, depth 4) and 4-qubit IBM GHZ (12 gates, 3 CNOT, depth 6)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghz4FullCircuit_unitary",
+      "claims": [
+        "c006"
+      ],
+      "note": "Fig. 2(a): full 4-qubit IBM Quantum GHZ + phase + local U3 circuit is unitary on ℂ^{16}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghz4_prepared_and_encoded_state",
+      "claims": [
+        "c006"
+      ],
+      "note": "Eq. (6) & Fig. 2(a): exact 4-qubit GHZ preparation and phase-encoded state (e^{-2iθ}|0000⟩ + e^{2iθ}|1111⟩)/√2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghzDephasedState_qfi_and_entanglement_window",
+      "claims": [
+        "c007"
+      ],
+      "note": "Fig. 3(b): exact dephased GHZ QFI F_θ(t) = N² e^{-4 N γ t} and m-partite entanglement window t < ln(N/m)/(4 N γ)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghzDephasedState_solves_lindblad_eq7",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (7): exact elementwise HasDerivAt solution ∂_t ρ = γ ∑_j (σ_j^z ρ σ_j^z - ρ) for N-qubit GHZ states."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.nvFluorescenceProb_eq_inner",
+      "claims": [
+        "c004"
+      ],
+      "note": "Fig. 1(a): spin-dependent fluorescence readout probability p(t) = ⟨u|ρ(t)|u⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.nvRandomUnitary_unitary_and_det",
+      "claims": [
+        "c004"
+      ],
+      "note": "Fig. 1(a): three-pulse NV randomized unitary U = Rx(α) Ry(β) Rx(γ) is SU(2)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.pauliZN_hermitian_and_sq",
+      "claims": [
+        "c007"
+      ],
+      "note": "Hermiticity and involutivity (σ_j^z)² = I of N-qubit local Pauli-Z operators."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.qiskitU3_unitary_and_euler",
+      "claims": [
+        "c006"
+      ],
+      "note": "Supplementary S.3: Qiskit U3(θ, φ, λ) unitarity and exact Euler factorization."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyInitVec_eq_and_norm",
+      "claims": [
+        "c004"
+      ],
+      "note": "Eq. (4): NV Ramsey initial state Ry(φ)|0⟩ = cos(φ/2)|0⟩ + sin(φ/2)|-1⟩ and unit norm."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState_exact_qfi_limit",
+      "claims": [
+        "c005"
+      ],
+      "note": "Exact NV Ramsey QFI limit F_θ = sin²(φ) exp(-2(t/T₂*)²) = 4 C² from repaired Eq. (3)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState_isDensity",
+      "claims": [
+        "c004"
+      ],
+      "note": "Eq. (5): positivity and unit trace of Gaussian-dephased NV Ramsey density matrix ρ(t)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState_purity_coherence_fidelity",
+      "claims": [
+        "c004",
+        "c005"
+      ],
+      "note": "Exact Ramsey purity, coherence decay, and initial-state fidelity Tr(ρ(t) ρ(0))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState_same_time_overlap",
+      "claims": [
+        "c004",
+        "c005"
+      ],
+      "note": "Exact same-time overlap Tr(ρ(θ₁, t) ρ(θ₂, t)) for Gaussian-dephased Ramsey states."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState_superfidelity",
+      "claims": [
+        "c005"
+      ],
+      "note": "Closed-form superfidelity g(ρ(θ, t), ρ(θ+h, t)) for Gaussian-dephased NV Ramsey states."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.rxGate_unitary_and_det",
+      "claims": [
+        "c004"
+      ],
+      "note": "Unitarity and unit determinant of single-qubit Rx(α) rotation gate."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ryGate_unitary_and_det",
+      "claims": [
+        "c004"
+      ],
+      "note": "Unitarity and unit determinant of single-qubit Ry(β) rotation gate."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.rzGate_unitary_and_det",
+      "claims": [
+        "c004",
+        "c006"
+      ],
+      "note": "Unitarity and unit determinant of single-qubit Rz(γ) rotation gate."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb_bounds",
+      "claims": [
+        "c010"
+      ],
+      "note": "Positivity and unit upper bound 0 ≤ p_k ≤ 1 of Born probabilities."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.bornProb_complex_eqS7",
+      "claims": [
+        "c010"
+      ],
+      "note": "Supplementary S.1 Eq. (S.7): Born outcome probability p_k = (U ρ U†)_{kk}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.card_countAlpha_eq_collectiveMult",
+      "claims": [
+        "c011"
+      ],
+      "note": "Exact cardinality of K-qudit basis strings with m entries equal to α."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.clifford1_qubit_fidelity_six_avg_sub_one",
+      "claims": [
+        "c005",
+        "c010"
+      ],
+      "note": "Assumption-free 24-element single-qubit Clifford witness for Tr(ρ₁ ρ₂) = 6 ⟨p₁ p₂⟩ - 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1_add_C2_eq",
+      "claims": [
+        "c011"
+      ],
+      "note": "Exact identity C₁ + C₂ = d^{2(K-1)}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1_closed_form",
+      "claims": [
+        "c011"
+      ],
+      "note": "Closed form C₁(K, d) = (d - 1 + K) d^{K-2} / K."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collective_denom_pos",
+      "claims": [
+        "c011"
+      ],
+      "note": "Strict positivity of Eq. (S.17) inversion denominator C₁ N - (C₁ + C₂) = N² (d-1)/(K d²) > 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collective_eight_ion_constants_eqS18",
+      "claims": [
+        "c011"
+      ],
+      "note": "Supplementary S.1 Eq. (S.18): exact 8-ion constants C₁ = 72, C₂ = 16312, denominator 2048."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collective_overlap_inverse_eqS17",
+      "claims": [
+        "c011"
+      ],
+      "note": "Supplementary S.1 Eq. (S.17): exact collective-observable overlap inversion formula."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.empirical_scaling_beats_tomography_asymptotic",
+      "claims": [
+        "c007"
+      ],
+      "note": "Filter.Tendsto proof that 2^{a + b N} / 2^{2 N} → 0 with explicit crossover threshold for all b < 2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.erratum_e002_global_eqS12_fails_for_local_product_2design",
+      "claims": [
+        "c010"
+      ],
+      "note": "Machine-checked Erratum e002 witness: global Eq. (S.12) yields -4/9 ≠ 0 for |00⟩, |11⟩ under local product 2-designs, refuting S.1 p. 7."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.expect_bornProb_eqS8",
+      "claims": [
+        "c010"
+      ],
+      "note": "Supplementary S.1 Eq. (S.8): first moment ⟨p_k⟩ = 1 / N under any unitary 1-design."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.expect_bornProb_prod_eqS11",
+      "claims": [
+        "c010"
+      ],
+      "note": "Supplementary S.1 Eq. (S.11): same-outcome second moment ⟨P₁(k) P₂(k)⟩ = (1 + Tr(ρ₁ ρ₂))/(N(N+1))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.expect_bornProb_prod_general",
+      "claims": [
+        "c010"
+      ],
+      "note": "Supplementary S.1 Eqs. (S.9)–(S.10): general cross-outcome second moment ⟨P₁(k) P₂(l)⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.expect_collectiveProb_eqS15",
+      "claims": [
+        "c011"
+      ],
+      "note": "Supplementary S.1 Eq. (S.15): collective observable expectation ⟨P(ŝ_α)⟩ = 1 / d."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.expect_collectiveProb_prod_eqS16",
+      "claims": [
+        "c011"
+      ],
+      "note": "Supplementary S.1 Eq. (S.16): exact collective second moment ⟨P₁(ŝ_α) P₂(ŝ_α)⟩."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.fig3a_empirical_crossover_thresholds",
+      "claims": [
+        "c007"
+      ],
+      "note": "Exact Fig. 3(a) crossover thresholds: pure-state fit beats 2^{2N} for N ≥ 5, mixed-state fit for N ≥ 4."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.full_tomography_param_count",
+      "claims": [
+        "c007"
+      ],
+      "note": "Full N-qubit state tomography parameter count 4^N = 2^{2N}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.nv_single_qubit_n400_variance_bound",
+      "claims": [
+        "c004",
+        "c005"
+      ],
+      "note": "NV single-qubit n = 400 randomized-unitary variance bound ≤ 9 and standard error ≤ 0.15."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlapEstimator_median_confidence",
+      "claims": [
+        "c007",
+        "c010"
+      ],
+      "note": "Finite-sample median-of-means confidence bound via locked Qatlib BatchMedianConfidence."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlapEstimator_unbiased_and_variance",
+      "claims": [
+        "c007",
+        "c010"
+      ],
+      "note": "Unbiasedness and Popoviciu variance bound ≤ (N(N+1))²/4 for global overlap estimator."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlap_from_bornProb_eqS12",
+      "claims": [
+        "c010"
+      ],
+      "note": "Supplementary S.1 Eq. (S.12): unbiased global overlap inverse Tr(ρ₁ ρ₂) = N(N+1) ⟨P₁ P₂⟩ - 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.purity_from_bornProb_eqS12",
+      "claims": [
+        "c010"
+      ],
+      "note": "Supplementary S.1 Eq. (S.12) purity specialization Tr(ρ²) = N(N+1) ⟨P²⟩ - 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.qubit_fidelity_six_avg_sub_one",
+      "claims": [
+        "c005",
+        "c010"
+      ],
+      "note": "Main Text p. 4: single-qubit overlap formula Tr(ρ₁ ρ₂) = 6 ⟨p₁ p₂⟩ - 1 for any 2-design."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.sum_collectiveMult_eq_pow",
+      "claims": [
+        "c011"
+      ],
+      "note": "Combinatorial normalization ∑_m C(K,m) (d-1)^{K-m} = d^K."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.sum_mul_collectiveMult",
+      "claims": [
+        "c011"
+      ],
+      "note": "First binomial moment ∑_m m · mult(K,d,m) = K d^{K-1}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.sum_sq_mul_collectiveMult",
+      "claims": [
+        "c011"
+      ],
+      "note": "Second binomial moment ∑_m m² · mult(K,d,m) = K(K + d - 1) d^{K-2}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.unitary1Design_diag_moment_eqS3",
+      "claims": [
+        "c010"
+      ],
+      "note": "Supplementary S.1 Eq. (S.3): CUE 1-design diagonal moment ⟨|U_{kl}|²⟩ = 1 / N."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.unitary1Design_moment_eqS4",
+      "claims": [
+        "c010"
+      ],
+      "note": "Supplementary S.1 Eq. (S.4): CUE 1-design second moment ⟨U*_{kl} U_{mn}⟩ = δ_{km} δ_{ln} / N."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.unitary2Design_fourth_moment_eqS5",
+      "claims": [
+        "c010"
+      ],
+      "note": "Supplementary S.1 Eq. (S.5): exact Weingarten fourth-moment identity for finite unitary 2-designs."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.unitary2Design_fourth_moment_forward",
+      "claims": [
+        "c010"
+      ],
+      "note": "Weingarten 2-design fourth-moment contraction for U ⊗ U."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.unitary_row_norm_eq_one",
+      "claims": [
+        "c010"
+      ],
+      "note": "Supplementary S.1 Eq. (S.2): unitarity row-norm identity ∑_l |U_{kl}|² = 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.bures_quadratic_coeff_eq_qfi_div_four",
+      "claims": [
+        "c012"
+      ],
+      "note": "Supplementary S.2 Eq. (S.26): Bures quadratic coefficient -2 Tr(Y) = F_θ / 4."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.classical_diagonal_subQFI_le_fisher",
+      "claims": [
+        "c003",
+        "c012"
+      ],
+      "note": "Classical/diagonal repaired sub-QFI lower bound against Fisher information."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.classical_uhlmannJozsaFidelity_le_superfidelity",
+      "claims": [
+        "c002",
+        "c012"
+      ],
+      "note": "Diagonal/classical Miszczak inequality (∑ √(p_i q_i))² ≤ ∑ p_i q_i + √((1 - ∑ p_i²)(1 - ∑ q_i²))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedModifiedBures_le_four_bures_sq",
+      "claims": [
+        "c003",
+        "c012"
+      ],
+      "note": "Repaired Eq. (3) bridge via locked modifiedBures_antitone_exact: 8(1 - √g) ≤ 4 D_B²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIGeneral_le_spectralQFI",
+      "claims": [
+        "c003",
+        "c012"
+      ],
+      "note": "Repaired Eq. (3) / Cerezo et al. [41] general (possibly non-unitary) sub-QFI bound F_G^corr ≤ F_θ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIUnitary_eq_spectralQFI_pure",
+      "claims": [
+        "c003",
+        "c012"
+      ],
+      "note": "Repaired Eq. (3) pure-state saturation F_G^corr = F_θ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIUnitary_le_spectralQFI",
+      "claims": [
+        "c003",
+        "c012"
+      ],
+      "note": "Repaired Eq. (3) unitary sub-QFI lower bound F_G^corr ≤ F_θ for arbitrary mixed states."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.density_purity_bounds",
+      "claims": [
+        "c002"
+      ],
+      "note": "Density-operator purity bounds 1/D ≤ Tr(ρ²) ≤ 1 and pure-state Tr(ρ²) = 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.equal_purity_modifiedBures_eq_four_hs_sq",
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "note": "Equal-purity Hilbert–Schmidt reduction 8(1 - g(ρ₁, ρ₂)) = 4 ‖ρ₁ - ρ₂‖_HS²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.erratum_e001_printed_DG_violates_subQFI_bound",
+      "claims": [
+        "c003",
+        "c012"
+      ],
+      "note": "Machine-checked Erratum e001 witness: printed 8(1-g)/h² → 2 > 1 = F_θ (and > 1 for all 0 < |h| ≤ 1), while repaired 4(1-g)/h² → 1 and 8(1-√g)/h² → 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.erratum_e001_root_fidelity_gt_superfidelity_counterexample",
+      "claims": [
+        "c003",
+        "c012"
+      ],
+      "note": "Machine-checked Erratum e001 witness: f(|0⟩, |+⟩) = 1/√2 > 1/2 = g(|0⟩, |+⟩), refuting S.2 p. 10 f ≤ g."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.erratum_e002_eqS19_factor_contradiction",
+      "claims": [
+        "c012"
+      ],
+      "note": "Machine-checked Erratum e003 witness: Eq. (S.19) factor 1/4 contradicts Eq. (S.26) F_θ/4 (factor is 4)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.froot_le_sqrt_matrixSuperfidelity",
+      "claims": [
+        "c002",
+        "c012"
+      ],
+      "note": "Root-fidelity upper bound f(ρ₁, ρ₂) ≤ √g(ρ₁, ρ₂) for all finite-D density matrices."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ket0Proj_isPure",
+      "claims": [
+        "c003",
+        "c012"
+      ],
+      "note": "Pure density operator |0⟩⟨0| used in Erratum e001 counterexample."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.ketPlusProj_isPure",
+      "claims": [
+        "c003",
+        "c012"
+      ],
+      "note": "Pure density operator |+⟩⟨+| used in Erratum e001 counterexample."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_nonneg",
+      "claims": [
+        "c002"
+      ],
+      "note": "Nonnegativity g(ρ₁, ρ₂) ≥ 0 of Eq. (2) superfidelity on density operators."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_of_pure_left",
+      "claims": [
+        "c002"
+      ],
+      "note": "Pure-left reduction g(ρ₁, ρ₂) = Tr(ρ₁ ρ₂) when ρ₁ is pure."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_of_pure_right",
+      "claims": [
+        "c002"
+      ],
+      "note": "Pure-right reduction g(ρ₁, ρ₂) = Tr(ρ₁ ρ₂) when ρ₂ is pure."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_pure_pure_bridge",
+      "claims": [
+        "c002"
+      ],
+      "note": "Direct bridge importing locked Qatlib RandomQFI21.SourceStatements.superfidelity_pure_exact."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_self",
+      "claims": [
+        "c002"
+      ],
+      "note": "Normalization g(ρ, ρ) = 1 for every density operator ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_symm",
+      "claims": [
+        "c002"
+      ],
+      "note": "Symmetry g(ρ₁, ρ₂) = g(ρ₂, ρ₁) of Eq. (2) superfidelity."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_unitary_conj",
+      "claims": [
+        "c002"
+      ],
+      "note": "Unitary invariance g(U ρ₁ U†, U ρ₂ U†) = g(ρ₁, ρ₂) of Eq. (2) superfidelity."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState_isPure",
+      "claims": [
+        "c003",
+        "c004"
+      ],
+      "note": "Purity of noiseless equatorial Ramsey probe state ρ_θ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState_qfi_eq_one",
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "note": "Exact QFI F_θ = 1 for noiseless equatorial Ramsey probe."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.noiselessRamseyState_superfidelity",
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "note": "Exact superfidelity g(ρ_θ, ρ_{θ+h}) = cos²(h/2) for noiseless Ramsey probe."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.product_sql_vs_ghz_heisenberg",
+      "claims": [
+        "c001",
+        "c007"
+      ],
+      "note": "Standard quantum limit (N) vs GHZ Heisenberg scaling (N²) and QCRB separation."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.pure_qfi_bridge_upstream",
+      "claims": [
+        "c001"
+      ],
+      "note": "Direct bridge importing locked Qatlib PureStateMath.qfi_pure_state_eq_four_variance."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qcrbPrecision_le_of_le",
+      "claims": [
+        "c001",
+        "c003"
+      ],
+      "note": "Monotonicity of QCRB precision under sub-QFI lower bound F_G ≤ F_θ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qcrbPrecision_sq_mul_eq_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "Quantum Cramér–Rao bound identity δθ² F_θ = 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qfi_density_gt_iff",
+      "claims": [
+        "c001",
+        "c007"
+      ],
+      "note": "Multipartite entanglement witness criterion F_θ/N > m ↔ F_θ > m N."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qubit_correctedSubQFIGeneral_eq_spectralQFI",
+      "claims": [
+        "c003",
+        "c005",
+        "c012"
+      ],
+      "note": "Single-qubit exact saturation F_G^corr = F_θ under general (including non-unitary) evolution."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qubit_correctedSubQFIUnitary_eq_spectralQFI",
+      "claims": [
+        "c003",
+        "c005",
+        "c012"
+      ],
+      "note": "Single-qubit exact saturation F_G^corr = F_θ under unitary evolution."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qubit_uhlmannJozsaFidelity_eq_matrixSuperfidelity",
+      "claims": [
+        "c002",
+        "c005",
+        "c012"
+      ],
+      "note": "Exact single-qubit equality F_UJ(ρ₁, ρ₂) = g(ρ₁, ρ₂) for arbitrary D = 2 states."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Nonnegativity of spectral QFI Eq. (1) for nonnegative spectrum."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI_pure_unitary",
+      "claims": [
+        "c001"
+      ],
+      "note": "Pure-state QFI reduction to four times generator variance 4 (⟨H²⟩ - ⟨H⟩²)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI_unitary",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (1) specialized to unitary encoding: 2 ∑_{p_i+p_j>0} (p_i-p_j)²/(p_i+p_j) |H_{ij}|²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterW_solves_eqS23",
+      "claims": [
+        "c012"
+      ],
+      "note": "Supplementary S.2 Eq. (S.23): explicit matrix W solving ρ^{1/2} W + W ρ^{1/2} = ∂_θ ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterY_solves_eqS24",
+      "claims": [
+        "c012"
+      ],
+      "note": "Supplementary S.2 Eq. (S.24): explicit matrix Y solving ρ^{1/2} Y + Y ρ^{1/2} = ∂²ρ/2 - W²."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.trace_antisymProj_mul_kron_same",
+      "claims": [
+        "c002"
+      ],
+      "note": "Antisymmetric projector identity Tr(P_∧ (A ⊗ A)) = ((Tr A)² - Tr(A²))/2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.trace_sq_sub_trace_mul_self_fin_two",
+      "claims": [
+        "c002",
+        "c005"
+      ],
+      "note": "2×2 matrix determinant identity (Tr A)² - Tr(A²) = 2 det A."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.trace_sylvesterW_eq_zero",
+      "claims": [
+        "c012"
+      ],
+      "note": "Supplementary S.2: vanishing trace Tr(W) = 0 for trace-preserving tangent ∂_θ ρ."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.trace_sylvesterY_eq_neg_div_eight_spectralQFI",
+      "claims": [
+        "c012"
+      ],
+      "note": "Supplementary S.2 Eq. (S.25): exact trace identity Tr(Y) = -F_θ / 8."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.uhlmannJozsaFidelity_le_matrixSuperfidelity",
+      "claims": [
+        "c002",
+        "c012"
+      ],
+      "note": "General finite-D Miszczak inequality F_UJ(ρ₁, ρ₂) = f² ≤ g(ρ₁, ρ₂)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.unitaryDeriv_apply",
+      "claims": [
+        "c001"
+      ],
+      "note": "Entrywise eigenbasis formula for unitary generator derivative -i[H, ρ]."
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Complete mathematical theory of randomized-measurement estimation of quantum Fisher information and sub-QFI (2104.00519v1 Main Text Eqs. (1)–(7), Figs. 1–3, Supplementary S.1 Eqs. (S.1)–(S.18), S.2 Eqs. (S.19)–(S.27), S.3): mixed-state spectral QFI (Eq. (1)), pure-state 4 Var(H), QCRB, SQL-vs-Heisenberg and entanglement witness; Eq. (2) superfidelity, general finite-D Miszczak inequality F_UJ ≤ g and single-qubit exact equality F_UJ = g; Supplementary S.2 Sylvester equations (Tr W = 0, Tr Y = −F_θ/8, Bures coefficient F_θ/4); machine-checked Errata e001/e003 and repaired Cerezo et al. [41] sub-QFI bound F_G^corr ≤ F_θ for arbitrary finite-D mixed states and general (including non-unitary) evolutions, with pure-state and single-qubit saturation; Supplementary S.1 unitary 1/2-design moments, global overlap/purity inversion Eq. (S.12), single-qubit 6⟨p₁ p₂⟩ − 1 with 24-element Clifford witness, Erratum e002 refuting local-unitary Eq. (S.12), and collective K-qudit inversion Eqs. (S.15)–(S.18) (including 8-ion constants); finite-sample variance and median-of-means confidence; NV Ramsey Gaussian-dephasing exact QFI; 4-qubit GHZ state preparation and strict depolarized sub-QFI gap; and N-qubit dephasing Lindblad master equation Eq. (7) exact solution and entanglement witness window.",
+      "boundary": "All spectral QFI identities, Miszczak superfidelity bounds (general D and exact D = 2), Sylvester expansions (for positive-definite spectrum, with full boundary-rank coverage proved independently in correctedSubQFIGeneral_le_spectralQFI), Errata e001/e002/e003 counterexamples, repaired sub-QFI bounds and saturation theorems, finite unitary 1/2-design moments, global and collective-observable overlap inversions, 24-element Clifford witness, NV Ramsey exact dynamics/QFI, 4-qubit GHZ circuit and depolarized strict inequality, and N-qubit Lindblad exact solution are proved in Lean 4 using only propext, Classical.choice, and Quot.sound, directly reusing locked Qatlib 5d52b36c Superfidelity/SourceStatements, PureStateMath, FidelityMetric, BatchMedianConfidence, and BrickShad23 Clifford 2-design. Remaining boundaries: experimental measurement data plots, hardware noise calibration, and the empirical numerical sample-scaling regressions of Fig. 3(a) (which the paper itself does not prove analytically) are outside formal theorem scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.depolarized_ghz_subQFI_strictly_lt_exactQFI",
+          "coverage": "full",
+          "note": "Strict separation 0 < F_G^corr < F_θ < N² for depolarized N-qubit GHZ states (N ≥ 2, 0 < p < 1)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghz4FullCircuit_unitary",
+          "coverage": "full",
+          "note": "Unitarity of full 4-qubit IBM Quantum GHZ + phase + local U3 circuit."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghz4_prepared_and_encoded_state",
+          "coverage": "full",
+          "note": "Eq. (6) exact 4-qubit GHZ preparation and phase encoding."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghzDephasedState_qfi_and_entanglement_window",
+          "coverage": "full",
+          "note": "Exact dephased GHZ QFI F_θ(t) = N² e^{−4 N γ t} and m-partite entanglement witness window."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghzDephasedState_solves_lindblad_eq7",
+          "coverage": "full",
+          "note": "Exact HasDerivAt solution of Eq. (7) local dephasing Lindblad master equation for N-qubit GHZ states."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.nvFluorescenceProb_eq_inner",
+          "coverage": "full",
+          "note": "Spin-dependent fluorescence readout probability p(t) = ⟨u|ρ(t)|u⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.nvRandomUnitary_unitary_and_det",
+          "coverage": "full",
+          "note": "Three-pulse microwave random unitary U = Rx(α) Ry(β) Rx(γ) ∈ SU(2)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.qiskitU3_unitary_and_euler",
+          "coverage": "full",
+          "note": "Supplementary S.3 Qiskit U3 gate unitarity and Euler factorization."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyInitVec_eq_and_norm",
+          "coverage": "full",
+          "note": "Eq. (4) NV Ramsey initial state prepared by Ry(φ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState_exact_qfi_limit",
+          "coverage": "full",
+          "note": "Exact NV Ramsey QFI F_θ = sin²(φ) exp(−2(t/T₂*)²) = 4 C²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState_isDensity",
+          "coverage": "full",
+          "note": "Eq. (5) Gaussian-dephased NV Ramsey density operator."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState_purity_coherence_fidelity",
+          "coverage": "full",
+          "note": "Exact NV Ramsey purity, coherence, and fidelity Tr(ρ(t) ρ(0))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyState_superfidelity",
+          "coverage": "full",
+          "note": "Exact closed-form superfidelity of Gaussian-dephased NV Ramsey states."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.clifford1_qubit_fidelity_six_avg_sub_one",
+          "coverage": "full",
+          "note": "Assumption-free 24-element single-qubit Clifford witness for 6 ⟨p₁ p₂⟩ − 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1_add_C2_eq",
+          "coverage": "full",
+          "note": "Exact identity C₁ + C₂ = d^{2(K−1)}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collectiveC1_closed_form",
+          "coverage": "full",
+          "note": "Closed form C₁(K, d) = (d−1+K) d^{K−2} / K."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collective_denom_pos",
+          "coverage": "full",
+          "note": "Strict positivity of Eq. (S.17) inversion denominator."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collective_eight_ion_constants_eqS18",
+          "coverage": "full",
+          "note": "Eq. (S.18) 8-ion constants C₁ = 72, C₂ = 16312, denominator 2048."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.collective_overlap_inverse_eqS17",
+          "coverage": "full",
+          "note": "Eq. (S.17) collective-observable overlap inversion formula."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.erratum_e002_global_eqS12_fails_for_local_product_2design",
+          "coverage": "full",
+          "note": "Machine-checked Erratum e002 witness refuting local-unitary applicability of Eq. (S.12)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.expect_bornProb_eqS8",
+          "coverage": "full",
+          "note": "Eq. (S.8) Born probability first moment 1/N."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.expect_bornProb_prod_eqS11",
+          "coverage": "full",
+          "note": "Eq. (S.11) same-outcome second moment (1 + Tr(ρ₁ ρ₂))/(N(N+1))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.expect_collectiveProb_eqS15",
+          "coverage": "full",
+          "note": "Eq. (S.15) collective expectation 1/d."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.expect_collectiveProb_prod_eqS16",
+          "coverage": "full",
+          "note": "Eq. (S.16) collective product second moment."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlapEstimator_median_confidence",
+          "coverage": "full",
+          "note": "Finite-sample median-of-means confidence guarantee via locked BatchMedianConfidence."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlapEstimator_unbiased_and_variance",
+          "coverage": "full",
+          "note": "Unbiasedness and Popoviciu variance bound for global overlap estimator."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlap_from_bornProb_eqS12",
+          "coverage": "full",
+          "note": "Eq. (S.12) global overlap inverse formula Tr(ρ₁ ρ₂) = N(N+1) ⟨P₁ P₂⟩ − 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.qubit_fidelity_six_avg_sub_one",
+          "coverage": "full",
+          "note": "Single-qubit overlap estimator Tr(ρ₁ ρ₂) = 6 ⟨p₁ p₂⟩ − 1 for any 2-design."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.unitary1Design_moment_eqS4",
+          "coverage": "full",
+          "note": "Eq. (S.4) unitary 1-design second moment."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.unitary2Design_fourth_moment_eqS5",
+          "coverage": "full",
+          "note": "Eq. (S.5) unitary 2-design Weingarten fourth moment."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.bures_quadratic_coeff_eq_qfi_div_four",
+          "coverage": "full",
+          "note": "Eq. (S.26) Bures quadratic coefficient F_θ / 4."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedModifiedBures_le_four_bures_sq",
+          "coverage": "full",
+          "note": "Direct bridge to locked modifiedBures_antitone_exact: 8(1 − √g) ≤ 4 D_B²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIGeneral_le_spectralQFI",
+          "coverage": "full",
+          "note": "Repaired sub-QFI bound F_G^corr ≤ F_θ for arbitrary finite-D mixed states and general (including non-unitary) evolutions."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIUnitary_eq_spectralQFI_pure",
+          "coverage": "full",
+          "note": "Exact pure-state saturation F_G^corr = F_θ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.correctedSubQFIUnitary_le_spectralQFI",
+          "coverage": "full",
+          "note": "Repaired unitary sub-QFI lower bound F_G^corr ≤ F_θ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.erratum_e001_printed_DG_violates_subQFI_bound",
+          "coverage": "full",
+          "note": "Machine-checked Erratum e001 refuting printed D_G = 8(1 − g) and validating repaired 8(1 − √g) / 4(1 − g)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.erratum_e001_root_fidelity_gt_superfidelity_counterexample",
+          "coverage": "full",
+          "note": "Erratum e001 refuting S.2 p. 10 f ≤ g."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.erratum_e002_eqS19_factor_contradiction",
+          "coverage": "full",
+          "note": "Erratum e003 refuting Eq. (S.19) factor 1/4."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_of_pure_left",
+          "coverage": "full",
+          "note": "Pure-state reduction g(ρ₁, ρ₂) = Tr(ρ₁ ρ₂)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_pure_pure_bridge",
+          "coverage": "full",
+          "note": "Direct bridge to locked Qatlib RandomQFI21.SourceStatements.superfidelity_pure_exact."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_self",
+          "coverage": "full",
+          "note": "Self-normalization g(ρ, ρ) = 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_symm",
+          "coverage": "full",
+          "note": "Symmetry of Eq. (2) superfidelity."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.matrixSuperfidelity_unitary_conj",
+          "coverage": "full",
+          "note": "Unitary invariance of Eq. (2) superfidelity."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.product_sql_vs_ghz_heisenberg",
+          "coverage": "full",
+          "note": "Exact SQL (N) vs GHZ Heisenberg (N²) scaling separation."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.pure_qfi_bridge_upstream",
+          "coverage": "full",
+          "note": "Direct bridge to locked Qatlib PureStateMath.qfi_pure_state_eq_four_variance."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qcrbPrecision_sq_mul_eq_one",
+          "coverage": "full",
+          "note": "Exact quantum Cramér–Rao precision relation δθ² F_θ = 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qfi_density_gt_iff",
+          "coverage": "full",
+          "note": "Multipartite entanglement witness threshold F_θ/N > m ↔ F_θ > m N."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qubit_correctedSubQFIGeneral_eq_spectralQFI",
+          "coverage": "full",
+          "note": "Exact single-qubit saturation F_G^corr = F_θ under general evolutions."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.qubit_uhlmannJozsaFidelity_eq_matrixSuperfidelity",
+          "coverage": "full",
+          "note": "Exact single-qubit equality F_UJ(ρ₁, ρ₂) = g(ρ₁, ρ₂) for all D = 2 density operators."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI_nonneg",
+          "coverage": "full",
+          "note": "Nonnegativity of general mixed-state spectral QFI Eq. (1)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI_pure_unitary",
+          "coverage": "full",
+          "note": "Pure-state QFI equals 4 Var(H)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.spectralQFI_unitary",
+          "coverage": "full",
+          "note": "Exact unitary-encoding spectral QFI formula."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterW_solves_eqS23",
+          "coverage": "full",
+          "note": "Eq. (S.23) Sylvester solution W."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.sylvesterY_solves_eqS24",
+          "coverage": "full",
+          "note": "Eq. (S.24) Sylvester solution Y."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.trace_sylvesterW_eq_zero",
+          "coverage": "full",
+          "note": "Vanishing trace Tr(W) = 0."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.trace_sylvesterY_eq_neg_div_eight_spectralQFI",
+          "coverage": "full",
+          "note": "Eq. (S.25) exact identity Tr(Y) = −F_θ / 8."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.uhlmannJozsaFidelity_le_matrixSuperfidelity",
+          "coverage": "full",
+          "note": "General finite-D Miszczak inequality F_UJ(ρ₁, ρ₂) ≤ g(ρ₁, ρ₂)."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "C",
+      "target": "Asymptotic comparison in qubit number N between the randomized-measurement sample requirement for estimating the (sub-)QFI of an open N-qubit GHZ system (empirically fitted in Fig. 3(a) as ~2^{0.54 N} for pure states and ~2^{0.29 N} for mixed states) and the 4^N = 2^{2N} measurement scaling of full quantum state tomography.",
+      "boundary": "Lean 4 proves the exact 4^N = 2^{2N} full-tomography parameter scaling, the general Filter.Tendsto asymptotic dominance 2^{a + b N} / 2^{2N} → 0 (with explicit finite crossover threshold) for every exponent b < 2, and the exact Fig. 3(a) crossover thresholds (N ≥ 5 pure, N ≥ 4 mixed). Because the paper itself obtains the 2^{(0.54 ± 0.19) N} and 2^{(0.29 ± 0.15) N} exponents solely from numerical regression rather than an analytical sample-complexity theorem, an unconditional analytical upper bound of that form for local many-body randomized sub-QFI estimation remains open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.empirical_scaling_beats_tomography_asymptotic",
+          "coverage": "restricted",
+          "note": "Filter.Tendsto proof that 2^{a + b N} / 2^{2N} → 0 and explicit crossover for every exponent b < 2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.fig3a_empirical_crossover_thresholds",
+          "coverage": "restricted",
+          "note": "Exact Fig. 3(a) crossover thresholds: pure fit beats 2^{2N} for N ≥ 5, mixed fit for N ≥ 4."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.full_tomography_param_count",
+          "coverage": "partial_support",
+          "note": "Exact 4^N = 2^{2N} full state tomography baseline."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Concrete quantum measurement circuits in Main Text Figs. 1–2 and Supplementary S.3: the NV-center Ramsey sensing circuit (initial rotation Ry(φ), Gaussian-dephased phase evolution, three-pulse microwave SU(2) randomized unitary U = Rx(α) Ry(β) Rx(γ), spin-dependent fluorescence readout) and the 4-qubit IBM Quantum (ibmq_belem) GHZ circuit (H + 3 CNOT preparation, Rz(θ)^⊗4 phase encoding, and 4 local Qiskit U3 random unitaries).",
+      "boundary": "Both experimental circuits are explicitly constructed as complex matrix operators in Lean 4 with proved unitarity, exact Euler decompositions, exact state-preparation and phase-encoding outputs, fluorescence Born readout formula, and gate/depth counts. Hardware-specific microwave pulse calibration and superconducting transmon readout-error models are outside formal theorem scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghz4FullCircuit_unitary",
+          "coverage": "full",
+          "note": "Unitarity of full 4-qubit IBM Quantum GHZ + phase + local U3 circuit on ℂ^{16}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ghz4_prepared_and_encoded_state",
+          "coverage": "full",
+          "note": "Exact 4-qubit GHZ preparation and phase-encoded state output."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.nvFluorescenceProb_eq_inner",
+          "coverage": "full",
+          "note": "Exact fluorescence readout probability p(t) = ⟨u|ρ(t)|u⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.nvRandomUnitary_unitary_and_det",
+          "coverage": "full",
+          "note": "Three-pulse randomized unitary U = Rx(α) Ry(β) Rx(γ) ∈ SU(2)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.qiskitU3_unitary_and_euler",
+          "coverage": "full",
+          "note": "Supplementary S.3 Qiskit U3 unitarity and Euler factorization."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ramseyInitVec_eq_and_norm",
+          "coverage": "full",
+          "note": "Exact NV Ramsey state preparation Ry(φ)|0⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.rxGate_unitary_and_det",
+          "coverage": "full",
+          "note": "SU(2) unitarity of Rx(α) microwave rotation."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.ryGate_unitary_and_det",
+          "coverage": "full",
+          "note": "SU(2) unitarity of Ry(β) microwave rotation."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.rzGate_unitary_and_det",
+          "coverage": "full",
+          "note": "SU(2) unitarity of Rz(θ) phase-encoding gate."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Concrete experimental gate/depth counts and measurement-sample budgets across Main Text Figs. 1–3: NV-center single-qubit protocol (4 single-qubit gates, 0 entangling gates, depth 4; n = 400 random unitaries), 4-qubit IBM Quantum GHZ circuit (12 gates total, 3 CNOTs, depth 6), finite-sample variance and median-of-means sample complexity for randomized overlap estimation, and comparison against the 4^N = 2^{2N} measurement parameter cost of full quantum state tomography.",
+      "boundary": "Experimental gate counts, entangling gate counts, circuit depths, NV n = 400 variance/standard-error bounds (Var ≤ 9, SE ≤ 0.15), general global overlap Popoviciu variance and median-of-means finite-sample complexity, full tomography 4^N = 2^{2N} parameter count, and Fig. 3(a) crossover thresholds are formally proved in Lean 4. An analytical sample-complexity upper bound matching the numerical 9%-error fits of Fig. 3(a) for local many-body randomized measurements is not proved in the source paper and remains open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RamseyAndGHZCircuits.experimental_circuit_resource_ledger",
+          "coverage": "full",
+          "note": "Experimental circuit resource ledger: NV Ramsey (4 single-qubit gates, 0 entangling gates, depth 4) and 4-qubit IBM Quantum GHZ (12 total gates, 9 single-qubit gates, 3 CNOTs, depth 6)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.fig3a_empirical_crossover_thresholds",
+          "coverage": "restricted",
+          "note": "Fig. 3(a) crossover thresholds (N ≥ 5 pure, N ≥ 4 mixed) against 2^{2N} tomography cost."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.full_tomography_param_count",
+          "coverage": "full",
+          "note": "Exact 4^N = 2^{2N} full state tomography parameter count."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.nv_single_qubit_n400_variance_bound",
+          "coverage": "full",
+          "note": "NV single-qubit n = 400 randomized-unitary variance ≤ 9 and standard error ≤ 0.15."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlapEstimator_median_confidence",
+          "coverage": "full",
+          "note": "Explicit median-of-means shot budget via locked Qatlib BatchMedianConfidence."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.RandomQFI21.RandomUnitaryEstimators.overlapEstimator_unbiased_and_variance",
+          "coverage": "full",
+          "note": "Popoviciu variance bound ≤ (N(N+1))²/4 for global overlap estimation."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "3f5059372141c0390f63dd346bc5cb857a56c08e"
+  }
+}
