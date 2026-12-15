@@ -8,9 +8,9 @@ module
 
 public import Qatlib.Papers.RandomQFI21.Superfidelity
 public import Qatlib.Papers.RandomQFI21.SourceStatements
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.MixedFidelity
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.MixedFidelityExt
-public import Qatlib.Foundations.PureStateMath.RayDistance.UnitaryAngle
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelity
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelityExt
+public import Qatlib.Foundations.Information.States.PureStateMath.RayDistance.UnitaryAngle
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.Calculus.LHopital
 import Mathlib.Tactic.FieldSimp

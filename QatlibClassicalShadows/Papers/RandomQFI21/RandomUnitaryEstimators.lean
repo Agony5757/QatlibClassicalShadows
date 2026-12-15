@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.BatchMedianConfidence
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.BatchMedianConfidence
 public import QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls
 public import QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real

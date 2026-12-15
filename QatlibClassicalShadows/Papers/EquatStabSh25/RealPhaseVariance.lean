@@ -2,7 +2,7 @@ module
 
 public import QatlibClassicalShadows.Papers.EquatStabSh25.RealPhaseLaw
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PairedConfidence
-public import Qatlib.Foundations.BooleanFourier.Hypercontract.FourthMoment
+public import Qatlib.Foundations.Math.Boolean.BooleanFourier.Hypercontract.FourthMoment
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity

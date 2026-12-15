@@ -1,6 +1,6 @@
 # Qatlib Classical Shadows
 
-An independent Lean 4 repository for the first C03 batch of the Qatlib 10,000-paper plan. It pins the published Qatlib library at `5d52b36c` and uses the existing finite-distribution and brickwork recurrence results through ordinary imports.
+An independent Lean 4 repository for the first C03 batch of the Qatlib 10,000-paper plan. It pins the published Qatlib library at `5f72bfa8` and uses the existing finite-distribution and brickwork recurrence results through ordinary imports.
 
 | Paper | Scope |
 | --- | --- |

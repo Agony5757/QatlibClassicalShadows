@@ -1,7 +1,7 @@
 module
 
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PhaseParity
-public import Qatlib.Foundations.BooleanFourier.KwiseMoments.MomentMatching
+public import Qatlib.Foundations.Math.Boolean.BooleanFourier.KwiseMoments.MomentMatching
 public import Mathlib.Data.Fintype.Sum
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma

@@ -1,6 +1,6 @@
 module
 
-public import Qatlib.Foundations.BooleanFourier.KwiseMoments.MomentMatching
+public import Qatlib.Foundations.Math.Boolean.BooleanFourier.KwiseMoments.MomentMatching
 public import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
