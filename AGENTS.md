@@ -1,13 +1,13 @@
 # Qatlib Classical Shadows
 
-本仓维护万篇计划中的经典影子与随机测量论文。既有批次范围见 `workflow/batch.json`。公开 Qatlib 和正式 Metadata 作为固定的只读输入。
+本仓维护经典影子与随机测量的 Lean 形式化结果。既有批次范围见 `workflow/batch.json`。公开 Qatlib 和正式 Metadata 作为固定的只读输入。
 
 本地 Lean 和 Lake 通过 `qatlib-env` 执行。保留 `autoImplicit = false`、`warningAsError = true`，以及 `propext`、`Classical.choice`、`Quot.sound` 公理白名单。验收包括独立普通消费者和公理闭包检查。
 
 复审证据记录固定原文、声明类型、适用条件和剩余义务。以实际编译回执更新批次状态。
 
 <!-- qatlib-domain-batch:begin -->
-## 万篇计划领域仓开发规范
+## Qatlib 领域仓开发规范
 
 本仓开发请统一使用 `quantum-atlas-ai/qatlib-dev` 仓内 [`.agents/skills/qatlib-domain-batch`](https://github.com/quantum-atlas-ai/qatlib-dev/tree/main/.agents/skills/qatlib-domain-batch)（`main` 分支权威源）技能。先读根 `AGENTS.md`。已有仓使用 `qatlib-domain-batch` 时先只读盘点并确定本轮选择，再用技能的 `scripts/align_repository.py` 对齐本节。新仓在 Git 初始化后对齐。保留本仓的构建、许可与协作约定。每次只操作选定仓库和本批自己的分支。
 

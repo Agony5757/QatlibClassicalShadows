@@ -1,34 +1,46 @@
-# 经典影子与随机测量
+<div align="center">
 
-[English](README.md) · [规划 #1](https://github.com/quantum-atlas-ai/QatlibClassicalShadows/issues/1) · [台账 #24](https://github.com/quantum-atlas-ai/QatlibClassicalShadows/issues/24) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
+# Qatlib · 经典影子与随机测量
 
-本仓研究经典影子估计、砖墙电路与随机测量。 [论文索引](metadata/papers.json)有 12 条登记。部分论文只覆盖选定结论，范围与缺口见各篇记录。
+[English](README.md) · [论文库](https://quantum-atlas-ai.github.io/qatlib/papers.html?repo=QatlibClassicalShadows) · [论文勘误](https://quantum-atlas-ai.github.io/qatlib/papers.html?repo=QatlibClassicalShadows&tab=errata) · [依赖与编译](https://quantum-atlas-ai.github.io/qatlib/papers.html?tab=build) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
 
-新增形式化只面向原始研究论文。综述、调查文章、教程、讲义和教科书用于查找原始出处，保留引用和历史记录，不作为新的形式化目标。
+</div>
 
-各领域仓独立构建。Qatlib 提供通用定义、算法接口与 Zoo 论文。这里保留领域论文的原文主张和证明。跨论文引用可在 Metadata 查询，其他领域仓无需安装。[可选计算证书](https://github.com/quantum-atlas-ai/qatlib-certificates)按需领取。
+经典影子方法从同一组随机测量数据估计多个可观测量。本库研究测量框架和电路结构如何影响估计量的性质。
 
-[版本锁](workflow/baseline.json)固定 Qatlib v2026.12.10 和 Metadata v2026.12.10，数据格式为 v4。
+[论文索引](metadata/papers.json)将原文版次、Lean 声明和证明范围关联起来。复用结论前，请核对定理的前提与尚未覆盖的情形。
 
-## 实际调用
+## 使用本库
 
-安装 [elan](https://github.com/leanprover/elan)，在仓库根目录按 [lean-toolchain](lean-toolchain) 和 [Lake 锁文件](lake-manifest.json) 构建指定模块。当前直接依赖只有 [Qatlib](https://github.com/quantum-atlas-ai/qatlib)。 本仓使用 [qatlib-env](https://quantum-atlas-ai.github.io/qatlib-tools/) 管理本地 Lean 和 Lake。
+安装 [elan](https://github.com/leanprover/elan) 后，在仓库根目录执行命令。[工具链](lean-toolchain)固定为 Lean 4.35.0，唯一直接的 [Lake 依赖](lakefile.toml)是 [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10)。无需下载其他领域仓。
 
-```sh
-python3 -B scripts/check.py plan --target QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame
-qatlib-env run --no-prepare -- python3 -B scripts/check.py cache --target QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame
-qatlib-env run -- lake build +QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame
-```
+在周期边界的砖墙电路中，两量子比特和四量子比特示例的未归一化迹分别为 60 和 4,752。
 
 ```lean
-import QatlibClassicalShadows.Papers.BrickShad23.IndependentFrame
+import QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
+
+#check QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.periodic_operator_trace
 ```
 
-[消费者示例](verification/BrickFrameConsumer.lean) · 对 BrickShad23 中的周期边界模型，验证两量子比特与四量子比特的未归一化迹分别为 60 和 4,752。
+[定理源码](QatlibClassicalShadows/Papers/BrickShad23/PeriodicOperator.lean) · [调用示例](verification/BrickFrameConsumer.lean)
 
-## 固定版论文
+只构建此模块时，先查看依赖，再获取所需缓存，最后运行 Lake。 本仓使用 [qatlib-env](https://quantum-atlas-ai.github.io/qatlib-tools/) 执行本地 Lean 和 Lake 命令。
 
-[原文清单](workflow/batch.json)记录本例所选范围。需要 Python 3.11 以上版本。先从仓库根目录列单，再按相同选择批量下载并核对 SHA-256。
+```sh
+python3 -B scripts/check.py plan --target QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
+qatlib-env run --no-prepare -- python3 -B scripts/check.py cache --target QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
+qatlib-env run -- lake build +QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
+```
+
+## 论文与勘误
+
+本库只对原始研究论文中的结果开展形式化。综述、调查文章、教程、讲义和教材用于了解背景、追溯原始出处。
+
+每篇[论文记录](metadata/papers)的 `errata` 字段保留核查结论，区分已确认、仅记录和核查无误。发现疑点时，请[提交问题](https://github.com/quantum-atlas-ai/QatlibClassicalShadows/issues/new)，注明原文版次、页码或公式编号，并附上依据。
+
+### 获取原文
+
+使用 Python 3.11 或更高版本，先列出[原文清单](workflow/batch.json)中默认选取的条目，再下载对应版次。下载程序会核对每个文件的 SHA-256 摘要。
 
 ```sh
 python3 -m venv ../QatlibClassicalShadows-paper-tools
@@ -38,9 +50,11 @@ python -B scripts/fetch_papers.py --list
 python -B scripts/fetch_papers.py --download ../QatlibClassicalShadows-papers
 ```
 
-## 完整验收
+## 验证
 
-首次构建还需准备锁定的上游。以下命令用于整仓验证，完整门禁见 [GitHub Actions](.github/workflows/verify.yml)。
+[版本记录](workflow/baseline.json)将 [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10) 与 [Metadata v2026.12.10](https://github.com/quantum-atlas-ai/qatlib-metadata/releases/tag/v2026.12.10) 配对。[Lake 清单](lake-manifest.json)锁定间接依赖。全部检查见[验证工作流](.github/workflows/verify.yml)。
+
+如需验证整个库，依次运行静态检查、构建、公理审计和上面的调用示例。
 
 ```sh
 python3 -B scripts/check.py lint
@@ -50,4 +64,4 @@ qatlib-env run -- python3 -B scripts/check.py audit
 qatlib-env run -- lake --no-build lean verification/BrickFrameConsumer.lean
 ```
 
-[工具与上游版本](workflow/baseline.json) · [Metadata v4](metadata/manifest.json) · [Qatlib](https://github.com/quantum-atlas-ai/qatlib)
+[Qatlib](https://github.com/quantum-atlas-ai/qatlib) · [Metadata v4](metadata/manifest.json) · [可选计算证书](https://github.com/quantum-atlas-ai/qatlib-certificates)
