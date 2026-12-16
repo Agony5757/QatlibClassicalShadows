@@ -1,6 +1,6 @@
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.IndependentWeightedEstimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.IndependentWeightedEstimator
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexProtocol
 public import QatlibClassicalShadows.Papers.EquatStabSh25.PhysicalConfidence
 public import Mathlib.Data.Fintype.Pi
