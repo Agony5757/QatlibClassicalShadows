@@ -110,6 +110,37 @@
       "id": "c011",
       "locator": "Physical PDF pp. 4–5, §IV, Eq. (11)",
       "statement": "Compute the non-Z circuit mask from the (2n−1)-by-n binary coefficient matrix in O(n²) binary arithmetic with n random label bits. The treatment of the separate identity setting lies outside that conditional sampler."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "id": "c012",
+      "locator": "§III pp.3–4 Task 1, Lemma 1, Propositions 1–2, Appendix A pp.13–14 and B1–B2 pp.15–16",
+      "statement": "For positive n, put d=2^n. On each Clifford basis, express the dephasing channel as the Pauli stabilizer twirl. A uniformly weighted subset reproducing the full Clifford channel must cover all d²−1 nonidentity Paulis, with d−1 per setting, so it has at least d+1 settings. The cited finite-field MUB construction has disjoint phase-free commuting classes and attains this channel constraint."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic",
+        "circuit",
+        "resource"
+      ],
+      "id": "c013",
+      "locator": "§IV pp.4–5 Proposition 3, Eqs.(8)–(11), Algorithm 1, Figs.2–3, Appendix B3–B5 pp.17–19",
+      "statement": "For non-Z settings, the Z-tableau [I,D_v] over F₂ has Hankel D_v. Precompute 2n−1 anti-diagonal masks linear in the n-bit field label v, then conjugate by S and CZ for active masks and H on every wire to diagonalize it. Account for sign-induced outcome relabeling. The n-bit sampler covers the d field labels only; the full d+1 sampler needs separate Z selection. Stage count and physical parallel depth are different."
+    },
+    {
+      "aspects": [
+        "asymptotic",
+        "circuit",
+        "resource"
+      ],
+      "id": "c014",
+      "locator": "Physical PDF pp. 4–5, §IV, Fig. 2 and Algorithm 1",
+      "statement": "For each active Hankel anti-diagonal, use S on its repeated endpoint and CZ on each distinct endpoint pair. Pair module indices that differ by n in one round on an all-to-all device. Finish with the parallel Hadamard layer, giving at most n+1 quantum rounds under this gate model."
     }
   ],
   "summary": "Complete Lean 4 formalization of minimal Clifford measurement (MCM) and biased-MCM shadow estimation: Lemma 1 Pauli-stabilizer twirl representation of dephasing channels (Eq. (A4)), Proposition 1 / Task 1 cardinality lower bound |E| ≥ 2^n + 1 derived from full-Clifford channel equivalence via SettingMinimum (Eq. (A6)), Observation 2 disjoint non-identity Pauli partition, Proposition 2 unitary S/CZ/H circuit synthesis with exact Heisenberg action (circuit D)ᴴ Z_m (circuit D) = ± P(m, row D m) (Eq. (8)), exact full Clifford depolarizing channel and shadow inverse on all operators (Eqs. (1)–(4)), unified 2^n + 1 setting sampler separating the Z-basis branch (1/(2^n+1)) from the n-bit finite-field branch (2^n/(2^n+1)), Proposition 3 Hankel anti-diagonal mask synthesis ((2n-1)n ≤ 2n² binary products, Eq. (11)), all-to-all (n+1)-round parallel S/CZ/H schedule (Algorithm 1), and the three-qubit x³ + x + 1 cubic quotient example (trace overlap 1/8, aligned fidelity variance 49/8). Proves uniform MCM variance theory (Theorem 1 Eqs. (13)–(15), Appendix C.1–C.2 Cases I–IV, maximally mixed value (d+1)/d·tr(O₀²), Θ(d) common-overlap lower bound, Chebyshev and shared-record median-of-means fresh-copy guarantees) and Theorem 2 Eq. (16) off-diagonal coherence bound Var(O_F) ≤ ((d+1)/d) C_{ℓ₁}(O)² with the separate diagonal/off-diagonal strategy and n-qubit GHZ fidelity (C_{ℓ₁} = 1, constant off-diagonal variance ≤ (2^n+1)/2^n). Establishes the complete biased-MCM framework (Eqs. (17)–(21), Theorem 3, Appendix D.1–D.2): canonical MUB decomposition, scalar observable constant score, zero-weight basis omission, unbiasedness, state-independent bound ∑ B_U² / p_U, Cauchy–Schwarz optimality of p_U = B_U / ∑ B_{U'}, and Var ≤ (∑ B_U)² ≤ D(O₀)². Proves stabilizer-target theory (Lemma 2 & Proposition 4 Eqs. (22)–(24), Appendix D.3–D.4): affine coset overlap dichotomy 2^{-r_U} on 2^{r_U} outcomes matching r_U = rank_{F₂}(C_U) of U Vᴴ, ∑_U max_b α_{U,b} = 2, ∑_U B_U = 1 - 2⁻ⁿ, dimension-independent variance ≤ (1 - 2⁻ⁿ)² ≤ 1 (O(1/ε²) copies), and exact zero self-variance when ρ = O_V. Formalizes Appendix D.5 Algorithm 2 (findSetting solving the invertible n × n F₂ linear system Eq. (D22)), the computable Pauli-list biased sampler (Var ≤ (∑ |α_l|)² = D(O₀)² with O(n³ L) preprocessing), and the exact stabilizer sampling pushforward inducing p_U = (2^{-r_U} - 2⁻ⁿ)/(1 - 2⁻ⁿ) in O(n³) binary operations.",
@@ -118,6 +149,386 @@
       "kind": "cites",
       "note": "Physical PDF p. 11, printed reference [69], author bibliography key park2023resource.",
       "target": "EquatStabSh25"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 9, printed reference [1], author bibliography key gebhart2023learning.",
+      "target": "ext:MinCliffMUB24:1"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 9, printed reference [2], author bibliography key anshu2023survey.",
+      "target": "ext:MinCliffMUB24:2"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 9, printed reference [3], author bibliography key PRXQSimulator.",
+      "target": "ext:MinCliffMUB24:3"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [4], author bibliography key PRXQComputer.",
+      "target": "ext:MinCliffMUB24:4"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [5], author bibliography key Eisert2020certification.",
+      "target": "ext:MinCliffMUB24:5"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [6], author bibliography key Kliesch2021Certification.",
+      "target": "ext:MinCliffMUB24:6"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [7], author bibliography key emerson2005scalable.",
+      "target": "ext:MinCliffMUB24:7"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [8], author bibliography key Brydges2019Probing.",
+      "target": "BrydgesRenyi19"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [9], author bibliography key mi2021information.",
+      "target": "ext:MinCliffMUB24:9"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [10], author bibliography key huang2022learning.",
+      "target": "ext:MinCliffMUB24:10"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [11], author bibliography key elben2023randomized.",
+      "target": "ext:MinCliffMUB24:11"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [12], author bibliography key haah2017sample.",
+      "target": "ext:MinCliffMUB24:12"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [13], author bibliography key flammia2012quantum.",
+      "target": "ext:MinCliffMUB24:13"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [14], author bibliography key huang2020predicting.",
+      "target": "ClassShadows20"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [15], author bibliography key hu2023classical.",
+      "target": "ext:MinCliffMUB24:15"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [16], author bibliography key Hu2022Hamiltonian.",
+      "target": "ext:MinCliffMUB24:16"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [17], author bibliography key huang2021efficient.",
+      "target": "ext:MinCliffMUB24:17"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [18], author bibliography key hadfield2022measurements.",
+      "target": "ext:MinCliffMUB24:18"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [19], author bibliography key wu2023overlapped.",
+      "target": "ext:MinCliffMUB24:19"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [20], author bibliography key van2022hardware.",
+      "target": "ext:MinCliffMUB24:20"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [21], author bibliography key zhou2023performance.",
+      "target": "MultiShotShad22"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [22], author bibliography key zhou2022hybrid.",
+      "target": "ext:MinCliffMUB24:22"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [23], author bibliography key zhang2021experimental.",
+      "target": "ZhangExpShad21"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [24], author bibliography key Stricker2022experimental.",
+      "target": "ext:MinCliffMUB24:24"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [25], author bibliography key an2023efficient.",
+      "target": "ext:MinCliffMUB24:25"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [26], author bibliography key ozols2008clifford.",
+      "target": "ext:MinCliffMUB24:26"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [27], author bibliography key bravyi20226.",
+      "target": "ext:MinCliffMUB24:27"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [28], author bibliography key koenig2014efficiently.",
+      "target": "ext:MinCliffMUB24:28"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [29], author bibliography key van2021simple.",
+      "target": "ext:MinCliffMUB24:29"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [30], author bibliography key maslov2022depth.",
+      "target": "ext:MinCliffMUB24:30"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [31], author bibliography key bertoni2022shallow.",
+      "target": "ext:MinCliffMUB24:31"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [32], author bibliography key tran2023measuring.",
+      "target": "ext:MinCliffMUB24:32"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [33], author bibliography key mcginley2022shadow.",
+      "target": "AnalogShadows23"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [34], author bibliography key bremner2016average.",
+      "target": "ext:MinCliffMUB24:34"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [35], author bibliography key nakata2017efficient.",
+      "target": "ext:MinCliffMUB24:35"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [36], author bibliography key liu2023group.",
+      "target": "ext:MinCliffMUB24:36"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [37], author bibliography key campbell2011catalysis.",
+      "target": "ext:MinCliffMUB24:37"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 10, printed reference [38], author bibliography key Howard2017Resource.",
+      "target": "ext:MinCliffMUB24:38"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [39], author bibliography key leone2022stabilizer.",
+      "target": "ext:MinCliffMUB24:39"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [40], author bibliography key aaronson2004improved.",
+      "target": "external:quantum-atlas-ai/QatlibQuantumCircuits/StabilizerSim04"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [41], author bibliography key bravyi2021hadamard.",
+      "target": "ext:MinCliffMUB24:41"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [42], author bibliography key maslov2018shorter.",
+      "target": "ext:MinCliffMUB24:42"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [43], author bibliography key maslov2023cnot.",
+      "target": "ext:MinCliffMUB24:43"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [44], author bibliography key bandyopadhyay2002new.",
+      "target": "ext:MinCliffMUB24:44"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [45], author bibliography key durt2005mutually.",
+      "target": "ext:MinCliffMUB24:45"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [46], author bibliography key durt2010mutually.",
+      "target": "ext:MinCliffMUB24:46"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [47], author bibliography key zhu2015mutually.",
+      "target": "ext:MinCliffMUB24:47"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [48], author bibliography key gottesman2002introduction.",
+      "target": "ext:MinCliffMUB24:48"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [49], author bibliography key figgatt2019parallel.",
+      "target": "ext:MinCliffMUB24:49"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [50], author bibliography key bravyi2022constant.",
+      "target": "ext:MinCliffMUB24:50"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [51], author bibliography key bu2022classical.",
+      "target": "PauliShadow22"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [52], author bibliography key morris2019selective.",
+      "target": "ext:MinCliffMUB24:52"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [53], author bibliography key b2014q.",
+      "target": "ext:MinCliffMUB24:53"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [54], author bibliography key streltsov2017colloquium.",
+      "target": "ext:MinCliffMUB24:54"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [55], author bibliography key guhne2007toolbox.",
+      "target": "ext:MinCliffMUB24:55"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [56], author bibliography key wiesniak2011entanglement.",
+      "target": "ext:MinCliffMUB24:56"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [57], author bibliography key flammia2011direct.",
+      "target": "ext:MinCliffMUB24:57"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [58], author bibliography key evered2023high.",
+      "target": "ext:MinCliffMUB24:58"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [59], author bibliography key GUHNE2009detection.",
+      "target": "ext:MinCliffMUB24:59"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [60], author bibliography key Friis2019Reviews.",
+      "target": "ext:MinCliffMUB24:60"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [61], author bibliography key toth2005detecting.",
+      "target": "ext:MinCliffMUB24:61"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [62], author bibliography key zhou2022scheme.",
+      "target": "ext:MinCliffMUB24:62"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [63], author bibliography key lu2018entanglement.",
+      "target": "ext:MinCliffMUB24:63"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [64], author bibliography key zhou2019detecting.",
+      "target": "ext:MinCliffMUB24:64"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [65], author bibliography key zhang2023scalable.",
+      "target": "ext:MinCliffMUB24:65"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [66], author bibliography key Nakata2014review.",
+      "target": "ext:MinCliffMUB24:66"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [67], author bibliography key zhou2022hyper.",
+      "target": "ext:MinCliffMUB24:67"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [68], author bibliography key chen2023magic.",
+      "target": "ext:MinCliffMUB24:68"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [70], author bibliography key Mahler2013PRL.",
+      "target": "ext:MinCliffMUB24:70"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [71], author bibliography key Ferrie2014PRL.",
+      "target": "ext:MinCliffMUB24:71"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [72], author bibliography key Gandhari2022CV.",
+      "target": "CvShadowPrec22"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [73], author bibliography key Becker2022cv.",
+      "target": "CvShadowTom22"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [74], author bibliography key Zhao2021Fermionic.",
+      "target": "FermRDShadow22"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [75], author bibliography key shoup1990new.",
+      "target": "ext:MinCliffMUB24:75"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [76], author bibliography key shoup1994fast.",
+      "target": "ext:MinCliffMUB24:76"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 11, printed reference [77], author bibliography key sarkar2019sets.",
+      "target": "ext:MinCliffMUB24:77"
     }
   ],
   "supplemental_results": [],
@@ -1289,6 +1700,89 @@
         "c008"
       ],
       "note": "Appendix B: Fourier cancellation leaves only the zero displacement in the cross-setting Gram computation."
+    },
+    {
+      "claims": [
+        "c013",
+        "c014"
+      ],
+      "fqn": "Qatlib.Papers.MinCliffMUB24.HankelRounds.PhaseGate.ordered"
+    },
+    {
+      "claims": [
+        "c013",
+        "c014"
+      ],
+      "fqn": "Qatlib.Papers.MinCliffMUB24.HankelRounds.module_index_bound"
+    },
+    {
+      "claims": [
+        "c013",
+        "c014"
+      ],
+      "fqn": "Qatlib.Papers.MinCliffMUB24.HankelRounds.phase_before_hadamard"
+    },
+    {
+      "claims": [
+        "c013",
+        "c014"
+      ],
+      "fqn": "Qatlib.Papers.MinCliffMUB24.HankelRounds.phase_round_conflict"
+    },
+    {
+      "claims": [
+        "c013",
+        "c014"
+      ],
+      "fqn": "Qatlib.Papers.MinCliffMUB24.HankelRounds.phase_round_residue"
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.MinCliffMUB24.SettingMinimum.minimum_settings"
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.MinCliffMUB24.SettingMinimum.nonidentity_card"
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.MinCliffMUB24.SettingMinimum.pauli_response_minimum"
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.MinCliffMUB24.SourceStatements.minimum_from_response"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.MinCliffMUB24.mixed_second_moment"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.MinCliffMUB24.sum_overlap_sq"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.MinCliffMUB24.variance_lower_of_outcome"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.MinCliffMUB24.worst_case_second_moment"
     }
   ],
   "coverage_claims": {

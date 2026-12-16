@@ -110,11 +110,63 @@
       "kind": "theorem",
       "locator": "arXiv:2102.10132v2, PDF p. 5, Sec. III (Tomography Efficiency Analysis), Eq. (18) and the recall sentence r(t) = J1(2t)/t",
       "statement": "For Pauli observables (O a Pauli operator), the sample form factors take, to leading order in the Hilbert-space dimension D, the closed forms Fo(t) = 1/(1 - r(t)^4) and Fd(t) = 1/(1 + D·r(t)^4), where r(t) = J1(2t)/t is the GUE autocorrelation decay factor; the off-diagonal factor diverges as t → 0 (no off-diagonal information without scrambling) and approaches 1 after the scrambling time, while the diagonal factor grows from ~1/D at t = 0 with periodic scrambling beats at the zeros of J1."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c013",
+      "locator": "PDF p. 3, Eq. (10)",
+      "statement": "In the long-time limit the Hamiltonian-driven channel converges to the unitary 2-design shadow channel, with equal transmission rates (D+1)^-1 for the off-diagonal and traceless diagonal parts."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c014",
+      "locator": "PDF pp. 11–12, Appendix C",
+      "statement": "The variance of linear functions reduces to the sample form factors, whose short- and long-time asymptotics explain the diagonal advantage and the convergence to the 2-design value."
     }
   ],
   "summary": "Complete Lean 4 formalization of Hamiltonian-driven shadow tomography (2102.10132v2), extending the locked Qatlib 5d52b36c zero-time readout core: establishes the orthogonal three-sector operator decomposition (I/D, off-diagonal P_o, traceless diagonal P_d), finite-ensemble measure-and-prepare shadow channel properties and unbiased linear, two-copy U-statistic, and general k-copy estimators (Eqs. (1)–(4)), and phase-and-permutation equivariance implying exact two-rate diagonalization with c_d + D c_o = 1. Proves the Appendix A exact finite-D 24×24 S₄ Weingarten inverse G · Wg = I, exact 4th-moment contraction for arbitrary unitary spectra Λ = diag(z_1, …, z_D), and exact reduction under the GUE spectral form factor to Eq. (8)'s λ_D(t) = ((D r(t)² + r(2t))² - 4 r(t)²)/((D+3)(D²-1)). Establishes two-sided inverse reconstruction M⁻¹ ∘ M = Id (Eq. (11)), arbitrary-D (2 ≤ D) zero-time non-invertibility bridging upstream zero_time_no_inverse_exact (Eq. (9)), and Filter.Tendsto long-time convergence to the unitary 2-design shadow channel (Eq. (10)). Derives the exact zero-approximation finite-D second moment on the maximally mixed state E_{ρ=I/D}[ô²] = (α_D/D) Tr(O_o²) + (β_D/D) Tr(O_d²) converging to (1 - r⁴)⁻¹ and (1 + D r⁴)⁻¹; formalizes all eight Appendix B form factors f₁..f₈ (Eqs. (B7), (B10)–(B16)) including f₁ + f₃/D = 1/(1 - r⁴), purely algebraic global bound f₅ ≤ 9/4 + (3√3/16)√D and exact Eq. (B16) peak 5/4 + (3√3/16)√D, and Filter.Tendsto early-time (f₃ ~ D/(2t²)) and long-time asymptotics. Machine-checks Erratum e001 proving that the printed traceless Tr(O_o² ρ_d) term in Eqs. (16)/(B9)/(D1) vanishes on every off-diagonal Pauli observable and on ρ = I/D (giving F_o^{lit} ≤ 1 + 2/D in contradiction with Eqs. (C5), (18), and the exact ρ = I/D second moment) and is reconciled by full computational diagonal diag(ρ) = I/D + ρ_d. Proves Eq. (17) (F_o(∞) = F_d(∞) ≤ 3), Eq. (18)/(C5)/(C7) Pauli closed forms with finite-D error bounds, Appendix D Case 3 projector peak ratio, scrambling-beat maxima f₄(t_k) = 1, characteristic scale t_d = D^{1/6}, simultaneous intermediate-window advantage (F_o = O(1), F_d = O(1/D), constant O(1/(ε δ²)) diagonal Pauli copies vs Θ(D/(ε δ²)) for 2-designs), Chebyshev and shared-record median-of-means Theorems 1–2 (Eqs. (12)–(14)), SWAP purity unbiasedness, and Appendix E Eq. (E1)/(E4)–(E5) nonlinear k-copy second-moment factorization and Eq. (19) product variance and batch copy-complexity bounds.",
-  "relations": [],
-  "supplemental_results": [],
+  "relations": [
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6, printed reference [27].",
+      "target": "ShadowTomoAar18"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6, printed reference [29].",
+      "target": "ClassShadows20"
+    }
+  ],
+  "supplemental_results": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Eq. (9) non-injectivity witness.",
+        "note": "Independent or supporting library result; not asserted as a distinct mathematical claim of the fixed source."
+      },
+      "id": "s001",
+      "scope": "The explicit finite one-qubit family only.",
+      "statement": "The phase-parametrized one-qubit matrices used in the zero-time witness are density operators."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Eq. (9) non-injectivity witness.",
+        "note": "Independent or supporting library result; not asserted as a distinct mathematical claim of the fixed source."
+      },
+      "id": "s002",
+      "scope": "Explicit two-state witness at time zero.",
+      "statement": "The selected opposite-phase one-qubit states are unequal yet share the same zero-time computational record."
+    }
+  ],
   "errata": [
     {
       "id": "e001",
@@ -1464,6 +1516,39 @@
         "c005"
       ],
       "note": "Eq. (15) & Eq. (C3): for traceless O, V[O⊗²] = V[O_o⊗²] + V[O_d⊗²] + V[O_o ⊗ O_d]."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.HuHamShad21.SourceStatements.zero_time_no_inverse_exact"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.HuHamShad21.ZeroTimeReadout.phase_density",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.HuHamShad21.ZeroTimeReadout.phase_ne",
+      "supplemental": "s002"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.HuHamShad21.ZeroTimeReadout.phase_record_same",
+      "supplemental": "s002"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.HuHamShad21.ZeroTimeReadout.time_zero_diagonal"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.HuHamShad21.ZeroTimeReadout.zero_time_no_inverse"
     }
   ],
   "coverage_claims": {

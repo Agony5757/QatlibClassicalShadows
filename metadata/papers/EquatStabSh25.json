@@ -131,7 +131,408 @@
     }
   ],
   "summary": "Both all-to-all CZ scheduling (depth ≤ n, ≤ choose(n,2) gates) and a unified odd/even-n 2n-depth linear nearest-neighbour (LNN) CNOT network (n(n − 1) ≤ n² adjacent CNOTs, depth 2n + 2 with exact wire reversal REV) with Appendix C O(n²) prefix-parity compilation (n(n + 1)/2 phase slots, ≤ 3n² updates) and O(n) classical XOR-and-reversal postprocessing realize both equatorial measurements and their Eqs. (3)–(4) matrix parametrizations. Exact projector counts, first/second/third moments, POVM completeness, joint channel inversion, Appendix F frame-operator informational completeness (with explicit inverse and real transpose-even span), Appendix B Lemma 3 third-moment bounds (constants 14/13 and refined complex paired variance 15 alongside real 10), §IV Eqs. (14)–(15) sample-mean MSE/Chebyshev and n-independent state energy, Appendix E.3 Lemmas 4–5 and Theorem 2(ii)–(iii) pure-state 2-design average variances and large-n limits (1/2, 1, 136, 68), single-copy constant-diagonal reduction, simultaneous confidence, readout-flip parity formulas for GHZ, W and general support-orthogonal targets (including a verified conjugation erratum in Eq. (21)), and the §V Fig. 5(a) two-storey CZ state-injection Pauli-to-dephasing transformation (4/5 η for two-qubit depolarizing noise) with weight-preserving Z-error commutation are proved.",
-  "relations": [],
+  "relations": [
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 25, printed reference [1], author bibliography key shor1999.",
+      "target": "external:quantum-atlas-ai/Qatlib/ShorFactoring97"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 25, printed reference [2], author bibliography key deutsch1992.",
+      "target": "ext:EquatStabSh25:2"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 25, printed reference [3], author bibliography key gavinsky2011.",
+      "target": "external:quantum-atlas-ai/Qatlib/BoolHidShift11"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 25, printed reference [4], author bibliography key adriano2002.",
+      "target": "ext:EquatStabSh25:4"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 25, printed reference [5], author bibliography key lnp:2004uq. The source names the volume editors.",
+      "target": "ext:EquatStabSh25:5"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 25, printed reference [6], author bibliography key donnel2016.",
+      "target": "ext:EquatStabSh25:6"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 25, printed reference [7], author bibliography key nielsen2021.",
+      "target": "external:quantum-atlas-ai/QatlibQuantumMeasurement/GateSetTomo20"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 25, printed reference [8], author bibliography key aronson2018.",
+      "target": "ext:EquatStabSh25:8"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [9], author bibliography key huang2020.",
+      "target": "ext:EquatStabSh25:9"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [10], author bibliography key acharya2021.",
+      "target": "IcPovmShad21"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [11], author bibliography key huang2023.",
+      "target": "ext:EquatStabSh25:11"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [12], author bibliography key leone2022.",
+      "target": "ext:EquatStabSh25:12"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [13], author bibliography key oliviero2022.",
+      "target": "ext:EquatStabSh25:13"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [14], author bibliography key Webb:2016Clifford.",
+      "target": "ext:EquatStabSh25:14"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [15], author bibliography key Zhu:2017multiqubit.",
+      "target": "ext:EquatStabSh25:15"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [16], author bibliography key kueng2015.",
+      "target": "ext:EquatStabSh25:16"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [17], author bibliography key Pucha2017.",
+      "target": "ext:EquatStabSh25:17"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [18], author bibliography key maslov2023.",
+      "target": "ext:EquatStabSh25:18"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [19], author bibliography key bravyi2021.",
+      "target": "ext:EquatStabSh25:19"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [20], author bibliography key bertoni2024.",
+      "target": "ext:EquatStabSh25:20"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [21], author bibliography key akhtar2023.",
+      "target": "TNShadow23"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [22], author bibliography key hu2023.",
+      "target": "HuLocalShad22"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [23], author bibliography key grier2022.",
+      "target": "ext:EquatStabSh25:23"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [24], author bibliography key nguyen2022.",
+      "target": "GenMeasShad22"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [25], author bibliography key bravyi2005.",
+      "target": "ext:EquatStabSh25:25"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [26], author bibliography key wang2023.",
+      "target": "ext:EquatStabSh25:26"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [27], author bibliography key bravyi2012.",
+      "target": "external:quantum-atlas-ai/QatlibQuantumErrorCorrection/MagicLowOv12"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [28], author bibliography key flammia2011.",
+      "target": "ext:EquatStabSh25:28"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [29], author bibliography key silva2011.",
+      "target": "ext:EquatStabSh25:29"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [30], author bibliography key aaronson2004.",
+      "target": "external:quantum-atlas-ai/QatlibQuantumCircuits/StabilizerSim04"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [31], author bibliography key bravyi2016i.",
+      "target": "ext:EquatStabSh25:31"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [32], author bibliography key bravyi2019.",
+      "target": "ext:EquatStabSh25:32"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [33], author bibliography key zhang2024.",
+      "target": "ext:EquatStabSh25:33"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [34], author bibliography key wang2024.",
+      "target": "ext:EquatStabSh25:34"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [35], author bibliography key Durt:2010mutually.",
+      "target": "ext:EquatStabSh25:35"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [36], author bibliography key maslov2018.",
+      "target": "ext:EquatStabSh25:36"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [37], author bibliography key schuster2025.",
+      "target": "ext:EquatStabSh25:37"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [38], author bibliography key greenberger2007.",
+      "target": "ext:EquatStabSh25:38"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [39], author bibliography key dur2000.",
+      "target": "ext:EquatStabSh25:39"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [40], author bibliography key gottesman1998.",
+      "target": "ext:EquatStabSh25:40"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [42], author bibliography key lerasle2019lecture.",
+      "target": "ext:EquatStabSh25:42"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [43], author bibliography key Blair:1985problem.",
+      "target": "ext:EquatStabSh25:43"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [44], author bibliography key Jerrum:1986random.",
+      "target": "ext:EquatStabSh25:44"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [45], author bibliography key scott2006.",
+      "target": "ext:EquatStabSh25:45"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [46], author bibliography key maslov2022.",
+      "target": "ext:EquatStabSh25:46"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [47], author bibliography key dalzell2022.",
+      "target": "ext:EquatStabSh25:47"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [48], author bibliography key briegel2001.",
+      "target": "ext:EquatStabSh25:48"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [49], author bibliography key anders2006.",
+      "target": "ext:EquatStabSh25:49"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [50], author bibliography key Brtschi2019.",
+      "target": "ext:EquatStabSh25:50"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [51], author bibliography key berge1991.",
+      "target": "ext:EquatStabSh25:51"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [52], author bibliography key misra1992.",
+      "target": "ext:EquatStabSh25:52"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [53], author bibliography key bravyi2022.",
+      "target": "ext:EquatStabSh25:53"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [54], author bibliography key duncan2020.",
+      "target": "ext:EquatStabSh25:54"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 26, printed reference [55], author bibliography key tsubouchi2023.",
+      "target": "ext:EquatStabSh25:55"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [56], author bibliography key larose2022.",
+      "target": "ext:EquatStabSh25:56"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [57], author bibliography key catani2018.",
+      "target": "ext:EquatStabSh25:57"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [58], author bibliography key emerson2007.",
+      "target": "ext:EquatStabSh25:58"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [59], author bibliography key wallman2016.",
+      "target": "ext:EquatStabSh25:59"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [60], author bibliography key Evered:2023high-fidelity.",
+      "target": "ext:EquatStabSh25:60"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [61], author bibliography key Xue:2022quantum.",
+      "target": "ext:EquatStabSh25:61"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [62], author bibliography key Negirneac:2021high-fidelity.",
+      "target": "ext:EquatStabSh25:62"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [63], author bibliography key jnane2024.",
+      "target": "QemShadows23"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [64], author bibliography key koh2022.",
+      "target": "NoisyShadow20"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [65], author bibliography key rozon2024.",
+      "target": "ext:EquatStabSh25:65"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [66], author bibliography key shi2022.",
+      "target": "ext:EquatStabSh25:66"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [67], author bibliography key xie2023.",
+      "target": "ext:EquatStabSh25:67"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [68], author bibliography key kutin2007.",
+      "target": "ext:EquatStabSh25:68"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [69], author bibliography key brugiere2021.",
+      "target": "ext:EquatStabSh25:69"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [70], author bibliography key jiang2020.",
+      "target": "ext:EquatStabSh25:70"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [71], author bibliography key Lee:2022controlled-not.",
+      "target": "ext:EquatStabSh25:71"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [72], author bibliography key Russo:2018photonic.",
+      "target": "ext:EquatStabSh25:72"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [73], author bibliography key Rimbach-Russ:2023simple.",
+      "target": "ext:EquatStabSh25:73"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [74], author bibliography key Graham:219rydberg.",
+      "target": "ext:EquatStabSh25:74"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [75], author bibliography key Levine:2019parallel.",
+      "target": "ext:EquatStabSh25:75"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [76], author bibliography key Saffman:2020symmetric.",
+      "target": "ext:EquatStabSh25:76"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [77], author bibliography key Wang:2018ExperimentalRO.",
+      "target": "ext:EquatStabSh25:77"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [78], author bibliography key Simakov:2023coupler.",
+      "target": "ext:EquatStabSh25:78"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [79], author bibliography key Rol:2019fast.",
+      "target": "ext:EquatStabSh25:79"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [80], author bibliography key Li:2019realisation.",
+      "target": "ext:EquatStabSh25:80"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical PDF p. 27, printed reference [81], author bibliography key Foxen:2020demonstrating.",
+      "target": "ext:EquatStabSh25:81"
+    }
+  ],
   "supplemental_results": [
     {
       "id": "s001",
@@ -144,6 +545,18 @@
         "note": "Exact verification of the conjugation convention in Eq. (21) alongside TargetOverlap.projector_score, conjugate_phase_score, real_target_score and real_setting_target_score."
       },
       "scope": "One-qubit counterexample to the literal printed display in Eq. (21); the projector definition and flip-orthogonality invariance remain valid."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Extension of physical PDF p. 9, Eq. (22)",
+        "note": "Exact finite equatorial term with the same sampled diagonal and edge count; the computational record is separate."
+      },
+      "id": "s002",
+      "scope": "Exact finite equatorial term; the computational record is held separate.",
+      "statement": "An odd terminal readout error exchanges the two complementary equatorial GHZ score values."
     }
   ],
   "errata": [
@@ -2516,6 +2929,67 @@
         "c004"
       ],
       "note": "Any complex pure state with uniform computational magnitudes (including graph/cluster states in Fig. 3) has a Hermitian projector of trace one and constant diagonal 2⁻ⁿ."
+    },
+    {
+      "claims": [
+        "c004",
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.EquatStabSh25.GhzParity.ghz_even_error"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.EquatStabSh25.GhzParity.ghz_odd_error",
+      "supplemental": "s002"
+    },
+    {
+      "claims": [
+        "c001",
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.EquatStabSh25.GhzParity.masked_flip"
+    },
+    {
+      "claims": [
+        "c004",
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.EquatStabSh25.GhzParity.sign_even"
+    },
+    {
+      "claims": [
+        "c004",
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.EquatStabSh25.GhzParity.sign_flipped"
+    },
+    {
+      "claims": [
+        "c004",
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.EquatStabSh25.GhzParity.sign_odd"
+    },
+    {
+      "claims": [
+        "c004",
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.EquatStabSh25.GhzParity.sign_sq"
+    },
+    {
+      "claims": [
+        "c004",
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.EquatStabSh25.GhzParity.support_phase_preserved"
+    },
+    {
+      "claims": [
+        "c004",
+        "c012"
+      ],
+      "fqn": "Qatlib.Papers.EquatStabSh25.SourceStatements.ghz_score_preserved"
     }
   ],
   "coverage_claims": {

@@ -67,6 +67,36 @@
       "kind": "lemma",
       "locator": "PDF p. 24-26, Appendix D.4, Lemma 2 with Eq. (D36) and the c_F condition",
       "statement": "Tensor-train perturbation stability (Lemma 2): let (F_k)_{k=1}^d be tensor components with bounded Frobenius norms (∥F_k∥_F ≤ c_F) whose ranks are controlled so that the smallest nonzero singular value of each gauge-fixing matrix is at least c_L^{-1} (conditions (1)-(2) of the lemma); then for perturbed components (F̂_k) with max_k ∥F̂_k − F_k∥_F small enough, the full tensor-train Frobenius error is controlled by the component errors with the stated amplification constants (the merging step (D41) uses L = ⌈log2 r_max⌉ consecutive components, giving the final global bound (D42))."
+    },
+    {
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "id": "c006",
+      "kind": "proposition",
+      "locator": "PDF p. 4, Sec. 2.1, Proposition 1; formal version in Appendix D, Eqs. (D41)-(D42) (Proposition 5), with the observable-error reading of the following paragraph",
+      "statement": "Upper bound: let ρ be the density matrix of a matrix product state on n qubits (tensor-train coefficients per Definition 1/Assumption 1, sketch tensors per Definition 2 satisfying Assumptions 2-3) with n sufficiently large (n > L², L = ⌈log2 r_max⌉), and let ρ̃ be the output of the sketch-tomography procedure (Algorithm 1) whose observable estimates come from B random Pauli measurements with W = 2 log(12 n r̃²_max/δ) median blocks. For ε, δ ∈ (0, 1), a sample size B ≥ O(n² log(n/δ) ε^{−2}) (the formal constant of (D42): 128 n² c_G^{2L} c_F² c_S r²_max c_Z² (c_G² + 4) ε^{−2}) ensures ∥ρ − ρ̃∥_F / ∥ρ∥_F ≤ ε with probability 1 − δ (for pure states ∥ρ∥_F = 1, so ∥ρ − ρ̃∥_F < ε as in Proposition 1); consequently ρ̃ enjoys an accurate approximation on global observables: |tr(O(ρ̃ − ρ))| ≤ ∥O∥_F ∥ρ̃ − ρ∥_F ≤ ε∥O∥_F∥ρ∥_F regardless of whether O is local or global."
+    },
+    {
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "id": "c007",
+      "kind": "proposition",
+      "locator": "PDF p. 5, Sec. 2.2, Proposition 2; formal version in Appendix F, Proposition 6, Eq. (F50) with the reading of Remark 2",
+      "statement": "Information-theoretic lower bound: consider estimating a quantum state using the classical shadow protocol based on random Pauli measurements. For the class M_n(r, 1) of n-qubit density matrices admitting a tensor-train representation (Definition 4, Eq. (F48)) with bounded internal ranks r_k ≤ r (r ≥ 2 a constant) and ∥ρ∥_F ≤ 1, and any estimator Θ̂ mapping B shadow estimations {ρ̂(i)}_{i=1}^B to a 2^n × 2^n matrix, the minimax expected Frobenius error satisfies inf_Θ̂ sup_{ρ ∈ M_n(r,1)} E‖Θ̂ − ρ‖_F ≳ √(n/B) under the assumption B ≥ n (Eq. (F50)); hence for any error tolerance ε there exists a matrix product state requiring at least (order) n/ε² measurements to obtain an estimator ρ̃ with ∥ρ̃ − ρ‖_F ≤ ε (Proposition 2 with Remark 2)."
+    },
+    {
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "id": "c008",
+      "kind": "proposition",
+      "locator": "PDF p. 21-23, Appendix D.3, Proposition 4 with Eqs. (D24)-(D25) (Theorem 4), via Lemma 1",
+      "statement": "Local (component-wise) error bound (Proposition 4): let ρ satisfy Assumption 1 with sketch tensors satisfying Assumption 2 and Algorithm 1 satisfying Assumption 3. If the classical-shadow sketch estimates satisfy max_k ∥Z_k − Ẑ_k∥ ≤ ε₁, max_k ∥B_k − B̂_k∥_F ≤ ε₂ with ε₁ ≤ (1/2)min_k s_{r_k}(Z_k) (the smallest nonzero singular values), then the recovered tensor components satisfy ∥Ĝ_k − G_k∥²_F ≤ 2c²_Z (c²_G ε₁² + ε₂²) for every k, with c_Z = max(1, max_k 1/s_{r_k}(Z_k)) and c_G = max(1, max_k ∥G_k∥_F); in particular B ≥ 2 c_S r²_max c²_Z (c_G² + 4) ε^{−2} gives max_k ∥Ĝ_k − G_k∥_F ≤ ε with probability 1 − δ (Eq. (D25)/Theorem 4)."
     }
   ],
   "summary": "Full Lean 4 formalization of Sketch Tomography (2512.03333v2), directly importing and extending locked Qatlib 5d52b36c ObservableError / SourceStatements, BatchMedianConfidence, and FiniteInformationDivergence: establishes normalized n-qubit Pauli basis orthonormality, completeness, and Parseval isometry; sketched core/bond linear equations (Eqs. (6)–(7), (D26)); Appendix D.2 shadow-norm bounds (Eqs. (D22)–(D23)), observable count ≤ 6 n r̃_max², and simultaneous median-of-means Proposition 3 (c_S = 68·16^{D1} D2⁴); Appendix D.3 perturbed least squares Lemma 1 (exact factor 2), Proposition 4 local error Eq. (D24) (exact c_Z ≥ 2/s_min) and Eq. (D25) calibration; Appendix D.4 Eq. (D36) matrix relative perturbation, discrete Gronwall telescoping recurrence and Lemma 2 TT perturbation stability, Frobenius coin partition n = a L + b(L+1) for n > L², merged-block perturbation Eqs. (D41)–(D44), global Proposition 5 / Proposition 1 guarantee Eq. (D42) (pure-state Frobenius and global observable error), and Filter.Tendsto O(n² log(n/δ) ε⁻²) asymptotic scaling. Formalizes the complete Appendix F minimax lower-bound chain from scratch: complex computational-basis TT class M_n(R, C) with machine-checked Erratum e001 refuting literal real computational-basis cores in Definition 4 Eq. (F48) via Eq. (F58)'s nonreal Y-entry, Lemma 3 tensor-product closure, constructive Lemma 4 universal TT rank ≤ 2^m, Theorem 8 Varshamov–Gilbert packing of 2^m + 1 bitstrings in {0,1}^{8m}, finite log-sum / binary KL data-processing & convexity, Theorem 7 exact Fano Eq. (F56) & Eq. (F70) 1/20 bound, single-qubit packing states (σ, ω) Born-rule matching and KL tensorization Eqs. (F58)–(F69), nearest-neighbor reduction Eq. (F72), Proposition 6 Eq. (F50) minimax lower bound (1/40) √(n / (12800 B)), Proposition 2 lower bound B ≥ n / (20480000 ε²), and the Section 2.2 Filter.Tendsto Θ(n log n) upper-vs-lower scaling gap.",
@@ -982,6 +1012,32 @@
         "c001"
       ],
       "note": "Direct bridge importing locked upstream Qatlib ObservableErrorBound."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.SketchTomo26.ObservableError.observable_error_of_frobenius"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.SketchTomo26.SourceStatements.observable_error_bound_exact"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Concepts.MbqcFlow.FlowDecision.local_pauli_same_records_computed_joint_confidence",
+      "note": "共同小支撑、有理 Pauli 系数的同时估计前置，未覆盖任意草图。"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Concepts.MbqcFlow.FlowDecision.local_pauli_many_observables_shared_quantum_ledger",
+      "note": "对应 (D21) 复用同批样本的资源步骤，块参数有别于原文。"
     }
   ],
   "coverage_claims": {

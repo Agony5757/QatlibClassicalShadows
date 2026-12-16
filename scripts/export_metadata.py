@@ -69,11 +69,15 @@ def verify_retained_reviews(compiled):
     )
     previous_theorems = json.loads(previous("metadata/theorems.json"))
     declarations, _ = registry_map(compiled)
+    from verify_transfer import check_transfer
+    transferred = {row["paper"]: row["target_review_commit"] for row in check_transfer()["papers"].values()}
     reused = {}
     printed_changes = set()
     for path in sorted(Path("metadata/papers").glob("*.json")):
         paper = _read(path)
         review = paper["coverage_review"]["library_commit"]
+        if review == transferred.get(paper["id"]):
+            continue
         if review not in bases:
             continue
         data = path.read_bytes()
@@ -116,7 +120,7 @@ def main():
     from qatlib_metadata.common import atomic_write, read_json
     from qatlib_metadata.declarations import build_declaration_registry
     from qatlib_metadata.indexes import write_indexes
-    from qatlib_metadata.schema import validate_tree
+    from verify_transfer import validate_export, with_shared
     from qatlib_metadata.web_reader import generate
 
     SCHEMA_DIR.mkdir(parents=True, exist_ok=True)
@@ -137,10 +141,10 @@ def main():
         extra_lean_paths=[*dependencies, *args.lean_path],
     )
     if not args.registry_only:
-        registry = registry_file(out)
+        registry = with_shared(registry_file(out), reference)
         verify_retained_reviews(registry)
         write_indexes(root, registry)
-        findings = validate_tree(root, registry=registry)
+        findings = validate_export(root, registry)
         if findings:
             raise SystemExit("\n".join(str(finding) for finding in findings))
         reader = generate(root)

@@ -1,0 +1,1122 @@
+{
+  "Qatlib.Concepts.AmplitudeCore.InvFreeSampling.invFreeRoundCircuit_queryCount": {
+    "module": "Qatlib.Concepts.Search.Amplitude.AmplitudeCore.InvFreeSampling.InvFreeAESemantics",
+    "file": "Qatlib/Concepts/Search/Amplitude/AmplitudeCore/InvFreeSampling/InvFreeAESemantics.lean",
+    "statement": "theorem invFreeRoundCircuit_queryCount : ∀ (I : Type) [Fintype I] [DecidableEq I],\n  Qatlib.Foundations.QueryWordCore.Circuit.QueryCount\n      Qatlib.Concepts.AmplitudeCore.InvFreeSampling.invFreeRoundCircuit =\n    1",
+    "statement_sha256": "cdeb0dc43408a1ba78e8156c61b2a751f3baf45067d8d109bd1a529ca0b5ee14",
+    "note": "Shows that the inverse-free round circuit makes exactly one query.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.AmplitudeCore.InvFreeSampling.invFreeRoundCircuit_run": {
+    "module": "Qatlib.Concepts.Search.Amplitude.AmplitudeCore.InvFreeSampling.InvFreeAESemantics",
+    "file": "Qatlib/Concepts/Search/Amplitude/AmplitudeCore/InvFreeSampling/InvFreeAESemantics.lean",
+    "statement": "theorem invFreeRoundCircuit_run : ∀ (I : Type) [inst : Fintype I] [inst_1 : DecidableEq I] (U : Matrix I I ℂ) (j₀ : I),\n  Qatlib.Foundations.QueryWordCore.Circuit.Run U Qatlib.Concepts.AmplitudeCore.InvFreeSampling.invFreeRoundCircuit\n      (Qatlib.Foundations.PureStateMath.Ket j₀) =\n    Qatlib.Foundations.PureStateMath.ApplyGate U (Qatlib.Foundations.PureStateMath.Ket j₀)",
+    "statement_sha256": "e3fca0da0c247986778c0768746b61e9a4fca590198e0a441b1be563567d04fb",
+    "note": "Shows that running the inverse-free round circuit on a basis state applies the queried\nmatrix once.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.AmplitudeCore.InvFreeSampling.invFree_expect_amplitude": {
+    "module": "Qatlib.Concepts.Search.Amplitude.AmplitudeCore.InvFreeSampling.InvFreeAESemantics",
+    "file": "Qatlib/Concepts/Search/Amplitude/AmplitudeCore/InvFreeSampling/InvFreeAESemantics.lean",
+    "statement": "theorem invFree_expect_amplitude : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (P : Matrix I I ℂ) (j₀ : I)\n  (hP : Qatlib.Foundations.InstrumentCore.ProjectiveMeasurement.IsOrthogonalProjector P) (U : Matrix I I ℂ)\n  (hU : U ∈ 𝐔[I]),\n  (Qatlib.Concepts.AmplitudeCore.InvFreeSampling.invFreeBranchDist P j₀ hP U hU).expect\n      Qatlib.Concepts.AmplitudeCore.InvFreeSampling.invFreeReadout =\n    Qatlib.Concepts.AmplitudeCore.InvFreeSampling.invFreeAmplitude P j₀ U",
+    "statement_sha256": "d53b065c05994eb3fbabe27ed1ef4c7b56b3a5be2e21558bff59b1ead439d1fe",
+    "note": "Identifies the expected inverse-free readout with the projected amplitude.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.AmplitudeCore.InvFreeSampling.inverseFreeAESamplingBound": {
+    "module": "Qatlib.Concepts.Search.Amplitude.AmplitudeCore.InvFreeSampling.InverseFreeAESamplingBoundOpti",
+    "file": "Qatlib/Concepts/Search/Amplitude/AmplitudeCore/InvFreeSampling/InverseFreeAESamplingBoundOpti.lean",
+    "statement": "theorem inverseFreeAESamplingBound : Qatlib.Concepts.AmplitudeCore.InvFreeSampling.InverseFreeAESamplingBound",
+    "statement_sha256": "75162679835f32923d03e2f8339d5345c1e2494dd7233bdc2534165b2ad75a90",
+    "note": "Establishes the inverse-free amplitude estimation sampling bound specified by\n`InverseFreeAESamplingBound`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.AmplitudeCore.InvFreeSampling.inverseFreeAESamplingBound_query_count": {
+    "module": "Qatlib.Concepts.Search.Amplitude.AmplitudeCore.InvFreeSampling.InverseFreeAESamplingBoundOpti",
+    "file": "Qatlib/Concepts/Search/Amplitude/AmplitudeCore/InvFreeSampling/InverseFreeAESamplingBoundOpti.lean",
+    "statement": "theorem inverseFreeAESamplingBound_query_count : ∀ (ε : ℝ), 0 < ε → ε ≤ 1 → ↑(Qatlib.Concepts.AmplitudeCore.InvFreeSampling.invFreeSampleCount ε) ≤ 7 / (4 * ε ^ 2)",
+    "statement_sha256": "dc2ea455e984035f44c91ed6f9eb00a8d8ad49333cbe59645ed521a0f8b34735",
+    "note": "Bounds the inverse-free sample count by seven divided by four times the squared error\ntolerance.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.BosonFock.BosonOperators.second_quantization_permanent_bridge": {
+    "module": "Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.Basic",
+    "file": "Qatlib/Concepts/ManyBody/Particles/BosonFock/BosonOperators/Basic.lean",
+    "statement": "theorem second_quantization_permanent_bridge : (∀ (m n : ℕ) (U V : ↥𝐔[Fin m]),\n    (Qatlib.Concepts.BosonFock.BosonOperators.gamma m n ↑U).conjTranspose *\n          Qatlib.Concepts.BosonFock.BosonOperators.gamma m n ↑U =\n        1 ∧\n      Qatlib.Concepts.BosonFock.BosonOperators.gamma m n (↑U * ↑V) =\n          Qatlib.Concepts.BosonFock.BosonOperators.gamma m n ↑U *\n            Qatlib.Concepts.BosonFock.BosonOperators.gamma m n ↑V ∧\n        Qatlib.Concepts.BosonFock.BosonOperators.gamma m n (↑U).conjTranspose =\n          (Qatlib.Concepts.BosonFock.BosonOperators.gamma m n ↑U).conjTranspose) ∧\n  (∀ (m n : ℕ), Qatlib.Concepts.BosonFock.BosonOperators.gamma m n 1 = 1) ∧\n    (∀ (m n : ℕ) (U : ↥𝐔[Fin m]) (i : Fin m),\n        Qatlib.Concepts.BosonFock.BosonOperators.gamma m (n + 1) ↑U *\n              Qatlib.Concepts.BosonFock.BosonOperators.create m n i =\n            (∑ j, ↑U j i • Qatlib.Concepts.BosonFock.BosonOperators.create m n j) *\n              Qatlib.Concepts.BosonFock.BosonOperators.gamma m n ↑U ∧\n          Qatlib.Concepts.BosonFock.BosonOperators.gamma m n ↑U *\n              Qatlib.Concepts.BosonFock.BosonOperators.annihilate m n i =\n            (∑ j, star (↑U j i) • Qatlib.Concepts.BosonFock.BosonOperators.annihilate m n j) *\n              Qatlib.Concepts.BosonFock.BosonOperators.gamma m (n + 1) ↑U) ∧\n      ∀ (m n : ℕ) (U : ↥𝐔[Fin m]) (f : Fin n → Fin m) (s r : Qatlib.Concepts.BosonFock.BosonOperators.Occupation m n),\n        Function.Injective f →\n          (∀ (i : Fin m), ↑(↑s i) = {a | f a = i}.card) →\n            Complex.normSq (Qatlib.Concepts.BosonFock.BosonOperators.gamma m n (↑U) r s) =\n              Qatlib.Concepts.BosonFock.BosonOperators.bosonWeight ((↑U).submatrix id f) r",
+    "statement_sha256": "a227ddb7e3b9fc4f57d790d7db6aef1fe421f277db074e649571169b0859e5ff",
+    "note": "The permanent construction preserves identity, products, and adjoints and gives isometries\nfor unitary mode matrices. It intertwines ladder operators and identifies squared transition\namplitudes from collision-free inputs with boson weights.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ChannelTheory.Stinespring.pauliShadow_unbiased": {
+    "module": "Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ShadowEstimator",
+    "file": "Qatlib/Concepts/Information/Channels/ChannelTheory/Stinespring/ShadowEstimator.lean",
+    "statement": "theorem pauliShadow_unbiased : ∀ (ρ : Matrix (Fin 2) (Fin 2) ℂ),\n  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n    (1 / 3) •\n        ∑ a,\n          ∑ b,\n            ↑(Qatlib.Concepts.ChannelTheory.Stinespring.PauliProjector a b * ρ).trace.re •\n              Qatlib.Concepts.ChannelTheory.Stinespring.PauliShadow b a =\n      ρ",
+    "statement_sha256": "325439545c76d64abd2bf5ff3dc5ad68b893bf255da81255f18687321ce68b45",
+    "note": "Averaging `PauliShadow` over the three Pauli axes and their Born outcome probabilities\nrecovers the qubit density operator [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ChannelTheory.TwirlChannel.clause4_conj3": {
+    "module": "Qatlib.Concepts.Information.Channels.ChannelTheory.TwirlChannel",
+    "file": "Qatlib/Concepts/Information/Channels/ChannelTheory/TwirlChannel.lean",
+    "statement": "theorem clause4_conj3 : ∀ (D : ℕ) (H : Qatlib.Concepts.ChannelTheory.Stinespring.HaarUnitaryMeasure D),\n  Qatlib.Concepts.ChannelTheory.Stinespring.CPTPFunction (Qatlib.Concepts.ChannelTheory.Stinespring.HaarTwirl H) ∧\n    (∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n        Qatlib.Concepts.ChannelTheory.Stinespring.HaarTwirl H\n            (Qatlib.Concepts.ChannelTheory.Stinespring.HaarTwirl H ρ) =\n          Qatlib.Concepts.ChannelTheory.Stinespring.HaarTwirl H ρ) ∧\n      (∀ (W ρ : Qatlib.Foundations.PureStateMath.Operator D),\n          Qatlib.Concepts.ChannelTheory.Stinespring.IsUnitaryMatrix W →\n            Qatlib.Concepts.ChannelTheory.Stinespring.HaarTwirl H (W * ρ * Matrix.conjTranspose W) =\n              Qatlib.Concepts.ChannelTheory.Stinespring.HaarTwirl H ρ) ∧\n        Qatlib.Concepts.ChannelTheory.Stinespring.HaarProjectionFormula H",
+    "statement_sha256": "ee3a9addc546be1f28b86d8c7279d4f8a427d3f54841925e93b335bbe51c6a11",
+    "note": "The Haar twirl satisfies `CPTPFunction`, is idempotent and invariant under unitary\nconjugation of the input, and satisfies `HaarProjectionFormula`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.CountingClasses.ClassTransport.loInterferometerMatrix_mem_unitaryGroup": {
+    "module": "Qatlib.Concepts.Query.Classes.CountingClasses.ClassTransport.LinearOpticsComplexityModelsDefs",
+    "file": "Qatlib/Concepts/Query/Classes/CountingClasses/ClassTransport/LinearOpticsComplexityModelsDefs.lean",
+    "statement": "theorem loInterferometerMatrix_mem_unitaryGroup : ∀ (m : ℕ) (G : Qatlib.Concepts.CountingClasses.ClassTransport.loInterferometer m),\n  Qatlib.Concepts.CountingClasses.ClassTransport.loInterferometerMatrix m G ∈ 𝐔[Fin m]",
+    "statement_sha256": "cf67f4b8650a1262b647dabcf2a80720029122b1864522d49e6e9abac1909695",
+    "note": "The matrix of every finite interferometer is unitary.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.FairRandomBits.GeometricRetry.branch_cost_geometric_retry_expected_paid_cost": {
+    "module": "Qatlib.Concepts.Probability.Distributions.FairRandomBits.GeometricRetry",
+    "file": "Qatlib/Concepts/Probability/Distributions/FairRandomBits/GeometricRetry.lean",
+    "statement": "theorem branch_cost_geometric_retry_expected_paid_cost : ∀ (coin : PMF Bool) (good bad : ℕ),\n  0 < good →\n    0 < bad →\n      0 < coin true →\n        Qatlib.Concepts.StoppingCore.BranchCostCore.generalNeverMass\n              (Qatlib.Concepts.StoppingCore.BranchCostCore.branchClockNext\n                (Qatlib.Concepts.StoppingCore.BranchCostCore.branchRetryNext coin good bad))\n              (Qatlib.Concepts.StoppingCore.BranchCostCore.branchClockEmbed (Sum.inr ())) =\n            0 ∧\n          Qatlib.Concepts.StoppingCore.BranchCostCore.generalUnboundedTime\n              (Qatlib.Concepts.StoppingCore.BranchCostCore.branchClockNext\n                (Qatlib.Concepts.StoppingCore.BranchCostCore.branchRetryNext coin good bad))\n              (Qatlib.Concepts.StoppingCore.BranchCostCore.branchClockEmbed (Sum.inr ())) =\n            ↑good + ↑bad * coin false / coin true",
+    "statement_sha256": "473c7491e7c8e24ed3f70954019688503fdaa97c2dfb341e715ccd30904d2283",
+    "note": "Positive branch costs and positive success probability give zero nontermination mass and\nexpected paid cost `good + bad * coin false / coin true`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.FermionAlgebra.CarJordanWigner.WeightedModes.occupation_idempotent": {
+    "module": "Qatlib.Concepts.ManyBody.Particles.FermionAlgebra.CarJordanWigner.WeightedModes",
+    "file": "Qatlib/Concepts/ManyBody/Particles/FermionAlgebra/CarJordanWigner/WeightedModes.lean",
+    "statement": "theorem occupation_idempotent : ∀ {n : ℕ} (v : Fin n → ℝ),\n  ∑ i, v i ^ 2 = 1 →\n    Qatlib.Concepts.FermionAlgebra.CarJordanWigner.WeightedModes.occupation v *\n        Qatlib.Concepts.FermionAlgebra.CarJordanWigner.WeightedModes.occupation v =\n      Qatlib.Concepts.FermionAlgebra.CarJordanWigner.WeightedModes.occupation v",
+    "statement_sha256": "b0613322a4bac7af5d0d10d842dd3978ebebf872142c0e566b99b7b484a8a863",
+    "note": "The weighted occupation matrix is idempotent when the real coefficients have sum of squares\nequal to one.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.FermionAlgebra.CarJordanWigner.WeightedModes.reflection_unitary": {
+    "module": "Qatlib.Concepts.ManyBody.Particles.FermionAlgebra.CarJordanWigner.WeightedModes",
+    "file": "Qatlib/Concepts/ManyBody/Particles/FermionAlgebra/CarJordanWigner/WeightedModes.lean",
+    "statement": "theorem reflection_unitary : ∀ {n : ℕ} (v : Fin n → ℝ),\n  ∑ i, v i ^ 2 = 1 →\n    Qatlib.Concepts.FermionAlgebra.CarJordanWigner.WeightedModes.reflection v ∈\n      𝐔[Qatlib.Foundations.PureStateMath.Reg n]",
+    "statement_sha256": "c893899acb7c2ce6137ef6821429207603fbc9bb42ef5452a21cee2810c08169",
+    "note": "For a real coefficient vector of squared norm one, the weighted-mode reflection is unitary.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.KrausCompile.BornMoments.iid_average_variance": {
+    "module": "Qatlib.Concepts.Dynamics.OpenSystems.KrausCompile.BornMoments.IndependentShots",
+    "file": "Qatlib/Concepts/Dynamics/OpenSystems/KrausCompile/BornMoments/IndependentShots.lean",
+    "statement": "theorem iid_average_variance : ∀ {X : Type} [inst : Fintype X] [inst_1 : DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (M : ℕ) (f : X → ℝ),\n  0 < M →\n    (Qatlib.Concepts.KrausCompile.BornMoments.iidLaw p M).variance\n        (Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg f) =\n      p.variance f / ↑M",
+    "statement_sha256": "0eebca08340b9251c3f3df80d4abe054e7dc7d1524c754803f708e51a9a2fbf9",
+    "note": "For positive `M`, the variance of the average of `M` independent evaluations of `f` is\n`p.variance f / M`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MbqcFlow.FlowDecision.biased_pauli_fresh_records_are_ensemble_leaves": {
+    "module": "Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.BiasedPauliShadowConsumers",
+    "file": "Qatlib/Concepts/Circuit/Measurement/MbqcFlow/FlowDecision/BiasedPauliShadowConsumers.lean",
+    "statement": "theorem biased_pauli_fresh_records_are_ensemble_leaves : ∀ (m : ℕ) (axes : Fin m → Fin 3),\n  Qatlib.Concepts.PauliClifford.ExactRank.pauliFreshResourceCounts axes = (m, 2 * m, m, 0) ∧\n    ∀ (i : Fin m) (b : Bool),\n      (Qatlib.Concepts.ShadowModels.ShadowChannel.observedLeaf 1\n            (Qatlib.Concepts.PauliClifford.ExactRank.pauliAxisProgram (axes i))\n            (Qatlib.Concepts.PauliClifford.ExactRank.pauliLeafIndex (axes i) b)).operator =\n        Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector\n          Qatlib.Concepts.PauliClifford.ExactRank.pauliBasisMatrix (axes i, if b = true then 0 else 1)",
+    "statement_sha256": "7dfbbaab7a8919c69bbd711c4fddac579f6cefe2457cfc9a922410b83aa2f4a0",
+    "note": "For any sequence of Pauli axes, the fresh-resource count is `(m, 2 * m, m, 0)`, and each\nsigned observed leaf equals the corresponding ensemble projector.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MbqcFlow.FlowDecision.biased_pauli_inverse_and_real_consumer": {
+    "module": "Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.BiasedPauliShadowConsumers",
+    "file": "Qatlib/Concepts/Circuit/Measurement/MbqcFlow/FlowDecision/BiasedPauliShadowConsumers.lean",
+    "statement": "theorem biased_pauli_inverse_and_real_consumer : ∀ (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (hp : ∀ (a : Fin 3), 0 < p.prob a),\n  Function.Bijective\n      ⇑(Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p\n          Qatlib.Concepts.PauliClifford.ExactRank.pauliBasisMatrix) ∧\n    (∀\n        (hM :\n          Function.Bijective\n            ⇑(Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p\n                Qatlib.Concepts.PauliClifford.ExactRank.pauliBasisMatrix))\n        (o : Fin 3 × Fin 2),\n        Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleSnapshot p\n            Qatlib.Concepts.PauliClifford.ExactRank.pauliBasisMatrix hM o =\n          Qatlib.Concepts.MbqcFlow.FlowDecision.biasedPauliSnapshot p hp (o.1, decide (o.2 = 0))) ∧\n      (∀ (a : Fin 3) (b : Bool),\n          Qatlib.Concepts.MbqcFlow.FlowDecision.biasedPauliSnapshot p hp (a, b) =\n            (1 / 2) • 1 +\n              ((if b = true then 1 else -1) / (2 * ↑(p.prob a))) •\n                Qatlib.Concepts.ChannelTheory.Stinespring.pauliMatrix a) ∧\n        ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator 2) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n          ((Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleRecordLaw p\n                  Qatlib.Concepts.PauliClifford.ExactRank.pauliBasisMatrix\n                  Qatlib.Concepts.PauliClifford.ExactRank.pauliBasisMatrix_unitary ρ hρ).variance\n              fun o =>\n              (Qatlib.Concepts.ChannelTheory.Stinespring.pauliZ *\n                    Qatlib.Concepts.MbqcFlow.FlowDecision.biasedPauliSnapshot p hp (o.1, decide (o.2 = 0))).trace.re) =\n            1 / p.prob 2 - (Qatlib.Concepts.ChannelTheory.Stinespring.pauliZ * ρ).trace.re ^ 2",
+    "statement_sha256": "b10b37e6196a729a6ed215271fe7c72299c74339c0e1e5439ede00e14e0e269d",
+    "note": "Strictly positive axis probabilities give a bijective Pauli measurement map and identify its\nensemble snapshots with the explicit biased formula. The Pauli Z statistic has variance\nequal to the reciprocal Z-axis probability minus its squared mean, providing an explicit\nclassical-shadow instance of [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MbqcFlow.FlowDecision.biased_pauli_z_actual_variance_six_consumer": {
+    "module": "Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.BiasedPauliShadowConsumers",
+    "file": "Qatlib/Concepts/Circuit/Measurement/MbqcFlow/FlowDecision/BiasedPauliShadowConsumers.lean",
+    "statement": "theorem biased_pauli_z_actual_variance_six_consumer : Qatlib.Concepts.MbqcFlow.FlowDecision.biasedPauliAxisWeights.prob 0 = 1 / 2 ∧\n  Qatlib.Concepts.MbqcFlow.FlowDecision.biasedPauliAxisWeights.prob 1 = 1 / 3 ∧\n    Qatlib.Concepts.MbqcFlow.FlowDecision.biasedPauliAxisWeights.prob 2 = 1 / 6 ∧\n      ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator 2) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n        ρ = (1 / 2) • 1 →\n          ((Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleRecordLaw\n                  Qatlib.Concepts.MbqcFlow.FlowDecision.biasedPauliAxisWeights\n                  Qatlib.Concepts.PauliClifford.ExactRank.pauliBasisMatrix\n                  Qatlib.Concepts.PauliClifford.ExactRank.pauliBasisMatrix_unitary ρ hρ).variance\n              fun o =>\n              (Qatlib.Concepts.ChannelTheory.Stinespring.pauliZ *\n                    Qatlib.Concepts.MbqcFlow.FlowDecision.biasedPauliSnapshot\n                      Qatlib.Concepts.MbqcFlow.FlowDecision.biasedPauliAxisWeights\n                      Qatlib.Concepts.MbqcFlow.FlowDecision.biasedPauliAxisWeights_pos\n                      (o.1, decide (o.2 = 0))).trace.re) =\n            6",
+    "statement_sha256": "eae8dca81afb7a05caddd44c776a23656a9d714366d04eea321c30f25733f13d",
+    "note": "The axis probabilities are 1/2, 1/3, and 1/6, and the Pauli Z snapshot statistic has\nvariance six on the maximally mixed qubit state. This is an explicit variance computation in\nthe classical-shadow framework of [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MbqcFlow.FlowDecision.biased_pauli_z_moments": {
+    "module": "Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.BiasedPauliShadowConsumers",
+    "file": "Qatlib/Concepts/Circuit/Measurement/MbqcFlow/FlowDecision/BiasedPauliShadowConsumers.lean",
+    "statement": "theorem biased_pauli_z_moments : ∀ (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (hp : ∀ (a : Fin 3), 0 < p.prob a)\n  (ρ : Qatlib.Foundations.PureStateMath.Operator 2) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  ((Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleRecordLaw p\n            Qatlib.Concepts.PauliClifford.ExactRank.pauliBasisMatrix\n            Qatlib.Concepts.PauliClifford.ExactRank.pauliBasisMatrix_unitary ρ hρ).expect\n        fun o =>\n        (Qatlib.Concepts.ChannelTheory.Stinespring.pauliZ *\n              Qatlib.Concepts.MbqcFlow.FlowDecision.biasedPauliSnapshot p hp (o.1, decide (o.2 = 0))).trace.re) =\n      (Qatlib.Concepts.ChannelTheory.Stinespring.pauliZ * ρ).trace.re ∧\n    ((Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleRecordLaw p\n            Qatlib.Concepts.PauliClifford.ExactRank.pauliBasisMatrix\n            Qatlib.Concepts.PauliClifford.ExactRank.pauliBasisMatrix_unitary ρ hρ).expect\n        fun o =>\n        (Qatlib.Concepts.ChannelTheory.Stinespring.pauliZ *\n                Qatlib.Concepts.MbqcFlow.FlowDecision.biasedPauliSnapshot p hp (o.1, decide (o.2 = 0))).trace.re ^\n          2) =\n      1 / p.prob 2",
+    "statement_sha256": "0095135714e2a81d6460f9e9b9619f464a3a89f4b988a6f1ee87c813f3af1557",
+    "note": "For a density operator, the Pauli Z snapshot statistic has mean equal to the Pauli Z\nexpectation and second moment equal to the reciprocal Z-axis probability.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MbqcFlow.FlowDecision.localShadowBlockBudget_spec": {
+    "module": "Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.LocalShadowConfidenceConsumers",
+    "file": "Qatlib/Concepts/Circuit/Measurement/MbqcFlow/FlowDecision/LocalShadowConfidenceConsumers.lean",
+    "statement": "theorem localShadowBlockBudget_spec : ∀ (k : ℕ) (B ε : ℚ),\n  0 < ε →\n    0 < Qatlib.Concepts.MbqcFlow.FlowDecision.localShadowBlockBudget k B ε ∧\n      4 ^ k * ↑B ^ 2 / ↑(Qatlib.Concepts.MbqcFlow.FlowDecision.localShadowBlockBudget k B ε) ≤ ↑ε ^ 2 / 16",
+    "statement_sha256": "587e0f8223f53104089dfeadb2bd9faac0bdb10730f7adb771c81a9c7d90e4a6",
+    "note": "For positive `ε`, the computed block size is positive and makes `4^k B² / m` at most `ε² /\n16`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MbqcFlow.FlowDecision.local_pauli_many_observables_shared_quantum_ledger": {
+    "module": "Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.LocalShadowConfidenceConsumers",
+    "file": "Qatlib/Concepts/Circuit/Measurement/MbqcFlow/FlowDecision/LocalShadowConfidenceConsumers.lean",
+    "statement": "theorem local_pauli_many_observables_shared_quantum_ledger : ∀ (n q D k : ℕ) (w : Fin D → Fin q → Fin n → Option (Fin 3)) (c : Fin D → Fin q → ℚ) (B ε δ : ℚ),\n  have m := Qatlib.Concepts.MbqcFlow.FlowDecision.localShadowBlockBudget k B ε;\n  have r := Qatlib.Concepts.MbqcFlow.FlowDecision.localShadowRepetitions D δ;\n  ∀ (ω : Fin (2 * r + 1) → Fin m → Fin n → Fin 3 × Bool),\n    ∑ j, (Qatlib.Concepts.ShadowModels.FairBitRecords.localSparseMedianCounted (w j) (c j) m r ω).2.1 =\n        D * (2 * r + 1) * m * q * (n + 1) ∧\n      ∑ j, (Qatlib.Concepts.ShadowModels.FairBitRecords.localSparseMedianCounted (w j) (c j) m r ω).2.2 ≤\n          D * 10000 * (2 * r + 1) ∧\n        Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliFreshResourceCounts n m (2 * r + 1) ω =\n          ((2 * r + 1) * m, 2 * n * ((2 * r + 1) * m), n * ((2 * r + 1) * m), 0)",
+    "statement_sha256": "bb2c53a18723d5327447365ed446a3e35c76e483b849f12aaa7c308d802909b2",
+    "note": "For the computed block and repetition budgets, summing over `D` estimators gives the stated\nexact evaluation count and comparison bound. The shared Pauli records have the displayed\nfresh-resource tuple independent of `D`, accompanying the simultaneous estimation setting of\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MbqcFlow.FlowDecision.local_pauli_same_records_computed_joint_confidence": {
+    "module": "Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.LocalShadowConfidenceConsumers",
+    "file": "Qatlib/Concepts/Circuit/Measurement/MbqcFlow/FlowDecision/LocalShadowConfidenceConsumers.lean",
+    "statement": "theorem local_pauli_same_records_computed_joint_confidence : ∀ (n q D k : ℕ) (S : Fin D → Finset (Fin n)) (w : Fin D → Fin q → Fin n → Option (Fin 3)) (c : Fin D → Fin q → ℚ)\n  (B ε δ : ℚ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  0 ≤ B →\n    0 < ε →\n      0 < δ →\n        δ ≤ 1 →\n          (∀ (j : Fin D),\n              (S j).card ≤ k ∧\n                Qatlib.Concepts.ShadowModels.FairBitRecords.localShadowSupported (S j) (w j) (c j) ∧\n                  ‖Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliObservable (w j) (c j)‖ ≤ ↑B) →\n            have m := Qatlib.Concepts.MbqcFlow.FlowDecision.localShadowBlockBudget k B ε;\n            have r := Qatlib.Concepts.MbqcFlow.FlowDecision.localShadowRepetitions D δ;\n            ∑ ω with\n                ∃ j,\n                  ↑ε <\n                    |↑(Qatlib.Concepts.ShadowModels.FairBitRecords.localSparseMedianCounted (w j) (c j) m r ω).1 -\n                        (Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliObservable (w j) (c j) * ρ).trace.re|,\n                (Qatlib.Concepts.MonteCarloMean.FinDistBounds.blockRecordLaw r m fun x x_1 =>\n                      Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).prob\n                  ω ≤\n              ↑δ",
+    "statement_sha256": "701ff1c51d5a18962acce3931c053afe7a2a614be6ab352772a6b028f705031b",
+    "note": "For `D` observables supported on at most `k` qubits and bounded in norm by `B`, the computed\nshared-record median estimates simultaneously have error at most `ε` except on an event of\nprobability at most `δ`. The block size and repetition count are `localShadowBlockBudget`\nand `localShadowRepetitions`; see [HuangKuengPreskill2020] for the classical-shadow setting.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MbqcFlow.FlowDecision.quadratic_z_square_degenerate_variance_consumer": {
+    "module": "Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.QuadraticObservableConsumers",
+    "file": "Qatlib/Concepts/Circuit/Measurement/MbqcFlow/FlowDecision/QuadraticObservableConsumers.lean",
+    "statement": "theorem quadratic_z_square_degenerate_variance_consumer : ∀ (m : ℕ) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ((1 / 2) • 1)),\n  2 ≤ m →\n    let ρ := (1 / 2) • 1;\n    have O :=\n      Qatlib.Foundations.PureStateMath.TensorGate Qatlib.Concepts.ChannelTheory.Stinespring.pauliZ\n        Qatlib.Concepts.ChannelTheory.Stinespring.pauliZ;\n    ∑ ω,\n          (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw 1 ρ hρ).probOf ω *\n            Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowU 1 m O ω =\n        0 ∧\n      ∑ ω,\n          (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw 1 ρ hρ).probOf ω *\n            Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowU 1 m O ω ^ 2 =\n        18 / (↑m * ↑(m - 1))",
+    "statement_sha256": "8657ffed69d3d72a58590c1cfa0d5819383c15608be80034cde0bfd2ef9e2fe9",
+    "note": "For at least two records from the maximally mixed qubit, the quadratic Z U-statistic has\nmean zero and second moment `18 / (m * (m - 1))`. This is a concrete degenerate-kernel\nvariance example in the setting of [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MbqcFlow.FlowDecision.tensor_shadow_local_energy_consumer": {
+    "module": "Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.TensorShadowConsumers",
+    "file": "Qatlib/Concepts/Circuit/Measurement/MbqcFlow/FlowDecision/TensorShadowConsumers.lean",
+    "statement": "theorem tensor_shadow_local_energy_consumer : ∀ (n M L K : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (w : Fin M → Fin n → Option (Fin 3)) (c : Fin M → ℝ)\n  (ε : ℝ),\n  0 < L →\n    0 < K →\n      0 < ε →\n        (∀ (j : Fin M), Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWeight (w j) ≤ 2) →\n          36 * ↑M * ∑ j, c j ^ 2 ≤ ↑L * ε ^ 2 →\n            have p := Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ;\n            have f := fun o => ∑ j, c j * Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue (w j) o;\n            ∑ ω with\n                ε <\n                  |p.medianOfMeans f ω -\n                      ((∑ j, ↑(c j) • Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n (w j)) *\n                            ρ).trace.re|,\n                ∏ k, p.probOf (ω k) ≤\n              3 ^ (K / 2) / 2 ^ K",
+    "statement_sha256": "63f9b863e4f4a05c6377e845f351e9a6654d225a18fa8e416a6f6ec9f83372be",
+    "note": "For Pauli words of weight at most two, the stated block-size budget bounds the\nmedian-of-means failure probability by `3 ^ (K / 2) / 2 ^ K`. This specializes the\nshadow-estimation setting of [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MeasureStats.MedianOfMeans.medianOfMeansSubgoal": {
+    "module": "Qatlib.Concepts.Information.Statistics.MeasureStats.MedianOfMeans.MedianOfMeansSubgoalHuan",
+    "file": "Qatlib/Concepts/Information/Statistics/MeasureStats/MedianOfMeans/MedianOfMeansSubgoalHuan.lean",
+    "statement": "theorem medianOfMeansSubgoal : Qatlib.Concepts.MeasureStats.MedianOfMeans.MedianOfMeansSubgoal",
+    "statement_sha256": "1e8e7e881ba8086f0d3c04c41f9a1d3b3061394eea249b335c64fce75cdf75cc",
+    "note": "The median-of-means failure probability is at most `δ` under the variance budget and the\nblock-count bound in `MedianOfMeansSubgoal`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MeasureStats.PauliShadows.pauliShadowUnbiasedRestrictedSubgoal": {
+    "module": "Qatlib.Concepts.Information.Statistics.MeasureStats.PauliShadows.PauliShadowUnbiasedRestrictedHuan",
+    "file": "Qatlib/Concepts/Information/Statistics/MeasureStats/PauliShadows/PauliShadowUnbiasedRestrictedHuan.lean",
+    "statement": "theorem pauliShadowUnbiasedRestrictedSubgoal : Qatlib.Concepts.MeasureStats.PauliShadows.PauliShadowUnbiasedRestrictedSubgoal",
+    "statement_sha256": "1f728dda00fb42fdb1b206af61ab486a8ceab871c4d155fef51975f5796f4538",
+    "note": "The single-qubit Pauli shadow, averaged over uniformly selected axes and Born outcomes,\nreconstructs every density operator.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.chebyshev_avg": {
+    "module": "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator",
+    "file": "Qatlib/Concepts/Search/Amplitude/MonteCarloMean/FinDistBounds/Estimator.lean",
+    "statement": "theorem chebyshev_avg : ∀ {X : Type u_1} [inst : Fintype X] [DecidableEq X] {L : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ),\n  0 < L →\n    ∀ (ε : ℝ),\n      0 < ε →\n        (p.probEvent fun ω => ε < |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg f ω - p.expect f|) ≤\n          p.variance f / (↑L * ε ^ 2)",
+    "statement_sha256": "6dc1d9ea512b905c43682675eb92160364e71963cfa592ca78a738be4258521c",
+    "note": "For positive sample length and `ε > 0`, the probability that the sample average deviates\nfrom its expectation by more than `ε` is at most `variance p f / (L * ε ^ 2)`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.median_of_means_concentration": {
+    "module": "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator",
+    "file": "Qatlib/Concepts/Search/Amplitude/MonteCarloMean/FinDistBounds/Estimator.lean",
+    "statement": "theorem median_of_means_concentration : ∀ {X : Type u_1} [inst : Fintype X] [DecidableEq X] {L M : ℕ}\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (f : X → ℝ),\n  0 < L →\n    0 < M →\n      ∀ (ε : ℝ),\n        0 < ε →\n          4 * p.variance f ≤ ↑L * ε ^ 2 →\n            ∑ ω with ε < |p.medianOfMeans f ω - p.expect f|, ∏ m, p.probOf (ω m) ≤ 3 ^ (M / 2) / 2 ^ M",
+    "statement_sha256": "a66ebda1572e79b0e39a6d7ad0ff6caaf59c55ec740360027a4896ab1dc834d3",
+    "note": "For positive block size and block count, the condition `4 * p.variance f ≤ L * ε ^ 2` bounds\nthe median of means failure probability by `3 ^ (M / 2) / 2 ^ M`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.union_bound": {
+    "module": "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator",
+    "file": "Qatlib/Concepts/Search/Amplitude/MonteCarloMean/FinDistBounds/Estimator.lean",
+    "statement": "theorem union_bound : ∀ {X : Type u_1} [inst : Fintype X] {L : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) {M : ℕ}\n  (E : Fin M → (Fin L → X) → Prop) [inst_1 : (m : Fin M) → DecidablePred (E m)]\n  [inst_2 : DecidablePred fun ω => ∃ m, E m ω], (p.probEvent fun ω => ∃ m, E m ω) ≤ ∑ m, p.probEvent (E m)",
+    "statement_sha256": "426b9adcf8e6928d51eda8c567664858382823d843d7a5f340a5f62c4463202d",
+    "note": "The probability of the union of a finite indexed family of sample events is at most the sum\nof their probabilities.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MonteCarloMean.FinDistBounds.grouped_shadow_expect": {
+    "module": "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.GroupedShadowMeans",
+    "file": "Qatlib/Concepts/Search/Amplitude/MonteCarloMean/FinDistBounds/GroupedShadowMeans.lean",
+    "statement": "theorem grouped_shadow_expect : ∀ {S : Type} [inst : Fintype S] {D R : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : S → Qatlib.Foundations.PureStateMath.Operator D) (hU : ∀ (u : S), U u ∈ 𝐔[Fin D])\n  (hM : Function.Bijective ⇑(Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap μ U))\n  (ρ O : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  0 < R →\n    (Qatlib.Concepts.MonteCarloMean.FinDistBounds.settingShots μ\n            (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw U hU ρ hρ) R).expect\n        (Qatlib.Concepts.MonteCarloMean.FinDistBounds.groupAverage fun u b =>\n          Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleStatistic μ U hM O (u, b)) =\n      (O * ρ).trace.re",
+    "statement_sha256": "dedcc8f1e16dede6d322386b2cd0e48cb1432e9c1de75f3f151cda88dc77d248",
+    "note": "The mean of one group of freshly prepared Born outcomes is the trace\nof the original observable against the prepared state, for any positive reuse.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MonteCarloMean.FinDistBounds.multi_shot_shadow_variance": {
+    "module": "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.MultiShotShadow",
+    "file": "Qatlib/Concepts/Search/Amplitude/MonteCarloMean/FinDistBounds/MultiShotShadow.lean",
+    "statement": "theorem multi_shot_shadow_variance : ∀ {S : Type} [inst : Fintype S] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : S → Qatlib.Foundations.PureStateMath.Operator D) (hU : ∀ (u : S), U u ∈ 𝐔[Fin D])\n  (hM : Function.Bijective ⇑(Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap μ U))\n  (ρ O : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  {M K : ℕ},\n  0 < M →\n    0 < K →\n      have p := Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw U hU ρ hρ;\n      have s := fun u b => Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleStatistic μ U hM O (u, b);\n      have weight := fun u b => ((U u * ρ * Matrix.conjTranspose (U u)) b b).re;\n      have value := fun u b =>\n        ((U u * (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementEquiv μ U hM).symm O *\n              Matrix.conjTranspose (U u))\n            b b).re;\n      (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw fun x =>\n              Qatlib.Concepts.MonteCarloMean.FinDistBounds.settingShots μ p K).variance\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg\n            (Qatlib.Concepts.MonteCarloMean.FinDistBounds.groupAverage s)) =\n        (((μ.expect fun u => ∑ b, weight u b * value u b ^ 2) / ↑K +\n              (1 - 1 / ↑K) * μ.expect fun u => ∑ b, ∑ c, weight u b * value u b * (weight u c * value u c)) -\n            (O * ρ).trace.re ^ 2) /\n          ↑M",
+    "statement_sha256": "411b30a37238c019b2ea7ad2ee13d9b04609dfa80b30a003fdc27dabc8dbae9b",
+    "note": "Equation (6) for the actual M-group average of K fresh state preparations\nper setting. Γ₁ and Γ₂ are expanded into their measured finite sums and the\nsquared mean is the physical observable expectation.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MonteCarloMean.FinDistBounds.probEvent_single_abs_le_of_variance": {
+    "module": "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.OneShotChebyshev",
+    "file": "Qatlib/Concepts/Search/Amplitude/MonteCarloMean/FinDistBounds/OneShotChebyshev.lean",
+    "statement": "theorem probEvent_single_abs_le_of_variance : ∀ {X : Type} [inst : Fintype X] [DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (f : X → ℝ)\n  (μ ε : ℝ), 0 < ε → p.expect f = μ → p.variance f ≤ ε ^ 2 / 3 → 2 / 3 ≤ ∑ x, if |f x - μ| ≤ ε then p.prob x else 0",
+    "statement_sha256": "d16e8d03a27381d792cbb3b05048664819d729edab209b8498ca0cd3b42bb2ac",
+    "note": "The paper-layer form of the one-shot Chebyshev guarantee: the pointwise success mass of\n`|f x - μ| ≤ ε` is at least `2 / 3` once the variance of `f` is at most `ε² / 3`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MonteCarloMean.FinDistBounds.projective_moment_traces": {
+    "module": "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.ProjectiveMoment",
+    "file": "Qatlib/Concepts/Search/Amplitude/MonteCarloMean/FinDistBounds/ProjectiveMoment.lean",
+    "statement": "theorem projective_moment_traces : ∀ {S : Type} [inst : Fintype S] {D : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (P : S → Qatlib.Foundations.PureStateMath.Operator D),\n  Qatlib.Concepts.MonteCarloMean.FinDistBounds.HasProjectiveMoment μ P →\n    ∀ (A B : Qatlib.Foundations.PureStateMath.Operator D),\n      ∑ s, ↑(μ.prob s) * (A * P s).trace * (B * P s).trace =\n        (Matrix.trace A * Matrix.trace B + (A * B).trace) / (↑D * (↑D + 1))",
+    "statement_sha256": "89fad10bb9c525810dfa0111ad40336ec7a7b8e0c25730a6036ab88a62cd7050",
+    "note": "The raw tensor assumption implies the product of two actual observable traces,\nincluding its dimension factor and both trace contractions.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MonteCarloMean.FinDistBounds.quarter_median_confidence": {
+    "module": "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.BatchMedianConfidence",
+    "file": "Qatlib/Concepts/Search/Amplitude/MonteCarloMean/FinDistBounds/BatchMedianConfidence.lean",
+    "statement": "theorem quarter_median_confidence : ∀ {X : Type} [inst : Fintype X] [inst_1 : DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ) {B L : ℕ},\n  0 < L →\n    0 < B →\n      ∀ (ε δ : ℝ),\n        0 < ε →\n          0 < δ →\n            8 * Real.log (1 / δ) ≤ ↑B →\n              4 * p.variance f ≤ ↑L * ε ^ 2 →\n                (Qatlib.Concepts.MonteCarloMean.FinDistBounds.batchMass p fun ω =>\n                    ε < |p.medianOfMeans f ω - p.expect f|) ≤\n                  δ",
+    "statement_sha256": "b004e250b7f12bfea631dec8311db9520a6f5e94527adb8ced43ce6a60f35a61",
+    "note": "The quarter-failure bound gives exponential decay at the rate used for\neight times the logarithmic confidence in the random-circuit estimator.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MonteCarloMean.FinDistBounds.small_variance_median": {
+    "module": "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.BatchMedianConfidence",
+    "file": "Qatlib/Concepts/Search/Amplitude/MonteCarloMean/FinDistBounds/BatchMedianConfidence.lean",
+    "statement": "theorem small_variance_median : ∀ {X : Type} [inst : Fintype X] [inst_1 : DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ) {B L : ℕ},\n  0 < L →\n    0 < B →\n      ∀ (ε : ℝ),\n        0 < ε →\n          16 * p.variance f ≤ ↑L * ε ^ 2 →\n            (Qatlib.Concepts.MonteCarloMean.FinDistBounds.batchMass p fun ω => ε < |p.medianOfMeans f ω - p.expect f|) ≤\n              (1 / 2) ^ B",
+    "statement_sha256": "ff1706b38b670b93cf582bc24ebecbfb2aab079fbe7a4eddee2858782d8ee15b",
+    "note": "A block failure probability of at most 1/16 yields failure mass at most\n2⁻ᴮ for the sorted median, for even as well as odd numbers of batches.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MonteCarloMean.FinDistBounds.sorted_median_failure_general_delta": {
+    "module": "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.SortedMedianGeneralDelta",
+    "file": "Qatlib/Concepts/Search/Amplitude/MonteCarloMean/FinDistBounds/SortedMedianGeneralDelta.lean",
+    "statement": "theorem sorted_median_failure_general_delta : ∀ {X : Type} [inst : Fintype X] [DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (v : X → ℝ)\n  (r : ℕ) (μ ε δ : ℝ),\n  0 ≤ ε →\n    0 ≤ δ →\n      δ < 1 / 2 →\n        (Qatlib.Concepts.AmplitudeCore.PayoffMedian.SignedMean.mass p fun x => ε < |v x - μ|) ≤ δ →\n          (p.probEvent fun ω =>\n              ε < |(Qatlib.Concepts.MonteCarloMean.FinDistBounds.sortedBlockMedian r fun k => v (ω k)) - μ|) ≤\n            1 / 2 * (2 * √(δ * (1 - δ))) ^ (2 * r + 1)",
+    "statement_sha256": "9c7e5f30c8f3a9fc2eab4dae6a995dd19c5093c032641f8b212492e31ee65f03",
+    "note": "The sorted median of `2 * r + 1` independent estimates with single-run failure mass at most\n`δ < 1 / 2` fails with probability at most `(1 / 2) * (2 * sqrt (δ * (1 - δ))) ^ (2 * r + 1)`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.MonteCarloMean.FinDistBounds.variance_radius_confidence": {
+    "module": "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.BatchMedianConfidence",
+    "file": "Qatlib/Concepts/Search/Amplitude/MonteCarloMean/FinDistBounds/BatchMedianConfidence.lean",
+    "statement": "theorem variance_radius_confidence : ∀ {X : Type} [inst : Fintype X] [inst_1 : DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ) {B L : ℕ},\n  0 < B →\n    0 < L →\n      ∀ (δ : ℝ),\n        0 < δ →\n          8 * Real.log (1 / δ) ≤ ↑B →\n            (Qatlib.Concepts.MonteCarloMean.FinDistBounds.batchMass p fun ω =>\n                √(4 * p.variance f / ↑L) < |p.medianOfMeans f ω - p.expect f|) ≤\n              δ",
+    "statement_sha256": "6bb462637f2d84c950a62199b0056f108c822a397e4da1ddc0b8fd1db1d594a3",
+    "note": "With a logarithmic batch count, the square root of four times\nthe variance per independent group in a batch controls the actual median.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.PauliClifford.ExactRank.pauli_axis_actual_leaf": {
+    "module": "Qatlib.Concepts.Coding.Stabilizers.PauliClifford.ExactRank.MeasuredPauliShadows",
+    "file": "Qatlib/Concepts/Coding/Stabilizers/PauliClifford/ExactRank/MeasuredPauliShadows.lean",
+    "statement": "theorem pauli_axis_actual_leaf : ∀ (a : Fin 3) (b : Bool),\n  (Qatlib.Concepts.ShadowModels.ShadowChannel.observedLeaf 1\n          (Qatlib.Concepts.PauliClifford.ExactRank.pauliAxisProgram a)\n          (Qatlib.Concepts.PauliClifford.ExactRank.pauliLeafIndex a b)).operator =\n      Qatlib.Concepts.ChannelTheory.Stinespring.PauliProjector a b ∧\n    (Qatlib.Concepts.ShadowModels.ShadowChannel.observedLeaf 1\n          (Qatlib.Concepts.PauliClifford.ExactRank.pauliAxisProgram a)\n          (Qatlib.Concepts.PauliClifford.ExactRank.pauliLeafIndex a b)).outcomes =\n      [(2, if b = true then 0 else 1)]",
+    "statement_sha256": "26d69b8575c86e74fc67c83d866eb46ddf1e30d0c19330af88f1e6f29b3afeec",
+    "note": "The leaf selected by `pauliLeafIndex a b` has operator `PauliProjector a b` and records `(2,\n0)` for `true` or `(2, 1)` for `false`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.PauliClifford.ExactRank.pauli_record_dist_physical": {
+    "module": "Qatlib.Concepts.Coding.Stabilizers.PauliClifford.ExactRank.MeasuredPauliShadows",
+    "file": "Qatlib/Concepts/Coding/Stabilizers/PauliClifford/ExactRank/MeasuredPauliShadows.lean",
+    "statement": "theorem pauli_record_dist_physical : ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator 2) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (a : Fin 3) (b : Bool),\n  (Qatlib.Concepts.PauliClifford.ExactRank.pauliRecordDist ρ hρ).prob (a, b) =\n      Qatlib.Concepts.AdaptiveCP.BranchTrace.instrumentProb\n        Qatlib.Concepts.PauliClifford.ExactRank.pauliShadowRecordInstrument ρ (a, b) ∧\n    ∑ b, (Qatlib.Concepts.PauliClifford.ExactRank.pauliRecordDist ρ hρ).prob (a, b) = 1 / 3",
+    "statement_sha256": "5848a4e402383440e99ef147fe9a2495770a398228bee880f4e7e34fba4a893f",
+    "note": "Each record probability equals its instrument probability, and the probabilities of the two\noutcomes of any fixed axis sum to one third.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.PauliClifford.ExactRank.pauli_record_kraus_and_mass": {
+    "module": "Qatlib.Concepts.Coding.Stabilizers.PauliClifford.ExactRank.MeasuredPauliShadows",
+    "file": "Qatlib/Concepts/Coding/Stabilizers/PauliClifford/ExactRank/MeasuredPauliShadows.lean",
+    "statement": "theorem pauli_record_kraus_and_mass : ∑ o,\n      Matrix.conjTranspose (Qatlib.Concepts.PauliClifford.ExactRank.pauliRecordKraus o) *\n        Qatlib.Concepts.PauliClifford.ExactRank.pauliRecordKraus o =\n    1 ∧\n  ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator 2) (o : Fin 3 × Bool),\n    (Qatlib.Concepts.PauliClifford.ExactRank.pauliShadowRecordInstrument.branch o) ρ =\n        (Qatlib.Concepts.AdaptiveCP.BranchTrace.conjBranch (Qatlib.Concepts.PauliClifford.ExactRank.pauliRecordKraus o))\n          ρ ∧\n      Qatlib.Concepts.AdaptiveCP.BranchTrace.instrumentProb\n          Qatlib.Concepts.PauliClifford.ExactRank.pauliShadowRecordInstrument ρ o =\n        1 / 3 * (Qatlib.Concepts.ChannelTheory.Stinespring.PauliProjector o.1 o.2 * ρ).trace.re",
+    "statement_sha256": "e85d9d7ba57bca6be1ed3af059bb73e7643f19246a0fff4649d2457b3450d7ad",
+    "note": "The record Kraus family is complete, and each instrument branch is conjugation by its record\nKraus operator. Its mass is one third of the real trace of the corresponding Pauli projector\ntimes the input matrix.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.PauliClifford.PauliAlgebra.CliffordTableauConstruction.op_commute_iff": {
+    "module": "Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.CliffordTableauConstruction",
+    "file": "Qatlib/Concepts/Coding/Stabilizers/PauliClifford/PauliAlgebra/CliffordTableauConstruction.lean",
+    "statement": "theorem op_commute_iff : ∀ {n : ℕ} (p q : Qatlib.Concepts.PauliClifford.PauliAlgebra.PauliElem n),\n  Qatlib.Concepts.PauliClifford.PauliAlgebra.op p * Qatlib.Concepts.PauliClifford.PauliAlgebra.op q =\n      Qatlib.Concepts.PauliClifford.PauliAlgebra.op q * Qatlib.Concepts.PauliClifford.PauliAlgebra.op p ↔\n    Qatlib.Concepts.PauliClifford.PauliAlgebra.pauliCommute p q",
+    "statement_sha256": "080dc2daf95311d77dab2e9b41864b18a0aa67a68fdc50543438d623223210c4",
+    "note": "Two Pauli operators commute exactly when their Pauli elements satisfy the binary commutation\ncondition.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.PauliClifford.PauliAlgebra.CliffordTableauConstruction.op_mul_comm_symplectic": {
+    "module": "Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.CliffordTableauConstruction",
+    "file": "Qatlib/Concepts/Coding/Stabilizers/PauliClifford/PauliAlgebra/CliffordTableauConstruction.lean",
+    "statement": "theorem op_mul_comm_symplectic : ∀ {n : ℕ} (p q : Qatlib.Concepts.PauliClifford.PauliAlgebra.PauliElem n),\n  Qatlib.Concepts.PauliClifford.PauliAlgebra.op p * Qatlib.Concepts.PauliClifford.PauliAlgebra.op q =\n    (-1) ^\n        (Qatlib.Concepts.PauliClifford.PauliAlgebra.symplecticForm\n            (Qatlib.Concepts.PauliClifford.PauliAlgebra.symplecticX p.word,\n              Qatlib.Concepts.PauliClifford.PauliAlgebra.symplecticZ p.word)\n            (Qatlib.Concepts.PauliClifford.PauliAlgebra.symplecticX q.word,\n              Qatlib.Concepts.PauliClifford.PauliAlgebra.symplecticZ q.word)).val •\n      (Qatlib.Concepts.PauliClifford.PauliAlgebra.op q * Qatlib.Concepts.PauliClifford.PauliAlgebra.op p)",
+    "statement_sha256": "b93d64ff0399bb29bd5d62bf5c9e8de64dd05226ec35ef0cc8c4b59c2d41d54d",
+    "note": "Pauli operators commute up to the sign determined by their binary symplectic pairing.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.PauliClifford.PauliAlgebra.CliffordTableauConstruction.op_mul_self": {
+    "module": "Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.CliffordTableauConstruction",
+    "file": "Qatlib/Concepts/Coding/Stabilizers/PauliClifford/PauliAlgebra/CliffordTableauConstruction.lean",
+    "statement": "theorem op_mul_self : ∀ {n : ℕ} {p : Qatlib.Concepts.PauliClifford.PauliAlgebra.PauliElem n},\n  Qatlib.Concepts.PauliClifford.PauliAlgebra.IsHermitianPauli p →\n    Qatlib.Concepts.PauliClifford.PauliAlgebra.op p * Qatlib.Concepts.PauliClifford.PauliAlgebra.op p = 1",
+    "statement_sha256": "6d207035297cd037618f47eb9505659899d8ddf33876b68d050e023a613e0b29",
+    "note": "A Hermitian Pauli operator squares to the identity.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfaces.independent_weighted_expectation": {
+    "module": "Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.ProbabilityInterfaces",
+    "file": "Qatlib/Concepts/Probability/Distributions/ProbabilityCore/Concentration/ProbabilityInterfaces.lean",
+    "statement": "theorem independent_weighted_expectation : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {X : I → Type u_2} [inst_2 : (i : I) → Fintype (X i)]\n  [(i : I) → DecidableEq (X i)] (p : (i : I) → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (X i)) (w : I → ℝ)\n  (f : (i : I) → X i → ℝ),\n  (Qatlib.Concepts.ProbabilityCore.Concentration.independent p).expect\n      (Qatlib.Concepts.ProbabilityCore.Concentration.weightedSum w f) =\n    ∑ i, w i * (p i).expect (f i)",
+    "statement_sha256": "1e67be285c2f981521cda2c3367672026d3aa21912e52a0d06d6ffbc0b7f1c55",
+    "note": "The expectation of a weighted sum under the product law is the weighted sum of marginal\nexpectations.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfaces.independent_weighted_hoeffding": {
+    "module": "Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.ProbabilityInterfaces",
+    "file": "Qatlib/Concepts/Probability/Distributions/ProbabilityCore/Concentration/ProbabilityInterfaces.lean",
+    "statement": "theorem independent_weighted_hoeffding : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {X : I → Type u_2} [inst_2 : (i : I) → Fintype (X i)]\n  [(i : I) → DecidableEq (X i)] (p : (i : I) → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (X i)) (w : I → ℝ)\n  (f : (i : I) → X i → ℝ) (a b : I → ℝ) (u : ℝ),\n  (∀ (i : I), a i ≤ b i) →\n    (∀ (i : I) (x : X i), f i x ∈ Set.Icc (a i) (b i)) →\n      0 < u →\n        0 < ∑ i, w i ^ 2 * (b i - a i) ^ 2 →\n          (Qatlib.Concepts.ProbabilityCore.Concentration.eventMass\n              (Qatlib.Concepts.ProbabilityCore.Concentration.independent p) fun ω =>\n              u ≤\n                |Qatlib.Concepts.ProbabilityCore.Concentration.weightedSum w f ω -\n                    (Qatlib.Concepts.ProbabilityCore.Concentration.independent p).expect\n                      (Qatlib.Concepts.ProbabilityCore.Concentration.weightedSum w f)|) ≤\n            2 * Real.exp (-2 * u ^ 2 / ∑ i, w i ^ 2 * (b i - a i) ^ 2)",
+    "statement_sha256": "eef9c2b063856c0152db1b24fdb8503c96a74b56e9c077fe6733966a5db3f8d1",
+    "note": "An independent bounded weighted sum has absolute centered tail at most `2 * exp (-2 * u² / ∑\ni, w i² * (b i - a i)²)` for positive `u` and denominator.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.SdpDuality.ConeSeparation.freshPovm_record_mass": {
+    "module": "Qatlib.Concepts.Optimization.Semidefinite.SdpDuality.ConeSeparation.MeasurementStatistics",
+    "file": "Qatlib/Concepts/Optimization/Semidefinite/SdpDuality/ConeSeparation/MeasurementStatistics.lean",
+    "statement": "theorem freshPovm_record_mass : ∀ {m : ℕ} (d : Fin m → ℕ) {O : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (O i)]\n  [inst_1 : (i : Fin m) → DecidableEq (O i)] (Λ : (i : Fin m) → POVM (O i) (Fin (d i)))\n  (ρ : (i : Fin m) → Qatlib.Foundations.PureStateMath.Operator (d i))\n  (hρ : ∀ (i : Fin m), Qatlib.Foundations.PureStateMath.IsDensityOperator (ρ i)) (ω : (i : Fin m) → O i),\n  Qatlib.Concepts.AdaptiveCP.BranchTrace.instrumentProb\n      (Qatlib.Concepts.SdpDuality.ConeSeparation.freshPovmInstrument d Λ)\n      (Qatlib.Concepts.SdpDuality.ConeSeparation.freshPovmDensity d ρ) ω =\n    ∏ i, (Qatlib.Concepts.SdpDuality.ConeSeparation.povmLaw (Λ i) (ρ i) ⋯).prob (ω i)",
+    "statement_sha256": "c2a2e943acf3eca0e366e7cf9465d175bca65b0ec2cbefd0aad244023c736610",
+    "note": "The probability of a joint outcome on the product state factors as the product of its\ncomponent POVM probabilities.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.SdpDuality.ConeSeparation.freshPovm_weighted_hoeffding": {
+    "module": "Qatlib.Concepts.Optimization.Semidefinite.SdpDuality.ConeSeparation.MeasurementStatistics",
+    "file": "Qatlib/Concepts/Optimization/Semidefinite/SdpDuality/ConeSeparation/MeasurementStatistics.lean",
+    "statement": "theorem freshPovm_weighted_hoeffding : ∀ {m : ℕ} (d : Fin m → ℕ) {O : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (O i)]\n  [inst_1 : (i : Fin m) → DecidableEq (O i)] (Λ : (i : Fin m) → POVM (O i) (Fin (d i)))\n  (ρ : (i : Fin m) → Qatlib.Foundations.PureStateMath.Operator (d i))\n  (hρ : ∀ (i : Fin m), Qatlib.Foundations.PureStateMath.IsDensityOperator (ρ i)) (w : Fin m → ℝ)\n  (f : (i : Fin m) → O i → ℝ) (a b : Fin m → ℝ) (u : ℝ),\n  (∀ (i : Fin m), a i ≤ b i) →\n    (∀ (i : Fin m) (x : O i), f i x ∈ Set.Icc (a i) (b i)) →\n      0 < u →\n        0 < ∑ i, w i ^ 2 * (b i - a i) ^ 2 →\n          (Qatlib.Concepts.ProbabilityCore.Concentration.eventMass\n              (Qatlib.Concepts.SdpDuality.ConeSeparation.freshPovmLaw d Λ ρ hρ) fun ω =>\n              u ≤\n                |Qatlib.Concepts.ProbabilityCore.Concentration.weightedSum w f ω -\n                    (Qatlib.Concepts.SdpDuality.ConeSeparation.freshPovmLaw d Λ ρ hρ).expect\n                      (Qatlib.Concepts.ProbabilityCore.Concentration.weightedSum w f)|) ≤\n            2 * Real.exp (-2 * u ^ 2 / ∑ i, w i ^ 2 * (b i - a i) ^ 2)",
+    "statement_sha256": "719a303d6d15cabf28d436e9a01874dfe1b6d60c8bfea8ce7c6375c42aa6b643",
+    "note": "A weighted sum of bounded fresh POVM statistics satisfies a two-sided Hoeffding bound with\ndenominator `∑ i, (w i)² * (b i - a i)²`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.SemidirectHSP.PgmSpectrum.pgmEffect_posSemidef": {
+    "module": "Qatlib.Concepts.Algebraic.HiddenStructure.SemidirectHSP.Measurement.PgmSpectrum",
+    "file": "Qatlib/Concepts/Algebraic/HiddenStructure/SemidirectHSP/Measurement/PgmSpectrum.lean",
+    "statement": "theorem pgmEffect_posSemidef : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {S : Matrix n n ℂ}\n  (D : Qatlib.Concepts.SemidirectHSP.PgmSpectrum.SpecData S) {ρd : Matrix n n ℂ},\n  ρd.PosSemidef → (Qatlib.Concepts.SemidirectHSP.PgmSpectrum.pgmEffect D ρd).PosSemidef",
+    "statement_sha256": "7ea665604a6b8d7d4d137193f6e033adfa0681baf142ac03a3d6334cbeb32533",
+    "note": "Conjugating a positive semidefinite ensemble matrix by the Hermitian root preserves positivity.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.SemidirectHSP.PgmSpectrum.sum_pgmEffect_eq_supportProj": {
+    "module": "Qatlib.Concepts.Algebraic.HiddenStructure.SemidirectHSP.Measurement.PgmSpectrum",
+    "file": "Qatlib/Concepts/Algebraic/HiddenStructure/SemidirectHSP/Measurement/PgmSpectrum.lean",
+    "statement": "theorem sum_pgmEffect_eq_supportProj : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {S : Matrix n n ℂ}\n  (D : Qatlib.Concepts.SemidirectHSP.PgmSpectrum.SpecData S) {ι : Type u_2} [inst_2 : Fintype ι] (ρ : ι → Matrix n n ℂ),\n  ∑ d, ρ d = S →\n    ∑ d, Qatlib.Concepts.SemidirectHSP.PgmSpectrum.pgmEffect D (ρ d) =\n      Qatlib.Concepts.SemidirectHSP.PgmSpectrum.supportProj D",
+    "statement_sha256": "68cb9c6a8c673573c7bdb5c1a67374295cf24b05222466eba80f38bca15e40d7",
+    "note": "When the state is the sum of the ensemble, the effects add to the support projector.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.FairBitRecords.fair_pauli_axis_exact_law_and_actual_cost": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.FairBitRecords.FairBitPauliRecords",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/FairBitRecords/FairBitPauliRecords.lean",
+    "statement": "theorem fair_pauli_axis_exact_law_and_actual_cost : ∀ (R : ℕ) (a : Fin 3),\n  (Qatlib.Concepts.ShadowModels.FairBitRecords.fairPauliAxisProb R a =\n      (1 - 4 ^ (-↑R)) / 3 + if a = 0 then 4 ^ (-↑R) else 0) ∧\n    ∀ (ω : Fin R → Fin 4), (Qatlib.Concepts.ShadowModels.FairBitRecords.fairPauliAxis (List.ofFn ω)).2 ≤ R",
+    "statement_sha256": "67e2c01d1146a3e28b04c45c2afbaf4b15ace8762dbe3de9866c710543d9218c",
+    "note": "For every axis, gives its exact mixture of uniform mass `(1 - 4⁻ᴿ) / 3` and an additional\nfallback mass `4⁻ᴿ` at axis zero, and bounds the consumed tape symbols by `R`. See\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.FairBitRecords.fair_pauli_fresh_statistics_transport_consumer": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.FairBitRecords.FairBitPauliRecordsConsumers",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/FairBitRecords/FairBitPauliRecordsConsumers.lean",
+    "statement": "theorem fair_pauli_fresh_statistics_transport_consumer : ∀ (n R B : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (S : Finset (Fin B → Fin n → Fin 3 × Bool)),\n  |∑ ω ∈ S, ∏ j, Qatlib.Concepts.ShadowModels.FairBitRecords.fairPauliRecordProb n R ρ (ω j) -\n        ∑ ω ∈ S, ∏ j, (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).prob (ω j)| ≤\n    ↑B * ↑n * 4 ^ (-↑R)",
+    "statement_sha256": "6dfca80e0d932255334607ff21fd6190584385511dc26d48b92d9d8aa73c1e62",
+    "note": "For `B` independent records of an `n`-qubit density operator, any event's probability\ndiffers between fair-bit and ideal Pauli sampling by at most `B * n * 4⁻ᴿ`. See\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.FairBitRecords.fair_pauli_same_quantum_record_law": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.FairBitRecords.FairBitPauliRecords",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/FairBitRecords/FairBitPauliRecords.lean",
+    "statement": "theorem fair_pauli_same_quantum_record_law : ∀ (n R : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  (∀ (o : Fin n → Fin 3 × Bool), 0 ≤ Qatlib.Concepts.ShadowModels.FairBitRecords.fairPauliRecordProb n R ρ o) ∧\n    ∑ o, Qatlib.Concepts.ShadowModels.FairBitRecords.fairPauliRecordProb n R ρ o = 1 ∧\n      ∑ o,\n          |Qatlib.Concepts.ShadowModels.FairBitRecords.fairPauliRecordProb n R ρ o -\n              (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).prob o| ≤\n        2 * ↑n * 4 ^ (-↑R)",
+    "statement_sha256": "bf17059efe198f30daf48bc005e2e89586cc0d9462f50416949ca9cb68d8fde6",
+    "note": "For a density operator, the fair Pauli record weights are nonnegative and sum to one, and\ntheir total absolute discrepancy from the ideal record law is at most `2 * n * 4⁻ᴿ`. See\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.FairBitRecords.local_pauli_native_means_median_and_work": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.FairBitRecords.SharpLocalPauliShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/FairBitRecords/SharpLocalPauliShadows.lean",
+    "statement": "theorem local_pauli_native_means_median_and_work : ∀ (n q m r : ℕ) (w : Fin q → Fin n → Option (Fin 3)) (c : Fin q → ℚ)\n  (ω : Fin (2 * r + 1) → Fin m → Fin n → Fin 3 × Bool),\n  (↑(Qatlib.Concepts.ShadowModels.FairBitRecords.localSparseMedianCounted w c m r ω).1 =\n      Qatlib.Concepts.MonteCarloMean.FinDistBounds.sortedBlockMedian r fun j =>\n        (↑m)⁻¹ * ∑ i, Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliValue w c (ω j i)) ∧\n    (Qatlib.Concepts.ShadowModels.FairBitRecords.localSparseMedianCounted w c m r ω).2.1 =\n        (2 * r + 1) * m * q * (n + 1) ∧\n      (Qatlib.Concepts.ShadowModels.FairBitRecords.localSparseMedianCounted w c m r ω).2.2 ≤ 10000 * (2 * r + 1)",
+    "statement_sha256": "f9c15560d1b6ca93df0606ffeb969a9674cd8116a4a291be008296787853500b",
+    "note": "The counted median's real value is the sorted median of the `2 * r + 1` block means, its\nevaluation count is `(2 * r + 1) * m * q * (n + 1)`, and its selection-work count is at most\n`10000 * (2 * r + 1)`. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.FairBitRecords.local_pauli_shadow_sharp_support_moments": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.FairBitRecords.SharpLocalPauliShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/FairBitRecords/SharpLocalPauliShadows.lean",
+    "statement": "theorem local_pauli_shadow_sharp_support_moments : ∀ (n q : ℕ) (S : Finset (Fin n)) (w : Fin q → Fin n → Option (Fin 3)) (c : Fin q → ℚ)\n  (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  Qatlib.Concepts.ShadowModels.FairBitRecords.localShadowSupported S w c →\n    have O := Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliObservable w c;\n    have mu := (O * ρ).trace.re;\n    (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).expect\n          (Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliValue w c) =\n        mu ∧\n      ((Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).expect fun o =>\n            Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliValue w c o ^ 2) ≤\n          4 ^ S.card * ‖O‖ ^ 2 ∧\n        ((Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).expect fun o =>\n            (Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliValue w c o - mu) ^ 2) ≤\n          4 ^ S.card * ‖O‖ ^ 2",
+    "statement_sha256": "9710c22a12517b60f2cb96afcc36b947cd767c12d551df99198f90481e950ac8",
+    "note": "For a sparse Pauli observable supported in `S`, the local Pauli sample is unbiased for its\nexpectation in the density operator, and both its second moment and centered second moment\nare at most `4 ^ S.card * ‖O‖ ^ 2`. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.FairBitRecords.sparse_pauli_counted_classical_and_quantum_resources": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.FairBitRecords.SparsePauliEnergyConsumers",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/FairBitRecords/SparsePauliEnergyConsumers.lean",
+    "statement": "theorem sparse_pauli_counted_classical_and_quantum_resources : ∀ (n m L K : ℕ) (w : Fin m → Fin n → Option (Fin 3)) (c : Fin m → ℚ) (o : Fin n → Fin 3 × Bool)\n  (ω : Fin K → Fin L → Fin n → Fin 3 × Bool),\n  ↑(Qatlib.Concepts.ShadowModels.FairBitRecords.countedSparsePauli w c o).1 =\n      Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliValue w c o ∧\n    (Qatlib.Concepts.ShadowModels.FairBitRecords.countedSparsePauli w c o).2.1 = m * (n + 1) ∧\n      (Qatlib.Concepts.ShadowModels.FairBitRecords.countedSparsePauli w c o).2.2 = m ∧\n        Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliFreshResourceCounts n L K ω =\n          (K * L, 2 * n * (K * L), n * (K * L), 0)",
+    "statement_sha256": "a18ff4842cd43500f59abfb39cc79a518a52e30fa23fd2531707e8eac1127a83",
+    "note": "The counted rational estimator equals the real sparse Pauli estimator, with `m * (n + 1)`\nmultiplications and `m` additions, and the fresh-record resource tuple has the stated exact\ncounts. This implements resource bookkeeping for the measurement procedure of\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.FairBitRecords.sparse_pauli_incompatible_qubit_energy_consumer": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.FairBitRecords.SparsePauliEnergyConsumers",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/FairBitRecords/SparsePauliEnergyConsumers.lean",
+    "statement": "theorem sparse_pauli_incompatible_qubit_energy_consumer : ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator 2) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (a b : ℚ),\n  have w := fun j x => some (if j = 0 then 0 else 2);\n  have c := fun j => if j = 0 then a else b;\n  (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw 1 ρ hρ).variance\n      (Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliValue w c) =\n    3 * (↑a ^ 2 + ↑b ^ 2) - (Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliObservable w c * ρ).trace.re ^ 2",
+    "statement_sha256": "0dcfb0558911edae0441d89236352bf8cadf0bbb908b0d9af3477bd3f327999c",
+    "note": "For qubit Pauli axes zero and two with rational coefficients `a` and `b`, the\nenergy-estimator variance is `3 * (a² + b²)` minus the squared mean. This specializes the\nshadow variance framework of [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.GraphBodies.pauliGraph_adj_iff": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.GraphBodies",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/GraphBodies.lean",
+    "statement": "theorem pauliGraph_adj_iff : ∀ {V : Type u_1} (n : ℕ) (words : V → Qatlib.Concepts.PauliClifford.PauliAlgebra.PauliWord n) (i j : V),\n  (Qatlib.Concepts.ShadowModels.GraphBodies.pauliGraph n words).Adj i j ↔\n    Qatlib.Concepts.PauliClifford.PauliAlgebra.pauliWordOp n (words i) *\n        Qatlib.Concepts.PauliClifford.PauliAlgebra.pauliWordOp n (words j) =\n      -(Qatlib.Concepts.PauliClifford.PauliAlgebra.pauliWordOp n (words j) *\n          Qatlib.Concepts.PauliClifford.PauliAlgebra.pauliWordOp n (words i))",
+    "statement_sha256": "613fdaefe3639f343a8fb651c27019ab47e553f7ae5c6daafa77eff920f1bb60",
+    "note": "Two vertices of the Pauli graph are adjacent exactly when their operators anticommute, as in\nthe Pauli frustration graph of [XuEtAl2026].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ProductPOVM.partition_expectation": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ProductPOVM.ProductExpectation",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ProductPOVM/ProductExpectation.lean",
+    "statement": "theorem partition_expectation : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] {N : ℕ} (sizes : J → ℕ)\n  (sites : Fin N ≃ (j : J) × Fin (sizes j)) (w : Qatlib.Concepts.PauliClifford.PauliAlgebra.PauliWord N)\n  (ρ : (j : J) → MState (Qatlib.Foundations.PureStateMath.Reg (sizes j))),\n  (Qatlib.Concepts.ShadowModels.ProductPOVM.partitionState sizes sites ρ).exp_val\n      (Qatlib.Concepts.ShadowModels.ProductPOVM.pauliObservable N w) =\n    ∏ j,\n      (ρ j).exp_val\n        (Qatlib.Concepts.ShadowModels.ProductPOVM.pauliObservable (sizes j)\n          (Qatlib.Concepts.ShadowModels.ProductPOVM.partitionWord sizes sites w j))",
+    "statement_sha256": "80e86b0a2c8f9a93305d3df55eeb4d49af34473c88466ceb61889520a5597e79",
+    "note": "Pauli expectations factor over product-state register blocks. This is a\ntensor-product identity used in the setting of\n[Huang, Kueng & Preskill, classical shadows][HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ProductPOVM.partition_expectation_sq": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ProductPOVM.ProductExpectation",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ProductPOVM/ProductExpectation.lean",
+    "statement": "theorem partition_expectation_sq : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] {N : ℕ} (sizes : J → ℕ)\n  (sites : Fin N ≃ (j : J) × Fin (sizes j)) (w : Qatlib.Concepts.PauliClifford.PauliAlgebra.PauliWord N)\n  (ρ : (j : J) → MState (Qatlib.Foundations.PureStateMath.Reg (sizes j))),\n  (Qatlib.Concepts.ShadowModels.ProductPOVM.partitionState sizes sites ρ).exp_val\n        (Qatlib.Concepts.ShadowModels.ProductPOVM.pauliObservable N w) ^\n      2 =\n    ∏ j,\n      (ρ j).exp_val\n          (Qatlib.Concepts.ShadowModels.ProductPOVM.pauliObservable (sizes j)\n            (Qatlib.Concepts.ShadowModels.ProductPOVM.partitionWord sizes sites w j)) ^\n        2",
+    "statement_sha256": "768274d20f7eb25c3915184db8bba4eeaa2d4bdb84085123dc048339170d1267",
+    "note": "The squared expectation of a Pauli word in a partition product state factors as the product\nof the squared block expectations, as used in the product characterization of [XuEtAl2026].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ProductPOVM.pauliOrbit_measurementScore": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ProductPOVM.PauliScoreEquality",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ProductPOVM/PauliScoreEquality.lean",
+    "statement": "theorem pauliOrbit_measurementScore : ∀ {V : Type u_1} [inst : Fintype V] (n : ℕ) (words : V → Qatlib.Concepts.PauliClifford.PauliAlgebra.PauliWord n)\n  (w : V → ℝ) (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  Qatlib.Foundations.FiniteStats.BornEstimator.measurementScore\n      (fun i => Qatlib.Concepts.ShadowModels.ProductPOVM.pauliObservable n (words i)) w\n      (Qatlib.Concepts.ShadowModels.ProductPOVM.pauliOrbitPOVM n ρ) =\n    Qatlib.Foundations.FiniteStats.BornEstimator.quadraticScore\n      (fun i => Qatlib.Concepts.ShadowModels.ProductPOVM.pauliObservable n (words i)) w ρ",
+    "statement_sha256": "0b5d717d7071db8d111e85156912c330d0e17396b0893420fdca5feb81372f72",
+    "note": "The Pauli orbit POVM has measurement score equal to the generating state's weighted\nquadratic score, providing the score realization used in [XuEtAl2026].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ProductPOVM.pauliOrbit_physical_product": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ProductPOVM.ProductEffects",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ProductPOVM/ProductEffects.lean",
+    "statement": "theorem pauliOrbit_physical_product : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] {N : ℕ} (sizes : J → ℕ)\n  (sites : Fin N ≃ (j : J) × Fin (sizes j)) (ρ : (j : J) → MState (Qatlib.Foundations.PureStateMath.Reg (sizes j))),\n  Qatlib.Concepts.ShadowModels.ProductPOVM.PhysicalProductPOVM sizes sites\n    (Qatlib.Concepts.ShadowModels.ProductPOVM.pauliOrbitPOVM N\n      (Qatlib.Concepts.ShadowModels.ProductPOVM.partitionState sizes sites ρ))",
+    "statement_sha256": "a694b3a0e92b156e07d5915cddb087e59dbe780891da1ae446cc25aaa394fab3",
+    "note": "The Pauli orbit POVM generated by a partition product state is a physical product POVM,\nrealizing the product measurement model of [XuEtAl2026].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ProductPOVM.pauli_density_twirl": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ProductPOVM.PauliOrbitPOVM",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ProductPOVM/PauliOrbitPOVM.lean",
+    "statement": "theorem pauli_density_twirl : ∀ (n : ℕ) (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  ∑ w, (HermitianMat.conj ↑(Qatlib.Concepts.ShadowModels.ProductPOVM.pauliUnitary n w)) ↑ρ =\n    Qatlib.Concepts.ShadowModels.ProductPOVM.qubitDimension n • 1",
+    "statement_sha256": "abefd8f26ee61072bedd0fda723a464f21f264235a1cdef093ff457f2b8a3aac",
+    "note": "Summing all Pauli conjugates of a density matrix gives `qubitDimension n` times the\nidentity, yielding the orbit normalization used in [XuEtAl2026].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ProductPOVM.physical_product_normalized": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ProductPOVM.ProductEffects",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ProductPOVM/ProductEffects.lean",
+    "statement": "theorem physical_product_normalized : ∀ {J : Type u_1} {Ω : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J] [inst_2 : Fintype Ω] {N : ℕ} (sizes : J → ℕ)\n  (sites : Fin N ≃ (j : J) × Fin (sizes j)) (P : POVM Ω (Qatlib.Foundations.PureStateMath.Reg N)),\n  Qatlib.Concepts.ShadowModels.ProductPOVM.PhysicalProductPOVM sizes sites P →\n    ∀ (s : Ω) (hne : P.mats s ≠ 0),\n      Qatlib.Foundations.FiniteStats.BornEstimator.normalizedEffect (P.mats s) ⋯ hne ∈\n        Qatlib.Concepts.ShadowModels.ProductPOVM.partitionStates sizes sites",
+    "statement_sha256": "18f672c2f11ef09b847ddaf9f4cf9eaf11bb4db41e2610de06014ba151185968",
+    "note": "Every nonzero normalized effect of a physical product POVM belongs to the set of partition\nproduct states, giving the normalized-effect direction used in [XuEtAl2026].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ProductPOVM.tensor_pauli_twirl": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ProductPOVM.TensorPauliTwirl",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ProductPOVM/TensorPauliTwirl.lean",
+    "statement": "theorem tensor_pauli_twirl : ∀ (n : ℕ) (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  ∑ w,\n      Qatlib.Concepts.PauliClifford.PauliAlgebra.pauliWordOp n w * A *\n        (Qatlib.Concepts.PauliClifford.PauliAlgebra.pauliWordOp n w).conjTranspose =\n    (2 ^ n * A.trace) • 1",
+    "statement_sha256": "c9a78a6afa3a2dd8d7e6d665afcbc49f7710f2a8062ec58087aa6af56c552f82",
+    "note": "Summing all Pauli conjugates of a matrix gives the identity scaled by `2^n` times its trace,\nproviding the twirl identity used for attainability in [XuEtAl2026].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.SampleBudget.quadraticShadowSourceParametersSubgoal": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.SampleBudget.QuadraticShadowSourceParametersHuan",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/SampleBudget/QuadraticShadowSourceParametersHuan.lean",
+    "statement": "theorem quadraticShadowSourceParametersSubgoal : Qatlib.Concepts.ShadowModels.SampleBudget.QuadraticShadowSourceParametersSubgoal",
+    "statement_sha256": "3fcee7b90b42395c77911d0d194f4b4624a2e9711e39eea6dcbc12456fc648cb",
+    "note": "The explicit support and operator norm sample budgets in\n`QuadraticShadowSourceParametersSubgoal` give the stated simultaneous quadratic shadow error\nguarantee.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.cliffordBasisShadowChannelSubgoal": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.CliffordBasisShadowChannelSubgoalHuan",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/CliffordBasisShadowChannelSubgoalHuan.lean",
+    "statement": "theorem cliffordBasisShadowChannelSubgoal : Qatlib.Concepts.ShadowModels.ShadowChannel.CliffordBasisShadowChannelSubgoal",
+    "statement_sha256": "b63bc522f9aa44b47af3183aba07029c4a9f6ea9281e8160dcd3f5c50a89415e",
+    "note": "The corrected Clifford moment hypothesis yields both the actual basis shadow channel formula\nand unbiased reconstruction of observable expectations.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.cliffordBasisShadowNormSubgoal": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.CliffordBasisShadowNormSubgoalHuan",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/CliffordBasisShadowNormSubgoalHuan.lean",
+    "statement": "theorem cliffordBasisShadowNormSubgoal : Qatlib.Concepts.ShadowModels.ShadowChannel.CliffordBasisShadowNormSubgoal",
+    "statement_sha256": "e341ee90e10882d3ded08e6c2be0aa10e7ae20878150a5ec5c807e161a954d2c",
+    "note": "The stated third-moment identity gives the actual Born-weighted reconstruction second-moment\nbound `3 * re (trace (Oo * Oo))` for traceless Hermitian `Oo`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.clifford_actual_channel": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.CliffordBasisShadowChannelSubgoalHuan",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/CliffordBasisShadowChannelSubgoalHuan.lean",
+    "statement": "theorem clifford_actual_channel : ∀ (d : ℕ),\n  2 ≤ d →\n    ∀ (I : Type) [inst : Fintype I] [inst_1 : DecidableEq I]\n      (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist I)\n      (Uf : I → Qatlib.Foundations.PureStateMath.Operator d),\n      Qatlib.Concepts.ShadowModels.ShadowChannel.CliffordMomentHypothesisV2 d I μ Uf →\n        ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator d),\n          Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n            ∑ b,\n                ∑ i,\n                  (μ.prob i *\n                      (Qatlib.Concepts.ShadowModels.ShadowChannel.basisProjector b *\n                            (Uf i * ρ * Matrix.conjTranspose (Uf i))).trace.re) •\n                    (Matrix.conjTranspose (Uf i) * Qatlib.Concepts.ShadowModels.ShadowChannel.basisProjector b * Uf i) =\n              (1 / (↑d + 1)) • ρ + (1 / (↑d + 1)) • 1",
+    "statement_sha256": "14f6df8152fc873914a665a9324afcd5fb729eaf87b1a0e519e9a63f407208a8",
+    "note": "Under `CliffordMomentHypothesisV2` in dimension at least two, the actual Born-weighted sum\nof conjugated basis projectors is `(ρ + 1)/(d+1)`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.clifford_unbiased_of_actual_channel": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.CliffordBasisShadowChannelSubgoalHuan",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/CliffordBasisShadowChannelSubgoalHuan.lean",
+    "statement": "theorem clifford_unbiased_of_actual_channel : ∀ (d : ℕ) (I : Type) [inst : Fintype I] [DecidableEq I] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist I)\n  (Uf : I → Qatlib.Foundations.PureStateMath.Operator d),\n  (∀ (i : I), 0 < μ.prob i → Uf i ∈ 𝐔[Fin d]) →\n    ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator d),\n      Qatlib.Foundations.PureStateMath.IsDensityOperator ρ →\n        ∑ b,\n              ∑ i,\n                (μ.prob i *\n                    (Qatlib.Concepts.ShadowModels.ShadowChannel.basisProjector b *\n                          (Uf i * ρ * Matrix.conjTranspose (Uf i))).trace.re) •\n                  (Matrix.conjTranspose (Uf i) * Qatlib.Concepts.ShadowModels.ShadowChannel.basisProjector b * Uf i) =\n            (1 / (↑d + 1)) • ρ + (1 / (↑d + 1)) • 1 →\n          ∀ (O : Qatlib.Foundations.PureStateMath.Operator d),\n            ∑ b,\n                ∑ i,\n                  μ.prob i *\n                      (Qatlib.Concepts.ShadowModels.ShadowChannel.basisProjector b *\n                            (Uf i * ρ * Matrix.conjTranspose (Uf i))).trace.re *\n                    (O *\n                          ((↑d + 1) •\n                              (Matrix.conjTranspose (Uf i) *\n                                  Qatlib.Concepts.ShadowModels.ShadowChannel.basisProjector b *\n                                Uf i) -\n                            1)).trace.re =\n              (O * ρ).trace.re",
+    "statement_sha256": "30923170486e03384e623763f264b8009a67ce8c9cc90bba393b94b1542a0611",
+    "note": "If the actual basis measurement channel has the displayed depolarizing form, the\nreconstruction `(d+1) • Q - 1` is unbiased for the real expectation of every operator.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleAxisLeaf_eq": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleMeasurement",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleMeasurement.lean",
+    "statement": "theorem ensembleAxisLeaf_eq : ∀ {D : ℕ} (U : Qatlib.Foundations.PureStateMath.Operator D) (b : Fin D),\n  Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleAxisLeaf U b =\n    { operator := Matrix.conjTranspose U * Qatlib.Foundations.InstrumentCore.Measurement.Projector {b} * U,\n      accepted := true, queries := 0, gates := 2, measurements := 1, outcomes := [(D, ↑b)] }",
+    "statement_sha256": "2ebd6f87e4d6bf2721f9476d9fb2d16ad491310d5da93802a0f908af33cd14ed",
+    "note": "The leaf at basis outcome `b` has the conjugated projector operator, accepts, uses two gates\nand one measurement, and records `(D, b.val)`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleAxis_actual_leaves": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleMeasurement",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleMeasurement.lean",
+    "statement": "theorem ensembleAxis_actual_leaves : ∀ {D : ℕ} (U : Qatlib.Foundations.PureStateMath.Operator D),\n  Qatlib.Concepts.ShadowModels.ShadowChannel.observedKrausLeaves 1\n      (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleAxisProgram U) =\n    List.ofFn fun b =>\n      { operator := Matrix.conjTranspose U * Qatlib.Foundations.InstrumentCore.Measurement.Projector {b} * U,\n        accepted := true, queries := 0, gates := 2, measurements := 1, outcomes := [(D, ↑b)] }",
+    "statement_sha256": "7d0c85c69c6467bbacd9864b9801b4478e8bce50f114ad85912041a4f03757aa",
+    "note": "The observed basis-measurement circuit has one leaf per basis outcome, with operator `Uᴴ *\nProjector {b} * U`, two gates, one measurement, no queries, and the recorded outcome.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleFreshResourceCounts_spec": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleMeasurement",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleMeasurement.lean",
+    "statement": "theorem ensembleFreshResourceCounts_spec : ∀ {X : Type} {D : ℕ} (U : X → Qatlib.Foundations.PureStateMath.Operator D) {m : ℕ} (ω : Fin m → X × Fin D),\n  Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleFreshResourceCounts U ω = (m, 2 * m, m, 0)",
+    "statement_sha256": "965623d92570887fe6b3f89f927ef55017e70259f01d2487799d66ea5a7f2251",
+    "note": "A sequence of `m` ensemble records uses `m` fresh records, `2*m` gates, `m` measurements,\nand zero queries.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleInstrument_actual_branch": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleMeasurement",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleMeasurement.lean",
+    "statement": "theorem ensembleInstrument_actual_branch : ∀ {X : Type} [inst : Fintype X] {D : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (U : X → Qatlib.Foundations.PureStateMath.Operator D) (hU : ∀ (a : X), U a ∈ 𝐔[Fin D]) (o : X × Fin D)\n  (A : Qatlib.Foundations.PureStateMath.Operator D),\n  ((Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleInstrument p U hU).branch o) A =\n    ↑√(p.prob o.1) • (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleAxisLeaf (U o.1) o.2).operator * A *\n      Matrix.conjTranspose\n        (↑√(p.prob o.1) • (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleAxisLeaf (U o.1) o.2).operator)",
+    "statement_sha256": "27cb9c2c93cba43671914f4a9f6aa686b3da6c38710a7a136892327535d50283",
+    "note": "Each ensemble instrument branch is the Kraus action of the actual observed leaf operator\nscaled by the square root of its ensemble probability.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleInstrument_trace_branch": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleMeasurement",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleMeasurement.lean",
+    "statement": "theorem ensembleInstrument_trace_branch : ∀ {X : Type} [inst : Fintype X] {D : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (U : X → Qatlib.Foundations.PureStateMath.Operator D) (hU : ∀ (a : X), U a ∈ 𝐔[Fin D])\n  (ρ : Qatlib.Foundations.PureStateMath.Operator D) (o : X × Fin D),\n  Matrix.trace (((Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleInstrument p U hU).branch o) ρ) =\n    ↑(p.prob o.1) * (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U o * ρ).trace",
+    "statement_sha256": "6275e6e5262f22fd1338ef628c85e5e436dae063b2e6ef7e186d080d2417b006",
+    "note": "The trace of an ensemble instrument branch equals the ensemble probability times the Born\ntrace against its conjugated basis projector.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap_apply": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleMeasurement",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleMeasurement.lean",
+    "statement": "theorem ensembleMeasurementMap_apply : ∀ {X : Type} [inst : Fintype X] {D : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (U : X → Qatlib.Foundations.PureStateMath.Operator D) (A : Qatlib.Foundations.PureStateMath.Operator D),\n  (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p U) A =\n    ∑ o,\n      (↑(p.prob o.1) * (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U o * A).trace) •\n        Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U o",
+    "statement_sha256": "bc2ab78b47edb9c8b233c61aaeddbc6889e1e35ec3b11d36465f771c15f82228",
+    "note": "The ensemble measurement map evaluates to its defining weighted sum of trace-paired\nprojectors.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap_trace_adjoint": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleMeasurement",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleMeasurement.lean",
+    "statement": "theorem ensembleMeasurementMap_trace_adjoint : ∀ {X : Type} [inst : Fintype X] {D : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (U : X → Qatlib.Foundations.PureStateMath.Operator D) (A B : Qatlib.Foundations.PureStateMath.Operator D),\n  (A * (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p U) B).trace =\n    ((Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p U) A * B).trace",
+    "statement_sha256": "2a966b15629a1e0bc7da425b6bd55a0a88116c7db2a4e6270a08d8b12c501253",
+    "note": "The ensemble measurement map is symmetric for the bilinear trace pairing.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMedianOfMeansCounted_spec": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleShadows.lean",
+    "statement": "theorem ensembleMedianOfMeansCounted_spec : ∀ {X : Type} [inst : Fintype X] [DecidableEq X] (q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (f : X → ℝ)\n  {L K : ℕ} (ω : Fin K → Fin L → X),\n  (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMedianOfMeansCounted f ω).1 = q.medianOfMeans f ω ∧\n    (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMedianOfMeansCounted f ω).2.1 = K * L ∧\n      (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMedianOfMeansCounted f ω).2.2 ≤ K * K",
+    "statement_sha256": "7f7b4316c1fe9f9582f2090f0f0bd01f322d0d9534e7fd22ce5fafa2ff7c08c1",
+    "note": "The counted median equals `medianOfMeans`, records exactly `K*L` additions, and uses at most\n`K*K` sorting comparisons.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleSnapshot_reconstruction": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleShadows.lean",
+    "statement": "theorem ensembleSnapshot_reconstruction : ∀ {X : Type} [inst : Fintype X] {D : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (U : X → Qatlib.Foundations.PureStateMath.Operator D) (hU : ∀ (a : X), U a ∈ 𝐔[Fin D])\n  (hM : Function.Bijective ⇑(Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p U))\n  (ρ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  ∑ o,\n      ↑((Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleRecordLaw p U hU ρ hρ).prob o) •\n        Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleSnapshot p U hM o =\n    ρ",
+    "statement_sha256": "a4009bd8dcecd43d155de31911631de29647a271746b10b29d52312e8ebe93b3",
+    "note": "The probability-weighted mean of inverse snapshots reconstructs the input density operator.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.ensemble_grouped_actual_resources": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleMeasurement",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleMeasurement.lean",
+    "statement": "theorem ensemble_grouped_actual_resources : ∀ {X : Type} {D : ℕ} (U : X → Qatlib.Foundations.PureStateMath.Operator D) {L K : ℕ} (ω : Fin K → Fin L → X × Fin D),\n  ∑ b, (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleFreshResourceCounts U (ω b)).1 = K * L ∧\n    ∑ b, (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleFreshResourceCounts U (ω b)).2.1 = 2 * (K * L) ∧\n      ∑ b, (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleFreshResourceCounts U (ω b)).2.2.1 = K * L ∧\n        ∑ b, (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleFreshResourceCounts U (ω b)).2.2.2 = 0",
+    "statement_sha256": "e32918c6a00e302b8d93270ed5af4487340dc969421f02958bc75fe3d39d6342",
+    "note": "Across `K` groups of `L` ensemble records, the total fresh-record, gate, measurement, and\nquery counts are `K*L`, `2*(K*L)`, `K*L`, and zero.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.ensemble_shared_records_statistic_work": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleShadows.lean",
+    "statement": "theorem ensemble_shared_records_statistic_work : ∀ {X : Type} [inst : Fintype X] {D : ℕ} {Z : Type} [inst_1 : Fintype Z]\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (U : X → Qatlib.Foundations.PureStateMath.Operator D)\n  (hM : Function.Bijective ⇑(Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p U))\n  (hU : ∀ (a : X), U a ∈ 𝐔[Fin D]) (ρ : Qatlib.Foundations.PureStateMath.Operator D)\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (A : Z → Qatlib.Foundations.PureStateMath.Operator D)\n  {L K : ℕ} (ω : Fin K → Fin L → X × Fin D),\n  (∀ (z : Z),\n      (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMedianOfMeansCounted\n            (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleStatistic p U hM (A z)) ω).1 =\n        (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleRecordLaw p U hU ρ hρ).medianOfMeans\n          (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleStatistic p U hM (A z)) ω) ∧\n    ∑ z,\n          (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMedianOfMeansCounted\n                (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleStatistic p U hM (A z)) ω).2.1 =\n        Fintype.card Z * (K * L) ∧\n      ∑ z,\n          (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMedianOfMeansCounted\n                (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleStatistic p U hM (A z)) ω).2.2 ≤\n        Fintype.card Z * (K * K)",
+    "statement_sha256": "efffc4182271f7e97c9639aa08231044a5599657a8fb52123853e93a43494789",
+    "note": "On shared records, every counted observable estimate equals its median of means, total\nadditions equal `card Z * (K*L)`, and total comparisons are at most `card Z * (K*K)`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.ensemble_variance_le": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleShadows.lean",
+    "statement": "theorem ensemble_variance_le : ∀ {X : Type} [inst : Fintype X] {D : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (U : X → Qatlib.Foundations.PureStateMath.Operator D) (hU : ∀ (a : X), U a ∈ 𝐔[Fin D])\n  (hM : Function.Bijective ⇑(Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p U))\n  (ρ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (A : Qatlib.Foundations.PureStateMath.Operator D),\n  (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleRecordLaw p U hU ρ hρ).variance\n      (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleStatistic p U hM A) ≤\n    ‖Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMomentEffect p U hM (A - (Matrix.trace A / ↑D) • 1)‖",
+    "statement_sha256": "9acfe85955c6d8eca911cee5ac64b0acf68b1de8106877d286fcab22573fe783",
+    "note": "The variance of a snapshot statistic is bounded by the operator norm of the moment effect\nfor the operator with its normalized trace removed.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.finite_ensemble_actual_kraus_born": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleMeasurement",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleMeasurement.lean",
+    "statement": "theorem finite_ensemble_actual_kraus_born : ∀ (X : Type) [inst : Fintype X] (D : ℕ) (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (U : X → Qatlib.Foundations.PureStateMath.Operator D) (hU : ∀ (a : X), U a ∈ 𝐔[Fin D]),\n  ∑ o,\n        Matrix.conjTranspose (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleKraus p U o) *\n          Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleKraus p U o =\n      1 ∧\n    ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n      (o : X × Fin D),\n      (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleRecordLaw p U hU ρ hρ).prob o =\n        p.prob o.1 * (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleProjector U o * ρ).trace.re",
+    "statement_sha256": "358f23e45dce15eaf29fce28b0d9f4d1e44b3934452f997583fa09dee11e1bb6",
+    "note": "The finite ensemble Kraus family is complete, and each record has probability equal to its\nensemble weight times its Born probability, realizing the measurement model of\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.finite_ensemble_computed_variance_bound": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleShadows.lean",
+    "statement": "theorem finite_ensemble_computed_variance_bound : ∀ (X : Type) [inst : Fintype X] (D : ℕ) (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (U : X → Qatlib.Foundations.PureStateMath.Operator D) (hU : ∀ (a : X), U a ∈ 𝐔[Fin D])\n  (hM : Function.Bijective ⇑(Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p U))\n  (ρ A : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  Matrix.IsHermitian A →\n    have A0 := A - (Matrix.trace A / ↑D) • 1;\n    (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleRecordLaw p U hU ρ hρ).expect\n          (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleStatistic p U hM A) =\n        (A * ρ).trace.re ∧\n      (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleRecordLaw p U hU ρ hρ).variance\n          (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleStatistic p U hM A) ≤\n        ‖Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMomentEffect p U hM A0‖",
+    "statement_sha256": "65eaa700e3dcda8dbec2583469a66e1264f14908d306cba1e27bcb8604597054",
+    "note": "For a Hermitian observable, the ensemble statistic is unbiased and its variance is bounded\nby the norm of the centered moment effect, giving the variance estimate of [Huang, Kueng,\nand Preskill, Lemma 1][HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.finite_ensemble_inverse_snapshot_reconstruction": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleShadows.lean",
+    "statement": "theorem finite_ensemble_inverse_snapshot_reconstruction : ∀ (X : Type) [inst : Fintype X] (D : ℕ) (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (U : X → Qatlib.Foundations.PureStateMath.Operator D) (hU : ∀ (a : X), U a ∈ 𝐔[Fin D])\n  (hM : Function.Bijective ⇑(Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p U)),\n  (∀ (o : X × Fin D),\n      Matrix.IsHermitian (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleSnapshot p U hM o) ∧\n        Matrix.trace (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleSnapshot p U hM o) = 1) ∧\n    ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n      ∑ o,\n          ↑((Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleRecordLaw p U hU ρ hρ).prob o) •\n            Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleSnapshot p U hM o =\n        ρ",
+    "statement_sha256": "bc0b673fc336df6dc38fcc0c58de1e2761fe983de6ddd2c222d45a72de004da7",
+    "note": "Inverse ensemble snapshots are Hermitian with trace one, and their mean under the actual\nrecord law equals the density operator, as in [Huang, Kueng, and Preskill, Definition\n1][HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.finite_ensemble_measurement_channel_and_trace_adjoint": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleMeasurement",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleMeasurement.lean",
+    "statement": "theorem finite_ensemble_measurement_channel_and_trace_adjoint : ∀ (X : Type) [inst : Fintype X] (D : ℕ) (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (U : X → Qatlib.Foundations.PureStateMath.Operator D) (hU : ∀ (a : X), U a ∈ 𝐔[Fin D]),\n  (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleInstrument p U hU).forget.map =\n      Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p U ∧\n    (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p U) 1 = 1 ∧\n      ∀ (A B : Qatlib.Foundations.PureStateMath.Operator D),\n        (A * (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p U) B).trace =\n          ((Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p U) A * B).trace",
+    "statement_sha256": "084adb0b8300ecec8f1ab4cef63910b292c0dae3557406d70a6f2741f1232051",
+    "note": "The forgotten ensemble instrument is the unital measurement map, and that map is symmetric\nfor the trace pairing, as used in the shadow construction of [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.finite_ensemble_same_records_many_observables": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleShadows.lean",
+    "statement": "theorem finite_ensemble_same_records_many_observables : ∀ (X Z : Type) [inst : Fintype X] [inst_1 : Fintype Z] (D L K : ℕ)\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (U : X → Qatlib.Foundations.PureStateMath.Operator D)\n  (hU : ∀ (a : X), U a ∈ 𝐔[Fin D])\n  (hM : Function.Bijective ⇑(Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p U))\n  (ρ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (A : Z → Qatlib.Foundations.PureStateMath.Operator D) (ε : ℝ),\n  0 < L →\n    0 < K →\n      0 < ε →\n        (∀ (z : Z),\n            Matrix.IsHermitian (A z) ∧\n              4 *\n                  ‖Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMomentEffect p U hM\n                      (A z - (Matrix.trace (A z) / ↑D) • 1)‖ ≤\n                ↑L * ε ^ 2) →\n          ∑ ω with\n              ∃ z,\n                ε <\n                  |(Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleRecordLaw p U hU ρ hρ).medianOfMeans\n                        (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleStatistic p U hM (A z)) ω -\n                      (A z * ρ).trace.re|,\n              ∏ k, (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleRecordLaw p U hU ρ hρ).probOf (ω k) ≤\n            ↑(Fintype.card Z) * 3 ^ (K / 2) / 2 ^ K",
+    "statement_sha256": "3079357edbb8b098266aee090e9974e53381c5e9c4fa493505a4a2680de3b07d",
+    "note": "For positive block counts and tolerance, the stated centered moment-effect bounds give a\nshared-record simultaneous median failure probability at most `card Z * 3^(K/2) / 2^K`. This\nis a finite ensemble guarantee in the form of [Huang, Kueng, and Preskill, Theorem\n1][HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.finite_ensemble_second_moment_spectral_maximum": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/FiniteEnsembleShadows.lean",
+    "statement": "theorem finite_ensemble_second_moment_spectral_maximum : ∀ (X : Type) [inst : Fintype X] (D : ℕ) (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (U : X → Qatlib.Foundations.PureStateMath.Operator D) (hU : ∀ (a : X), U a ∈ 𝐔[Fin D])\n  (hM : Function.Bijective ⇑(Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMeasurementMap p U))\n  (A : Qatlib.Foundations.PureStateMath.Operator D),\n  0 < D →\n    Matrix.IsHermitian A →\n      Matrix.PosSemidef (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMomentEffect p U hM A) ∧\n        IsGreatest\n          {v |\n            ∃ ρ,\n              ∃ (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n                v =\n                  (Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleRecordLaw p U hU ρ hρ).expect fun o =>\n                    Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleStatistic p U hM A o ^ 2}\n          ‖Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleMomentEffect p U hM A‖",
+    "statement_sha256": "4cc862ec5ea4b4c314c8b4eda007faeed963513d713cef0624a0915f33502366",
+    "note": "In positive dimension, the moment effect of a Hermitian observable is positive semidefinite\nand its norm is the greatest second moment over all density states. This realizes the\nspectral shadow-norm characterization used in [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliFreshResourceCounts_spec": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliShadowStatistics",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/TensorPauliShadowStatistics.lean",
+    "statement": "theorem tensorPauliFreshResourceCounts_spec : ∀ (n L K : ℕ) (ω : Fin K → Fin L → Fin n → Fin 3 × Bool),\n  Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliFreshResourceCounts n L K ω =\n    (K * L, 2 * n * (K * L), n * (K * L), 0)",
+    "statement_sha256": "a444c76679e6bd1b65316f3238015ae270e6970c75bd82bb8b271cf30c1f9183",
+    "note": "A grouped tensor Pauli record uses `K * L` leaves, `2 * n * (K * L)` gates, `n * (K * L)`\nmeasurements, and zero queries.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliKraus_effect": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliRecords",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/TensorPauliRecords.lean",
+    "statement": "theorem tensorPauliKraus_effect : ∀ (n : ℕ) (o : Fin n → Fin 3 × Bool),\n  Matrix.conjTranspose (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliKraus n o) *\n      Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliKraus n o =\n    Qatlib.Concepts.PauliClifford.ExactRank.tensorPauliProduct n fun i =>\n      (1 / 3) • Qatlib.Concepts.ChannelTheory.Stinespring.PauliProjector (o i).1 (o i).2",
+    "statement_sha256": "4fe6a6ea766d81ee34ed8c2c1a892560dcebe40c0464697a9c6d097a7992d80b",
+    "note": "The effect of a tensor Pauli Kraus operator is the tensor product of the local Pauli\nprojectors scaled by one third.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw_axis_mass": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliRecords",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/TensorPauliRecords.lean",
+    "statement": "theorem tensorPauliLaw_axis_mass : ∀ (n : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (a : Fin n → Fin 3),\n  (∑ b, (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).prob fun i => (a i, b i)) = 1 / 3 ^ n",
+    "statement_sha256": "084aa74e1d115a55c6d60765bd0469ee91c67a3bd15b6ebfd54c9719907d5258",
+    "note": "Summing record probabilities over all signs at fixed axes gives `1 / 3^n`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue_mean": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliShadowStatistics",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/TensorPauliShadowStatistics.lean",
+    "statement": "theorem tensorPauliValue_mean : ∀ (n : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (w : Fin n → Option (Fin 3)),\n  (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).expect\n      (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue w) =\n    (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n w * ρ).trace.re",
+    "statement_sha256": "436f5b96e4e75006ed8d9ba5ff275eec1174565ff9a5fc781a432b01dbf75bb9",
+    "note": "The Pauli-word estimator has mean equal to the real part of the word's trace pairing with\nthe input state.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue_second_moment": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliShadowStatistics",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/TensorPauliShadowStatistics.lean",
+    "statement": "theorem tensorPauliValue_second_moment : ∀ (n : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (w : Fin n → Option (Fin 3)),\n  ((Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).expect fun o =>\n      Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue w o ^ 2) =\n    3 ^ Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWeight w",
+    "statement_sha256": "de0e6115c67c4c90b818c846711689851b6ea23796b217397f9d6871859ca4cb",
+    "note": "The second moment of the Pauli-word estimator is three to the number of nonidentity factors.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_actual_local_program": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliRecords",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/TensorPauliRecords.lean",
+    "statement": "theorem tensor_pauli_actual_local_program : ∀ (n : ℕ) (a : Fin n → Fin 3),\n  Qatlib.Concepts.AdversaryBounds.AdvDuality.observedWellFormed\n      (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliProgram n a) ∧\n    Qatlib.Concepts.ShadowModels.ShadowChannel.observedLeafCount\n          (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliProgram n a) =\n        2 ^ n ∧\n      Function.Bijective (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLeaf n a) ∧\n        ∀ (b : Qatlib.Foundations.PureStateMath.Reg n),\n          have leaf :=\n            Qatlib.Concepts.ShadowModels.ShadowChannel.observedLeaf 1\n              (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliProgram n a)\n              (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLeaf n a b);\n          (leaf.operator =\n              ↑√(3 ^ n) • Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliKraus n fun i => (a i, b i)) ∧\n            leaf.queries = 0 ∧ leaf.gates = 2 * n ∧ leaf.measurements = n ∧ leaf.accepted = true",
+    "statement_sha256": "ec2efb4e1b76235df3148b3d32b343134643a74493803c1967db6c8a1c521350",
+    "note": "The full local Pauli program is well formed with `2^n` leaves bijective with sign records;\neach leaf has the stated scaled Kraus operator, zero queries, `2*n` gates, `n` measurements,\nand acceptance. This realizes the measurement circuit of [Huang, Kueng, and Preskill,\nAlgorithm 1][HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_born_record_law": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliRecords",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/TensorPauliRecords.lean",
+    "statement": "theorem tensor_pauli_born_record_law : ∀ (n : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (o : Fin n → Fin 3 × Bool),\n  (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).prob o =\n      Qatlib.Concepts.AdaptiveCP.BranchTrace.instrumentProb\n        (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliInstrument n) ρ o ∧\n    (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).prob o =\n        3 ^ (-↑n) *\n          ((Qatlib.Concepts.ShadowModels.ShadowChannel.observedLeaf 1\n                      (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliProgram n fun i => (o i).1)\n                      (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLeaf n (fun i => (o i).1) fun i =>\n                        (o i).2)).operator *\n                  ρ *\n                Matrix.conjTranspose\n                  (Qatlib.Concepts.ShadowModels.ShadowChannel.observedLeaf 1\n                      (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliProgram n fun i => (o i).1)\n                      (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLeaf n (fun i => (o i).1) fun i =>\n                        (o i).2)).operator).trace.re ∧\n      ∀ (a : Fin n → Fin 3),\n        (∑ b, (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).prob fun i => (a i, b i)) = 1 / 3 ^ n",
+    "statement_sha256": "5d0262fb9c790ad1677fa39789109b139dd2cc759b71831344ad5b283833f295",
+    "note": "The tensor Pauli record probability equals both its instrument probability and `3^(-n)`\ntimes the corresponding circuit branch trace, and every axis choice has mass `1/3^n`. These\nidentities connect the records to [Huang, Kueng, and Preskill, Algorithm\n1][HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_fresh_born_and_cost": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliShadowStatistics",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/TensorPauliShadowStatistics.lean",
+    "statement": "theorem tensor_pauli_fresh_born_and_cost : ∀ (n L K : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (ω : Fin K → Fin L → Fin n → Fin 3 × Bool),\n  ∏ k,\n        ∏ l,\n          (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliKraus n (ω k l) * ρ *\n                Matrix.conjTranspose (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliKraus n (ω k l))).trace.re =\n      ∏ k, (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).probOf (ω k) ∧\n    ∑ k,\n          ∑ l,\n            (Qatlib.Concepts.ShadowModels.ShadowChannel.observedLeaf 1\n                (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliProgram n fun i => (ω k l i).1)\n                (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLeaf n (fun i => (ω k l i).1) fun i =>\n                  (ω k l i).2)).gates =\n        2 * n * (K * L) ∧\n      ∑ k,\n          ∑ l,\n            (Qatlib.Concepts.ShadowModels.ShadowChannel.observedLeaf 1\n                (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliProgram n fun i => (ω k l i).1)\n                (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLeaf n (fun i => (ω k l i).1) fun i =>\n                  (ω k l i).2)).measurements =\n        n * (K * L)",
+    "statement_sha256": "3a69b69578fd92543e6246696fc28201424b13158e00b339e98e30b18abd0e1b",
+    "note": "The product of the fresh-record Born probabilities equals the grouped record law, while the\ntotal gate and measurement counts are `2 * n * (K * L)` and `n * (K * L)`. See\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_kraus_complete": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliRecords",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/TensorPauliRecords.lean",
+    "statement": "theorem tensor_pauli_kraus_complete : ∀ (n : ℕ),\n  (∀ (o : Fin n → Fin 3 × Bool),\n      Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliKraus n o =\n        Qatlib.Foundations.PureStateMath.BornBridge.relabelGate (Qatlib.Foundations.PureStateMath.bitVecEquiv n)\n          (Qatlib.Concepts.PauliClifford.ExactRank.pauliProductRecordKraus o)) ∧\n    ∑ o,\n          Matrix.conjTranspose (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliKraus n o) *\n            Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliKraus n o =\n        1 ∧\n      ∀ (o : Fin n → Fin 3 × Bool) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)),\n        ((Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliInstrument n).branch o) ρ =\n          Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliKraus n o * ρ *\n            Matrix.conjTranspose (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliKraus n o)",
+    "statement_sha256": "0f8e85f7b130a53a3eea44116da405f53de08bd92305df0b92be3cd260070331",
+    "note": "Tensor Pauli Kraus operators are the reindexed product operators, satisfy completeness, and\ngive the stated instrument branch action, realizing the local measurement step of [Huang,\nKueng, and Preskill, Algorithm 1][HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_linear_observable_variance": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliShadowStatistics",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/TensorPauliShadowStatistics.lean",
+    "statement": "theorem tensor_pauli_linear_observable_variance : ∀ (n M : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (w : Fin M → Fin n → Option (Fin 3)) (c : Fin M → ℝ),\n  have f := fun o => ∑ j, c j * Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue (w j) o;\n  (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).expect f =\n      ((∑ j, ↑(c j) • Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n (w j)) * ρ).trace.re ∧\n    (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).variance f ≤\n      ↑M * ∑ j, c j ^ 2 * 3 ^ Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWeight (w j)",
+    "statement_sha256": "f3eaac2a7eea93317a49693e63b7b5de6309bc45ca23831857628055356458ee",
+    "note": "A real linear combination of Pauli-word estimators is unbiased for the corresponding\nobservable and has variance at most `M` times the sum of squared coefficients weighted by\nthe individual second moments. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_many_words_same_record_concentration": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliShadowStatistics",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/TensorPauliShadowStatistics.lean",
+    "statement": "theorem tensor_pauli_many_words_same_record_concentration : ∀ (n L K M : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (w : Fin M → Fin n → Option (Fin 3)) (ε : ℝ),\n  0 < L →\n    0 < K →\n      0 < ε →\n        (∀ (j : Fin M), 4 * 3 ^ Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWeight (w j) ≤ ↑L * ε ^ 2) →\n          have p := Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ;\n          ∑ ω with\n              ∃ j,\n                ε <\n                  |p.medianOfMeans (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue (w j)) ω -\n                      (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n (w j) * ρ).trace.re|,\n              ∏ k, p.probOf (ω k) ≤\n            ↑M * 3 ^ (K / 2) / 2 ^ K",
+    "statement_sha256": "85c6107cfdd95fa2810aa9a1dd47fe347c9205c487989058522ffea930ab3bea",
+    "note": "Under the stated block-size budgets, the probability that any of the `M` median-of-means\nestimates errs by more than `ε` is at most `M * 3 ^ (K / 2) / 2 ^ K`. See\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_snapshot_reconstructs_entangled_input": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliShadowStatistics",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/TensorPauliShadowStatistics.lean",
+    "statement": "theorem tensor_pauli_snapshot_reconstructs_entangled_input : ∀ (n : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  ∑ o,\n      ↑((Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).prob o) •\n        Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliSnapshot n o =\n    ρ",
+    "statement_sha256": "0732518d1c9c119684c64027313cf3429dd8205f65e66fb1973275728667179d",
+    "note": "The expectation of the tensor Pauli snapshot equals the input density operator, including\nentangled inputs. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_word_exact_moments": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliShadowStatistics",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/TensorPauliShadowStatistics.lean",
+    "statement": "theorem tensor_pauli_word_exact_moments : ∀ (n : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (w : Fin n → Option (Fin 3)),\n  (∀ (o : Fin n → Fin 3 × Bool),\n      Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue w o =\n        (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n w *\n              Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliSnapshot n o).trace.re) ∧\n    (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).expect\n          (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue w) =\n        (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n w * ρ).trace.re ∧\n      ((Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).expect fun o =>\n            Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue w o ^ 2) =\n          3 ^ Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWeight w ∧\n        (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).variance\n            (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue w) =\n          3 ^ Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWeight w -\n            (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n w * ρ).trace.re ^ 2",
+    "statement_sha256": "effe0daf1bee7319a018e0530cf6e0ffede556615f5f8022f7a4ffbbbcc11d1d",
+    "note": "The Pauli-word estimator agrees with the snapshot trace pairing, is unbiased, and has second\nmoment `3 ^ tensorPauliWeight w` and variance equal to that second moment minus the squared\nmean. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.pauliQuadraticVarianceSharpSubgoal": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.PauliQuadraticVarianceSharpSubgoalHuan",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/PauliQuadraticVarianceSharpSubgoalHuan.lean",
+    "statement": "theorem pauliQuadraticVarianceSharpSubgoal : Qatlib.Concepts.ShadowModels.ShadowVariance.PauliQuadraticVarianceSharpSubgoal",
+    "statement_sha256": "996a4153c345896b5478c347fe5ff1fbf4986aa148ca3349804c92de47d43fa6",
+    "note": "The sharp quadratic Pauli variance proposition holds for all supported rational Pauli pair\nobservables satisfying the norm lower bound.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.pauli_pair_endpoint_ledger": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.PauliPairRecords",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/PauliPairRecords.lean",
+    "statement": "theorem pauli_pair_endpoint_ledger : ∀ (n D q : ℕ) (ww : Fin D → Fin q → Qatlib.Concepts.ShadowModels.ShadowVariance.pauliPairWord n) (c : Fin D → Fin q → ℚ)\n  (S₁ S₂ : Fin D → Finset (Fin n)) (ε δ : ℝ),\n  (∀ (z : Fin D), 1 ≤ ‖Qatlib.Concepts.ShadowModels.ShadowVariance.pauliPairObservable n q (ww z) (c z)‖) →\n    0 < ε →\n      ε ≤ 1 →\n        0 < δ →\n          δ ≤ 1 →\n            0 < D →\n              have B :=\n                Finset.fold max 0\n                  (fun z =>\n                    4 ^ max (S₁ z).card (S₂ z).card *\n                      ‖Qatlib.Concepts.ShadowModels.ShadowVariance.pauliPairObservable n q (ww z) (c z)‖ ^ 2)\n                  Finset.univ;\n              have m := ⌈140 * B / ε ^ 2⌉₊;\n              have r := Nat.log 4 (8 * D * ⌈1 / δ⌉₊) + 1;\n              ∀ (ω : Fin (2 * r + 1) → Fin m → Fin n → Fin 3 × Bool),\n                Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliFreshResourceCounts n m (2 * r + 1) ω =\n                    ((2 * r + 1) * m, 2 * n * ((2 * r + 1) * m), n * ((2 * r + 1) * m), 0) ∧\n                  (∀ (z : Fin D),\n                      (Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowMedianCounted n m r\n                                (Qatlib.Concepts.ShadowModels.ShadowVariance.pauliPairObservable n q (ww z) (c z))\n                                ω).2.1 =\n                          2 * r + 1 ∧\n                        (Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowMedianCounted n m r\n                                (Qatlib.Concepts.ShadowModels.ShadowVariance.pauliPairObservable n q (ww z) (c z))\n                                ω).2.2 ≤\n                          (2 * r + 1) ^ 2) ∧\n                    ∀ (z : Fin D),\n                      ∑ b,\n                          (Qatlib.Concepts.ShadowModels.UStatBackend.pairUCounted\n                              (Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowKernel n\n                                (Qatlib.Concepts.ShadowModels.ShadowVariance.pauliPairObservable n q (ww z) (c z)))\n                              (ω b)).2 =\n                        (2 * r + 1) * m.choose 2",
+    "statement_sha256": "9d5b955e10b3a7178c30ce44df5ca304d989ca6d6243011b9461699afb805704",
+    "note": "For the specified group size and odd number of groups, fresh-record resources have the\ndisplayed exact counts, each counted median uses the stated number of groups and comparison\nbound, and pair evaluations total the number of groups times `m.choose 2`. See\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.quadratic_actual_symmetrization_and_kernel": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.QuadraticObservableShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/QuadraticObservableShadows.lean",
+    "statement": "theorem quadratic_actual_symmetrization_and_kernel : ∀ (n : ℕ) (O : Matrix (Fin (2 ^ n) × Fin (2 ^ n)) (Fin (2 ^ n) × Fin (2 ^ n)) ℂ)\n  (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)),\n  O.IsHermitian →\n    (Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticSymmetric O).IsHermitian ∧\n      (∀ (a b : Fin n → Fin 3 × Bool),\n          Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowKernel n O a b =\n            Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowKernel n O b a) ∧\n        (Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticSymmetric O *\n              Qatlib.Foundations.PureStateMath.TensorGate ρ ρ).trace =\n          (O * Qatlib.Foundations.PureStateMath.TensorGate ρ ρ).trace",
+    "statement_sha256": "df2f3ff255dcf55fe05c65d90cc23a06e6fb4a091cfa56d98c671156e613e0a4",
+    "note": "Symmetrization preserves Hermiticity, makes the shadow kernel symmetric, and preserves its\ntrace pairing with two identical input operators. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.quadratic_group_variance_source_budget": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.PauliPairRecords",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/PauliPairRecords.lean",
+    "statement": "theorem quadratic_group_variance_source_budget : ∀ (n m : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (O : Matrix (Fin (2 ^ n) × Fin (2 ^ n)) (Fin (2 ^ n) × Fin (2 ^ n)) ℂ),\n  O.IsHermitian →\n    ∀ (ε : ℝ),\n      0 < ε →\n        ε ≤ 1 →\n          2 ≤ m →\n            ↑m ≥\n                140 *\n                    max\n                      (Qatlib.Concepts.ShadowModels.UStatBackend.pairConditionalVariance\n                        (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ)\n                        (Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowKernel n O))\n                      √(Qatlib.Concepts.ShadowModels.UStatBackend.pairKernelVariance\n                          (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ)\n                          (Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowKernel n O)) /\n                  ε ^ 2 →\n              ∑ ω,\n                  (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).probOf ω *\n                    (Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowU n m O ω -\n                        (O * Qatlib.Foundations.PureStateMath.TensorGate ρ ρ).trace.re) ^\n                      2 ≤\n                ε ^ 2 / 34",
+    "statement_sha256": "7cbe5a4fa4ba4f104ed7f1c74e94b1183acbf87f461fce6f76ebc1ebd39fbb90",
+    "note": "The stated variance-based sample budget bounds the mean squared error of the quadratic\nshadow U-statistic by `ε ^ 2 / 34`. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.quadratic_same_born_records_many_observables": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.QuadraticObservableShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/QuadraticObservableShadows.lean",
+    "statement": "theorem quadratic_same_born_records_many_observables : ∀ (n m r : ℕ) (Z : Type) [inst : Fintype Z] (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (O : Z → Matrix (Fin (2 ^ n) × Fin (2 ^ n)) (Fin (2 ^ n) × Fin (2 ^ n)) ℂ) (ε : ℝ),\n  2 ≤ m →\n    0 < ε →\n      (∀ (z : Z),\n          (O z).IsHermitian ∧\n            16 *\n                (4 / ↑m * Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowFirstMoment n ρ hρ (O z) +\n                  4 / ↑m ^ 2 * Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowPairMoment n ρ hρ (O z)) ≤\n              ε ^ 2) →\n        ∑ ω with\n            ∃ z,\n              ε <\n                |Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowMedian n m r (O z) ω -\n                    (O z * Qatlib.Foundations.PureStateMath.TensorGate ρ ρ).trace.re|,\n            ∏ b, (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).probOf (ω b) ≤\n          ↑(Fintype.card Z) * 2 ^ (2 * r + 1) * (1 / 16) ^ (r + 1)",
+    "statement_sha256": "645ba8748d72a30341e0ca7514d78c44c4d4a8c6dba690042c389cbcb0ac2be7",
+    "note": "Under the stated moment budgets, the probability that any observable's median estimate\nexceeds error `ε` is at most the number of observables times `2 ^ (2 * r + 1) * (1 / 16) ^\n(r + 1)`. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.quadratic_shadow_actual_quantum_and_pair_ledger": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.QuadraticObservableShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/QuadraticObservableShadows.lean",
+    "statement": "theorem quadratic_shadow_actual_quantum_and_pair_ledger : ∀ (n m r : ℕ) (O : Matrix (Fin (2 ^ n) × Fin (2 ^ n)) (Fin (2 ^ n) × Fin (2 ^ n)) ℂ)\n  (ω : Fin (2 * r + 1) → Fin m → Fin n → Fin 3 × Bool),\n  Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliFreshResourceCounts n m (2 * r + 1) ω =\n      ((2 * r + 1) * m, 2 * n * ((2 * r + 1) * m), n * ((2 * r + 1) * m), 0) ∧\n    ∑ b,\n        (Qatlib.Concepts.ShadowModels.UStatBackend.pairUCounted\n            (Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowKernel n O) (ω b)).2 =\n      (2 * r + 1) * m.choose 2",
+    "statement_sha256": "ea33b12fd5e96d4db389c1144d25ab758cef85444189b0a9172ee6f3bf67135c",
+    "note": "Grouped quadratic shadow estimation has the displayed fresh-record resource counts and uses\n`(2 * r + 1) * m.choose 2` pair-kernel evaluations. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.quadratic_shadow_actual_u_unbiased": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.QuadraticObservableShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/QuadraticObservableShadows.lean",
+    "statement": "theorem quadratic_shadow_actual_u_unbiased : ∀ (n m : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (O : Matrix (Fin (2 ^ n) × Fin (2 ^ n)) (Fin (2 ^ n) × Fin (2 ^ n)) ℂ),\n  2 ≤ m →\n    O.IsHermitian →\n      ∑ ω,\n          (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).probOf ω *\n            Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowU n m O ω =\n        (O * Qatlib.Foundations.PureStateMath.TensorGate ρ ρ).trace.re",
+    "statement_sha256": "a3f5bf9c3e2c67392ae56c08e046329267d749584603b045e73b1688d9896dfb",
+    "note": "With at least two records, the quadratic shadow U-statistic is unbiased for the real trace\npairing of a Hermitian observable with two copies of the state. See\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.quadratic_shadow_computed_moments_and_variance": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.QuadraticObservableShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/QuadraticObservableShadows.lean",
+    "statement": "theorem quadratic_shadow_computed_moments_and_variance : ∀ (n m : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (O : Matrix (Fin (2 ^ n) × Fin (2 ^ n)) (Fin (2 ^ n) × Fin (2 ^ n)) ℂ),\n  2 ≤ m →\n    O.IsHermitian →\n      have μ := (O * Qatlib.Foundations.PureStateMath.TensorGate ρ ρ).trace.re;\n      ∑ ω,\n          (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).probOf ω *\n            (Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowU n m O ω - μ) ^ 2 ≤\n        4 / ↑m * Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowFirstMoment n ρ hρ O +\n          4 / ↑m ^ 2 * Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowPairMoment n ρ hρ O",
+    "statement_sha256": "0ec0e4261c8e30e92ca95c91453c85eb46b9bb66e15a94793c137950c240746c",
+    "note": "The quadratic shadow mean squared error is at most `4 / m` times\n`quadraticShadowFirstMoment` plus `4 / m ^ 2` times `quadraticShadowPairMoment`. See\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.quadratic_shadow_exact_covariance_from_same_records": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.QuadraticObservableShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/QuadraticObservableShadows.lean",
+    "statement": "theorem quadratic_shadow_exact_covariance_from_same_records : ∀ (n m : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (O : Matrix (Fin (2 ^ n) × Fin (2 ^ n)) (Fin (2 ^ n) × Fin (2 ^ n)) ℂ),\n  2 ≤ m →\n    O.IsHermitian →\n      have p := Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ;\n      have h := Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowKernel n O;\n      have μ := (O * Qatlib.Foundations.PureStateMath.TensorGate ρ ρ).trace.re;\n      ∑ ω, p.probOf ω * (Qatlib.Concepts.ShadowModels.ShadowVariance.quadraticShadowU n m O ω - μ) ^ 2 =\n        4 * ↑(m - 2) / (↑m * ↑(m - 1)) * Qatlib.Concepts.ShadowModels.UStatBackend.pairConditionalVariance p h +\n          2 / (↑m * ↑(m - 1)) * Qatlib.Concepts.ShadowModels.UStatBackend.pairKernelVariance p h",
+    "statement_sha256": "8ffa85db0853799eeb938cac86815449a09f3426aa1b1dd37e432e15a1ca9c37",
+    "note": "For a symmetric quadratic shadow kernel and `m ≥ 2`, the mean squared error equals the\nconditional variance weighted by `4 * (m - 2) / (m * (m - 1))` plus the kernel variance\nweighted by `2 / (m * (m - 1))`. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.sparse_pauli_exact_energy_variance_and_bound": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.SparsePauliCovariance",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/SparsePauliCovariance.lean",
+    "statement": "theorem sparse_pauli_exact_energy_variance_and_bound : ∀ (n m : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (w : Fin m → Fin n → Option (Fin 3)) (c : Fin m → ℚ),\n  have μ := (Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliObservable w c * ρ).trace.re;\n  have p := Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ;\n  p.expect (Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliValue w c) = μ ∧\n    p.variance (Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliValue w c) =\n        ∑ j, ∑ l, ↑(c j) * ↑(c l) * Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliMoment ρ (w j) (w l) -\n          μ ^ 2 ∧\n      p.variance (Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliValue w c) ≤\n        ∑ j,\n          ∑ l,\n            |↑(c j)| * |↑(c l)| *\n              if Qatlib.Concepts.ShadowModels.ShadowVariance.pauliWordsCompatible (w j) (w l) then\n                3 ^ Qatlib.Concepts.ShadowModels.ShadowVariance.pauliWordOverlap (w j) (w l)\n              else 0",
+    "statement_sha256": "9d4555bb3723a899b3e329407f52ef31bdc7d148333412189949fd109eb4a433",
+    "note": "A sparse Pauli estimator is unbiased, its variance is the coefficient-weighted cross-moment\nsum minus the squared mean, and its variance is bounded by the displayed\nabsolute-coefficient overlap sum. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.sparse_pauli_many_energies_same_record_accuracy": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.SparsePauliCovariance",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/SparsePauliCovariance.lean",
+    "statement": "theorem sparse_pauli_many_energies_same_record_accuracy : ∀ (n m d L : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (w : Fin d → Fin m → Fin n → Option (Fin 3))\n  (c : Fin d → Fin m → ℚ) (ε : ℝ),\n  0 < L →\n    0 < ε →\n      have p := Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ;\n      (p.probEvent fun ω =>\n          ∃ a,\n            ε <\n              |(∑ i, Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliValue (w a) (c a) (ω i)) / ↑L -\n                  (Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliObservable (w a) (c a) * ρ).trace.re|) ≤\n        (∑ a,\n            ∑ j,\n              ∑ l,\n                |↑(c a j)| * |↑(c a l)| *\n                  if Qatlib.Concepts.ShadowModels.ShadowVariance.pauliWordsCompatible (w a j) (w a l) then\n                    3 ^ Qatlib.Concepts.ShadowModels.ShadowVariance.pauliWordOverlap (w a j) (w a l)\n                  else 0) /\n          (↑L * ε ^ 2)",
+    "statement_sha256": "42f1a741a9c0a02f6fbd655e27ff9b6e96eea980cefbdaeba23c6a231cbf2ee1",
+    "note": "The probability that any sparse Pauli sample mean exceeds error `ε` is bounded by the sum of\nits coefficient-overlap variance bounds divided by `L * ε ^ 2`. See\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.tensor_pauli_actual_cross_moment": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.SparsePauliCovariance",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/SparsePauliCovariance.lean",
+    "statement": "theorem tensor_pauli_actual_cross_moment : ∀ (n : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (u v : Fin n → Option (Fin 3)),\n  ((Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).expect fun o =>\n      Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue u o *\n        Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue v o) =\n    Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliMoment ρ u v",
+    "statement_sha256": "2b0d46e1da6798638e93e795c1c5cdd3acbeedc9a84d326e752448341c208248",
+    "note": "The cross moment of two tensor Pauli-word estimators equals `sparsePauliMoment`. See\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.tensor_purity_actual_pair_kernel_and_mean": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.QuadraticPauliShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/QuadraticPauliShadows.lean",
+    "statement": "theorem tensor_purity_actual_pair_kernel_and_mean : ∀ (n : ℕ) (a b : Fin n → Fin 3 × Bool),\n  Qatlib.Concepts.ShadowModels.ShadowVariance.tensorPurityKernel n a b =\n      (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliSnapshot n a *\n            Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliSnapshot n b).trace.re ∧\n    Qatlib.Concepts.ShadowModels.ShadowVariance.tensorPurityKernel n a b =\n        ↑(∏ i,\n            (1 +\n                if (a i).1 = (b i).1 then (9 * if (a i).2 = true then 1 else -1) * if (b i).2 = true then 1 else -1\n                else 0) /\n              2) ∧\n      ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n        (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n        Qatlib.Concepts.ShadowModels.UStatBackend.pairKernelMean\n            (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ)\n            (Qatlib.Concepts.ShadowModels.ShadowVariance.tensorPurityKernel n) =\n          (ρ * ρ).trace.re",
+    "statement_sha256": "686621d946cd432bf07e559fd4249c25dba707edb7e83fa2638e5dea40d5db53",
+    "note": "The purity kernel equals both the snapshot trace pairing and the explicit rational product\nformula, and its mean under independent Pauli records is the state's purity. See\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.tensor_purity_derived_moment_and_variance_bounds": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.QuadraticPauliShadows",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/QuadraticPauliShadows.lean",
+    "statement": "theorem tensor_purity_derived_moment_and_variance_bounds : ∀ (n m : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  2 ≤ m →\n    have p := Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ;\n    Qatlib.Concepts.ShadowModels.UStatBackend.pairConditionalVariance p\n          (Qatlib.Concepts.ShadowModels.ShadowVariance.tensorPurityKernel n) ≤\n        5 ^ n ∧\n      Qatlib.Concepts.ShadowModels.UStatBackend.pairKernelVariance p\n            (Qatlib.Concepts.ShadowModels.ShadowVariance.tensorPurityKernel n) ≤\n          25 ^ n ∧\n        ∑ ω, p.probOf ω * (Qatlib.Concepts.ShadowModels.ShadowVariance.tensorPurityU n ω - (ρ * ρ).trace.re) ^ 2 ≤\n          4 * 5 ^ n / ↑m + 2 * 25 ^ n / (↑m * ↑(m - 1))",
+    "statement_sha256": "b60cea8ef0b473b77165252920067f45642a4e98523909663282607c2e9458ac",
+    "note": "The purity kernel has conditional variance at most `5 ^ n` and kernel variance at most `25 ^\nn`; for `m ≥ 2`, the U-statistic mean squared error satisfies the displayed bound with\ncoefficients `4 / m` and `2 / (m * (m - 1))`. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.tensor_purity_real_mixed_consumer_and_work_count": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.ShadowPurityConsumers",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/ShadowPurityConsumers.lean",
+    "statement": "theorem tensor_purity_real_mixed_consumer_and_work_count : ∀ (L K : ℕ) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ((1 / 2) • 1)),\n  2 ≤ L →\n    Qatlib.Concepts.ShadowModels.UStatBackend.pairKernelMean\n          (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw 1 ((1 / 2) • 1) hρ)\n          (Qatlib.Concepts.ShadowModels.ShadowVariance.tensorPurityKernel 1) =\n        1 / 2 ∧\n      ∀ (ω : Fin K → Fin L → Fin 1 → Fin 3 × Bool),\n        ∑ k,\n              (Qatlib.Concepts.ShadowModels.UStatBackend.pairUCounted\n                  (Qatlib.Concepts.ShadowModels.ShadowVariance.tensorPurityKernel 1) (ω k)).2 =\n            K * L.choose 2 ∧\n          Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliFreshResourceCounts 1 L K ω =\n            (K * L, 2 * (K * L), K * L, 0)",
+    "statement_sha256": "2c55dd52a2a176f34756a59af68b44dfb01c6ce6430ad13bab50c29586d40e88",
+    "note": "For the maximally mixed qubit, the purity kernel mean is one half, grouped pair evaluations\ntotal `K * L.choose 2`, and fresh-record resources have the displayed counts. See\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.ShadowVariance.tensor_purity_same_born_records_median_bound": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.ShadowPurityConsumers",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowVariance/ShadowPurityConsumers.lean",
+    "statement": "theorem tensor_purity_same_born_records_median_bound : ∀ (n L r : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (ε : ℝ),\n  2 ≤ L →\n    0 < ε →\n      16 * (4 * 5 ^ n / ↑L + 2 * 25 ^ n / (↑L * ↑(L - 1))) ≤ ε ^ 2 →\n        have p := Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ;\n        ∑ ω with\n            ε < |Qatlib.Concepts.ShadowModels.ShadowVariance.tensorPurityMedian n L (2 * r + 1) ω - (ρ * ρ).trace.re|,\n            ∏ k, p.probOf (ω k) ≤\n          2 ^ (2 * r + 1) * (1 / 16) ^ (r + 1)",
+    "statement_sha256": "3c47092fcd92a00d01f114aff311894033048eb93e5c17405bd643786ee369c2",
+    "note": "Under the stated group-size and variance budget, the odd-group purity median exceeds error\n`ε` with probability at most `2 ^ (2 * r + 1) * (1 / 16) ^ (r + 1)`. See\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.UStatBackend.finite_pair_u_statistic_actual_value_and_count": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.UStatBackend.FinitePairUStatistic",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/UStatBackend/FinitePairUStatistic.lean",
+    "statement": "theorem finite_pair_u_statistic_actual_value_and_count : ∀ (X : Type) (m : ℕ) (h : X → X → ℝ) (ω : Fin m → X),\n  (Qatlib.Concepts.ShadowModels.UStatBackend.pairUCounted h ω).1 =\n      Qatlib.Concepts.ShadowModels.UStatBackend.pairUStatistic h ω ∧\n    (Qatlib.Concepts.ShadowModels.UStatBackend.pairUCounted h ω).2 = m.choose 2",
+    "statement_sha256": "338e1f42795f61af1750a2d450c67dced240262d4ff83817873be77e2b9b162c",
+    "note": "The counted pair evaluator returns `pairUStatistic` and performs exactly `m.choose 2` kernel\nevaluations. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.UStatBackend.finite_pair_u_statistic_exact_variance": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.UStatBackend.FinitePairUStatistic",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/UStatBackend/FinitePairUStatistic.lean",
+    "statement": "theorem finite_pair_u_statistic_exact_variance : ∀ (X : Type) [inst : Fintype X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (m : ℕ) (h : X → X → ℝ),\n  2 ≤ m →\n    (∀ (x y : X), h x y = h y x) →\n      ∑ ω,\n          p.probOf ω *\n            (Qatlib.Concepts.ShadowModels.UStatBackend.pairUStatistic h ω -\n                Qatlib.Concepts.ShadowModels.UStatBackend.pairKernelMean p h) ^\n              2 =\n        4 * ↑(m - 2) / (↑m * ↑(m - 1)) * Qatlib.Concepts.ShadowModels.UStatBackend.pairConditionalVariance p h +\n          2 / (↑m * ↑(m - 1)) * Qatlib.Concepts.ShadowModels.UStatBackend.pairKernelVariance p h",
+    "statement_sha256": "1b80f845b964c1ade08f617a88fc2db40dce32a6b2a2f695b1988a920f91fcd4",
+    "note": "For a symmetric kernel and `m ≥ 2`, the pair U-statistic variance is `4 * (m - 2) / (m * (m\n- 1))` times the conditional variance plus `2 / (m * (m - 1))` times the kernel variance.\nSee [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.UStatBackend.finite_pair_u_statistic_unbiased": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.UStatBackend.FinitePairUStatistic",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/UStatBackend/FinitePairUStatistic.lean",
+    "statement": "theorem finite_pair_u_statistic_unbiased : ∀ (X : Type) [inst : Fintype X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (m : ℕ) (h : X → X → ℝ),\n  2 ≤ m →\n    ∑ ω, p.probOf ω * Qatlib.Concepts.ShadowModels.UStatBackend.pairUStatistic h ω =\n      Qatlib.Concepts.ShadowModels.UStatBackend.pairKernelMean p h",
+    "statement_sha256": "1c2bf63da920bc74810082749bd6bbf2eceba14cb8d03bbac1afea2fb501321d",
+    "note": "For `m ≥ 2`, the pair U-statistic has expectation equal to the pair-kernel mean. See\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.UStatBackend.higher_u_asymmetric_unbiased_and_empty": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.UStatBackend.OrderedHigherUStatistic",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/UStatBackend/OrderedHigherUStatistic.lean",
+    "statement": "theorem higher_u_asymmetric_unbiased_and_empty : ∀ (X : Type) [inst : Fintype X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (m r : ℕ) (h : List X → ℝ),\n  r ≤ m →\n    ∑ ω, p.probOf ω * (Qatlib.Concepts.ShadowModels.UStatBackend.higherUCounted m r h ω).1 =\n        Qatlib.Concepts.ShadowModels.UStatBackend.higherUMean p r h ∧\n      ∀ (omega : Fin m → X), (Qatlib.Concepts.ShadowModels.UStatBackend.higherUCounted m 0 h omega).2 = 1",
+    "statement_sha256": "f9f632f51b4b5b59220d15125c226c645d8fdacdf1aae0af74d6bae588e5ccad",
+    "note": "For `r ≤ m`, the ordered higher U-statistic is unbiased without a symmetry assumption on the\nkernel; the order-zero evaluator performs one kernel evaluation. See\n[HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.UStatBackend.higher_u_ordered_enumeration_and_cost": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.UStatBackend.OrderedHigherUStatistic",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/UStatBackend/OrderedHigherUStatistic.lean",
+    "statement": "theorem higher_u_ordered_enumeration_and_cost : ∀ (m r : ℕ),\n  (Qatlib.Concepts.ShadowModels.UStatBackend.higherUTuples m r).Nodup ∧\n    (Qatlib.Concepts.ShadowModels.UStatBackend.higherUTuples m r).length = m.descFactorial r ∧\n      (∀ (xs : List (Fin m)),\n          xs ∈ Qatlib.Concepts.ShadowModels.UStatBackend.higherUTuples m r ↔ xs.length = r ∧ xs.Nodup) ∧\n        ∀ (X : Type) (h : List X → ℝ) (ω : Fin m → X),\n          (Qatlib.Concepts.ShadowModels.UStatBackend.higherUCounted m r h ω).2 = m.descFactorial r ∧\n            (Qatlib.Concepts.ShadowModels.UStatBackend.higherUCounted m r h ω).1 =\n              (List.map (fun xs => h (List.map ω xs))\n                    (Qatlib.Concepts.ShadowModels.UStatBackend.higherUTuples m r)).sum /\n                ↑(m.descFactorial r)",
+    "statement_sha256": "1446eb1d9286dd1034d71669c2a1b8f82568b09a89d5662caff94fd44209bf19",
+    "note": "The tuple list enumerates exactly the duplicate-free lists of length `r`, has no duplicates\nand length `m.descFactorial r`, and the counted evaluator returns their normalized kernel\nsum with that exact evaluation count.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.UStatBackend.higher_u_overlap_covariance_and_variance": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.UStatBackend.OrderedHigherUStatistic",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/UStatBackend/OrderedHigherUStatistic.lean",
+    "statement": "theorem higher_u_overlap_covariance_and_variance : ∀ (X : Type) [inst : Fintype X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (m r : ℕ) (h : List X → ℝ)\n  (B : ℝ),\n  0 < m →\n    r ≤ m →\n      0 ≤ B →\n        (∀ (xs : List X), xs.length = r → |h xs| ≤ B) →\n          ∑ ω,\n              p.probOf ω *\n                ((Qatlib.Concepts.ShadowModels.UStatBackend.higherUCounted m r h ω).1 -\n                    Qatlib.Concepts.ShadowModels.UStatBackend.higherUMean p r h) ^\n                  2 ≤\n            4 * ↑r ^ 2 * B ^ 2 / ↑m",
+    "statement_sha256": "5e90dce99fadcb26d7e119d6fa3d516ff2a108a681dcccdfc9bff6e6d34de804",
+    "note": "For positive `m`, `r ≤ m`, and a kernel bounded by `B`, the higher U-statistic mean squared\nerror is at most `4 * r ^ 2 * B ^ 2 / m`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.UStatBackend.separable_u_actual_dynamic_program_injection_sum": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.UStatBackend.SeparableUDynamic",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/UStatBackend/SeparableUDynamic.lean",
+    "statement": "theorem separable_u_actual_dynamic_program_injection_sum : ∀ (m r : ℕ) (v : Fin m → Fin r → ℚ),\n  Qatlib.Concepts.ShadowModels.UStatBackend.separableUDP v Finset.univ = ∑ f, ∏ j, v (f j) j",
+    "statement_sha256": "dab37a4c866211423058dc6776f3938c02c319f2849d856518736751253f4a98",
+    "note": "The full-subset dynamic-programming value equals the sum of separable products over\nembeddings of all `r` positions into the `m` samples. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.UStatBackend.separable_u_actual_fold_work": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.UStatBackend.SeparableUDynamic",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/UStatBackend/SeparableUDynamic.lean",
+    "statement": "theorem separable_u_actual_fold_work : ∀ (m r : ℕ) (v : Fin m → Fin r → ℚ),\n  (Qatlib.Concepts.ShadowModels.UStatBackend.separableURun v).2 =\n      Qatlib.Concepts.ShadowModels.UStatBackend.separableUWork m r ∧\n    Qatlib.Concepts.ShadowModels.UStatBackend.separableUWork m r = m * r * 2 ^ (r - 1) ∧\n      (r = 0 → Qatlib.Concepts.ShadowModels.UStatBackend.separableUWork m r = 0)",
+    "statement_sha256": "6b3a72e1c31567c879783a4eedd2110288e3c68384be724a04a1aa766139411c",
+    "note": "The actual update count is independent of the sample values and equals `m * r * 2 ^ (r -\n1)`, with zero updates when `r = 0`. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.UStatBackend.separable_u_actual_pauli_moment_consumer": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.UStatBackend.SeparableUDynamicConsumers",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/UStatBackend/SeparableUDynamicConsumers.lean",
+    "statement": "theorem separable_u_actual_pauli_moment_consumer : ∀ (n m r q : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (w : Fin r → Fin q → Fin n → Option (Fin 3))\n  (c : Fin r → Fin q → ℚ),\n  r ≤ m →\n    ∑ ω,\n        (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).probOf ω *\n          ↑(Qatlib.Concepts.ShadowModels.UStatBackend.separableUValue fun i j =>\n              (Qatlib.Concepts.ShadowModels.FairBitRecords.localSparseSampleCounted (w j) (c j) (ω i)).1) =\n      ∏ j, (Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliObservable (w j) (c j) * ρ).trace.re",
+    "statement_sha256": "f7d94d81e2c90f4a51fe8731cf03e0f69c636b70bad33ccc292cadfb46a5a150",
+    "note": "For `r ≤ m`, applying the separable U-statistic to sparse Pauli samples is unbiased for the\nproduct of the `r` real observable expectations. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Concepts.ShadowModels.UStatBackend.separable_u_fresh_unbiased_consumer": {
+    "module": "Qatlib.Concepts.Information.Statistics.ShadowModels.UStatBackend.SeparableUDynamic",
+    "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/UStatBackend/SeparableUDynamic.lean",
+    "statement": "theorem separable_u_fresh_unbiased_consumer : ∀ (X : Type) [inst : Fintype X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (m r : ℕ)\n  (h : Fin r → X → ℚ),\n  r ≤ m →\n    ∑ ω, p.probOf ω * ↑(Qatlib.Concepts.ShadowModels.UStatBackend.separableUValue fun i j => h j (ω i)) =\n      ∏ j, ∑ x, p.prob x * ↑(h j x)",
+    "statement_sha256": "dbdce793c8e649240ec910ec6bdc80dc4f32ae46448221c172b4d55084d3dc03",
+    "note": "For `r ≤ m`, the separable U-statistic has expectation equal to the product of the `r`\nindividual factor means. See [HuangKuengPreskill2020].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.FiniteStats.BornEstimator.contextOverlap_psd": {
+    "module": "Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.ContextOverlap",
+    "file": "Qatlib/Foundations/Information/Statistics/FiniteStats/BornEstimator/ContextOverlap.lean",
+    "statement": "theorem contextOverlap_psd : ∀ {V : Type u_1} {K : Type u_2} [Fintype V] [inst : DecidableEq V] [inst_1 : Fintype K] (C : K → Finset V) (q : K → ℝ),\n  (∀ (k : K), 0 ≤ q k) → (Qatlib.Foundations.FiniteStats.BornEstimator.contextOverlap C q).PosSemidef",
+    "statement_sha256": "111ec77185ff18dcaa290ae651bbb413d6c5c3151b51550f0135846bcdb3c1e7",
+    "note": "The overlap matrix formed by summing context indicator outer products with nonnegative\nweights is positive semidefinite; this is the overlap Gram matrix used in [XuEtAl2026].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.FiniteStats.BornEstimator.contextPOVM_marginal": {
+    "module": "Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.JointApparatus",
+    "file": "Qatlib/Foundations/Information/Statistics/FiniteStats/BornEstimator/JointApparatus.lean",
+    "statement": "theorem contextPOVM_marginal : ∀ {V : Type u_1} {d : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype d]\n  [inst_3 : DecidableEq d] (S : V → HermitianMat d ℂ) (hS : ∀ (i : V), ↑(S i) * ↑(S i) = 1)\n  (I :\n    Qatlib.Foundations.GraphFraction.CoverLP.Context (Qatlib.Foundations.FiniteStats.BornEstimator.commutationGraph S))\n  (i : V),\n  ∑ s,\n      Qatlib.Foundations.FiniteStats.BornEstimator.contextSign S I i s •\n        (Qatlib.Foundations.FiniteStats.BornEstimator.contextPOVM S hS I).mats s =\n    if i ∈ ↑I then S i else 0",
+    "statement_sha256": "91afad303e9b7d41ad782c7bf0324b7bf84d980bdb11ba1955f232a3572585e6",
+    "note": "The signed marginal of the context POVM equals the observable inside the context and zero\noutside it, implementing the joint-measurement marginal used in [XuEtAl2026].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.FiniteStats.BornEstimator.contextSign_square": {
+    "module": "Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.JointApparatus",
+    "file": "Qatlib/Foundations/Information/Statistics/FiniteStats/BornEstimator/JointApparatus.lean",
+    "statement": "theorem contextSign_square : ∀ {V : Type u_1} {d : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype d]\n  (S : V → HermitianMat d ℂ)\n  (I :\n    Qatlib.Foundations.GraphFraction.CoverLP.Context (Qatlib.Foundations.FiniteStats.BornEstimator.commutationGraph S))\n  (i : V) (s : Fin (Fintype.card V) → Bool),\n  Qatlib.Foundations.FiniteStats.BornEstimator.contextSign S I i s ^ 2 = if i ∈ ↑I then 1 else 0",
+    "statement_sha256": "60dacb9fd9a3d49ec84b64febd93647a818d32e70d490f86e8e64aa735f0fa9f",
+    "note": "The square of a context sign equals the indicator of context membership.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.FiniteStats.BornEstimator.measurementScore_le_stateValue": {
+    "module": "Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.MeasurementScore",
+    "file": "Qatlib/Foundations/Information/Statistics/FiniteStats/BornEstimator/MeasurementScore.lean",
+    "statement": "theorem measurementScore_le_stateValue : ∀ {d : Type u_1} {V : Type u_2} {Ω : Type u_3} [inst : Fintype d] [inst_1 : DecidableEq d] [Nonempty d]\n  [inst_3 : Fintype V] [inst_4 : Fintype Ω] (S : V → HermitianMat d ℂ) (w : V → ℝ),\n  (∀ (i : V), 0 ≤ w i) →\n    ∀ (K : Set (MState d)) (P : POVM Ω d),\n      (∀ (s : Ω) (hne : P.mats s ≠ 0),\n          Qatlib.Foundations.FiniteStats.BornEstimator.normalizedEffect (P.mats s) ⋯ hne ∈ K) →\n        Qatlib.Foundations.FiniteStats.BornEstimator.measurementScore S w P ≤\n          Qatlib.Foundations.FiniteStats.BornEstimator.stateScoreValue S w K",
+    "statement_sha256": "af41a057192705f5e85f56d3eae417da4e4241fd25da316bdba16b671deee050",
+    "note": "For nonnegative observable weights, a POVM's measurement score is at most the supremal score\nover `K` if every nonzero normalized effect lies in `K`; this is the normalized-effect\ncomparison in [XuEtAl2026].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.FiniteStats.BornEstimator.weighted_contextOverlap_psd": {
+    "module": "Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.ContextOverlap",
+    "file": "Qatlib/Foundations/Information/Statistics/FiniteStats/BornEstimator/ContextOverlap.lean",
+    "statement": "theorem weighted_contextOverlap_psd : ∀ {V : Type u_1} {K : Type u_2} [Fintype V] [inst : DecidableEq V] [inst_1 : Fintype K] (C : K → Finset V) (q : K → ℝ),\n  (∀ (k : K), 0 ≤ q k) →\n    ∀ (a : V → ℝ),\n      (Matrix.of fun i j => a i * a j * Qatlib.Foundations.FiniteStats.BornEstimator.contextOverlap C q i j).PosSemidef",
+    "statement_sha256": "13ab6e688d93e40298d46400132eaae2442675758bddb82fddcc53305c2d9729",
+    "note": "Vertex weighting preserves positivity when the context weights are\nnonnegative [Bhatia2007].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.GraphFraction.CoverLP.attained_power_strategy": {
+    "module": "Qatlib.Foundations.Discrete.Graphs.GraphFraction.CoverLP.PowerAllocation",
+    "file": "Qatlib/Foundations/Discrete/Graphs/GraphFraction/CoverLP/PowerAllocation.lean",
+    "statement": "theorem attained_power_strategy : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V) (c : V → ℝ),\n  (∀ (i : V), c i ≠ 0) →\n    have C := ∑ i, |c i| ^ (2 / 3);\n    have a := fun i => |c i| ^ (2 / 3) / C;\n    0 < Qatlib.Foundations.GraphFraction.CoverLP.coverValue G a ∧\n      ∃\n        q ∈\n          Qatlib.Foundations.ProbabilityCore.SimplexWeights.weights ℝ\n            (Qatlib.Foundations.GraphFraction.CoverLP.Context G),\n        (∀ (i : V), 0 < Qatlib.Foundations.GraphFraction.CoverLP.coverage G q i) ∧\n          (∀ (i : V),\n              a i / Qatlib.Foundations.GraphFraction.CoverLP.coverValue G a ≤\n                Qatlib.Foundations.GraphFraction.CoverLP.coverage G q i) ∧\n            (∑ i, |c i| / √(Qatlib.Foundations.GraphFraction.CoverLP.coverage G q i)) ^ 2 ≤\n              Qatlib.Foundations.GraphFraction.CoverLP.coverValue G a * C ^ 3",
+    "statement_sha256": "b8b85103a0a162655fb1364012babc1cac6dd3505d5adb908ebe2f90281003c0",
+    "note": "For nonzero coefficients on a nonempty finite vertex type, demands proportional to `|c\ni|^(2/3)` possess a positive cover value and a context distribution with positive coverages\nmeeting the normalized demands. Its squared sum of `|c i|/√(coverage G q i)` is at most the\ncover value times `(∑ i, |c i|^(2/3))³`.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.GraphFraction.CoverLP.optimal_weighted_rate": {
+    "module": "Qatlib.Foundations.Discrete.Graphs.GraphFraction.CoverLP.WeightedRate",
+    "file": "Qatlib/Foundations/Discrete/Graphs/GraphFraction/CoverLP/WeightedRate.lean",
+    "statement": "theorem optimal_weighted_rate : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) (a : V → ℝ),\n  (∀ (i : V), 0 ≤ a i) →\n    ∀ (i0 : V),\n      0 < a i0 →\n        0 < Qatlib.Foundations.GraphFraction.CoverLP.coverValue G a ∧\n          ∃\n            q ∈\n              Qatlib.Foundations.ProbabilityCore.SimplexWeights.weights ℝ\n                (Qatlib.Foundations.GraphFraction.CoverLP.Context G),\n            (∀ (i : V),\n                1 / Qatlib.Foundations.GraphFraction.CoverLP.coverValue G a * a i ≤\n                  Qatlib.Foundations.GraphFraction.CoverLP.coverage G q i) ∧\n              ∀\n                r ∈\n                  Qatlib.Foundations.ProbabilityCore.SimplexWeights.weights ℝ\n                    (Qatlib.Foundations.GraphFraction.CoverLP.Context G),\n                ∀ (T : ℝ),\n                  (∀ (i : V), T * a i ≤ Qatlib.Foundations.GraphFraction.CoverLP.coverage G r i) →\n                    T ≤ 1 / Qatlib.Foundations.GraphFraction.CoverLP.coverValue G a",
+    "statement_sha256": "b84d2fb0f54f0a141f01c0e48673e064c43e26bf3be9c6e881cb8376943e3b3c",
+    "note": "For nonnegative demands with at least one positive entry, the cover value is positive and a\ncontext distribution attains reciprocal-cover coverage rate; no context distribution attains\na larger rate. This is the weighted fractional-cover sampling characterization in\n[XuEtAl2026].",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.SpectralForms.MomentGram.active_means_eq": {
+    "module": "Qatlib.Foundations.Operator.Spectrum.SpectralForms.MomentGram.SymmetricMap",
+    "file": "Qatlib/Foundations/Operator/Spectrum/SpectralForms/MomentGram/SymmetricMap.lean",
+    "statement": "theorem active_means_eq : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] (p : D → ℝ),\n  (∀ (i : D), 0 ≤ p i) →\n    ∀ (H : Matrix D D ℂ),\n      Qatlib.Foundations.SpectralForms.MomentGram.activeNodes (Qatlib.Foundations.SpectralForms.MomentGram.pairMean p)\n          (Qatlib.Foundations.SpectralForms.MomentGram.pairWeight p H) =\n        Qatlib.Foundations.SpectralForms.MomentGram.activeMeans p H",
+    "statement_sha256": "9a041d07a82b5c4c0b5c475e5fdd716cc850e29193a95100a48a8d9eaf2db8be",
+    "note": "The distinct effective pair means of the generator are exactly the support\nneeded for positive definiteness of the population moment matrix.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.SpectralForms.MomentGram.excess_det_zero": {
+    "module": "Qatlib.Foundations.Operator.Spectrum.SpectralForms.MomentGram.SymmetricMap",
+    "file": "Qatlib/Foundations/Operator/Spectrum/SpectralForms/MomentGram/SymmetricMap.lean",
+    "statement": "theorem excess_det_zero : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] (p : D → ℝ),\n  (∀ (i : D), 0 ≤ p i) →\n    ∀ (H : Matrix D D ℂ) (n : ℕ),\n      (Qatlib.Foundations.SpectralForms.MomentGram.activeMeans p H).card < n →\n        (Matrix.of fun i j => Qatlib.Foundations.SpectralForms.MomentGram.sourceMoment p H (↑i + ↑j + 1)).det = 0",
+    "statement_sha256": "f48f6d32706cca781137df00952c9b61335d7cd571b23ebdbfa8bbb0256e4ed5",
+    "note": "Above the nonzero active spectrum the population moment determinant\nvanishes, even when the underlying density operator has full rank.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.SpectralForms.MomentGram.moment_spectral": {
+    "module": "Qatlib.Foundations.Operator.Spectrum.SpectralForms.MomentGram.SymmetricMap",
+    "file": "Qatlib/Foundations/Operator/Spectrum/SpectralForms/MomentGram/SymmetricMap.lean",
+    "statement": "theorem moment_spectral : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] (p : D → ℝ) (H : Matrix D D ℂ) (k : ℕ),\n  Qatlib.Foundations.SpectralForms.MomentGram.sourceMoment p H k =\n    Qatlib.Foundations.SpectralForms.MomentGram.moment (Qatlib.Foundations.SpectralForms.MomentGram.pairMean p)\n      (fun t => Complex.normSq (Qatlib.Foundations.SpectralForms.MomentGram.commSource p H t.1 t.2)) k",
+    "statement_sha256": "41677bbb1a7a4b39b7922b3ac15f6eabeaf2bbdb1707d36243db27771acec57a",
+    "note": "The iterated matrix-and-trace definition agrees with the spectral sum.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.SpectralForms.MomentGram.orbit_indep_iff": {
+    "module": "Qatlib.Foundations.Operator.Spectrum.SpectralForms.MomentGram.SymmetricMap",
+    "file": "Qatlib/Foundations/Operator/Spectrum/SpectralForms/MomentGram/SymmetricMap.lean",
+    "statement": "theorem orbit_indep_iff : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] (p : D → ℝ),\n  (∀ (i : D), 0 ≤ p i) →\n    ∀ (H : Matrix D D ℂ) (n : ℕ),\n      (LinearIndependent ℝ fun a =>\n          (Qatlib.Foundations.SpectralForms.MomentGram.symmMap p)^[↑a]\n            (Qatlib.Foundations.SpectralForms.MomentGram.commSource p H)) ↔\n        n ≤ (Qatlib.Foundations.SpectralForms.MomentGram.activeMeans p H).card",
+    "statement_sha256": "e522a60a4c74d502afc2e171102e7a63903b009fb5fa3c376402bc32d4bef5c5",
+    "note": "The actual iterates of i[ρ,H] are independent precisely through the\nnumber of distinct active pair means in the spectrum of the density matrix.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.SpectralForms.MomentGram.order_le_sums": {
+    "module": "Qatlib.Foundations.Operator.Spectrum.SpectralForms.MomentGram.SymmetricMap",
+    "file": "Qatlib/Foundations/Operator/Spectrum/SpectralForms/MomentGram/SymmetricMap.lean",
+    "statement": "theorem order_le_sums : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] (p : D → ℝ),\n  (∀ (i : D), 0 ≤ p i) →\n    ∀ (H : Matrix D D ℂ) (n : ℕ),\n      (LinearIndependent ℝ fun a =>\n          (Qatlib.Foundations.SpectralForms.MomentGram.symmMap p)^[↑a]\n            (Qatlib.Foundations.SpectralForms.MomentGram.commSource p H)) →\n        n ≤ (Finset.image (fun t => p t.1 + p t.2) {t | p t.1 ≠ p t.2}).card",
+    "statement_sha256": "42f4a241e19de611ccd2d30e45c731dcef538c2247ce20ccbff1e70dddff8c3e",
+    "note": "The number of independent Krylov iterates is bounded by\nthe number of distinct undivided pair sums from unequal eigenvalues.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.SpectralForms.MomentGram.source_pd_iff": {
+    "module": "Qatlib.Foundations.Operator.Spectrum.SpectralForms.MomentGram.SymmetricMap",
+    "file": "Qatlib/Foundations/Operator/Spectrum/SpectralForms/MomentGram/SymmetricMap.lean",
+    "statement": "theorem source_pd_iff : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] (p : D → ℝ),\n  (∀ (i : D), 0 ≤ p i) →\n    ∀ (H : Matrix D D ℂ) (n : ℕ),\n      (Matrix.of fun i j => Qatlib.Foundations.SpectralForms.MomentGram.sourceMoment p H (↑i + ↑j + 1)).PosDef ↔\n        n ≤\n          (Qatlib.Foundations.SpectralForms.MomentGram.activeNodes\n              (Qatlib.Foundations.SpectralForms.MomentGram.pairMean p)\n              (Qatlib.Foundations.SpectralForms.MomentGram.pairWeight p H)).card",
+    "statement_sha256": "5a0e85d3ce7cde071a778a71f341784d6f1f42a355ff62a1e2d455067fa79b11",
+    "note": "The population Hankel matrix is positive definite exactly up to the\nnumber of distinct supported eigenvalue means, including for singular states.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.TensorRegisters.SwapReadout.actual_born_overlap": {
+    "module": "Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout",
+    "file": "Qatlib/Foundations/Information/States/TensorRegisters/SwapReadout.lean",
+    "statement": "theorem actual_born_overlap : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (u v : I → ℂ),\n  Qatlib.Foundations.TensorRegisters.SwapReadout.outcomeWeight u v false -\n      Qatlib.Foundations.TensorRegisters.SwapReadout.outcomeWeight u v true =\n    Complex.normSq (star u ⬝ᵥ v)",
+    "statement_sha256": "d6fcc7824a083c65216da860c862547bb71cb59b226bb8f131a3249caba94359",
+    "note": "The false control outcome weight minus the true control outcome weight equals the squared\nmodulus of the input inner product.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.TensorRegisters.SwapReadout.circuit_unitary": {
+    "module": "Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout",
+    "file": "Qatlib/Foundations/Information/States/TensorRegisters/SwapReadout.lean",
+    "statement": "theorem circuit_unitary : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I],\n  Qatlib.Foundations.TensorRegisters.SwapReadout.circuit ∈ Matrix.unitaryGroup (Bool × I × I) ℂ",
+    "statement_sha256": "9e699da6a90b9babe3c25ed24b90b6680292ae96cf79dc7d89dbee7c9a2517a7",
+    "note": "The swap-test circuit matrix is unitary.",
+    "note_source": "docstring"
+  },
+  "Qatlib.Foundations.TensorRegisters.SwapReadout.controlledSwap_apply": {
+    "module": "Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout",
+    "file": "Qatlib/Foundations/Information/States/TensorRegisters/SwapReadout.lean",
+    "statement": "theorem controlledSwap_apply : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (ψ : Bool × I × I → ℂ) (b : Bool) (i j : I),\n  Qatlib.Foundations.TensorRegisters.SwapReadout.controlledSwap.mulVec ψ (b, i, j) =\n    if b = true then ψ (true, j, i) else ψ (false, i, j)",
+    "statement_sha256": "155f6cb854218c4bc677c4957eb53911ebd2b458c8085032e7eae6f3b3a15d24",
+    "note": "A controlled swap exchanges the two data indices on the true control branch and preserves\nthem on the false branch.",
+    "note_source": "docstring"
+  }
+}

@@ -91,10 +91,342 @@
       "id": "c008",
       "locator": "Physical pp. 3–4 §II Eqs. (6)–(10) and pp. 9–10 §VI Eqs. (42)–(45)",
       "statement": "For each fixed finite measurement, target and estimator the single-shot score is bounded. Compare independent-sample mean and median of means in error and confidence scaling, retaining the range or shadow-norm dependence and possible dimension dependence. Count outcomes from copies, without inferring a universal elementary-gate implementation cost."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c009",
+      "locator": "Physical pp. 6–8 §§IV–V Eqs. (22)–(37), pp. 16–18 Appendix E, and pp. 18–19 Appendix F",
+      "statement": "Bound canonical averaged variance using the inverse-frame spectrum and trace constraints. For statewise variance identify the positive weighted second-moment effect A, its operator-norm bound, and the rank-one 3-design moment contraction including the worst-case bounds. Distinguish exact trace identities from numerical comparisons."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c010",
+      "locator": "Physical pp. 14–16 Appendix D Eqs. (D1)–(D22), with §IV tight-frame formulas",
+      "statement": "For the stated weighted rank-one measurements relate tightness to the complex projective 2-design condition through the Choi reshuffling, compute the inverse/canonical snapshots and establish the isospectral average error and equality bounds with the stated rank weights."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "id": "c011",
+      "locator": "Physical pp. 3–4 §II Eqs. (6)–(10) and pp. 9–10 §VI Eqs. (42)–(45)",
+      "statement": "For each fixed finite measurement, target and estimator the single-shot score is bounded. Compare independent-sample mean and median of means in error and confidence scaling, retaining the range or shadow-norm dependence and possible dimension dependence. Count outcomes from copies, without inferring a universal elementary-gate implementation cost."
     }
   ],
   "summary": "Complete Lean 4 formalization of shadow tomography on general measurement frames (2301.13229v3), extending the locked Qatlib 5d52b36c core: constructs an explicit d²-element Hermitian orthonormal basis and proves superoperator trace identities for weighted and inverse frames (Eqs. (A3), (A7), (G7)), general rescaled dual frames and Loewner optimality of the MSE superoperator C_ρ^opt = F_ρ⁻¹ - P(ρ) ≤ C_ρ across all dual frames (Eqs. (10)–(13), Apps. A, B, G), physical POVM identities F_ρ(ρ) = I and F_ρ⁻¹(I) = ρ (Eq. (A4)), and canonical maximally-mixed frame splitting F_{I/d} = d Π_I + F̃_{I/d} (Eqs. (14)–(15), (23)–(24), (A8)–(A11)). Proves the repaired Appendix C scalar-observable duality for every nonzero observable O ≠ 0 while preserving the Erratum e001 zero-observable boundary witness at O = 0, proves minimum-variance optimality (Eqs. (C9)–(C10)), and machine-checks the Appendix H.3 single-qubit minimal IC-POVM example (Eqs. (H5)–(H12)). Proves the Appendix D Choi/partial-transpose equivalence between tight rank-1 IC-POVMs and weighted complex projective 2-designs (Eqs. (17)–(19), (D1)–(D14)), effect-purity bounds ℘ ∈ [1/d, 1] and Tr(F_{I/d}) ≤ d², Cauchy–Schwarz inverse-trace bounds Tr(F_{I/d}⁻¹) ≥ 1/d + (d² - 1)²/(d² ℘ - d) ≥ d² + d - 1, and the universal isospectral state-MSE lower bound E_ρ ≥ d² + d - 1 - Tr(ρ²) across all state-independent duals (Eqs. (16), (D15)–(D22)). Derives §IV & Appendices E–F isospectral and doubly-averaged observable variance, Rayleigh spectral bounds, the exact moment upper bound λ₁ ≤ λ₁* (Eqs. (26), (E15)–(E16)), tight rank-1 exact scaling ([2/3, 1] for projectors, Θ(d) for Paulis, exact ratio d²/(d - 1)), §V state-dependent A-operator bounds and weighted 3-design exact non-averaged variance (Eq. (36)) with worst-case bound Var[ô | ρ] ≤ Tr(O²) + 2 λ_max(O²) ≤ 3 Tr(O²) (Eq. (37)). Establishes §VI covariant 2-design HKP equivalence F_{I/d} = d M and shadow-norm identity (Eqs. (38)–(45)), instantiates concrete zero-axiom 24-element Clifford and 6-outcome single-qubit MUB 3-design witnesses, and proves §II single-shot boundedness (Eqs. (6)–(8)), Chebyshev and shared-record median-of-means dimension-independent multi-observable copy complexity (medianShotBudget M (3 B) ε δ), and an ancilla-free circuit/resource ledger.",
-  "relations": [],
+  "relations": [
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [1], author bibliography key paris2004lectures.",
+      "target": "ext:GenFrameShad23:1"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [2], author bibliography key teo2015introduction.",
+      "target": "ext:GenFrameShad23:2"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [3], author bibliography key dariano2003quantum.",
+      "target": "ext:GenFrameShad23:3"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [4], author bibliography key james2001measurement.",
+      "target": "ext:GenFrameShad23:4"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [5], author bibliography key MPS.",
+      "target": "external:quantum-atlas-ai/QatlibQuantumManyBody/MatrixProd07"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [6], author bibliography key lowe2022lower.",
+      "target": "ext:GenFrameShad23:6"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [7], author bibliography key guctua2020fast.",
+      "target": "ext:GenFrameShad23:7"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [8], author bibliography key kueng2014low.",
+      "target": "ext:GenFrameShad23:8"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [9], author bibliography key haah2016sample.",
+      "target": "ext:GenFrameShad23:9"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [10], author bibliography key morris2021quantum.",
+      "target": "ext:GenFrameShad23:10"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [11], author bibliography key gebhart2023learning.",
+      "target": "ext:GenFrameShad23:11"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [12], author bibliography key aaronson2018shadow.",
+      "target": "ShadowTomoAar18"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [13], author bibliography key huang2019predicting.",
+      "target": "ext:GenFrameShad23:13"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [14], author bibliography key huang2020predicting.",
+      "target": "ClassShadows20"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [15], author bibliography key elben2022review.",
+      "target": "ext:GenFrameShad23:15"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [16], author bibliography key kliesch2021theory.",
+      "target": "ext:GenFrameShad23:16"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [17], author bibliography key nguyen2022optimising.",
+      "target": "GenMeasShad22"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [18], author bibliography key acharya2021informationally.",
+      "target": "IcPovmShad21"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [19], author bibliography key scott2006tight.",
+      "target": "ext:GenFrameShad23:19"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [20], author bibliography key dariano2007optimal.",
+      "target": "ext:GenFrameShad23:20"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [21], author bibliography key perinotti2007optimal.",
+      "target": "ext:GenFrameShad23:21"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [22], author bibliography key ferrie2008frame.",
+      "target": "ext:GenFrameShad23:22"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [23], author bibliography key zhu2014quantum.",
+      "target": "ext:GenFrameShad23:23"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [24], author bibliography key perez2022mutually.",
+      "target": "ext:GenFrameShad23:24"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [25], author bibliography key fuchs2017sic.",
+      "target": "ext:GenFrameShad23:25"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [26], author bibliography key stricker2022experimental.",
+      "target": "ext:GenFrameShad23:26"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [27], author bibliography key garcia2021learning.",
+      "target": "ext:GenFrameShad23:27"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [28], author bibliography key casazza2013introduction.",
+      "target": "ext:GenFrameShad23:28"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [29], author bibliography key casazza2015brief.",
+      "target": "ext:GenFrameShad23:29"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [30], author bibliography key zhu2011quantum.",
+      "target": "ext:GenFrameShad23:30"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [31], author bibliography key zhu2012phdthesis.",
+      "target": "ext:GenFrameShad23:31"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [32], author bibliography key zhu2014tomographic.",
+      "target": "ext:GenFrameShad23:32"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [33], author bibliography key watrous2018theory.",
+      "target": "ext:GenFrameShad23:33"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [34], author bibliography key christensen2003introduction.",
+      "target": "ext:GenFrameShad23:34"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [35], author bibliography key eldar2002optimal.",
+      "target": "ext:GenFrameShad23:35"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [36], author bibliography key bisio2009.",
+      "target": "ext:GenFrameShad23:36"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [37], author bibliography key helsen2022thrifty.",
+      "target": "ThriftyShadow22"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [38], author bibliography key devroye2016sub.",
+      "target": "ext:GenFrameShad23:38"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [39], author bibliography key minsker2023efficient.",
+      "target": "ext:GenFrameShad23:39"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [43], author bibliography key roy2007weighted.",
+      "target": "ext:GenFrameShad23:43"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [44], author bibliography key tran2022measuring.",
+      "target": "ext:GenFrameShad23:44"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [45], author bibliography key collins2003moments.",
+      "target": "ext:GenFrameShad23:45"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [46], author bibliography key collins2022weingarten.",
+      "target": "ext:GenFrameShad23:46"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [47], author bibliography key durt2010mutually.",
+      "target": "ext:GenFrameShad23:47"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [48], author bibliography key kueng2015qubit.",
+      "target": "ext:GenFrameShad23:48"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [49], author bibliography key webb2015clifford.",
+      "target": "external:quantum-atlas-ai/QatlibQuantumCircuits/Clifford3Des15"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [50], author bibliography key dariano2004informationally.",
+      "target": "ext:GenFrameShad23:50"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [51], author bibliography key matthews2009distinguishability.",
+      "target": "ext:GenFrameShad23:51"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [52], author bibliography key guerini2021quasiprobabilistic.",
+      "target": "ext:GenFrameShad23:52"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [53], author bibliography key garcia2022virtual.",
+      "target": "ext:GenFrameShad23:53"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [54], author bibliography key suprano2021dynamical.",
+      "target": "ext:GenFrameShad23:54"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [55], author bibliography key suprano2021enhanced.",
+      "target": "ext:GenFrameShad23:55"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [56], author bibliography key zia2023regression.",
+      "target": "ext:GenFrameShad23:56"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [57], author bibliography key suprano2023experimental.",
+      "target": "ext:GenFrameShad23:57"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [58], author bibliography key innocenti2023potential.",
+      "target": "ext:GenFrameShad23:58"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [59], author bibliography key Tsang2019.",
+      "target": "ext:GenFrameShad23:59"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [60], author bibliography key Suzuki2019a.",
+      "target": "ext:GenFrameShad23:60"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [61], author bibliography key Gandhari2022.",
+      "target": "CvShadowPrec22"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [62], author bibliography key Becker2022a.",
+      "target": "CvShadowTom22"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [63], author bibliography key boyd2004convex.",
+      "target": "ext:GenFrameShad23:63"
+    },
+    {
+      "kind": "cites",
+      "note": "Physical pp. 21–23, printed ref. [64], author bibliography key lukens2020bayesian.",
+      "target": "BayesianShad20"
+    }
+  ],
   "supplemental_results": [],
   "errata": [
     {
@@ -123,6 +455,18 @@
         {
           "fqn": "QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.scalar_unbiased_exists_dual_of_ne_zero",
           "file": "QatlibClassicalShadows/Papers/GenFrameShad23/FrameOperatorsAndDuals.lean"
+        },
+        {
+          "file": "QatlibClassicalShadows/Papers/GenFrameShad23/MainResults/ZeroObservable.lean",
+          "fqn": "Qatlib.Papers.GenFrameShad23.MainResults.split_scalar_informationally_complete"
+        },
+        {
+          "file": "QatlibClassicalShadows/Papers/GenFrameShad23/MainResults/ZeroObservable.lean",
+          "fqn": "Qatlib.Papers.GenFrameShad23.MainResults.split_scalar_born_probability"
+        },
+        {
+          "file": "QatlibClassicalShadows/Papers/GenFrameShad23/MainResults/ZeroObservable.lean",
+          "fqn": "Qatlib.Papers.GenFrameShad23.MainResults.zero_observable_score_boundary"
         }
       ],
       "repair": {
@@ -774,6 +1118,118 @@
         "c003"
       ],
       "note": "§IV Eq. (26) & App. E Eq. (E16): existence of unit-spread worst-case traceless observable achieving Var/V_d ≥ 1/λ₁* - (P - 1/d)/(d² - 1)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "Qatlib.Papers.GenFrameShad23.MainResults.born_weighted_dual"
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "Qatlib.Papers.GenFrameShad23.MainResults.split_scalar_born_probability"
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "Qatlib.Papers.GenFrameShad23.MainResults.split_scalar_identity_is_density"
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "Qatlib.Papers.GenFrameShad23.MainResults.split_scalar_informationally_complete"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "Qatlib.Papers.GenFrameShad23.MainResults.weighted_dual_coefficient"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "Qatlib.Papers.GenFrameShad23.MainResults.weighted_dual_reconstruct"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "Qatlib.Papers.GenFrameShad23.MainResults.weighted_dual_second_moment"
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "Qatlib.Papers.GenFrameShad23.MainResults.zero_observable_score_boundary"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.finite_ensemble_measurement_channel_and_trace_adjoint",
+      "note": "For a finite probability-weighted unitary ensemble, forgetting the label gives the measurement map, which fixes the identity and is trace self-adjoint."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.finite_ensemble_actual_kraus_born",
+      "note": "The complete instrument gives p(U) times the Born probability of the conjugated basis projector."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.ensembleInstrument_actual_branch",
+      "note": "Each instrument branch acts by a weighted leaf of the rotate, measure and undo program."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.finite_ensemble_inverse_snapshot_reconstruction",
+      "note": "Bijectivity of the finite measurement map gives trace-one Hermitian snapshots with the required expectation."
+    },
+    {
+      "claims": [
+        "c009",
+        "c004"
+      ],
+      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.finite_ensemble_second_moment_spectral_maximum",
+      "note": "The worst second moment equals the positive moment-effect norm for a finite invertible ensemble and Hermitian observable."
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.finite_ensemble_same_records_many_observables",
+      "note": "For a finite unitary ensemble with bijective map, K independent groups of L records give failure at most |Z|·3^⌊K/2⌋/2^K when Lε² dominates four times each centered moment-effect norm."
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.ensemble_grouped_actual_resources",
+      "note": "The grouped record implementation has K·L fresh records and K·L measurements. The extra implementation-specific gates are outside the paper's sample claim."
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.ensemble_variance_le",
+      "note": "For the finite physical record law the snapshot variance is at most the norm of the centered moment effect."
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "Qatlib.Concepts.MonteCarloMean.FinDistBounds.quarter_median_confidence",
+      "note": "For a finite record law and score, 4 Var ≤ Lε² and K ≥ 8 log(1/δ) suffice for median failure at most δ. Use the ensemble variance bound for the shadow scores."
     }
   ],
   "coverage_claims": {

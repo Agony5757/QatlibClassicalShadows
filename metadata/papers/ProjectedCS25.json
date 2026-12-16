@@ -125,16 +125,71 @@
       "id": "c013",
       "locator": "PDF pp. 13-14, Appendix D and Appendix E, Lemmas 2-3",
       "statement": "Proof of Theorem 4: the TT-SVD truncation is quasi-optimal, Lemma 2 bounds the tensor-product perturbation, and the MPO net of Lemma 3 has covering number at most ((4n + eps)/eps)^{4 n D^2}."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "id": "c014",
+      "locator": "PDF p. 5, Eqs. (15)-(18), Theorem 4",
+      "statement": "MPO states of bond dimension D have covering number log N_eps(X) = O(4^n D^2 log((4^n + eps)/eps)); the TT-SVD plus simplex estimator rho_MPO-PCS satisfies ||rho_MPO-PCS - rho^*||_F <= O(sqrt(n^2 D^2 log n/M)) with probability 1 - e^{-Omega(n D^2 log n)}, which is quasi-optimal rather than optimal in the MPO degrees of freedom."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c015",
+      "locator": "PDF pp. 13-14, Appendix D and Appendix E, Lemmas 2-3",
+      "statement": "Proof of Theorem 4: the TT-SVD truncation is quasi-optimal, Lemma 2 bounds the tensor-product perturbation, and the MPO net of Lemma 3 has covering number at most ((4^n + eps)/eps)^{4^n D^2}."
     }
   ],
   "summary": "Complete Lean 4 formalization of structured Projected Classical Shadows (2501.03144v2), directly importing and extending locked Qatlib 5d52b36c ProjectionError / SourceStatements: establishes Hilbert–Schmidt / Frobenius geometry, density-operator purity bounds 1/d ≤ ‖ρ‖_F² ≤ 1, projective Born probabilities (Eq. (1)), unbiased snapshots and empirical classical shadows (Eqs. (2)–(3)), exact Frobenius MSE (4^n + 2^n - 1 - ‖ρ⋆‖_F²)/M (Eq. (4)/(A1)), large-n convergence to 1 (Eq. (5)), and unprojected Chebyshev copy bound 2·4^n/(δ ξ²). Formalizes the restricted Frobenius norm (Eq. (7)/(B1)), exact convex factor-1 Eq. (B2), universal nonconvex factor-2 Eq. (B2) repair with machine-checked Erratum e001 refuting nonconvex factor 1, general ε-net reduction (Eqs. (B3)–(B4)), from-scratch Appendix E Lemma 1 Bernstein inequality (Eq. (E1)), exact Eq. (B6)–(B9) moment constants and union bound, Theorem 1 (Eq. (8)), and repaired restricted-norm Theorem 2 (Eq. (10)) with machine-checked Erratum e002 separating ambient Eq. (9) from restricted norm. Proves simplex convexity, spectral Schatten-1 vs Frobenius rank inequality ‖A‖_1 ≤ √(rank A) ‖A‖_F, Corollary 1 (Eq. (11)–(12)) and Table I Ω(8^n/ξ²) trace copies, explicit Hermitian rank truncation, two-step LR-PCS Eq. (C3) and Theorem 3 (Eq. (14)) with O(√(2^n r/M)) Frobenius and Table I Ω(2^n r²/ξ²) trace copies, Appendix E Lemma 2 rectangular matrix-chain telescoping (Eq. (E2)), MPO contraction and perturbation bounds [30, Eq. (47)], explicit Lemma 3 product ε-net of size ≤ ((4n + ε)/ε)^(4 n D²) (Eqs. (E3)–(E7)), Appendix D / Theorem 4 MPO-PCS (Eq. (17)–(18)) with Table II Ω(n² D² log n / ζ²) vs optimal Ω(n D² log n / ζ²) copies, and Filter.Tendsto asymptotic dominance comparisons across Tables I–II.",
-  "relations": [],
-  "supplemental_results": [],
+  "relations": [
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 8, printed reference [32]; the classical-shadow construction of Section II.",
+      "target": "ClassShadows20"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 8, printed reference [6]; the optimal QST copy counts compared against PCS.",
+      "target": "HaahQST17"
+    },
+    {
+      "kind": "related",
+      "target": "external:quantum-atlas-ai/QatlibQuantumMachineLearning/Trainability23",
+      "locator": "https://github.com/quantum-atlas-ai/qatlib-metadata/blob/v2026.12.10/metadata/papers/ProjectedCS25.json",
+      "note": "Source proof reference: Qatlib.Papers.Trainability23.HaarAverages.haarTensorAverage_zeroProj_apply_eq. The original binding and review are archived in v2026.12.10."
+    },
+    {
+      "kind": "related",
+      "target": "external:quantum-atlas-ai/QatlibQuantumMachineLearning/Trainability23",
+      "locator": "https://github.com/quantum-atlas-ai/qatlib-metadata/blob/v2026.12.10/metadata/papers/ProjectedCS25.json",
+      "note": "Source proof reference: Qatlib.Papers.Trainability23.HaarAverages.symMoment_two. The original binding and review are archived in v2026.12.10."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix B projection analysis, auxiliary bound rather than printed (B2).",
+        "note": "Independent or supporting library result; not asserted as a distinct mathematical claim of the fixed source."
+      },
+      "id": "s001",
+      "scope": "Assumes actual nearest-point projection and uses the ordinary norm; differs from the restricted-norm Eq. (B2).",
+      "statement": "Given a metric projection P onto X and y∈X in a normed additive group, ||P x − y|| ≤ 2||x − y||."
+    }
+  ],
   "errata": [
     {
       "id": "e001",
       "claims": [
-        "c010"
+        "c010",
+        "c004"
       ],
       "classification": "counterexample",
       "summary": "Appendix B Eq. (B2) (pp. 9–10) asserts that for an arbitrary (possibly nonconvex) structured set X of Hermitian unit-trace matrices, the optimal Frobenius projection P_X satisfies the factor-1 restricted-norm nonexpansiveness inequality ‖P_X(A) - ρ⋆‖_F ≤ ‖A - ρ⋆‖_{F, X̂}. While exact factor 1 holds for every convex target set X (proved via the variational inequality in convex_projection_restricted_le, covering X_simplex in Corollary 1), it fails for nonconvex X: on the 2-state physical set X = {|0⟩⟨0|, |1⟩⟨1|} ⊂ X_simplex with ρ⋆ = |0⟩⟨0| and A = (2/5)|0⟩⟨0| + (3/5)|1⟩⟨1|, the unique nearest point in X is P_X(A) = |1⟩⟨1|, giving ‖P_X(A) - ρ⋆‖_F = √2 > (3/5)√2 = ‖A - ρ⋆‖_{F, X̂}. Replacing factor 1 with the universal factor-2 bound ‖P_X(A) - ρ⋆‖_F ≤ 2 ‖A - ρ⋆‖_{F, X̂} (general_projection_restricted_le) holds for every (possibly nonconvex) X and preserves Theorem 1's big-O recovery scaling.",
@@ -199,6 +254,27 @@
       "repair": {
         "status": "unrepaired"
       }
+    },
+    {
+      "assessment": {
+        "basis": "在一比特真态 ρ₀=diag(1,0) 下，未选列的 T=|⟨0|φ⟩|² 均匀于 [0,1]。两个输出按各自 Born 权重选中后，T 的密度为 2T。取 ρ⁽ᵖ⁾=diag(1,−1)/√2，则 Eq. (B6) 定义的 |D| 为 diag(2,4)/(3√2)。其投影配对为 (4−2T)/(3√2)，平方的选中期望为 11/27，无权 Haar 期望为 14/27。须在原始 Haar 积分里保留额外的 Born 因子。",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c011"
+      ],
+      "classification": "boundary",
+      "id": "e003",
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2501.03144v2"
+        ],
+        "locator": "PDF p. 10, Appendix B, Eqs. (B5)–(B7)"
+      },
+      "summary": "Eq. (B7) 把按 Born 选中的投影子当作无权 Haar 列，故其期望等式需要修正。"
     }
   ],
   "theorem_bindings": [
@@ -1062,6 +1138,16 @@
         "c013"
       ],
       "note": "Squared vector Frobenius norm identity."
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.ProjectedCS25.ProjectionError.projection_error_twice",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [],
+      "fqn": "Qatlib.Papers.ProjectedCS25.SourceStatements.projection_error_twice_exact",
+      "supplemental": "s001"
     }
   ],
   "coverage_claims": {

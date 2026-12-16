@@ -118,10 +118,340 @@
       "kind": "proposition",
       "locator": "Supplementary S.2, Eqs. (S.19)–(S.27)",
       "statement": "Derive the Bures-metric quadratic expansion D_B²(ρ_θ, ρ_{θ+dθ}) = 2[1 − f(ρ_θ, ρ_{θ+dθ})] = (F_θ / 4)(dθ)² + O(dθ³) via the Sylvester square-root expansion ρ^{1/2} W + W ρ^{1/2} = ∂_θ ρ (Tr W = 0) and ρ^{1/2} Y + Y ρ^{1/2} = ∂²ρ/2 − W² (Tr Y = −F_θ / 8), documenting both the Eq. (S.19) factor-1/4 typo (Erratum e003) and the S.2 p. 10 f ≤ g / missing-square-root error repaired by f ≤ √g (Erratum e001)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c014",
+      "locator": "PDF p. 2, Eq. (1)",
+      "statement": "For a general mixed state spectrally decomposed as ρθ = Σλ pλ|λ⟩⟨λ|, the quantum Fisher information is Fθ(ρθ) = Σλ,λ' 2|⟨λ|∂θρθ|λ'⟩|²/(pλ + pλ'), summed only over pλ + pλ' ≠ 0, and the ultimate precision of quantum parameter estimation obeys δθ = 1/√Fθ."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c015",
+      "locator": "PDF p. 2, Eq. (2) and the pure-state specialization after Eq. (3)",
+      "statement": "Define the superfidelity g(ρ1, ρ2) = Tr(ρ1ρ2) + √((1 − Tr ρ1²)(1 − Tr ρ2²)); for two pure states it reduces to the ordinary overlap Tr(ρ1ρ2), the equality case behind the exact pure-state QFI."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c016",
+      "locator": "PDF p. 2, Eq. (3)",
+      "statement": "Introduce the sub-quantum Fisher information lower bound Fθ(ρθ) ≥ FG(ρθ) = DG(ρθ, ρθ+dθ)/(dθ)², where DG = 8[1 − g] is the modified Bures distance reversing the fidelity order; the inequality becomes an equality for pure states, so the exact QFI of a pure state is obtained through the superfidelity."
+    },
+    {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "id": "c017",
+      "locator": "PDF pp. 2–3, Fig. 1(a) and Eqs. (4)–(5)",
+      "statement": "Realize the NV-center Ramsey sensing protocol: prepare |ψφ(0)⟩ = cos(φ/2)|0⟩ + sin(φ/2)|−1⟩ by a microwave pulse Ŷφ, evolve ρ(t) with θ = Δt and Gaussian dephasing of time T2*, and implement randomized measurements by three microwave pulses giving U = Rx(α)Ry(β)Rx(γ) drawn from the circular unitary ensemble, with spin-dependent fluorescence readout p(t) = ⟨u|ρ(t)|u⟩."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c018",
+      "locator": "PDF pp. 2–3, Figs. 1(b)–(c), derivation after Eq. (5)",
+      "statement": "Estimate the fidelity F(t) = Tr(ρ(t)ρ(0)) = 6⟨p(t)p(0)⟩ − 1, the overlaps Tr(ρθρθ+dθ) and the purities Tr(ρθ²), Tr(ρ²θ+dθ) from randomized measurements, assemble DG via Eq. (2), and extract FG from the quadratic coefficient of DG(ρθ, ρθ+dθ) = FG(ρθ)dθ² + O(dθ³); in the single-qubit case the superfidelity equals the Uhlmann-Jozsa fidelity, so Fθ = FG(ρθ)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c019",
+      "locator": "Supplementary S.1, Eqs. (S.1)–(S.16)",
+      "statement": "Derive the circular-unitary-ensemble moment identities ⟨U*klUmn⟩ = δkmδln/N together with the higher-order Isserlis averages, and the randomized-measurement estimators of purity and overlap from the outcome probabilities; the derivation is valid for local and nonlocal random unitaries."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c020",
+      "locator": "Supplementary S.1, Eqs. (S.17)–(S.18) and Fig. S1",
+      "statement": "Extend the estimator to collective observables ŝα with the inverse overlap formula Tr(ρ1ρ2) = [N(N² − 1)⟨P1(ŝα)P2(ŝα)⟩ + C1 − (C1 + C2)N]/(C1N − (C1 + C2)), and validate it on the 8-ion system with the collective observable ŝ0."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c021",
+      "locator": "Supplementary S.2, Eqs. (S.19)–(S.27)",
+      "statement": "Derive the Bures-metric identity DB²(ρθ, ρθ+dθ) = 2[1 − f(ρθ, ρθ+dθ)] = (Fθ/4)(dθ)² by matching the Taylor expansion of the state with the square-root ansatz; since the Uhlmann-Jozsa fidelity f is upper bounded by the superfidelity g, this yields the sub-QFI bound Fθ ≥ DG(ρθ, ρθ+dθ)/(dθ)², saturated when one of the two states is pure or the Hilbert-space dimension is 2."
+    },
+    {
+      "aspects": [
+        "circuit"
+      ],
+      "id": "c013",
+      "kind": "circuit",
+      "locator": "PDF p. 3, Fig. 2(a) and its caption",
+      "statement": "Prepare a four-qubit GHZ state with a Hadamard gate and CNOTs, encode the unknown parameter with Rz(θ), and apply local random unitaries before computational-basis measurement."
     }
   ],
   "summary": "Full Lean 4 formalization of Experimental Estimation of the Quantum Fisher Information from Randomized Measurements (2104.00519v1), directly importing and extending locked Qatlib 5d52b36c RandomQFI21.Superfidelity / SourceStatements, PureStateMath, FidelityMetric, BatchMedianConfidence, and BrickShad23 24-element single-qubit Clifford 2-design: establishes the general mixed-state spectral QFI (Eq. (1)), pure-state 4 Var(H), quantum Cramér–Rao bound, SQL-vs-Heisenberg separation, and multipartite entanglement criterion; Eq. (2) matrix superfidelity properties, the general finite-dimensional Miszczak inequality F_UJ = f² ≤ g via the antisymmetric projector (I − SWAP)/2 and polar decomposition, and exact single-qubit equality F_UJ = g; Supplementary S.2 Sylvester equations Eqs. (S.20)–(S.26) proving Tr(W) = 0, Tr(Y) = −F_θ/8, and Bures quadratic coefficient F_θ/4; machine-checked Erratum e001 counterexamples refuting S.2 p. 10's f ≤ g (f(|0⟩,|+⟩) = 1/√2 > 1/2 = g) and printed Eq. (3)'s D_G = 8(1 − g) (giving 2 > 1 = F_θ on a noiseless Ramsey probe), together with the repaired Cerezo et al. [41] sub-QFI lower bound F_G^corr ≤ F_θ for arbitrary finite-dimensional mixed states and general (including non-unitary) evolutions, plus pure-state and single-qubit saturation; Erratum e003 witnessing the Eq. (S.19) factor-1/4 contradiction; Supplementary S.1 Eqs. (S.1)–(S.12) unitary 1/2-design moments, global overlap/purity inversion, single-qubit 6⟨p₁ p₂⟩ − 1 with an assumption-free 24-element Clifford witness, and Erratum e002 refuting local-unitary applicability of Eq. (S.12) on |00⟩, |11⟩ (−4/9 ≠ 0); Eqs. (S.13)–(S.18) collective K-qudit observable inversion and 8-ion constants; finite-sample unbiasedness, Popoviciu variance, median-of-means confidence, NV n = 400 error bound, 4^N = 2^{2N} tomography parameter count, Filter.Tendsto 2^{a+bN}/2^{2N} → 0 asymptotic separation for all b < 2, and Fig. 3(a) crossover thresholds; and explicit quantum circuits and dynamics for NV Ramsey (Eqs. (4)–(5), Fig. 1, exact F_θ = sin²φ e^{−2(t/T₂*)²}), 4-qubit IBM Quantum GHZ (Eq. (6), Fig. 2, S.3 Qiskit U3, strict depolarized gap 0 < F_G^corr < F_θ < N²), N-qubit local dephasing Lindblad master equation Eq. (7) (exact HasDerivAt solution, F_θ(t) = N² e^{−4 N γ t}, entanglement window), and experimental gate/depth resource ledger.",
-  "relations": [],
+  "relations": [
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [01].",
+      "target": "ext:RandomQFI21:01"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [02].",
+      "target": "ext:RandomQFI21:02"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [03].",
+      "target": "ext:RandomQFI21:03"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [04].",
+      "target": "ext:RandomQFI21:04"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [05].",
+      "target": "ext:RandomQFI21:05"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [06].",
+      "target": "ext:RandomQFI21:06"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [07].",
+      "target": "ext:RandomQFI21:07"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [08].",
+      "target": "ext:RandomQFI21:08"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [09].",
+      "target": "ext:RandomQFI21:09"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [10].",
+      "target": "ext:RandomQFI21:10"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [11].",
+      "target": "ext:RandomQFI21:11"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [12].",
+      "target": "ext:RandomQFI21:12"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [13].",
+      "target": "ext:RandomQFI21:13"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [14].",
+      "target": "ext:RandomQFI21:14"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [15].",
+      "target": "ext:RandomQFI21:15"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [16].",
+      "target": "ext:RandomQFI21:16"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [17].",
+      "target": "ext:RandomQFI21:17"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [18].",
+      "target": "ext:RandomQFI21:18"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [19].",
+      "target": "ext:RandomQFI21:19"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [20].",
+      "target": "ext:RandomQFI21:20"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [21].",
+      "target": "ext:RandomQFI21:21"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [22].",
+      "target": "ext:RandomQFI21:22"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [23].",
+      "target": "ext:RandomQFI21:23"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [24].",
+      "target": "ext:RandomQFI21:24"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [25].",
+      "target": "ext:RandomQFI21:25"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [26].",
+      "target": "ext:RandomQFI21:26"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [27].",
+      "target": "ext:RandomQFI21:27"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [28].",
+      "target": "ext:RandomQFI21:28"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [29].",
+      "target": "ext:RandomQFI21:29"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [30].",
+      "target": "ext:RandomQFI21:30"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [31].",
+      "target": "ext:RandomQFI21:31"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [32].",
+      "target": "ext:RandomQFI21:32"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [33].",
+      "target": "ext:RandomQFI21:33"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [34].",
+      "target": "ext:RandomQFI21:34"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [35].",
+      "target": "ext:RandomQFI21:35"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [36].",
+      "target": "ext:RandomQFI21:36"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [37].",
+      "target": "ext:RandomQFI21:37"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [38].",
+      "target": "ext:RandomQFI21:38"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [39].",
+      "target": "ext:RandomQFI21:39"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [40].",
+      "target": "ext:RandomQFI21:40"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [41].",
+      "target": "ext:RandomQFI21:41"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [42].",
+      "target": "ext:RandomQFI21:42"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [43].",
+      "target": "ext:RandomQFI21:43"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [44].",
+      "target": "ext:RandomQFI21:44"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [45].",
+      "target": "ext:RandomQFI21:45"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [46].",
+      "target": "ext:RandomQFI21:46"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [47].",
+      "target": "ext:RandomQFI21:47"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [48].",
+      "target": "ext:RandomQFI21:48"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [49].",
+      "target": "ext:RandomQFI21:49"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [50].",
+      "target": "ext:RandomQFI21:50"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 6–7, printed reference [51].",
+      "target": "ext:RandomQFI21:51"
+    }
+  ],
   "supplemental_results": [],
   "errata": [
     {
@@ -939,6 +1269,60 @@
         "c001"
       ],
       "note": "Entrywise eigenbasis formula for unitary generator derivative -i[H, ρ]."
+    },
+    {
+      "claims": [
+        "c016"
+      ],
+      "fqn": "Qatlib.Papers.RandomQFI21.SourceStatements.modifiedBures_antitone_exact"
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "Qatlib.Papers.RandomQFI21.SourceStatements.superfidelity_pure_exact"
+    },
+    {
+      "claims": [
+        "c016"
+      ],
+      "fqn": "Qatlib.Papers.RandomQFI21.Superfidelity.modifiedBures_antitone"
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "Qatlib.Papers.RandomQFI21.Superfidelity.superfidelity_pure"
+    },
+    {
+      "claims": [
+        "c018",
+        "c019"
+      ],
+      "fqn": "Qatlib.Concepts.MonteCarloMean.FinDistBounds.projective_moment_traces",
+      "note": "Fixed-outcome overlap/purity second-moment contraction, conditional on the projective moment."
+    },
+    {
+      "claims": [
+        "c019"
+      ],
+      "fqn": "Qatlib.Papers.ElbenRandMeas19.MainResults.global_born_purity",
+      "note": "Global finite design and fresh preparations, at the level of the expectation."
+    },
+    {
+      "claims": [
+        "c019",
+        "c013"
+      ],
+      "fqn": "Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.measured_hamming_overlap",
+      "note": "Local design overlap estimator on physical Born outcomes of the product rotation."
+    },
+    {
+      "claims": [
+        "c013"
+      ],
+      "fqn": "Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.local_unitary_valid",
+      "note": "Local rotation layer on the full register, with no GHZ preparation or phase encoding."
     }
   ],
   "coverage_claims": {
