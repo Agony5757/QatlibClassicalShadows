@@ -7,7 +7,7 @@
 </div>
 
 > [!WARNING]
-> **快速迭代中，尚不稳定。** 通过本地测试和逐条评审的成果会直接进入 `main`，此时整仓检查可能仍在运行。模块路径、定理陈述和证明范围都可能变化。需要复现时，请固定到已验证的提交。
+> **快速迭代中，尚不稳定。** 通过本地验证和逐条评审的成果会直接进入 `main`，此时整仓检查可能仍在运行。模块路径、定理陈述和证明范围都可能变化。需要复现时，请固定到已验证的提交。
 
 经典影子方法从同一组随机测量数据估计多个可观测量。本库研究测量框架和电路结构如何影响估计量的性质。
 
@@ -25,7 +25,7 @@ import QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
 #check QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.periodic_operator_trace
 ```
 
-[定理源码](QatlibClassicalShadows/Papers/BrickShad23/PeriodicOperator.lean) · [调用示例](verification/BrickFrameConsumer.lean)
+[定理源码](QatlibClassicalShadows/Papers/BrickShad23/PeriodicOperator.lean)
 
 只构建此模块时，先查看依赖，再获取所需缓存，最后运行 Lake。 本仓使用 [qatlib-env](https://quantum-atlas-ai.github.io/qatlib-tools/) 执行本地 Lean 和 Lake 命令。
 
@@ -57,18 +57,29 @@ python -B scripts/fetch_papers.py --list
 python -B scripts/fetch_papers.py --download ../QatlibClassicalShadows-papers
 ```
 
+## 版本与论文页
+
+[论文库](https://quantum-atlas-ai.github.io/qatlib/papers.html?repo=QatlibClassicalShadows)按本仓最新的 [`vYYYY.M.N` 标签](https://github.com/quantum-atlas-ai/QatlibClassicalShadows/tags)索引论文、定理和勘误。序号 `N` 在各仓每月独立递增。复用时固定标签或提交，`main` 可能已有后续改动。
+
+论文专属定理位于 `QatlibClassicalShadows/Papers/<PaperId>/`。跨论文共享的数学接口按需放入 `Concepts/` 或 `Foundations/`。每篇论文的 [Metadata v4 记录](metadata/papers)关联原始主张、Lean 声明和勘误。维护流程见[本仓技能](.agents/skills/qatlib-paper-library/SKILL.md)。
+
 ## 验证
 
-[版本记录](workflow/baseline.json)将 [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10) 与 [Metadata v2026.12.10](https://github.com/quantum-atlas-ai/qatlib-metadata/releases/tag/v2026.12.10) 配对。[Lake 清单](lake-manifest.json)锁定间接依赖。全部检查见[验证工作流](.github/workflows/verify.yml)。
+[版本记录](workflow/baseline.json)将 [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10) 与 [Metadata v2026.12.10](https://github.com/quantum-atlas-ai/qatlib-metadata/releases/tag/v2026.12.10) 配对。[Lake 清单](lake-manifest.json)锁定间接依赖。
 
-如需验证整个库，依次运行静态检查、构建、公理审计和上面的调用示例。
+`main` 按变更路径运行两条独立流程，也可手动触发。[Metadata 校验](.github/workflows/verify.yml)按固定版 schema 检查记录、索引和网页数据。只改 Metadata 无需编译。[Lean 验证](.github/workflows/lean.yml)编译定理库，再复用构建产物审计传递公理。允许的公理为 `propext`、`Classical.choice` 和 `Quot.sound`。
+
+在含 `jsonschema>=4.18,<5` 的 Python 3.11 或更高版本环境中，将 `METADATA_CHECKOUT` 指向上述固定版 Metadata 仓的本地检出，按需运行对应的检查。
+
+```sh
+python3 -B scripts/check_metadata.py --reference "$METADATA_CHECKOUT"
+```
 
 ```sh
 python3 -B scripts/check.py lint
 qatlib-env run --no-prepare -- python3 -B scripts/check.py cache
 qatlib-env run -- lake build
 qatlib-env run -- python3 -B scripts/check.py audit
-qatlib-env run -- lake --no-build lean verification/BrickFrameConsumer.lean
 ```
 
 [Qatlib](https://github.com/quantum-atlas-ai/qatlib) · [Metadata v4](metadata/manifest.json) · [可选计算证书](https://github.com/quantum-atlas-ai/qatlib-certificates)

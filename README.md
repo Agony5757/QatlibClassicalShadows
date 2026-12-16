@@ -25,7 +25,7 @@ import QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator
 #check QatlibClassicalShadows.Papers.BrickShad23.PeriodicOperator.periodic_operator_trace
 ```
 
-[Theorem source](QatlibClassicalShadows/Papers/BrickShad23/PeriodicOperator.lean) · [Worked example](verification/BrickFrameConsumer.lean)
+[Theorem source](QatlibClassicalShadows/Papers/BrickShad23/PeriodicOperator.lean)
 
 To build just this module, inspect its dependencies, fetch the required cache entries and then run Lake. Use [qatlib-env](https://quantum-atlas-ai.github.io/qatlib-tools/) for local Lean and Lake commands.
 
@@ -57,18 +57,29 @@ python -B scripts/fetch_papers.py --list
 python -B scripts/fetch_papers.py --download ../QatlibClassicalShadows-papers
 ```
 
+## Versions and paper browser
+
+The [paper browser](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?repo=QatlibClassicalShadows) indexes papers, theorems and findings from this repository’s latest [`vYYYY.M.N` tag](https://github.com/quantum-atlas-ai/QatlibClassicalShadows/tags). Each repository increments `N` independently within a UTC month. Pin a tag or commit for reuse. The `main` branch may contain newer work.
+
+Paper-specific theorems live under `QatlibClassicalShadows/Papers/<PaperId>/`. Shared interfaces belong in `Concepts/` or `Foundations/` as needed. Each [Metadata v4 paper record](metadata/papers) links the original claims, Lean declarations and findings. See the [maintenance guide](.agents/skills/qatlib-paper-library/SKILL.md).
+
 ## Verification
 
-The [version record](workflow/baseline.json) pairs [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10) with [Metadata v2026.12.10](https://github.com/quantum-atlas-ai/qatlib-metadata/releases/tag/v2026.12.10). The [Lake manifest](lake-manifest.json) fixes transitive dependencies. The [verification workflow](.github/workflows/verify.yml) lists all checks.
+The [version record](workflow/baseline.json) pairs [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10) with [Metadata v2026.12.10](https://github.com/quantum-atlas-ai/qatlib-metadata/releases/tag/v2026.12.10). The [Lake manifest](lake-manifest.json) fixes transitive dependencies.
 
-For a full build, check the library and its axioms, then run the example above.
+Two independent workflows run on relevant changes to `main` or on manual dispatch. [Metadata validation](.github/workflows/verify.yml) checks records against the pinned schemas and verifies indexes and browser data. Metadata-only changes require no compilation. [Lean verification](.github/workflows/lean.yml) builds the theorem library once and reuses its artifacts to audit transitive axioms. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+Use Python 3.11 or later with `jsonschema>=4.18,<5` and set `METADATA_CHECKOUT` to a local checkout of the Metadata version above. Run the checks you need.
+
+```sh
+python3 -B scripts/check_metadata.py --reference "$METADATA_CHECKOUT"
+```
 
 ```sh
 python3 -B scripts/check.py lint
 qatlib-env run --no-prepare -- python3 -B scripts/check.py cache
 qatlib-env run -- lake build
 qatlib-env run -- python3 -B scripts/check.py audit
-qatlib-env run -- lake --no-build lean verification/BrickFrameConsumer.lean
 ```
 
 [Qatlib](https://github.com/quantum-atlas-ai/qatlib) · [Metadata v4](metadata/manifest.json) · [Optional certificates](https://github.com/quantum-atlas-ai/qatlib-certificates)
