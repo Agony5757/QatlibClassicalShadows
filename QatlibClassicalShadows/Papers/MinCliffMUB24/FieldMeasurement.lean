@@ -2,7 +2,7 @@ module
 
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.CircuitGram
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau
-public import Qatlib.Papers.MUBShadowWC23.UniformChannel
+public import QatlibClassicalShadows.Papers.MUBShadowWC23.UniformChannel
 import Mathlib.Logic.Equiv.Fin.Basic
 
 /-! # The complete measurement frame of the field-selected Clifford circuits

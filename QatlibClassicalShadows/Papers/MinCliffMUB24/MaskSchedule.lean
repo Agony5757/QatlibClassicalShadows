@@ -1,7 +1,7 @@
 module
 
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.FieldTableau
-public import Qatlib.Papers.MinCliffMUB24.HankelRounds
+public import QatlibClassicalShadows.Papers.MinCliffMUB24.HankelRounds
 import Mathlib.Tactic.Ring
 
 /-! # Computing and scheduling the Hankel mask

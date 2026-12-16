@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Papers.ProjectedCS25.ProjectionError
-public import Qatlib.Papers.ProjectedCS25.SourceStatements
+public import QatlibClassicalShadows.Papers.ProjectedCS25.ProjectionError
+public import QatlibClassicalShadows.Papers.ProjectedCS25.SourceStatements
 public import QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic

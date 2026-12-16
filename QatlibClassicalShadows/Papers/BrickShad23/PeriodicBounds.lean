@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Papers.BrickShad23.TraceRecurrence
+public import QatlibClassicalShadows.Papers.BrickShad23.TraceRecurrence
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity

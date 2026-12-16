@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import QatlibClassicalShadows.Papers.ElbenRandMeas19.BlochAndTomography
-public import Qatlib.Papers.ShadowTomog26.EnergyEstimate.SharedShotMedian
+public import QatlibClassicalShadows.Papers.ShadowTomog26.EnergyEstimate.SharedShotMedian
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

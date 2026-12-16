@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Papers.ShadowTomog26.EnergyEstimate.SharedShotMedian
+public import QatlibClassicalShadows.Papers.ShadowTomog26.EnergyEstimate.SharedShotMedian
 import Mathlib.Tactic.Ring
 
 /-!

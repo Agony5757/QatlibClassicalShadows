@@ -1,7 +1,7 @@
 module
 
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexReadout
-public import Qatlib.Papers.MinCliffMUB24.HankelRounds
+public import QatlibClassicalShadows.Papers.MinCliffMUB24.HankelRounds
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.MinimalityChannel
-public import Qatlib.Papers.ShadowTomog26.EnergyEstimate.SharedShotMedian
+public import QatlibClassicalShadows.Papers.ShadowTomog26.EnergyEstimate.SharedShotMedian
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Analysis.SpecialFunctions.Sqrt

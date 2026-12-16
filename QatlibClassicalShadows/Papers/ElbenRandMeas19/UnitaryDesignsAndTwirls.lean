@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Papers.ElbenRandMeas19.MainResults.GlobalOverlap
-public import Qatlib.Papers.ElbenRandMeas19.MainResults.MeasuredHammingTarget
-public import Qatlib.Papers.ElbenRandMeas19.MainResults.RetainedSubsystem
+public import QatlibClassicalShadows.Papers.ElbenRandMeas19.MainResults.GlobalOverlap
+public import QatlibClassicalShadows.Papers.ElbenRandMeas19.MainResults.MeasuredHammingTarget
+public import QatlibClassicalShadows.Papers.ElbenRandMeas19.MainResults.RetainedSubsystem
 public import QatlibClassicalShadows.Papers.BrickShad23.GeneralSupportFrame
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Tactic.FieldSimp

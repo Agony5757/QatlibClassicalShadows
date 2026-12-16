@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import QatlibClassicalShadows.Papers.HuHamShad21.VarianceFormFactors
-public import Qatlib.Papers.ShadowTomog26.EnergyEstimate.SharedShotMedian
+public import QatlibClassicalShadows.Papers.ShadowTomog26.EnergyEstimate.SharedShotMedian
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

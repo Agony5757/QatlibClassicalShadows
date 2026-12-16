@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Papers.CvShadowPrec22.TensorMoments
+public import QatlibClassicalShadows.Papers.CvShadowPrec22.TensorMoments
 public import QatlibClassicalShadows.Papers.CvShadowPrec22.MatrixBernsteinAndSingleMode
 public import QatlibClassicalShadows.Papers.CvShadowPrec22.PNRAndParityShadows
 import Mathlib.Analysis.SpecialFunctions.Log.Basic

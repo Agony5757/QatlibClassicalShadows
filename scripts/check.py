@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 ROOT = "QatlibClassicalShadows"
-IMPORT = re.compile(r"^(?:public )?import (?:all )?([\w.]+)\s*$", re.MULTILINE)
+IMPORT = re.compile(r"^(?:(?:public|private|meta) )*import (?:all )?([\w.\x27]+)\s*$", re.MULTILINE)
 DECLARATION = re.compile(r"^\s*(?:(?:private|public|noncomputable)\s+)*(?:axiom|unsafe)\b", re.MULTILINE)
 PROOF_PLACEHOLDER = re.compile(r"\b(?:sorry|admit)\b")
 LEVELS = {"Foundations": 0, "Concepts": 1, "Papers": 2}
@@ -46,10 +46,10 @@ def lint(modules):
         path = Path(*module.split(".")).with_suffix(".lean")
         source = path.read_text()
         level = module.split(".")[1]
-        header = re.sub(r"\A/-\nCopyright \(c\).*?-/\n+", "", source, count=1, flags=re.DOTALL)
-        if level not in LEVELS or not header.startswith("module\n"):
-            raise SystemExit(f"{path}: use a supported library layer and a module header")
+        # A module may start with license and attribution comments.
         without_comments = re.sub(r"/-.*?-/", "", source, flags=re.DOTALL)
+        if level not in LEVELS or not without_comments.lstrip().startswith("module\n"):
+            raise SystemExit(f"{path}: use a supported library layer and a module header")
         if DECLARATION.search(without_comments) or PROOF_PLACEHOLDER.search(without_comments):
             raise SystemExit(f"{path}: unsupported declaration or proof placeholder")
         for dep in IMPORT.findall(source):

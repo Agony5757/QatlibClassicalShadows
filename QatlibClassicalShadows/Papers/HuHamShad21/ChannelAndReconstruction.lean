@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Papers.HuHamShad21.SourceStatements
+public import QatlibClassicalShadows.Papers.HuHamShad21.SourceStatements
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Mathlib.GroupTheory.Perm.Fin
 public import Mathlib.Data.Fintype.Perm

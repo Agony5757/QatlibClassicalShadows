@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Papers.GenFrameShad23.MainResults.BornFrame
-public import Qatlib.Papers.GenFrameShad23.MainResults.ZeroObservable
+public import QatlibClassicalShadows.Papers.GenFrameShad23.MainResults.BornFrame
+public import QatlibClassicalShadows.Papers.GenFrameShad23.MainResults.ZeroObservable
 public import QatlibClassicalShadows.Papers.BrickShad23.PauliFrame
 import Mathlib.Analysis.InnerProductSpace.Orthonormal
 import Mathlib.LinearAlgebra.Trace

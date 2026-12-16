@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Papers.ShadowTomog26.EnergyEstimate.SharedShotMedian
+public import QatlibClassicalShadows.Papers.ShadowTomog26.EnergyEstimate.SharedShotMedian
 public import QatlibClassicalShadows.Papers.BrickShad23.ComparisonThresholds
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases

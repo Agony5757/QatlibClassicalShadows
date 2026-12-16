@@ -1,7 +1,7 @@
 module
 
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.ShadowMoments
-public import Qatlib.Papers.MUBShadowWC23.CompleteSpan
+public import QatlibClassicalShadows.Papers.MUBShadowWC23.CompleteSpan
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring

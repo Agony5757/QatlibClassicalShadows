@@ -8,8 +8,8 @@ module
 
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.FieldMoments
 public import QatlibClassicalShadows.Papers.MinCliffMUB24.GateMatrix
-public import Qatlib.Papers.MinCliffMUB24.SettingMinimum
-public import Qatlib.Papers.MUBShadowWC23.CompleteSpan
+public import QatlibClassicalShadows.Papers.MinCliffMUB24.SettingMinimum
+public import QatlibClassicalShadows.Papers.MUBShadowWC23.CompleteSpan
 import Mathlib.Algebra.CharP.Two
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.FieldSimp

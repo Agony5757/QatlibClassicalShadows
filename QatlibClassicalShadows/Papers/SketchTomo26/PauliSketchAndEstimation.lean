@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.BatchMedianConfidence
-public import Qatlib.Papers.SketchTomo26.ObservableError
-public import Qatlib.Papers.SketchTomo26.SourceStatements
+public import QatlibClassicalShadows.Papers.SketchTomo26.ObservableError
+public import QatlibClassicalShadows.Papers.SketchTomo26.SourceStatements
 public import QatlibClassicalShadows.Papers.ProjectedCS25.ClassicalShadowMSE
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.FieldSimp

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Papers.RandomQFI21.Superfidelity
-public import Qatlib.Papers.RandomQFI21.SourceStatements
+public import QatlibClassicalShadows.Papers.RandomQFI21.Superfidelity
+public import QatlibClassicalShadows.Papers.RandomQFI21.SourceStatements
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelity
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelityExt
 public import Qatlib.Foundations.Information.States.PureStateMath.RayDistance.UnitaryAngle
