@@ -6,6 +6,9 @@
 
 </div>
 
+> [!WARNING]
+> **Rapid development · Unstable.** Changes land on `main` after local checks and claim review. Repository-wide checks may still be running. Module paths, theorem statements and coverage can change. Pin a verified commit for reproducible work.
+
 Classical shadows use randomized measurements to estimate many observables from the same data. This library studies the measurement frames and circuit geometries that determine the estimator’s behavior.
 
 The [paper index](metadata/papers.json) links each record to its source edition, Lean declarations and proof coverage. Check the hypotheses and remaining gaps before reusing a result.
@@ -34,7 +37,11 @@ qatlib-env run -- lake build +QatlibClassicalShadows.Papers.BrickShad23.Periodic
 
 ## Papers and findings
 
-We formalize results from original research papers. Reviews, surveys, tutorials, lecture notes and textbooks serve as background and help locate primary sources.
+We select original research with at least one theoretical claim that can be stated precisely and tested by proof or counterexample. We skip purely empirical reports without such claims. Reviews, surveys, tutorials, lecture notes and textbooks help us locate primary sources.
+
+**Checking the paper itself is a core task.** We test assumptions, proof steps and boundary cases. When a claim fails, we record the source location, affected claims, counterexample or derivation and any verified correction in the paper’s `errata`. A proof gap alone does not refute a claim.
+
+We grade each claim and the paper before integration. We aim for A (full coverage). B and C identify partial results and their limits. D marks an unproved target and cannot count as a delivered proof. A counterexample or a corrected theorem is a separate result.
 
 Each [paper record](metadata/papers) stores findings in `errata`. The record distinguishes confirmed defects, documented observations and cases where review found no defect. [Open an issue](https://github.com/quantum-atlas-ai/QatlibClassicalShadows/issues/new) with the source edition, page or equation, and supporting evidence.
 
