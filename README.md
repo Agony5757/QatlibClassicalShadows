@@ -1,6 +1,6 @@
 # Classical shadows and randomized measurements
 
-[简体中文](README.zh.md) · [Plan #1](../../issues/1) · [Ledger #24](../../issues/24) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
+[简体中文](README.zh.md) · [Plan #1](https://github.com/quantum-atlas-ai/QatlibClassicalShadows/issues/1) · [Ledger #24](https://github.com/quantum-atlas-ai/QatlibClassicalShadows/issues/24) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
 
 This library covers classical shadow estimation, brickwork circuits and randomized measurements. The [paper index](metadata/papers.json) contains 12 records. Some cover selected results only. Each record describes its scope and open obligations.
 

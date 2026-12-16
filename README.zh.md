@@ -1,6 +1,6 @@
 # 经典影子与随机测量
 
-[English](README.md) · [规划 #1](../../issues/1) · [台账 #24](../../issues/24) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
+[English](README.md) · [规划 #1](https://github.com/quantum-atlas-ai/QatlibClassicalShadows/issues/1) · [台账 #24](https://github.com/quantum-atlas-ai/QatlibClassicalShadows/issues/24) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
 
 本仓研究经典影子估计、砖墙电路与随机测量。 [论文索引](metadata/papers.json)有 12 条登记。部分论文只覆盖选定结论，范围与缺口见各篇记录。
 
