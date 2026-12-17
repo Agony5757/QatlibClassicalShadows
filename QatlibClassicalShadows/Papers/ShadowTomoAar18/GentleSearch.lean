@@ -213,28 +213,28 @@ theorem eventMass_exists_le {Ω ι : Type*} [Fintype Ω] [Fintype ι] (p : FinDi
     (E : ι → Ω → Prop) :
     eventMass p (fun ω => ∃ k, E k ω) ≤ ∑ k, eventMass p (fun ω => E k ω) := by
   unfold eventMass
-  calc
-    (∑ ω : Ω, if (∃ k, E k ω) then p.prob ω else 0)
-        ≤ ∑ ω : Ω, ∑ k : ι, (if E k ω then p.prob ω else 0) := by
-      refine Finset.sum_le_sum fun ω _ => ?_
-      by_cases h : ∃ k, E k ω
-      · rcases h with ⟨k, hk⟩
-        have hnn : ∀ k' ∈ (Finset.univ : Finset ι), 0 ≤ (if E k' ω then p.prob ω else 0) := by
-          intro k' _
-          split_ifs
-          · exact p.nonneg ω
-          · exact le_rfl
-        have hsingle : (if E k ω then p.prob ω else 0) ≤
-            ∑ k' : ι, (if E k' ω then p.prob ω else 0) :=
-          Finset.single_le_sum hnn (Finset.mem_univ k)
-        simp only [h, ↓reduceIte, hk]
-        linarith
-      · simp only [h, ↓reduceIte]
-        refine Finset.sum_nonneg fun k' _ => ?_
+  refine le_trans (b := ∑ ω : Ω, ∑ k : ι, (if E k ω then p.prob ω else 0)) ?_ ?_
+  · refine Finset.sum_le_sum fun ω _ => ?_
+    by_cases h : ∃ k, E k ω
+    · rcases h with ⟨k, hk⟩
+      have hnn : ∀ k' ∈ (Finset.univ : Finset ι), 0 ≤ (if E k' ω then p.prob ω else 0) := by
+        intro k' _
         split_ifs
         · exact p.nonneg ω
         · exact le_rfl
-    _ = ∑ k : ι, ∑ ω : Ω, (if E k ω then p.prob ω else 0) := by rw [Finset.sum_comm]
+      have hsingle : (if E k ω then p.prob ω else 0) ≤
+          ∑ k' : ι, (if E k' ω then p.prob ω else 0) :=
+        Finset.single_le_sum hnn (Finset.mem_univ k)
+      simp only [hk, ↓reduceIte] at hsingle
+      have hex : ∃ k, E k ω := ⟨k, hk⟩
+      simp only [hex, ↓reduceIte]
+      exact hsingle
+    · simp only [h, ↓reduceIte]
+      refine Finset.sum_nonneg fun k' _ => ?_
+      split_ifs
+      · exact p.nonneg ω
+      · exact le_rfl
+  · rw [Finset.sum_comm]
 
 /-- Each coordinate of `L` independent oracle calls fails with probability `p`. -/
 theorem successLaw_coord_fail {L : ℕ} {p : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) (k : Fin L) :
@@ -244,13 +244,11 @@ theorem successLaw_coord_fail {L : ℕ} {p : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p �
         (records (successLaw p hp₀ hp₁) L).prob ω * (if ω k = false then (1 : ℝ) else 0) := by
     unfold eventMass
     refine Finset.sum_congr rfl fun ω _ => ?_
+    have hc : ({ω | ω k = false} ω) = (ω k = false) := rfl
+    rw [hc]
     by_cases h : ω k = false
-    · have hm : ω ∈ {ω | ω k = false} := h
-      simp only [hm, h, ↓reduceIte]
-      ring
-    · have hm : ω ∉ {ω | ω k = false} := h
-      simp only [hm, h, ↓reduceIte]
-      ring
+    · simp [h]
+    · simp [h]
   rw [h1]
   have h2 : ∑ ω : Fin L → Bool,
       (records (successLaw p hp₀ hp₁) L).prob ω * (if ω k = false then (1 : ℝ) else 0) =
