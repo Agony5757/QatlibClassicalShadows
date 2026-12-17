@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Papers.ShadowTomoAar18.ClassicalMean
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDistTV
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteLaws.FiniteInformationDivergence
+public import QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalMean
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.FinDistTV
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.FiniteLaws.FiniteInformationDivergence
 public import QatlibClassicalShadows.Papers.SketchTomo26.MinimaxLowerBound
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -26,7 +26,8 @@ This module formalizes Section 6.1 (Theorem 16 and Proposition 17, pp. 20–22) 
 
 * **Part 1 (Proposition 17, both branches)**: the empirical-mean branch
   `O(log(M/δ)/ε²)` with explicit constant `log(2M/δ) ≤ 2 n ε²`, obtained by direct reuse of
-  locked upstream `Qatlib.Papers.ShadowTomoAar18.ClassicalMean`; the variation-distance branch
+  the domain module `QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalMean`; the variation-distance
+  branch
   `O(D log(1/δ)/ε²)`, where the folklore learning guarantee is an explicit hypothesis and the
   reduction uses the sharp total-variation bound `|E_p f − E_q f| ≤ tv(p, q)` for `f ∈ [0, 1]`;
   and the combined `O(min{D log(1/δ), log(M/δ)}/ε²)` budget.

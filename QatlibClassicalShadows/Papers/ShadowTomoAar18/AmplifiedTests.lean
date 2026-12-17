@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Papers.ShadowTomoAar18.ClassicalMean
+public import QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalMean
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -22,8 +22,8 @@ This module formalizes Section 4 (Lemma 14, pp. 13–14) and Proposition 20 (Sec
 of [ShadowTomoAar18] (`1711.01053v2`, Scott Aaronson, "Shadow Tomography of Quantum States"):
 
 * **Part 1 (Hoeffding tails)**: one-sided Hoeffding bounds for sums of independent `[0, 1]`-valued
-  observations, proved with the same `HasSubgaussianMGF` machinery as locked upstream
-  `Qatlib.Papers.ShadowTomoAar18.ClassicalMean`.
+  observations, proved with the same `HasSubgaussianMGF` machinery as the domain module
+  `QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalMean`.
 * **Part 2 (amplified measurements)**: for `ℓ` independent copies, the measurement `E_i^*` that
   accepts iff at least `(c − ε/2) ℓ` invocations accept satisfies
   `Tr(E_i^* ρ^⊗ℓ) ≥ 1 − 1/M²` when `Tr(E_i ρ) ≥ c`, and `Tr(E_i^* ρ^⊗ℓ) ≤ 1/M²` when
