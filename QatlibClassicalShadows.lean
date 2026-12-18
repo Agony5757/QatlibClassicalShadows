@@ -4,9 +4,12 @@ public import QatlibClassicalShadows.Papers.AdaptiveFCS25.SlrwSpectrum
 public import QatlibClassicalShadows.Papers.AdaptiveFCS25.SourceStatements
 public import QatlibClassicalShadows.Papers.AllPairsShad23.PairSector
 public import QatlibClassicalShadows.Papers.AnalogShadows23.AncillaReadout
+public import QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns
 public import QatlibClassicalShadows.Papers.AnalogShadows23.FirstMoment
+public import QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry
 public import QatlibClassicalShadows.Papers.AnalogShadows23.SourceTargets
 public import QatlibClassicalShadows.Papers.AnalogShadows23.TomographicEnsemble
+public import QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats
 public import QatlibClassicalShadows.Papers.AvdicCST25.NuclearSlack
 public import QatlibClassicalShadows.Papers.AvdicCST25.SourceStatements
 public import QatlibClassicalShadows.Papers.AvdicExcShad24.ShadowBudget
