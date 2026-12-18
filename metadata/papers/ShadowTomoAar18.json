@@ -646,6 +646,36 @@
       "fqn": "Qatlib.Papers.ShadowTomoAar18.ClassicalMean.simultaneous_sample_mean"
     },
     {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.HLMTest.case_i",
+      "claims": [
+        "c003"
+      ],
+      "note": "HLM test interface (Harrow-Lin-Montanaro), case (i): if some coordinate is at least 1 - epsilon, the test accepts with probability at least (1 - epsilon)^2 / 7."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.HLMTest.case_ii",
+      "claims": [
+        "c003"
+      ],
+      "note": "HLM test interface, case (ii): if the coordinate sum is at most Delta * M, the test accepts with probability at most 4 * Delta * M."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.hoeffding_lower",
+      "claims": [
+        "c003",
+        "c010"
+      ],
+      "note": "One-sided Hoeffding lower tail for independent [0, 1]-valued observations with common mean p; feeds Lemma 14 and Proposition 20."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.hoeffding_upper",
+      "claims": [
+        "c003",
+        "c010"
+      ],
+      "note": "One-sided Hoeffding upper tail for independent [0, 1]-valued observations with common mean p; feeds Lemma 14 and Proposition 20."
+    },
+    {
       "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.lemma14_quantum_or",
       "claims": [
         "c003"
@@ -793,11 +823,48 @@
       "note": "The counting bound after taking log2: log2 of the circuit count is at most ((k+1)p + 1) * log2(n + p)."
     },
     {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.logb_two_le_linear",
+      "claims": [
+        "c005"
+      ],
+      "note": "Auxiliary: log_2 x <= 2 x for x >= 1."
+    },
+    {
       "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.logb_circuitCount_poly",
       "claims": [
         "c005"
       ],
       "note": "For size-n^j circuits, log2 of the count is at most 4(k + 2) * n^{2j}."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.ShadowLedger.hC",
+      "claims": [
+        "c005"
+      ],
+      "note": "Shadow ledger interface: the constant C is positive."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.ShadowLedger.hR",
+      "claims": [
+        "c005"
+      ],
+      "note": "Shadow ledger interface: the factor R suppressed by the paper's O-tilde is at least 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.ShadowLedger.budget",
+      "claims": [
+        "c005",
+        "c006"
+      ],
+      "note": "Theorem 2's copy budget as an explicit hypothesis: copies <= C R log(1/delta) log^4 M log D / epsilon^4."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.logb_two_pow",
+      "claims": [
+        "c005",
+        "c006"
+      ],
+      "note": "Auxiliary: log_2 of a power of two."
     },
     {
       "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.corollary6_copies_poly",
@@ -828,6 +895,13 @@
       "note": "Corollary 7: the substitution M = 2^m, D = 2^d turns the ledger's log D * log^4 M into d * m^4."
     },
     {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.MoneyScheme.verify_range",
+      "claims": [
+        "c006"
+      ],
+      "note": "Private-key quantum money interface: every verification acceptance probability lies in [0, 1]."
+    },
+    {
       "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.money_tradeoff_witness",
       "claims": [
         "c006"
@@ -847,6 +921,13 @@
         "c007"
       ],
       "note": "Corollary 10's truth-table form: every one of the 2^n inputs, including promise-violating ones, is approximated to within epsilon."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.expect_sub_tvDist_sharp",
+      "claims": [
+        "c008"
+      ],
+      "note": "Sharp total-variation bound |E_p w - E_q w| <= tvDist p q for w in [0, 1]; strengthens the weaker bound available from the locked upstream library."
     },
     {
       "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.prop17_empirical_mean",
@@ -875,6 +956,111 @@
         "c008"
       ],
       "note": "Sharp total-variation reduction |E_p f - E_q f| <= tv(p, q) for f in [0, 1]."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.thresholdIndex_spec",
+      "claims": [
+        "c008"
+      ],
+      "note": "Specification of the threshold index selector: if some estimate exceeds 1/2 + 2b/3, the selected index does."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.twoLevelDist_prob_mem",
+      "claims": [
+        "c008"
+      ],
+      "note": "Two-level distribution: probability (1/2 + b) / (N/2) of an outcome inside S."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.twoLevelDist_prob_notMem",
+      "claims": [
+        "c008"
+      ],
+      "note": "Two-level distribution: probability (1/2 - b) / (N/2) of an outcome outside S."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.twoLevelDist_prob_pos",
+      "claims": [
+        "c008"
+      ],
+      "note": "Two-level distribution: strictly positive probability on every outcome for 0 <= b < 1/2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.twoLevelDist_expect_indicator",
+      "claims": [
+        "c008"
+      ],
+      "note": "Exact acceptance probability of the indicator measurement E_T under the two-level distribution D_S."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.twoLevelDist_expect_indicator_eq",
+      "claims": [
+        "c008"
+      ],
+      "note": "Closed form of that acceptance probability via the intersection deviation delta = |S inter T| - N/4: 1/2 + 4 b delta / N; the engine of erratum e001."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.twoLevelDist_kl_eq",
+      "claims": [
+        "c008"
+      ],
+      "note": "Exact KL divergence of two two-level distributions."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.twoLevelDist_kl_le",
+      "claims": [
+        "c008"
+      ],
+      "note": "KL bound D_KL(D_S || D_T) <= 16 b^2 / (3 (1 - 4 b^2)) for two hard-instance distributions (Eq. (1))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.HalfFamily.N_pos",
+      "claims": [
+        "c008"
+      ],
+      "note": "Hard-instance family interface (Theorem 16): N > 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.HalfFamily.card_two",
+      "claims": [
+        "c008"
+      ],
+      "note": "Hard-instance family interface: every set has exactly N/2 elements."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.HalfFamily.inter_le",
+      "claims": [
+        "c008"
+      ],
+      "note": "Hard-instance family interface: pairwise intersections have N/4 +- N/12 elements (Eq. (1)); the Chernoff-plus-union-bound existence enters as an explicit hypothesis."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.HalfFamily.dist_pos",
+      "claims": [
+        "c008"
+      ],
+      "note": "The two-level distribution D_i of the hard instance has strictly positive probabilities."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.HalfFamily.dist_self_expect",
+      "claims": [
+        "c008"
+      ],
+      "note": "Pr_{D_i}[E_i accepts] = 1/2 + b."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.HalfFamily.dist_cross_expect",
+      "claims": [
+        "c008"
+      ],
+      "note": "For i != j, Eq. (1) gives |Pr_{D_i}[E_j accepts] - 1/2| <= b/3."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.HalfFamily.dist_kl_le",
+      "claims": [
+        "c008"
+      ],
+      "note": "For i != j, D_KL(D_i || D_j) <= 16 b^2 / (3 (1 - 4 b^2))."
     },
     {
       "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.theorem16_hard_instance",
@@ -919,6 +1105,13 @@
       "note": "Erratum e001: the N = 12 machine-checked counterexample with acceptance 7/12 > 1/2 + epsilon/2."
     },
     {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.exp_neg_le_exp_neg",
+      "claims": [
+        "c010"
+      ],
+      "note": "Auxiliary monotonicity of x |-> exp(-x)."
+    },
+    {
       "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.prop20_index_bound",
       "claims": [
         "c010"
@@ -930,14 +1123,21 @@
       "claims": [
         "c010"
       ],
-      "note": "Proposition 20: the Quantum Union Bound (explicit hypothesis) gives joint failure at most delta."
+      "note": "Proposition 20: the Quantum Union Bound (Lemma 12, stated as the explicit hypothesis QuantumUnionBound in the same module: joint failure at most 2 M sqrt B) gives joint failure at most delta."
     },
     {
-      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.QuantumUnionBound",
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.HyperefficientST.size_le",
       "claims": [
-        "c010"
+        "c011"
       ],
-      "note": "The Quantum Union Bound (Lemma 12) as an explicit hypothesis: joint failure at most 2 M sqrt B."
+      "note": "Hyperefficient shadow tomography interface: the classical description is at most the poly(log M, log D) size bound."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.HyperefficientST.accurate",
+      "claims": [
+        "c011"
+      ],
+      "note": "Hyperefficient shadow tomography interface: |decode i - acc i| <= epsilon for every measurement."
     },
     {
       "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.proposition21_classical_advice",
