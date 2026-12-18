@@ -306,6 +306,7 @@ public import QatlibClassicalShadows.Papers.ShadowGPT24.SourceStatements
 public import QatlibClassicalShadows.Papers.ShadowNOQE25.AuxiliaryOverlap
 public import QatlibClassicalShadows.Papers.ShadowNOQE25.SourceStatements
 public import QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests
+public import QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications
 public import QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalMean
 public import QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds
 public import QatlibClassicalShadows.Papers.ShadowTomoAar18.GentleSearch
