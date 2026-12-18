@@ -312,7 +312,10 @@ public import QatlibClassicalShadows.Papers.ShadowFront25.PrefixCost
 public import QatlibClassicalShadows.Papers.ShadowGPT24.PauliReconstruction
 public import QatlibClassicalShadows.Papers.ShadowGPT24.SourceStatements
 public import QatlibClassicalShadows.Papers.ShadowNOQE25.AuxiliaryOverlap
+public import QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary
+public import QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata
 public import QatlibClassicalShadows.Papers.ShadowNOQE25.SourceStatements
+public import QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity
 public import QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests
 public import QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications
 public import QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalMean
