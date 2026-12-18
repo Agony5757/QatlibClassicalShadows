@@ -1,0 +1,686 @@
+{
+  "paper_id": "AdaptiveFCS25",
+  "source_sha256": "30843e3b22921e0d5c89d54a1d941a6b8382d78436bc9b4ec956d0d9251d8bee",
+  "library_commit": "ffcba891de4ff8260da16beed1cb8acf28838e6b",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Abstract, Sec. I & V, Eqs. (21), (23), (24): Adaptive-depth brickwork local matchgate circuit protocol ADFCS reducing circuit depth and two-qubit matchgate count relative to global FCS while retaining estimation accuracy (with confirmed Erratum e004 on the log-division depth claim)": [
+        "c001"
+      ],
+      "PDF pp. 4-5, Sec. III.A Eqs. (8)-(11), Apps. B-C: Depth-d shadow-channel Majorana diagonalization M_d(gamma_S) = alpha_{S,d} gamma_S, vacuum matrix-element eigenvalue Eq. (9), adjoint product Eq. (C3), unbiased estimator, and state-averaged variance bound Var <= 1/alpha_{S,d}": [
+        "c002"
+      ],
+      "PDF p. 6, Sec. III.B Eqs. (12)-(14), App. D Lemma 2 & App. E.1 Lemma 3: Fourth-order matchgate-twirl brickwork tensor network C, 2^{O(d)} MPO bond dimension, exact Table II / global-FCS stationarity, and faithfulness of the P_N polynomial representation (with confirmed Errata e001 and e006)": [
+        "c003"
+      ],
+      "PDF p. 7, Sec. III.C & App. E Eqs. (E16), (E22): Odd-depth d = 2t+1 SLRW one-step propagation rule L and closed-form t-step discrete-cosine transition probability on N = n/2 sites": [
+        "c004"
+      ],
+      "PDF p. 8, Sec. III.C Eq. (19) & App. F Lemma 4 / Lemma 6 Eqs. (F1)-(F7), (F12), (F21): Decomposition alpha_{S,d} = alpha^L + alpha^R, exact spectral double-cosine form of 3 alpha^L, and Poisson-summation Gaussian approximation (with confirmed Erratum e002)": [
+        "c005"
+      ],
+      "PDF pp. 20-21, App. F Lemmas 4-5 Eqs. (F1)-(F11): Gaussian / Poisson-summation estimate of alpha^L at d = Theta(max{d_int^2/log n, d_int}) and Omega(1/poly(n)) lower bound (with confirmed Erratum e002 and reversed statement print O(1/poly(n)))": [
+        "c006"
+      ],
+      "PDF p. 8 Theorem 1 & pp. 23-26 App. G Lemma 7 Eqs. (G10)-(G33): Remainder analysis between exact brickwork walk B_{P_N} and independent SLRW L_{P_N} and two-local Majorana sample complexity (with confirmed Errata e003 and e004)": [
+        "c007"
+      ],
+      "PDF p. 8, Sec. III.D Eqs. (22)-(23) & App. H Lemma 8: Constant k-local Majorana pairwise-partition approximation Eq. (22) matching global FCS at stationarity, and short-distance O(log n)-depth inverse-polynomial lower bound (with confirmed Erratum e005)": [
+        "c008"
+      ],
+      "PDF p. 4, Sec. II Lemma 1 Eqs. (5)-(7) & App. A-B: First three moments E^(1), E^(2), E^(3) of the uniform matchgate distribution M_n and Pauli anticommutation algebra": [
+        "c009"
+      ],
+      "PDF pp. 12-19, Apps. A-C & E.1 Tables I-II: Two-qubit matchgate PTM twirl tensor T (Eq. (13)), exact 16x16 Table I entries, all-N Table II transitions on P_N, and Apps. B-C shadow-channel / variance derivations (with confirmed Erratum e001)": [
+        "c011"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Checked Abstract, Sec. I, Sec. II.B Eq. (21), Sec. IV.A Eq. (24), and Sec. V: formalized BrickworkMatchgateCircuit with exact gate count (2t+1)N - t <= d N, Kitaev chain depth-3 saving 3N-1 < 2N(2N-1)/2, repaired quadratic-depth O(d_int/(eps^2 delta)) / O(n/(eps^2 delta)) scaling, and end-to-end adfcs_joint_resource_guarantee. Confirmed Erratum e004 via erratum_e004_theorem1_log_factor_refutation showing d = Theta(d_int^2/log n) incurs an extra polynomial penalty alpha^L <= 2/(3 n^2) rather than a logarithmic factor.",
+        "errata": [
+          "e004"
+        ]
+      },
+      "c002": {
+        "test": "Checked PDF pp. 4-5 Eqs. (8)-(11) and Apps. B-C line by line: proved shadowChannel_absorb_bitflips, shadowChannel_offdiag_zero, shadowChannel_diag_trace_eq_eigenvalue (Eq. (9)), shadowChannel_majorana_eigen (Eq. (8)), majorana_adjoint_pauli_sign_cancel (Eq. (C3)), adfcsEstimator_unbiased (Eq. (10)), adfcsEstimator_state_avg_second_moment, adfcs_variance_le_inv_alpha (Eq. (11)), and adfcs_chebyshev_sample_bound. Visually verified Eq. (9) has modulus-squared bars on PDF p. 5. No mathematical defect found in c002.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Checked PDF p. 6 Sec. III.B Eqs. (12)-(14), App. D Lemma 2, and App. E.1 Lemma 3: (1) confirmed Erratum e001 via erratum_e001_lemma2_and_eqD16_refutation (factor 2^{2n} gives 4/3 > 1 and factor 1 gives 1/12 != 1/3 at n=2, d=1; repaired factor 2^n proved in ptm_vacuum_pauli_contraction); (2) confirmed Erratum e006 via erratum_e006_lemma3_proof_refutation (B_{P_2}^t(Y_{00}-Y_{11}) = 2^{-t}(Y_{00}-Y_{11}) -> 0 refuting p. 17's infinite-application proof step); (3) proved MPO bond dimension 2^{O(d)}, exact all-N Table II derivation brickworkPNDirect_eq_tableII, exact global-FCS stationarity brickworkPNDirect_stationary_fcs, and a brand-new all-N proof of Lemma 3 faithfulness via lemma3_brickwork_posDef and lemma3_faithfulness_repaired.",
+        "errata": [
+          "e001",
+          "e006"
+        ]
+      },
+      "c004": {
+        "test": "Checked PDF p. 7 Sec. III.C and App. E Eqs. (E16), (E22): preserved all upstream SlrwSpectrum / SourceStatements theorems (slrwStep_apply, slrwStep_row_sum, slrwStep_column_sum, slrwStep_symm, slrwLambda_eq, slrwStep_eigen, slrw_mode_complete, slrw_propagator, slrw_propagator_apply, slrw_step_exact, slrw_propagator_exact) and proved exact all-N bridges slrwWeight1D_eq_slrwStep, slrwWalkMat_eq_slrwStep_pow, slrwAlpha_eq_alphaLDiag, and slrw2Step_sum. No mathematical defect found in c004.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Checked PDF p. 8 Eq. (19) and App. F Lemmas 4 & 6 Eqs. (F1)-(F7), (F12), (F21): preserved exact Lemma 6 spectral form alphaL_formula / alphaL_spectral_exact, proved exact Poisson summation Eq. (F6) (poisson_cosine_gaussian_eq) and exact Eq. (F5)=(F7) equivalence (poissonApprox3_eq_gaussian_cosine_tsum), confirmed Erratum e002 via erratum_e002_lemma4_exp_remainder_refutation (N=2, i=j=0 exact gap >= (1/6)(e^{-pi^2 t/8} - 4^{-t}) >> e^{-pi^2 t/2}), and proved the uniform repaired Lemma 4 bound repaired_lemma4_poisson_error_bound.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c006": {
+        "test": "Checked PDF pp. 20-21 App. F Lemmas 4-5 Eqs. (F1)-(F11): confirmed Erratum e002 affects the Lemma 4 input to Lemma 5 (in addition to Lemma 5's reversed O(1/poly(n)) statement print and Eq. (F10)'s flipped sign of (i-j)); proved repaired_eq_F10_exponent_identity, repaired_lemma5_inv_poly_lower_bound (Omega(1/poly(n)) lower bound at d = Theta(max{d_int^2/log n, d_int})), and exact cosh-Chernoff upper bound alphaLDiag_endpoints_le_exp.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c007": {
+        "test": "Checked PDF p. 8 Theorem 1 and pp. 23-26 App. G Lemma 7 Eqs. (G10)-(G33) (with visual PDF verification of p. 25 confirming C_b(2,2) = 5/12 and C_a(2,2) = 1/24): confirmed Erratum e003 via erratum_e003_assumption_G30_refutation (R(1,2)=-37/20736 at N=3,t=2 and R(2,3)=-473/995328 at N=4,t=3), erratum_e003_lemma7_normalization_inconsistency (G13 vs G24 contradiction at N=2 and Eq. (G19) wrong eigenvector), and erratum_e003_eq_G33_refutation (5/9 < 47/72 at N=2,t=1); confirmed Erratum e004 via erratum_e004_theorem1_log_factor_refutation (alpha^L <= 2/(3 n^2) at t = Theta(d_int^2/log n)). Proved walkRemainder_sum_zero (Eq. (G10)), exact lemma7_Cb_pow, repaired abstract Lemma 7 (219/704 < 25/72), pre-peak comparison, unconditional exact N=2 comparison alpha >= (3/4) alpha^L, repaired quadratic-depth scaling, and adfcs_joint_resource_guarantee.",
+        "errata": [
+          "e003",
+          "e004"
+        ]
+      },
+      "c008": {
+        "test": "Checked PDF p. 8 Sec. III.D Eqs. (22)-(23) (visually verified exact printed Eq. (22)) and p. 27 App. H Lemma 8 Eq. (H2): proved exact stationary matching alphaPrimeK_stationary_limit_eq_fcs (ratio 1 to global FCS at alpha^L = 2/(3n)) and repaired short-distance inverse-polynomial bound repaired_lemma8_short_distance_inv_poly; confirmed Erratum e005 via erratum_e005_lemma8_exponent_refutation and erratum_e005_concrete_log_n refuting Eq. (H2)'s 1/O(n^{k/2} polylog(n)) claim since log 36 > 1.",
+        "errata": [
+          "e005"
+        ]
+      },
+      "c009": {
+        "test": "Checked PDF p. 4 Sec. II Lemma 1 Eqs. (5)-(7) and Apps. A-B: proved exact 2-moment matchgate twirl idempotence and column sums (card_powersetCard_majorana, matchgateTwirl2N_col_sum, matchgateTwirl2N_idempotent, fcsAlpha_two_local), exact 3-moment triple multinomial counts (multinomialTripleCount_mul_factorials, multinomialTripleCount_pos), and repaired Pauli anticommutation Lemma B4 (pauli_b4_repaired, pauli_b4_empty_identity_cannot_anticommute). No fatal defect found in Lemma 1.",
+        "errata": []
+      },
+      "c011": {
+        "test": "Checked PDF pp. 12-19 Apps. A-C & E.1 Tables I-II: verified all 16x16 Table I entries (matchgateTwirl2_tableI_sectors, idempotent, symmetric, doubly stochastic), proved all 5 rows of Table II directly from T^(e) T^(o) for ALL N >= 1 (brickworkPNDirect_eq_tableII, tableIIRemKernel_sum_zero), and proved App. B-C eigenoperator and variance results (shadowChannel_majorana_eigen, adfcs_variance_le_inv_alpha). Confirmed Erratum e001 via erratum_e001_tableI_caption_refutation (Table I caption misprint T^{XY}_{YZ} = 1/6 vs true 0) and erratum_e001_lemma2_and_eqD16_refutation.",
+        "errata": [
+          "e001"
+        ]
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Exact algebraic and analytic core of ADFCS: matchgate moments E^(1)-E^(3) (Lemma 1), shadow-channel Majorana diagonalization and variance bound Var <= 1/alpha_{S,d} (Eqs. (8)-(11)), two-qubit PTM tensor T and Tables I-II (Eq. (13)), faithfulness of P_N (Lemma 3), SLRW spectrum (Eqs. (E16), (E22), Lemma 6), Poisson summation (Lemma 4), inverse-polynomial SLRW bound (Lemma 5), walk-remainder comparison (Lemma 7), and k-local Eq. (22) / Lemma 8.",
+      "boundary": "All ten claims (c001-c009, c011) are formalized and audited across 130 compiled public declarations (preserving all 19 upstream SLRW declarations and 6 supplemental results untouched), using only propext, Classical.choice, and Quot.sound. Claims c002 (shadow channel, unbiasedness, variance), c004 (SLRW transition and propagator), and c009 (matchgate moments Lemma 1) are proved in full (A). Claims c001, c003, c005, c006, c007, c008, and c011 are graded substantial (B) due to six confirmed source counterexamples (e001-e006): e001 (Eq. (12)/(14)/(D16) 2^n normalization contradiction & Table I caption T^{XY}_{YZ}=1/6), e002 (Lemma 4 false O(e^{-pi^2 t/2}) remainder), e003 (App. G Eq. (G30) sign failure, G13/G24 normalization contradiction, Eq. (G19) wrong eigenvector, Eq. (G33) failure), e004 (Theorem 1 log-division depth failure), e005 (Lemma 8 Eq. (H2) exponent error), and e006 (Lemma 3 invalid t->inf proof step). For every defect we deliver both a machine-checked refutation and a repaired positive theorem, including an all-N Table II derivation, exact global-FCS stationarity, a brand-new all-N Lemma 3 proof, uniform Lemma 4, sharp 219/704 Lemma 7, and unconditional N=2 walk comparison.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.BrickworkMatchgateCircuit.gateCount_odd_depth": {
+              "coverage": "full",
+              "note": "Sec. II.B Eq. (21): exact nearest-neighbor two-qubit matchgate count (2t+1)N - t ≤ d N for depth d = 2t + 1 brickwork circuits."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.kitaev_chain_depth3_gate_saving": {
+              "coverage": "full",
+              "note": "Sec. IV.A Eq. (24): Kitaev chain depth-3 brickwork circuit gate count 3N - 1 strictly below global FCS 2N(2N-1)/2 for N ≥ 4."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.repaired_theorem1_quadratic_depth_fcs_scaling": {
+              "coverage": "equivalent",
+              "note": "Repaired Theorem 1 depth scaling (fixing e004): quadratic depth t ≥ a² yields α^L = Ω(1/√t) = Ω(1/n) without polynomial log-division penalty."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.adfcs_joint_resource_guarantee": {
+              "coverage": "equivalent",
+              "note": "Joint depth / matchgate-count / variance / Chebyshev sample-copy accounting across repaired quadratic-depth 2-local, unconditional N=2, and O(log n)-depth short-distance 2m-local regimes."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.majorana_adjoint_pauli_sign_cancel": {
+              "coverage": "full",
+              "note": "App. D Eqs. (D7), (D13)–(D14) & App. C Eq. (C3): exact sign cancellation in adjoint Majorana product."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.shadowChannel_absorb_bitflips": {
+              "coverage": "full",
+              "note": "App. B: exact computational-basis bitflip absorption into the vacuum projector |0⟩⟨0|."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.shadowChannel_offdiag_zero": {
+              "coverage": "full",
+              "note": "App. B: exact vanishing of off-diagonal shadow-channel matrix elements between distinct Majoranas."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.shadowChannel_diag_trace_eq_eigenvalue": {
+              "coverage": "full",
+              "note": "Sec. III.A Eq. (9) & App. B: exact diagonal trace identity (1/|α|) Tr(Gᴴ M_d(G)) = α(G)."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.shadowChannel_majorana_eigen": {
+              "coverage": "full",
+              "note": "Sec. III.A Eqs. (8)–(9) & App. B: exact Majorana eigenoperator relation M_d(γ_S) = α_{S,d} γ_S."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.adfcsEstimator_unbiased": {
+              "coverage": "full",
+              "note": "Sec. III.A Eq. (10) & App. C: exact unbiasedness of the depth-d shadow estimator."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.adfcsEstimator_state_avg_second_moment": {
+              "coverage": "full",
+              "note": "App. C: exact state-averaged second moment identity for the ADFCS estimator."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.adfcs_variance_le_inv_alpha": {
+              "coverage": "full",
+              "note": "Sec. III.A Eq. (11) & App. C: state-averaged variance bound Var ≤ 1 / α_{S,d}."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.adfcs_chebyshev_sample_bound": {
+              "coverage": "full",
+              "note": "Finite-sample Chebyshev copy bound M ≥ 1/(α ε² δ) guaranteeing Pr[|ô - ⟨O⟩| ≥ ε] ≤ δ."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.ptm_vacuum_pauli_contraction": {
+              "coverage": "equivalent",
+              "note": "Repaired Sec. III.B Eq. (12)/(14) & Lemma 2 Eq. (D16) (fixing e001): exact vacuum PTM contraction with true factor 2^n."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.brickworkMpoBondDim_pauli_diag": {
+              "coverage": "full",
+              "note": "Sec. III.B: exact MPO bond dimension 2^{O(d)} of the depth-d brickwork Pauli-diagonal tensor network."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.brickworkMpoBondDim_two_copy_full": {
+              "coverage": "full",
+              "note": "Sec. III.B: exact MPO bond dimension 4^{O(d)} = 2^{O(d)} of the full two-copy brickwork tensor network."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.blockAvgPoly_selfAdjoint": {
+              "coverage": "full",
+              "note": "Self-adjointness of even/odd matchgate layer projectors T^(e), T^(o) in the weighted polynomial inner product."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.blockAvgPoly_idempotent": {
+              "coverage": "full",
+              "note": "Idempotence of even/odd matchgate layer projectors T^(e), T^(o)."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.phiNorm_injective": {
+              "coverage": "full",
+              "note": "Injectivity of the normalized embedding φ : P_N → Sym²(2N)."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.brickwork_preserves_phiNorm": {
+              "coverage": "full",
+              "note": "Invariance of φ(P_N) under T^(e) ∘ T^(o) for arbitrary N ≥ 1."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.brickworkPNDirect_eq_tableII": {
+              "coverage": "full",
+              "note": "App. E Table II (p. 19): exact all-N derivation of all 5 rows of Table II directly from T^(e) ∘ T^(o)."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.fcsStationary_alpha_eq_global_fcs": {
+              "coverage": "full",
+              "note": "Exact global-FCS stationary diagonal weight (1/3) ∑ π_N(i,i) = 1/(2n - 1) = fcsAlpha (2N) 2."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.brickworkPNDirect_stationary_fcs": {
+              "coverage": "full",
+              "note": "Exact all-N stationarity B_{P_N}(π_N) = π_N converging to global FCS."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.lemma3_brickwork_posDef": {
+              "coverage": "equivalent",
+              "note": "Brand-new all-N proof of Lemma 3 (replacing e006's invalid t→∞ step): strict positive definiteness ⟨φ(P), B(φ(P))⟩_w = ‖T^(o)(φ(P))‖_w² > 0."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.lemma3_faithfulness_repaired": {
+              "coverage": "equivalent",
+              "note": "Repaired Lemma 3 (all N ≥ 1, all t : ℕ): injectivity of (B_{P_N})^t without the refuted t→∞ proof step."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.SlrwSpectrum.slrwStep_apply": {
+              "coverage": "full",
+              "note": "Preserved Eq. (E16): exact one-step SLRW action on interior and reflecting boundaries."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.SlrwSpectrum.slrwStep_row_sum": {
+              "coverage": "full",
+              "note": "Preserved: SLRW step matrix is row-stochastic."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.SlrwSpectrum.slrwStep_column_sum": {
+              "coverage": "full",
+              "note": "Preserved: SLRW step matrix is column-stochastic (doubly stochastic)."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.SlrwSpectrum.slrwStep_symm": {
+              "coverage": "full",
+              "note": "Preserved: SLRW step matrix is symmetric."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.SourceStatements.slrw_step_exact": {
+              "coverage": "full",
+              "note": "Preserved packaged Eq. (E16) SLRW transition theorem."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.slrwWeight1D_eq_slrwStep": {
+              "coverage": "full",
+              "note": "Exact bridge identifying 1D Table II SLRW weight with SlrwSpectrum.slrwStep."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.slrwWalkMat_eq_slrwStep_pow": {
+              "coverage": "full",
+              "note": "Exact two-particle SLRW distribution in terms of slrwStep N ^ t."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.slrwAlpha_eq_alphaLDiag": {
+              "coverage": "full",
+              "note": "Exact all-N bridge slrwAlpha N i j t = alphaLDiag t i j."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.slrw2Step_sum": {
+              "coverage": "full",
+              "note": "Probability conservation of two-particle independent SLRW."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.SlrwSpectrum.alphaL_formula": {
+              "coverage": "full",
+              "note": "Preserved Lemma 6 Eqs. (F12), (F21): exact spectral double-cosine form of 3 α^L."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.SourceStatements.alphaL_spectral_exact": {
+              "coverage": "full",
+              "note": "Preserved packaged Lemma 6 Eqs. (F12), (F21) exact spectral formula."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.slrwAlpha_eq_alphaLDiag": {
+              "coverage": "full",
+              "note": "Exact all-N bridge slrwAlpha N i j t = alphaLDiag t i j."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.three_alphaLDiag_eq_slrwStep_pow_two_mul": {
+              "coverage": "full",
+              "note": "Exact identity 3 α^L(t, i, j) = (slrwStep N ^ (2t)) i j."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.poisson_cosine_gaussian_eq": {
+              "coverage": "full",
+              "note": "App. F Eq. (F6): exact Poisson summation identity relating Gaussian-weighted cosine series and shifted Gaussians."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.poissonApprox3_eq_gaussian_cosine_tsum": {
+              "coverage": "full",
+              "note": "App. F Eqs. (F5) = (F7): exact equivalence between the spatial Gaussian image sum and the infinite Gaussian-cosine series."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.repaired_lemma4_poisson_error_bound": {
+              "coverage": "equivalent",
+              "note": "Repaired Lemma 4 (fixing e002's false O(e^{-π²t/2}) remainder): uniform all-(N, i, j, t) bound |3α^L - poissonApprox3| ≤ O(t^{-3/2} + e^{-2t} + e^{-π²t/2})."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.SlrwSpectrum.slrwLambda_eq": {
+              "coverage": "full",
+              "note": "Preserved Eq. (E22): exact cosine-squared SLRW eigenvalues cos²(πk/(2N))."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.SlrwSpectrum.slrwStep_eigen": {
+              "coverage": "full",
+              "note": "Preserved: discrete cosine eigenfunctions of slrwStep N."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.SlrwSpectrum.slrw_mode_complete": {
+              "coverage": "full",
+              "note": "Preserved: completeness of discrete cosine eigenbasis on Fin N."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.SlrwSpectrum.slrw_propagator": {
+              "coverage": "full",
+              "note": "Preserved Eq. (E22): exact t-step SLRW propagator."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.SlrwSpectrum.slrw_propagator_apply": {
+              "coverage": "full",
+              "note": "Preserved Eq. (E22): pointwise t-step SLRW transition probability."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.SourceStatements.slrw_propagator_exact": {
+              "coverage": "full",
+              "note": "Preserved packaged Eq. (E22) SLRW propagator theorem."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.repaired_eq_F10_exponent_identity": {
+              "coverage": "equivalent",
+              "note": "Repaired App. F Eq. (F10) exponent identity (fixing sign of (i - j))."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.repaired_lemma5_inv_poly_lower_bound": {
+              "coverage": "equivalent",
+              "note": "Repaired App. F Lemma 5 (fixing reversed O(1/poly(n)) statement & e002 remainder): rigorous Ω(1/poly(n)) lower bound at d = Θ(max{d_int²/log n, d_int})."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.alphaLDiag_endpoints_le_exp": {
+              "coverage": "full",
+              "note": "Exact cosh-Chernoff upper bound 3 α^L(N, 0, N-1, t) ≤ 2 exp(-2(N-1/2)²/(4t+1)) for all N ≥ 1, t : ℕ."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.brickworkPN_sum": {
+              "coverage": "full",
+              "note": "Probability conservation of exact interacting brickwork walk B_{P_N}."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.walkRemainder_sum_zero": {
+              "coverage": "full",
+              "note": "App. G Eq. (G10): exact total conservation ∑_{μ,ν} R_{i,j}(μ,ν,t) = 0 for all N, i, j, t."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.lemma7_Cb_pow": {
+              "coverage": "equivalent",
+              "note": "Repaired App. G Eq. (G19): exact rank-1 matrix power C_b^k = (1/5)(25/36)^k [[2, 3/2], [4, 3]] for all k ≥ 1."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.abstract_lemma7_repaired_219_704": {
+              "coverage": "equivalent",
+              "note": "Repaired App. G Lemma 7 (fixing e003's reversed Eq. (G15) and shifted Eq. (G25)): sharp conditional bound -β₀(t) ≤ (219/704) M ≤ (25/72) M."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.abstract_lemma7_pre_peak_comparison": {
+              "coverage": "equivalent",
+              "note": "Repaired App. G pre-peak comparison (fixing e003's (G32)→(G33)): z0(t) = M ⇒ α(t) ≥ (485/704) α^L(t) ≥ (47/72) α^L(t)."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.brickworkAlpha_N2_closed_form": {
+              "coverage": "full",
+              "note": "Exact all-t closed form 3 α_t = 3/7 + (D_0 - 3/7)(2/9)^t for N = 2."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.slrwAlpha_N2_closed_form": {
+              "coverage": "full",
+              "note": "Exact all-t closed form 3 α^L_t = 1/2 + (D_0 - 1/2)(1/4)^t for N = 2."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.brickworkAlpha_N2_ge_three_quarters_slrw": {
+              "coverage": "full",
+              "note": "Unconditional exact N = 2 walk comparison (without Eq. (G30)): α(t) ≥ (3/4) α^L(t) ≥ (47/72) α^L(t) for all i, j, t."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.repaired_theorem1_quadratic_depth_fcs_scaling": {
+              "coverage": "equivalent",
+              "note": "Repaired Theorem 1 depth scaling (fixing e004): quadratic depth t ≥ a² yields α^L = Ω(1/√t) = Ω(1/n) without polynomial log-division penalty."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.alphaPrimeK_stationary_limit_eq_fcs": {
+              "coverage": "full",
+              "note": "Sec. III.D Eq. (22) (visually verified p. 8): exact global-FCS stationary limit matching fcsAlpha n (2m) with ratio 1."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.repaired_lemma8_short_distance_inv_poly": {
+              "coverage": "equivalent",
+              "note": "Repaired App. H Lemma 8 (fixing e005's exponent claim): rigorous 36^{-m} n^{-m c log 36} = Ω(1/poly(n)) lower bound for short-distance 2m-local Majoranas at O(log n) depth."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.pauli2Card_sector_size": {
+              "coverage": "full",
+              "note": "Exact Majorana cardinality sector counts (1, 4, 6, 4, 1) on two qubits."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.card_powersetCard_majorana": {
+              "coverage": "full",
+              "note": "Lemma 1 Eq. (6): exact binomial cardinality C(2n, k) of k-local Majorana sectors."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.matchgateTwirl2N_col_sum": {
+              "coverage": "full",
+              "note": "Lemma 1 Eq. (6): column-stochasticity of the general n-qubit matchgate 2-moment twirl."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.matchgateTwirl2N_idempotent": {
+              "coverage": "full",
+              "note": "Lemma 1 Eq. (6): idempotence of the general n-qubit matchgate 2-moment twirl."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.fcsAlpha_two_local": {
+              "coverage": "full",
+              "note": "Lemma 1 / global FCS: exact 2-local eigenvalue α_{S,FCS} = 1/(2n - 1)."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.multinomialTripleCount_mul_factorials": {
+              "coverage": "full",
+              "note": "Lemma 1 Eq. (6): exact multinomial triple sector count for 3rd-moment matchgate twirl E^(3)."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.multinomialTripleCount_pos": {
+              "coverage": "full",
+              "note": "Lemma 1 Eq. (6): positivity of 3rd-moment triple sector counts for valid cardinality triples."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.pauli_b4_repaired": {
+              "coverage": "full",
+              "note": "App. B Lemma B4 (repaired for non-identity Pauli strings): exact anticommuting Pauli existence."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.pauli_b4_empty_identity_cannot_anticommute": {
+              "coverage": "full",
+              "note": "Boundary clarification on App. B Lemma B4: identity string commutes with every Pauli."
+            }
+          }
+        },
+        "c011": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.matchgateTwirl2_nonneg": {
+              "coverage": "full",
+              "note": "Table I: nonnegativity of all 16×16 two-qubit matchgate twirl entries."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.matchgateTwirl2_symm": {
+              "coverage": "full",
+              "note": "Table I: symmetry of the two-qubit matchgate twirl matrix."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.matchgateTwirl2_row_sum": {
+              "coverage": "full",
+              "note": "Table I: row-stochasticity of the two-qubit matchgate twirl matrix."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.matchgateTwirl2_col_sum": {
+              "coverage": "full",
+              "note": "Table I: column-stochasticity of the two-qubit matchgate twirl matrix."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.matchgateTwirl2_idempotent": {
+              "coverage": "full",
+              "note": "Table I: exact idempotence T² = T of the two-qubit matchgate twirl."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.matchgateTwirl2_tableI_sectors": {
+              "coverage": "full",
+              "note": "Table I (p. 14): exact verification of all 16×16 transition entries across cardinality sectors 0–4."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.brickworkPNDirect_eq_tableII": {
+              "coverage": "full",
+              "note": "App. E Table II (p. 19): exact all-N derivation of all 5 rows of Table II directly from T^(e) ∘ T^(o)."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.tableIIRemKernel_sum_zero": {
+              "coverage": "full",
+              "note": "App. G Eq. (G10): exact probability conservation (zero column sum) of the Table II near-diagonal remainder kernel."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.shadowChannel_majorana_eigen": {
+              "coverage": "full",
+              "note": "Sec. III.A Eqs. (8)–(9) & App. B: exact Majorana eigenoperator relation M_d(γ_S) = α_{S,d} γ_S."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.adfcs_variance_le_inv_alpha": {
+              "coverage": "full",
+              "note": "Sec. III.A Eq. (11) & App. C: state-averaged variance bound Var ≤ 1 / α_{S,d}."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Asymptotic Poisson-summation error control (Lemma 4), inverse-polynomial SLRW lower bound (Lemma 5), walk-comparison and depth/sample scaling (Lemma 7, Theorem 1), and short-distance k-local scaling (Eq. (22), Lemma 8).",
+      "boundary": "All five asymptotic claims (c001, c005, c006, c007, c008) are formalized and graded substantial (B) due to confirmed source counterexamples e002, e003, e004, and e005: Lemma 4's O(e^{-pi^2 t/2}) remainder is replaced by our uniform O(t^{-3/2} + e^{-2t} + e^{-pi^2 t/2}) bound; Lemma 5's reversed O(1/poly(n)) is repaired to rigorous Omega(1/poly(n)); Theorem 1's O(n/eps^2) (up to log factor) at d = Theta(d_int^2/log n) is refuted (alpha^L <= 2/(3 n^2)) and repaired at quadratic depth t >= a^2; Appendix G's Eq. (G30)/(G33) are refuted and repaired with sharp constant 219/704 < 25/72 plus unconditional N=2 bound; and Lemma 8 Eq. (H2)'s 1/O(n^{k/2} polylog(n)) is refuted and repaired to 36^{-m} n^{-m c log 36} = Omega(1/poly(n)).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.repaired_theorem1_quadratic_depth_fcs_scaling": {
+              "coverage": "equivalent",
+              "note": "Repaired Theorem 1 depth scaling (fixing e004): quadratic depth t ≥ a² yields α^L = Ω(1/√t) = Ω(1/n) without polynomial log-division penalty."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.adfcs_joint_resource_guarantee": {
+              "coverage": "equivalent",
+              "note": "Joint depth / matchgate-count / variance / Chebyshev sample-copy accounting across repaired quadratic-depth 2-local, unconditional N=2, and O(log n)-depth short-distance 2m-local regimes."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.SlrwSpectrum.alphaL_formula": {
+              "coverage": "full",
+              "note": "Preserved Lemma 6 Eqs. (F12), (F21): exact spectral double-cosine form of 3 α^L."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.SourceStatements.alphaL_spectral_exact": {
+              "coverage": "full",
+              "note": "Preserved packaged Lemma 6 Eqs. (F12), (F21) exact spectral formula."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.poisson_cosine_gaussian_eq": {
+              "coverage": "full",
+              "note": "App. F Eq. (F6): exact Poisson summation identity relating Gaussian-weighted cosine series and shifted Gaussians."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.poissonApprox3_eq_gaussian_cosine_tsum": {
+              "coverage": "full",
+              "note": "App. F Eqs. (F5) = (F7): exact equivalence between the spatial Gaussian image sum and the infinite Gaussian-cosine series."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.repaired_lemma4_poisson_error_bound": {
+              "coverage": "equivalent",
+              "note": "Repaired Lemma 4 (fixing e002's false O(e^{-π²t/2}) remainder): uniform all-(N, i, j, t) bound |3α^L - poissonApprox3| ≤ O(t^{-3/2} + e^{-2t} + e^{-π²t/2})."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.repaired_eq_F10_exponent_identity": {
+              "coverage": "equivalent",
+              "note": "Repaired App. F Eq. (F10) exponent identity (fixing sign of (i - j))."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.repaired_lemma5_inv_poly_lower_bound": {
+              "coverage": "equivalent",
+              "note": "Repaired App. F Lemma 5 (fixing reversed O(1/poly(n)) statement & e002 remainder): rigorous Ω(1/poly(n)) lower bound at d = Θ(max{d_int²/log n, d_int})."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.alphaLDiag_endpoints_le_exp": {
+              "coverage": "full",
+              "note": "Exact cosh-Chernoff upper bound 3 α^L(N, 0, N-1, t) ≤ 2 exp(-2(N-1/2)²/(4t+1)) for all N ≥ 1, t : ℕ."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.abstract_lemma7_repaired_219_704": {
+              "coverage": "equivalent",
+              "note": "Repaired App. G Lemma 7 (fixing e003's reversed Eq. (G15) and shifted Eq. (G25)): sharp conditional bound -β₀(t) ≤ (219/704) M ≤ (25/72) M."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.abstract_lemma7_pre_peak_comparison": {
+              "coverage": "equivalent",
+              "note": "Repaired App. G pre-peak comparison (fixing e003's (G32)→(G33)): z0(t) = M ⇒ α(t) ≥ (485/704) α^L(t) ≥ (47/72) α^L(t)."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.brickworkAlpha_N2_ge_three_quarters_slrw": {
+              "coverage": "full",
+              "note": "Unconditional exact N = 2 walk comparison (without Eq. (G30)): α(t) ≥ (3/4) α^L(t) ≥ (47/72) α^L(t) for all i, j, t."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.PoissonAndAsymptotics.repaired_theorem1_quadratic_depth_fcs_scaling": {
+              "coverage": "equivalent",
+              "note": "Repaired Theorem 1 depth scaling (fixing e004): quadratic depth t ≥ a² yields α^L = Ω(1/√t) = Ω(1/n) without polynomial log-division penalty."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.adfcs_joint_resource_guarantee": {
+              "coverage": "equivalent",
+              "note": "Joint depth / matchgate-count / variance / Chebyshev sample-copy accounting across repaired quadratic-depth 2-local, unconditional N=2, and O(log n)-depth short-distance 2m-local regimes."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.alphaPrimeK_stationary_limit_eq_fcs": {
+              "coverage": "full",
+              "note": "Sec. III.D Eq. (22) (visually verified p. 8): exact global-FCS stationary limit matching fcsAlpha n (2m) with ratio 1."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.repaired_lemma8_short_distance_inv_poly": {
+              "coverage": "equivalent",
+              "note": "Repaired App. H Lemma 8 (fixing e005's exponent claim): rigorous 36^{-m} n^{-m c log 36} = Ω(1/poly(n)) lower bound for short-distance 2m-local Majoranas at O(log n) depth."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "Physical brickwork adaptive-depth local matchgate circuit architecture on n = 2N qubits with alternating even/odd layers, exact two-qubit nearest-neighbor gate counts (Eq. (21)), and concrete Kitaev-chain depth-3 savings over global FCS (Eq. (24)).",
+      "boundary": "Claim c001 is formalized via the explicit BrickworkMatchgateCircuit structure, exact odd-depth gate count (2t+1)N - t <= d N, Kitaev chain depth-3 gate advantage 3N - 1 < 2N(2N-1)/2 for N >= 4, and joint resource accounting adfcs_joint_resource_guarantee; graded substantial (B) because Erratum e004 refutes the claimed d* = Theta(max{d_int^2/log n, d_int}) log-division depth sufficiency for O(n/eps^2) sample complexity.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.BrickworkMatchgateCircuit.gateCount_odd_depth": {
+              "coverage": "full",
+              "note": "Sec. II.B Eq. (21): exact nearest-neighbor two-qubit matchgate count (2t+1)N - t ≤ d N for depth d = 2t + 1 brickwork circuits."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.kitaev_chain_depth3_gate_saving": {
+              "coverage": "full",
+              "note": "Sec. IV.A Eq. (24): Kitaev chain depth-3 brickwork circuit gate count 3N - 1 strictly below global FCS 2N(2N-1)/2 for N ≥ 4."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.adfcs_joint_resource_guarantee": {
+              "coverage": "equivalent",
+              "note": "Joint depth / matchgate-count / variance / Chebyshev sample-copy accounting across repaired quadratic-depth 2-local, unconditional N=2, and O(log n)-depth short-distance 2m-local regimes."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Joint resource accounting connecting brickwork circuit depth d = 2t+1, nearest-neighbor two-qubit matchgate count, MPO bond dimension 2^{O(d)}, state-averaged variance Var <= 1/alpha_{S,d}, and Chebyshev fresh-copy budget M = ceil(1/(alpha eps^2 delta)).",
+      "boundary": "All three resource claims (c001, c003, c007) are formalized and graded substantial (B) due to confirmed Errata e001, e003, e004, and e006. Exact MPO bond dimensions (2^{O(d)}), exact brickwork gate counts ((2t+1)N - t), unbiasedness and state-averaged variance <= 1/alpha_{S,d}, Chebyshev copy bounds, unconditional N=2 walk-comparison budgets, repaired quadratic-depth 2-local budgets, and short-distance 2m-local O(log n)-depth poly(n) budgets are all proved end-to-end.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.BrickworkMatchgateCircuit.gateCount_odd_depth": {
+              "coverage": "full",
+              "note": "Sec. II.B Eq. (21): exact nearest-neighbor two-qubit matchgate count (2t+1)N - t ≤ d N for depth d = 2t + 1 brickwork circuits."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.kitaev_chain_depth3_gate_saving": {
+              "coverage": "full",
+              "note": "Sec. IV.A Eq. (24): Kitaev chain depth-3 brickwork circuit gate count 3N - 1 strictly below global FCS 2N(2N-1)/2 for N ≥ 4."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.adfcs_joint_resource_guarantee": {
+              "coverage": "equivalent",
+              "note": "Joint depth / matchgate-count / variance / Chebyshev sample-copy accounting across repaired quadratic-depth 2-local, unconditional N=2, and O(log n)-depth short-distance 2m-local regimes."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.brickworkMpoBondDim_pauli_diag": {
+              "coverage": "full",
+              "note": "Sec. III.B: exact MPO bond dimension 2^{O(d)} of the depth-d brickwork Pauli-diagonal tensor network."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.brickworkMpoBondDim_two_copy_full": {
+              "coverage": "full",
+              "note": "Sec. III.B: exact MPO bond dimension 4^{O(d)} = 2^{O(d)} of the full two-copy brickwork tensor network."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.ptm_vacuum_pauli_contraction": {
+              "coverage": "equivalent",
+              "note": "Repaired Sec. III.B Eq. (12)/(14) & Lemma 2 Eq. (D16) (fixing e001): exact vacuum PTM contraction with true factor 2^n."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.lemma3_faithfulness_repaired": {
+              "coverage": "equivalent",
+              "note": "Repaired Lemma 3 (all N ≥ 1, all t : ℕ): injectivity of (B_{P_N})^t without the refuted t→∞ proof step."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.adfcs_variance_le_inv_alpha": {
+              "coverage": "full",
+              "note": "Sec. III.A Eq. (11) & App. C: state-averaged variance bound Var ≤ 1 / α_{S,d}."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.ShadowChannelAndTwirl.adfcs_chebyshev_sample_bound": {
+              "coverage": "full",
+              "note": "Finite-sample Chebyshev copy bound M ≥ 1/(α ε² δ) guaranteeing Pr[|ô - ⟨O⟩| ≥ ε] ≤ δ."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.abstract_lemma7_repaired_219_704": {
+              "coverage": "equivalent",
+              "note": "Repaired App. G Lemma 7 (fixing e003's reversed Eq. (G15) and shifted Eq. (G25)): sharp conditional bound -β₀(t) ≤ (219/704) M ≤ (25/72) M."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.brickworkAlpha_N2_ge_three_quarters_slrw": {
+              "coverage": "full",
+              "note": "Unconditional exact N = 2 walk comparison (without Eq. (G30)): α(t) ≥ (3/4) α^L(t) ≥ (47/72) α^L(t) for all i, j, t."
+            },
+            "Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.adfcs_joint_resource_guarantee": {
+              "coverage": "equivalent",
+              "note": "Joint depth / matchgate-count / variance / Chebyshev sample-copy accounting across repaired quadratic-depth 2-local, unconditional N=2, and O(log n)-depth short-distance 2m-local regimes."
+            }
+          }
+        }
+      }
+    }
+  }
+}
