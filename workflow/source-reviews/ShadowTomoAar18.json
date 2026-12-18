@@ -1,0 +1,540 @@
+{
+  "paper_id": "ShadowTomoAar18",
+  "source_sha256": "dcb7ad22e3ea2a6a0dd138fdcc4e8bb7d7a11c3e30109d1cf2d229e3ae2e7dea",
+  "library_commit": "00c084dbb69fbc588d4c13fbed4564c851724b7f",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§1.1 Problem 1 / Theorem 2：影子层析主定理与 Õ(log(1/δ)log⁴M logD/ε⁴) 拷贝": ["c001"],
+      "§1.3 计算成本比较：Õ(M logD/ε⁴) 测量次数估计与一般测量 Θ(D²) 门开销": ["c002"],
+      "§4 Lemma 14：量子 OR 界（放大测量 + HLM 检验 + O(log(1/δ)) 轮放大）": ["c003"],
+      "§4 Lemma 15：温和搜索（log₂M 层二分、逐层松弛、降级 promise 与拷贝预算）": ["c004"],
+      "§2 Corollary 6：至多 p(n) 门电路的联合估计与 (n+p(n))^{O(p(n))} 计数": ["c005"],
+      "§2 Corollaries 7、9 与 Theorem 8：量子货币与拷贝保护的信息论限制": ["c006"],
+      "§2 Corollary 10：BQP/qpoly 建议复用与真值表、单向通信版本": ["c007"],
+      "§6.1 Theorem 16 与 Proposition 17：经典对角情形的下界与上界": ["c008"],
+      "§6.2 Theorem 19（含引述的 Lemma 18）：一般情形量子下界": ["c009"],
+      "§7 Proposition 20：逐效果承诺间隙的 M 个阈值判定": ["c010"],
+      "§7 超高效定义与 Propositions 21–22：BQP/qpoly = BQP/poly 与拷贝保护不可能": ["c011"],
+      "§5 接受/拒绝放大效应与两个后选择概率估计": ["c012"],
+      "§5 迭代数、拷贝账目与 ε 指数改进": ["c013"]
+    },
+    "checks": {
+      "c001": {
+        "test": "对照 §1.1 与 §5 核对 Õ 抑制因子为 poly(log log M, log log D, log(1/ε))，ε⁵→ε⁴ 来自 [8] 在线学习改进；本仓仅以 ShadowLedger 黑盒登记账本（C、R 显式），主定理未证。",
+        "errata": []
+      },
+      "c002": {
+        "test": "§1.3 的 Õ(M logD/ε⁴) 测量次数估计与一般测量 Θ(D²) 门开销、经典存储与更新成本仅登记为待办，未形式化。",
+        "errata": []
+      },
+      "c003": {
+        "test": "放大测量两种情形用独立同分布 [0,1] 观测的 Hoeffding 界复算；HLM 取 ǫ = Δ = 1/M² 得 ≥ 1/8 与 ≤ 4/M，与原文 p. 14 一致，再经 O(log(1/δ)) 轮放大到 1 − δ。",
+        "errata": []
+      },
+      "c004": {
+        "test": "逐层松弛 c − kα 与 α = ε/L、β = δ/L 的并界 1 − βL = 1 − δ 复算一致；promise 被违反时只能保证 c − (k+1)α，按原文 p. 15 备注登记降级语义。",
+        "errata": []
+      },
+      "c005": {
+        "test": "复算计数：长度 p 的电路数 (G·n^k)^p，至多 p 门时 ≤ (p+1)(G·n^k)^p；在 G ≤ n+p 下 ≤ (n+p)^{(k+1)p+1}。代入账本得显式指数 (n/ε)^{8j+5}，原文 (n/ε)^{O(1)} 的渐近吸收未形式化。",
+        "errata": []
+      },
+      "c006": {
+        "test": "Corollary 7 代入 M = 2^m、D = 2^d 得 logD·log⁴M = d·m⁴；Theorem 8 与 Corollary 9 的暴力搜索目标只登记存在性（票据/原程序即见证），SDP 构造未形式化。",
+        "errata": []
+      },
+      "c007": {
+        "test": "真值表要求对全部 2^n 个输入（含违反 promise 者）逐点逼近；建议复用算法与资源部分未形式化。",
+        "errata": []
+      },
+      "c008": {
+        "test": "用 b = 3ε 与 Eq. (1) 复算交叉接受偏差：|4b(|S∩T| − N/4)/N| ≤ 4·3ε·(N/12)/N = ε，印本 ε/2 不成立；N = 12、S = {0,…,5}、T = {0,1,2,3,6,7}、b = 1/4 = 3ε（ε = 1/12）时接受概率为 7/12 > 1/2 + ε/2 = 13/24，且 Eq. (1) 取等号。经典上界两分支分别复用 ClassicalMean 与 sharp TV 归约，min 合并未单独陈述。",
+        "errata": ["e001"]
+      },
+      "c009": {
+        "test": "Theorem 19 的 Haar 随机子空间、σ_i = (1 − 6ε)I/N + 6ερ_i 与 Lemma 18（Hayden–Leung–Winter，引述）尚未形式化，保留义务。",
+        "errata": []
+      },
+      "c010": {
+        "test": "k = 2 log(M/δ)/ε² 时单指标错误 ≤ δ²/(4M²)，配合量子联合界 2M·√(δ²/(4M²)) = δ，复算一致；阈值判定与逐点估计的区分按 §7 开头说明登记。",
+        "errata": []
+      },
+      "c011": {
+        "test": "命题只用到经典电路描述作 BQP/poly 建议与可复制的经典串复现软件行为；复杂度类等式与 Aaronson–Kuperberg 预言机不在本仓范围，按条件蕴含登记。",
+        "errata": []
+      },
+      "c012": {
+        "test": "§5 的接受/拒绝放大效应、Markov 衰减 p_{t+1}/p_t ≤ 1 − Ω(ε)（± 两种情形）与 p_t ≥ 0.9/D^q 下界未形式化，保留义务。",
+        "errata": []
+      },
+      "c013": {
+        "test": "T = O(q logD/ε)、T·q·ℓ = Õ(log(1/δ)log⁴M logD/ε⁵) 与 [8] 的 ε⁴ 改进未形式化；本仓仅以 ShadowLedger 黑盒登记（C、R 显式）。",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "The paper's original theoretical statements: the Shadow Tomography Theorem (c001), the Quantum OR Bound (c003), gentle search (c004), the applications Corollaries 6–10 and Theorem 8 (c005–c007), the classical lower and upper bounds (c008), the general lower bound (c009), threshold decisions (c010), the hyperefficiency consequences (c011), and the two postselection estimates and copy accounting behind Theorem 2 (c012, c013)",
+      "boundary": "c001, c002, c009, c012, c013 remain open: the main theorem, its postselection estimates and its copy accounting are not formalized (Theorem 2 enters only as the black-box ShadowLedger), and Theorem 19 is not formalized. c006 and c007 register only the reduction targets, not the brute-force constructions. c011 is registered as a conditional implication, with the complexity-class statements out of scope. c008 uses the corrected deviation ε, so the printed ε/2 claim is not graded full.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.lemma14_quantum_or": {
+              "coverage": "full",
+              "note": "Quantum OR Bound with the HLM test as an explicit black box (a quoted external result) and O(log(1/δ)) amplification rounds"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.ampAccept_case_i": {
+              "coverage": "full",
+              "note": "Amplified measurements, case (i): Tr(E_i^*ρ^{⊗ℓ}) ≥ 1 − 1/M² with explicit constants"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.ampAccept_case_ii": {
+              "coverage": "full",
+              "note": "Amplified measurements, case (ii): Tr(E_i^*ρ^{⊗ℓ}) ≤ 1/M² with explicit constants"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.lemma14_copy_budget": {
+              "coverage": "full",
+              "note": "Explicit copy budget (2 log(1/δ)/(1/8 − τ)² + 1)(4 log M/ε² + 1)"
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.GentleSearch.lemma15_deterministic": {
+              "coverage": "full",
+              "note": "Deterministic binary search with the degraded promise semantics of p. 15"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.GentleSearch.lemma15_gentle_search_eps": {
+              "coverage": "full",
+              "note": "Slack c − kα per level with α = ε/log₂M, β = δ/log₂M and union bound 1 − δ"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.GentleSearch.lemma15_copy_budget": {
+              "coverage": "full",
+              "note": "Copy budget O(log⁴M (log log M + log(1/δ))/ε²)"
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.circuitCount_le_add_pow": {
+              "coverage": "full",
+              "note": "Corollary 6's counting step proved in full: at most (n + p)^{(k+1)p+1} circuits with at most p gates, with the fixed-gate-set condition made explicit as G ≤ n + p"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.corollary6_copies_ratio": {
+              "coverage": "restricted",
+              "note": "Composition gives the explicit exponent (n/ε)^{8j+5} with R kept explicit; the asymptotic absorption into (n/ε)^{O(1)} is not formalized and Theorem 2's ledger is a black box"
+            }
+          }
+        },
+        "c006": {
+          "core": false,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.corollary7_bill_copies": {
+              "coverage": "full",
+              "note": "Corollary 7's substitution M = 2^m, D = 2^d is complete: log D · log⁴M = d · m⁴"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.money_tradeoff_witness": {
+              "coverage": "restricted",
+              "note": "Theorem 8: only the existence of the brute-force search target is registered, not the semidefinite construction"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.pirate_witness": {
+              "coverage": "restricted",
+              "note": "Corollary 9: only the existence of the piracy target is registered"
+            }
+          }
+        },
+        "c007": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.advice_truth_table_of_estimates": {
+              "coverage": "restricted",
+              "note": "Corollary 10: only the truth-table quantifier shape is registered, including promise-violating inputs"
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.prop17_empirical_mean": {
+              "coverage": "full",
+              "note": "Proposition 17, empirical-mean branch with explicit constant log(2M/δ) ≤ 2nε², reusing the domain library's ClassicalMean"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.prop17_variation_branch": {
+              "coverage": "full",
+              "note": "Proposition 17, variation-distance branch with the folklore learning guarantee as an explicit hypothesis"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.theorem16_copy_lower_bound": {
+              "coverage": "full",
+              "note": "Theorem 16's classical copy lower bound Ω(min{D, log M}/ε²) with the corrected deviation ε"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.theorem16_hard_instance": {
+              "coverage": "full",
+              "note": "Theorem 16's hard instance: half-size families, two-level distributions, acceptance gaps and the mutual-information chain; the printed ε/2 deviation is refuted separately as erratum e001 and corrected to ε, so the original target is not graded full"
+            }
+          }
+        },
+        "c009": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c010": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.prop20_index_bound": {
+              "coverage": "full",
+              "note": "Proposition 20's per-index promise-gap decision with error at most δ²/(4M²)"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.prop20_joint_failure": {
+              "coverage": "full",
+              "note": "The Quantum Union Bound (explicit hypothesis) gives joint failure at most δ"
+            }
+          }
+        },
+        "c011": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.proposition21_classical_advice": {
+              "coverage": "restricted",
+              "note": "Proposition 21 registered as the conditional implication: the classical description is BQP/poly advice; the complexity-class equality is out of scope"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.proposition22_software_piracy": {
+              "coverage": "restricted",
+              "note": "Proposition 22 registered as the conditional implication: a freely copyable classical description reproduces the software's behaviour"
+            }
+          }
+        },
+        "c012": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c013": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "The asymptotic cost bounds: the main copy bound (c001), the §1.3 computational-cost comparison (c002), the Quantum OR Bound and gentle-search budgets (c003, c004), the application substitutions (c005, c006), advice reuse (c007), the classical bounds (c008), the general lower bound (c009), the hyperefficiency time bounds (c011), and Theorem 2's copy accounting (c013)",
+      "boundary": "c001, c002, c009, c012, c013 are unformalized. c005 has only an explicit exponent with R kept explicit, so the (n/ε)^{O(1)} absorption is not formalized. c008 uses the corrected deviation ε and the two branches are not yet merged into the displayed min bound.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c002": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.lemma14_copy_budget": {
+              "coverage": "full",
+              "note": "Dimension-independent copy budget O(log(1/δ) log M/ε²)"
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.GentleSearch.lemma15_copy_budget": {
+              "coverage": "full",
+              "note": "Copy budget O(log⁴M (log log M + log(1/δ))/ε²)"
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.corollary6_copies_ratio": {
+              "coverage": "restricted",
+              "note": "Explicit exponent (n/ε)^{8j+5} with R kept explicit; the (n/ε)^{O(1)} absorption is not formalized"
+            }
+          }
+        },
+        "c006": {
+          "core": false,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.corollary7_bill_copies": {
+              "coverage": "full",
+              "note": "Õ(log D · log⁴M) = Õ(d m⁴) with R kept explicit"
+            }
+          }
+        },
+        "c007": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.advice_truth_table_of_estimates": {
+              "coverage": "restricted",
+              "note": "The n^{O(1)} advice-copy and 2^{n^{O(1)}} time bounds are not formalized"
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.prop17_empirical_mean": {
+              "coverage": "full",
+              "note": "O(log(M/δ)/ε²) with explicit constant log(2M/δ) ≤ 2nε²"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.prop17_variation_branch": {
+              "coverage": "restricted",
+              "note": "O(D log(1/δ)/ε²) depends on an explicit hypothesis; the min-combination is not stated separately"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.theorem16_copy_lower_bound": {
+              "coverage": "full",
+              "note": "Ω(min{D, log M}/ε²) with the corrected deviation ε"
+            }
+          }
+        },
+        "c009": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c010": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.prop20_index_bound": {
+              "coverage": "full",
+              "note": "k = 2 log(M/δ)/ε² copies with per-index error δ²/(4M²)"
+            }
+          }
+        },
+        "c011": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.proposition21_classical_advice": {
+              "coverage": "restricted",
+              "note": "Only the conditional implication is registered; the poly(log M, log D, 1/ε) time bounds are not formalized"
+            }
+          }
+        },
+        "c013": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "circuit": {
+      "target": "Circuit-level and computational structure: the main procedure and its postselection implementation (c001), the §1.3 measurement-count and gate-cost discussion (c002), Corollary 6's gate-set model and circuit counting (c005), Proposition 20's collective threshold measurement (c010), and the §5 amplified postselection effects (c012)",
+      "boundary": "c001, c002 and c012 have no circuit-level formalization: the postselection effects F_t, the measurement apparatus and the gate-cost discussion are registered only as obligations. c005 covers the gate-set model and the counting bound.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c002": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c004": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.GentleSearch.gentleSearch_correct": {
+              "coverage": "full",
+              "note": "The log₂M-level binary search with slack α = ε/log₂M and per-level oracle invocations"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.GentleSearch.lemma15_copy_budget": {
+              "coverage": "full",
+              "note": "The log⁴M (log log M + log(1/δ))/ε² copy budget"
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.circuitCount_le_add_pow": {
+              "coverage": "full",
+              "note": "Gate-slot model (G gates, each on at most k qubits) with the bound (n + p)^{(k+1)p+1}"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.card_circuit": {
+              "coverage": "full",
+              "note": "Exactly (G·n^k)^p circuits of length p by Fintype.card_fun and card_prod"
+            }
+          }
+        },
+        "c010": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.prop20_index_bound": {
+              "coverage": "full",
+              "note": "The collective threshold measurement accepting iff at least (c − ε/2)k invocations accept"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.prop20_joint_failure": {
+              "coverage": "full",
+              "note": "The Quantum Union Bound as an explicit hypothesis for the joint M decisions"
+            }
+          }
+        },
+        "c012": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "resource": {
+      "target": "Copy-count resource accounting: the main bound (c001), the §1.3 measurement estimate (c002), the Quantum OR Bound and gentle search (c003, c004), the applications (c005–c007), the classical bounds (c008), the general lower bound (c009), threshold decisions (c010), the hyperefficiency resource bounds (c011), and the postselection probabilities and total copies (c012, c013)",
+      "boundary": "c001, c002, c009, c012, c013 are unformalized. c006 and c007 depend on unformalized algorithmic constructions. c005 keeps R explicit and c008 uses the corrected deviation ε.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c002": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.lemma14_copy_budget": {
+              "coverage": "full",
+              "note": "Explicit copy budget (2 log(1/δ)/(1/8 − τ)² + 1)(4 log M/ε² + 1)"
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.GentleSearch.lemma15_copy_budget": {
+              "coverage": "full",
+              "note": "Copy budget O(log⁴M (log log M + log(1/δ))/ε²)"
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.corollary6_copies_ratio": {
+              "coverage": "full",
+              "note": "Explicit copy bound 256(k+2)⁴ · C R log(1/δ) · (n/ε)^{8j+5}; the (n/ε)^{O(1)} form depends on absorbing R"
+            }
+          }
+        },
+        "c006": {
+          "core": false,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.corollary7_bill_copies": {
+              "coverage": "full",
+              "note": "Õ(d m⁴) bill copies with C, R, log(1/δ) and ε explicit"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.money_tradeoff_witness": {
+              "coverage": "restricted",
+              "note": "Theorem 8's Õ(d m⁴) estimate depends on the unformalized semidefinite construction"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.pirate_witness": {
+              "coverage": "restricted",
+              "note": "Corollary 9's n^{O(1)} copies and 2^{n^{O(1)}} time are not formalized"
+            }
+          }
+        },
+        "c007": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.advice_truth_table_of_estimates": {
+              "coverage": "restricted",
+              "note": "Advice reuse and its resource bounds are not formalized"
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.prop17_empirical_mean": {
+              "coverage": "full",
+              "note": "Explicit constant log(2M/δ) ≤ 2nε²"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.prop17_variation_branch": {
+              "coverage": "restricted",
+              "note": "D log(1/δ)/ε² upper bound; the min-combination is not stated separately"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.theorem16_copy_lower_bound": {
+              "coverage": "full",
+              "note": "Ω(min{D, log M}/ε²) copy lower bound with the corrected deviation ε"
+            }
+          }
+        },
+        "c009": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c010": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.prop20_index_bound": {
+              "coverage": "full",
+              "note": "k = 2 log(M/δ)/ε² copies with per-index error δ²/(4M²)"
+            }
+          }
+        },
+        "c011": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.proposition21_classical_advice": {
+              "coverage": "restricted",
+              "note": "Only the conditional implication is registered"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications.proposition22_software_piracy": {
+              "coverage": "restricted",
+              "note": "Only the conditional implication is registered"
+            }
+          }
+        },
+        "c013": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    }
+  }
+}
