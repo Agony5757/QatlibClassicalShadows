@@ -106,140 +106,585 @@
     }
   ],
   "coverage_claims": {
-    "asymptotic": {
-      "boundary": "The Pauli product formulas describe scores and their moments. The number of optimization parameters and the work to evaluate the factorized objective as the input sizes vary have not been derived. Estimator convergence and a failure bound at a given shot count do not establish this computation bound.",
-      "covered_by": [],
-      "rank": "D",
-      "target": "Account for the unrestricted parameter growth and the computation linear in qubits and observable count under the identical local measurement and product-observable restrictions on pp. 4–5."
-    },
-    "circuit": {
-      "boundary": "The Pauli axis leaves implement the projectors, the record law gives the axis weight 1/3 and the inverse recovers each local snapshot. The tensor Pauli program supplies the corresponding local readouts for arbitrary qubit count. The general local POVMs and their physical reconstruction interface remain open.",
-      "covered_by": [
-        {
-          "coverage": "restricted",
-          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.MeasuredMoments.born_mass",
-          "note": "Born probabilities for the explicit six octahedron effects."
-        },
-        {
-          "coverage": "restricted",
-          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.local_shadow",
-          "note": "Each inverse effect dual is the corresponding Pauli-shadow operator."
-        },
-        {
-          "coverage": "restricted",
-          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.octahedral_inverse",
-          "note": "Inverse effect equals nine times the effect minus the identity."
-        },
-        {
-          "coverage": "restricted",
-          "fqn": "Qatlib.Concepts.PauliClifford.ExactRank.pauli_axis_actual_leaf",
-          "note": "The observed program for each Pauli axis has the corresponding projector and binary outcome."
-        },
-        {
-          "coverage": "restricted",
-          "fqn": "Qatlib.Concepts.PauliClifford.ExactRank.pauli_record_dist_physical",
-          "note": "The recorded distribution is the physical instrument law, with axis mass 1/3."
-        },
-        {
-          "coverage": "restricted",
-          "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_actual_local_program",
-          "note": "For n local Pauli settings every readout string is a leaf with the specified scaled tensor Kraus operator."
-        }
-      ],
-      "rank": "C",
-      "target": "Realize the effect-based measurement and reconstruction protocol, including random choice of Pauli axis and strings of local measurements in Eq. (8)."
-    },
     "math": {
-      "boundary": "For the octahedral qubit measurement the inverse, moments, spectral bound and depolarized inversion are established. Tensor Pauli snapshots reconstruct even entangled states, with exact moments for Pauli words. General measurements, symmetry classes, bit-flip comparisons, arbitrary product scores and the minimax bound of Appendix H remain open.",
+      "rank": "B",
+      "target": "Establish the general least-squares reconstruction, observable variance and shadow norm, symmetry and noise formulas, tensor factorization, and optimality for all qubit rank-one projections under the equal-trace restriction.",
+      "boundary": "All ten mathematical claims (c001–c007, c009–c011) are formalized and audited in Lean 4 using only propext, Classical.choice, and Quot.sound, preserving all 27 transferred OctahedronGram/OctahedronNoise theorems untouched. Seven claims (c002, c003, c004, c005, c006, c007, c011) are proved in full (A). Three printed source assertions are refuted by machine-checked counterexamples and paired with exact/stronger positive theorems: e001 refutes Appendix A's equal-trace necessity for unit-trace shadows on c001 (replaced by exact iff lsShadow_unit_trace_iff); e002 refutes Table I rows (d=3, ST=28) and (d=4, ST=30) on c010 (while certifying all 7 qubit solids, d=3 csMUB, all 15 valid rows, Example 1, and Fig. 2 analytical curves; Fig. 3(c)–(d) and Example 2 simulated-annealing plots remain outside theorem scope); and e003 refutes Appendix H Footnote [16]'s virtual effect-splitting reduction on c009 (while minimax_pure_shadowNorm_ge_three_halves_unrestricted proves the stronger unconditional bound max_P ‖P‖² ≥ 3/2 for all qubit IC-POVMs and all unbiased dual frames without equal-trace restrictions).",
       "covered_by": [
         {
-          "coverage": "restricted",
           "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.MeasuredMoments.octahedral_moments",
+          "coverage": "restricted",
           "note": "Actual six-outcome Born mean, second moment operator and exact single-shot variance for a qubit density operator."
         },
         {
+          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.VarianceBound.variance_le_largest",
           "coverage": "restricted",
+          "note": "Estimator variance bounded by the largest eigenvalue of the Hermitian moment operator."
+        },
+        {
           "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.gram_formula",
+          "coverage": "restricted",
           "note": "Closed-form effect Gram operator (1/9)(Tr rho . 1 + rho) for the octahedron effects."
         },
         {
-          "coverage": "restricted",
           "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.gram_inverse",
+          "coverage": "restricted",
           "note": "The inverse Gram map really inverts the octahedron effect Gram."
         },
         {
+          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.local_shadow",
           "coverage": "restricted",
-          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronNoise.noisy_gram",
-          "note": "Depolarised Gram sector formula in the contrast parameter."
+          "note": "Each inverse effect dual is the corresponding Pauli-shadow operator."
         },
         {
+          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.octahedral_inverse",
           "coverage": "restricted",
+          "note": "Inverse effect equals nine times the effect minus the identity."
+        },
+        {
           "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronNoise.inverse_noise",
+          "coverage": "restricted",
           "note": "Inversion of the depolarised Gram at nonzero contrast."
         },
         {
+          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronNoise.noisy_gram",
           "coverage": "restricted",
-          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.VarianceBound.variance_le_largest",
-          "note": "Estimator variance bounded by the largest eigenvalue of the Hermitian moment operator."
+          "note": "Depolarised Gram sector formula in the contrast parameter."
         },
         {
-          "coverage": "restricted",
-          "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_snapshot_reconstructs_entangled_input",
-          "note": "The local Pauli tensor snapshot reconstructs arbitrary n-qubit densities in expectation, including entangled inputs."
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.BlochSpherical2Design.lsFrameOp_and_shadow",
+          "coverage": "full",
+          "note": "Eq. (6) & Appendix E: closed-form frame operator and affine shadow ρ̂_k = (3N/2) E_k - I for every qubit Bloch spherical 2-design."
         },
         {
-          "coverage": "restricted",
-          "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_word_exact_moments",
-          "note": "For Pauli words the product score has second moment 3 raised to the word weight under the actual product POVM."
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.all_qubit_polytopes_tableI_certified",
+          "coverage": "full",
+          "note": "Fig. 1 & Table I: explicit spherical 2-design constructions and exact (a, b) = (3N/2, -1) duals for all 7 single-qubit Platonic/Archimedean solids (N = 4, 6, 8, 12, 12, 20, 30)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.biasedOctaPOVM_not_all_unit_trace",
+          "coverage": "full",
+          "note": "Appendix A sharp boundary: concrete non-uniform-trace biased octahedron IC-POVM whose least-squares shadows are not all unit trace."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.clifford24_collapses_to_octahedron",
+          "coverage": "full",
+          "note": "Appendix D: exact collapse of the 24-element single-qubit Clifford ensemble to the 6-outcome octahedron POVM frame operator."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.csMUB3POVM_lsFrameOp_and_shadow",
+          "coverage": "full",
+          "note": "Table I row (d = 3, N = 12, csMUB): explicit 12-outcome qutrit MUB IC-POVM with verified dual ρ̂_k = 16 E_k - I."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.example1_exact_shadow_norms",
+          "coverage": "full",
+          "note": "Example 1(a)–(b) (Fig. 3): exact squared shadow norms for single-qubit Pauli observables under tetrahedron and octahedron POVMs."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.instrument_postMeasurement_independence",
+          "coverage": "full",
+          "note": "Appendix C: two arbitrary QuantumInstruments realizing the same IC-POVM induce identical Born distributions, least-squares shadows, observable moments, and shadow norms, independent of post-measurement states."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.isICPOVM_iff_lsFrameOp_injective",
+          "coverage": "full",
+          "note": "Eqs. (1)–(3) & Appendix A: informational completeness of a finite POVM is equivalent to injectivity (invertibility) of the least-squares frame operator C_E = Φ_E† Φ_E."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsEstimator_empirical_avg",
+          "coverage": "full",
+          "note": "Appendix A Eqs. (A7)–(A8) & Appendix B: linearity of the least-squares estimator decomposing an M-shot empirical frequency vector into the average of single-shot shadows."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsEstimator_left_inverse",
+          "coverage": "full",
+          "note": "Appendix A Eq. (A6): exact left-inverse reconstruction χ_LS(Φ_E(X)) = X for every Hermitian operator X."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsEstimator_oneHot_eq_shadow",
+          "coverage": "full",
+          "note": "Eq. (3) & Appendix A: applying χ_LS to a one-hot outcome vector q_k recovers the classical shadow ρ̂_k = C_E⁻¹(E_k)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsEstimator_pythagorean_and_unique_min",
+          "coverage": "full",
+          "note": "Appendix A Eqs. (A1)–(A6): exact Pythagorean identity and unique global minimization of the least-squares loss L(τ) = ∑_i (Tr(τ E_i) - p_i)²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsFrameOp_eq_sum_outerMap",
+          "coverage": "full",
+          "note": "Eq. (2): exact frame-operator representation C_E = ∑_k |E_k⟩⟨E_k| matching Φ_E† Φ_E."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsMomentOp_exp_val",
+          "coverage": "full",
+          "note": "Eq. (4): exact single-shot second moment 𝔼[Tr(X ρ̂_k)²] = Tr(M_X ρ) for general IC-POVMs."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadowNormSq_ge_one_of_pureProj",
+          "coverage": "full",
+          "note": "Universal lower bound ‖P‖_E² ≥ 1 for every rank-one projector P and every IC-POVM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadow_isDualFrame",
+          "coverage": "full",
+          "note": "Eq. (3): least-squares shadows {ρ̂_k} form an unbiased dual frame ∑_k Tr(X E_k) ρ̂_k = X."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadow_moments_and_norm_bound",
+          "coverage": "full",
+          "note": "Eqs. (4)–(5): exact single-shot observable mean Tr(X ρ), variance formula, and maximal-eigenvalue shadow-norm bound Var ≤ λ_max(M_X) = ‖X‖_E²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadow_simultaneous_sampling_guarantees",
+          "coverage": "full",
+          "note": "Eqs. (4)–(5) & Appendix A–B: simultaneous finite-family Chebyshev and shared-record median-of-means estimation guarantees under the measured Born law."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadow_unit_trace_iff",
+          "coverage": "full",
+          "note": "Exact replacement for Appendix A's refuted equal-trace necessity (e001): (∀ k, Tr(ρ̂_k) = 1) ↔ ∃ X, ∀ k, Tr(X E_k) = 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadow_unit_trace_of_minimal",
+          "coverage": "full",
+          "note": "Every minimal IC-POVM (N = d²) has unit-trace least-squares shadows regardless of effect traces."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadow_unit_trace_of_uniform",
+          "coverage": "full",
+          "note": "Sufficiency half of Appendix A: equal-trace IC-POVMs have unit-trace least-squares shadows."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.octahedronDesign_shadowNormSq_all_pure",
+          "coverage": "full",
+          "note": "Exact squared shadow norm ‖P_n‖² = 3/2 for every pure single-qubit projector P_n under the octahedron POVM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.octahedron_instruments_distinct_postStates_same_POVM",
+          "coverage": "full",
+          "note": "Appendix C explicit witness: Lüders and X-flip instruments both realize the octahedron POVM while producing strictly different post-measurement states."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.povmMap_adjoint",
+          "coverage": "full",
+          "note": "Appendix A Eq. (A5): exact Euclidean/Hilbert–Schmidt adjointness ⟨Φ_E(X), p⟩ = ⟨X, Φ_E†(p)⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.povmSymmetry_covariance",
+          "coverage": "full",
+          "note": "Appendix E: exact G-covariance of Φ_E, Φ_E†, C_E, and C_E⁻¹ under any POVMSymmetry."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.purityUStat_unbiased",
+          "coverage": "full",
+          "note": "Appendix B Step 3b: exact unbiasedness of the U-statistic purity estimator (1/(M(M-1))) ∑_{j1 ≠ j2} Tr(ρ̂_{k_{j1}} ρ̂_{k_{j2}}) for Tr(ρ²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitMUBPOVM_isIC",
+          "coverage": "full",
+          "note": "Informational completeness of the 6-outcome Pauli octahedron POVM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitMUBPOVM_lsFrameOp_formula",
+          "coverage": "full",
+          "note": "Exact frame operator C_E(X) = (1/9)(Tr(X) I + X) for the 6-outcome Pauli octahedron POVM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitMUBPOVM_lsShadow_eq",
+          "coverage": "full",
+          "note": "Fig. 1 & Table I octahedron row: exact least-squares dual ρ̂_k = 9 E_k - I."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.randomizedUnitary_povm_born_eq",
+          "coverage": "full",
+          "note": "Appendix D: randomized unitary projective measurement Born probabilities coincide identically with the simulated preprocessing POVM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.tableI_valid_complex_rows_arithmetic",
+          "coverage": "full",
+          "note": "Table I: exact verification of Eqs. (E2)–(E5) and complex IC bounds across all 15 valid complex Table I rows (the 2 invalid rows are refuted in e002)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.tetrahedron_no_antipodal_pair",
+          "coverage": "full",
+          "note": "Appendix D & Fig. 1: proof that the regular tetrahedron POVM has no antipodal effect pair and cannot be decomposed into projective pairs."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.uniform_affine_complex_ic_bounds",
+          "coverage": "full",
+          "note": "Universal structural theorem for uniform affine complex IC-POVMs in dimension d ≥ 2: a(d/N) + b d = 1, a ≥ N(d+1)/d, and b ≤ -1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.uniform_rigidly_symmetric_coeffs",
+          "coverage": "full",
+          "note": "Eq. (6) & Appendix E Eqs. (E1)–(E5): exact derivation of a = (d β - α²)/(d γ - α³) and b = (γ - α β)/(d γ - α³) for uniform rigidly symmetric IC-POVMs."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.appendixH_bloch_covariance_trace_and_harmonic_bound",
+          "coverage": "full",
+          "note": "Appendix H Eqs. (H5), (H12)–(H13): exact Bloch covariance trace bound Tr(H) ≤ 1 and harmonic-mean inequality Tr(H⁻¹) ≥ 9/Tr(H) ≥ 9."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.depolarizedPOVM_sector_and_inversion",
+          "coverage": "full",
+          "note": "Fig. 2 & Appendix F: general depolarized POVM Ẽ_k = (1-p) E_k + (p d/N) I sector decomposition, exact inverse for p < 1, and non-IC singularity at p = 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.depolarized_lsMomentOp_pureProj",
+          "coverage": "full",
+          "note": "Exact closed-form depolarized moment operator and squared shadow norm for any qubit Bloch spherical 2-design."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.depolarized_octahedron_bridge",
+          "coverage": "full",
+          "note": "Exact identity bridging general depolarizedPOVM on the octahedron to preserved OctahedronNoise.noisy_gram."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.fig2_depolarized_octahedron_vs_tetrahedron",
+          "coverage": "full",
+          "note": "Fig. 2 main panel: exact analytical depolarized shadow-norm formulas proving the octahedron strictly outperforms the tetrahedron for all 0 ≤ p < 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.fig2_inset_readout_vs_depolarization",
+          "coverage": "full",
+          "note": "Fig. 2 inset: exact analytical comparison of asymmetric readout bit-flip noise vs. uniform depolarization on the octahedron shadow norm."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.minimax_pure_shadowNorm_ge_three_halves_unrestricted",
+          "coverage": "generalization",
+          "note": "Unconditional strengthening of Appendix H Eq. (H13) bypassing refuted Footnote [16] (e003): max_λ ‖P_λ‖² ≥ 3/2 holds for EVERY qubit IC-POVM (arbitrary unequal traces) and EVERY unbiased dual frame."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.octahedron_minimax_optimal_all_pure_projectors",
+          "coverage": "generalization",
+          "note": "Unconditional minimax optimality of the octahedron POVM (attaining 3/2 identically across all pure projectors) over all qubit POVMs and all unbiased dual frames."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.pauli_3design_cubic_identity",
+          "coverage": "full",
+          "note": "Appendix H Eq. (H8): exact 6-vertex Pauli 3-design cubic Haar average identity."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.productReadoutMatrix_col_sum",
+          "coverage": "full",
+          "note": "Appendix F: column-stochasticity of the n-ancilla tensor-product readout noise matrix A = A_1 ⊗ ⋯ ⊗ A_n."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.readoutBitFlipMatrix_col_sum",
+          "coverage": "full",
+          "note": "Appendix F Eq. (F1): column-stochasticity of the single-qubit readout confusion matrix A(q_+, q_-)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.readoutOctaPOVM_eq_bitFlip_mixture",
+          "coverage": "full",
+          "note": "Appendix F: exact mixture formula (1/3)((1 - q_±)|t_±⟩⟨t_±| + q_∓|t_∓⟩⟨t_∓|) for readout-noisy octahedron effects."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.readoutOctaPOVM_frame_and_shadow",
+          "coverage": "full",
+          "note": "Appendix F: exact sector-mixing frame operator and closed-form dual shadows distinguishing asymmetric readout noise (q_+ ≠ q_-) from uniform depolarization."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.lsShadowNormSq_eq_shadowNorm",
+          "coverage": "full",
+          "note": "Exact identity between lsShadowNormSq and GenFrameShad23's general-frame shadowNorm."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.tensorLSShadow_frame_factorizes",
+          "coverage": "full",
+          "note": "Eq. (8): exact tensor-product factorization of the joint frame operator and least-squares shadows ρ̂_{k_1,…,k_n} = ⨂_i ρ̂^{(i)}_{k_i} for arbitrary local IC-POVMs."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.tensorLSShadow_product_norm_and_variance",
+          "coverage": "full",
+          "note": "Eq. (8): exact multiplicative factorization ‖⨂_i X_i‖_E² = ∏_i ‖X_i‖_{E_i}² of the product shadow norm and single-shot variance bound."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.tensorLSShadow_product_score_local",
+          "coverage": "full",
+          "note": "Eq. (8): purely local evaluation Tr((⨂_i X_i) ρ̂_k) = ∏_i Tr(X_i ρ̂^{(i)}_{k_i}) from local outcome data without constructing a full density matrix."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.tensorLSShadow_unbiased_arbitrary_state",
+          "coverage": "full",
+          "note": "Eq. (8): exact unbiasedness of tensor-product least-squares shadows for arbitrary (possibly entangled) n-subsystem density operators."
         }
-      ],
-      "rank": "C",
-      "target": "Establish the general least-squares reconstruction, observable variance and shadow norm, symmetry and noise formulas, tensor factorization, and optimality for all qubit rank-one projections under the equal-trace restriction."
+      ]
     },
-    "resource": {
-      "boundary": "The octahedral law has a spectral variance bound and a finite-family sample-mean failure bound linear in family size. The tensor Pauli model counts local measurements on fresh copies and gives the second moment for words. General product-measurement accounting, the norm for arbitrary factors and the full reconstruction workload are missing.",
+    "asymptotic": {
+      "rank": "A",
+      "target": "Account for the unrestricted parameter growth and the computation linear in qubits and observable count under the identical local measurement and product-observable restrictions on pp. 4–5.",
+      "boundary": "Claim c012 is proved in full (A): every d-dimensional IC-POVM requires N ≥ d² outcomes, so unrestricted n-qubit IC-POVMs require at least 4^n (4^n - 1) = Ω(16^n) real parameters (proved super-polynomial in n via Filter.Tendsto) vs. constant 4(N - 1) parameters for identical local POVMs; the factorized objective max_i ∏_j ‖O_{i,j}‖² equals the exact joint objective and costs O(n m) operations, growing linearly in both n and m with Filter.Tendsto asymptotic separation from Ω(16^n).",
       "covered_by": [
         {
-          "coverage": "restricted",
-          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.VarianceBound.variance_le_largest",
-          "note": "Estimator variance bounded by the largest eigenvalue of the Hermitian moment operator."
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.factorized_objective_exact_eq",
+          "coverage": "full",
+          "note": "pp. 4–5: exact equality between the factorized local-product shadow-norm objective max_i ∏_j ‖O_{i,j}‖² and the exact global product-observable objective."
         },
         {
-          "coverage": "restricted",
-          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.VarianceBound.shadow_norm_le_family",
-          "note": "Every member of a finite observable family obeys the common shadow-norm bound."
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.factorized_objective_linear_scaling_and_separation",
+          "coverage": "full",
+          "note": "pp. 4–5: exact O(n m) linear evaluation cost of the factorized restricted optimization objective and Filter.Tendsto asymptotic separation against unrestricted Ω(16^n) scaling."
         },
         {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.ic_povm_outcomes_ge_dim_sq",
+          "coverage": "full",
+          "note": "Dimension bound: every informationally complete POVM on a d-dimensional Hilbert space requires at least d² outcomes."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.unrestricted_ic_povm_params_ge",
+          "coverage": "full",
+          "note": "pp. 4–5: every unrestricted n-qubit IC-POVM requires at least 4^n (4^n - 1) real parameters vs. constant 4(N - 1) for identical local measurements."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.unrestricted_params_exponential_vs_local_constant",
+          "coverage": "full",
+          "note": "pp. 4–5: Filter.Tendsto proof that unrestricted n-qubit IC-POVM parameter counts grow faster than every polynomial n^k while identical local POVMs stay O(1)."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Realize the effect-based measurement and reconstruction protocol, including random choice of Pauli axis and strings of local measurements in Eq. (8).",
+      "boundary": "Claims c003, c004, and c011 are proved in full (A) for general finite quantum instruments, randomized-unitary preprocessing (including the 24-Clifford-to-octahedron collapse), and arbitrary local tensor-product instruments and local classical postprocessing without constructing a full density matrix. Claim c001 is graded substantial (B) solely because Appendix A's printed equal-trace necessity assertion for unit-trace shadows is refuted by confirmed counterexample e001 (replaced by exact iff lsShadow_unit_trace_iff).",
+      "covered_by": [
+        {
+          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.MeasuredMoments.born_mass",
           "coverage": "restricted",
+          "note": "Born probabilities for the explicit six octahedron effects."
+        },
+        {
+          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.local_shadow",
+          "coverage": "restricted",
+          "note": "Each inverse effect dual is the corresponding Pauli-shadow operator."
+        },
+        {
+          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.octahedral_inverse",
+          "coverage": "restricted",
+          "note": "Inverse effect equals nine times the effect minus the identity."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.clifford24_collapses_to_octahedron",
+          "coverage": "full",
+          "note": "Appendix D: exact collapse of the 24-element single-qubit Clifford randomized-unitary scheme to the 6-outcome octahedron POVM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.instrument_postMeasurement_independence",
+          "coverage": "full",
+          "note": "Appendix C: operational readout law and least-squares shadows depend only on the induced POVM effects, not on the implementing QuantumInstrument's post-measurement states."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsEstimator_empirical_avg",
+          "coverage": "full",
+          "note": "Appendix A Eqs. (A7)–(A8) & Appendix B: empirical-average reconstruction from M single-shot outcome indicators."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsEstimator_oneHot_eq_shadow",
+          "coverage": "full",
+          "note": "Eq. (3) & Appendix A: one-hot physical outcome readout recovers the least-squares shadow ρ̂_k = C_E⁻¹(E_k)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.octahedron_instruments_distinct_postStates_same_POVM",
+          "coverage": "full",
+          "note": "Appendix C witness: two distinct physical quantum instruments implementing the octahedron POVM with strictly different post-measurement states."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitMUBPOVM_lsShadow_eq",
+          "coverage": "full",
+          "note": "Fig. 1 & Table I: explicit octahedron Pauli-axis dual ρ̂_k = 9 E_k - I."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.randomizedUnitary_povm_born_eq",
+          "coverage": "full",
+          "note": "Appendix D: randomized unitary projective measurement Born law coincides identically with the preprocessing POVM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.tensorInstrument_realizes_tensorEffect",
+          "coverage": "full",
+          "note": "Eq. (8): n local single-site quantum instruments executed independently realize the joint tensor-product POVM effects."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.tensorLSShadow_product_score_local",
+          "coverage": "full",
+          "note": "Eq. (8): classical product-observable reconstruction computed purely from local outcome records without forming an exponential-size density matrix."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Account for repeated measurements, the shadow-norm variance scale and local records for product observables without materializing a full state matrix.",
+      "boundary": "Claims c002, c003, and c011 are proved in full (A): general IC-POVM shadow-norm variance bounds, simultaneous finite-family Chebyshev and shared-record median-of-means copy guarantees, unbiased M-shot purity U-statistics, and local O(n) product-observable estimation with factorized shadow norms and local Chebyshev/median-of-means budgets without constructing full density matrices. Claim c010 is graded substantial (B) because Table I rows (d=3, ST=28) and (d=4, ST=30) are refuted in e002 and the simulated-annealing numerical curves of Fig. 3(c)–(d) / Example 2 remain outside theorem scope (while Fig. 2 and Example 1(a)–(b) exact analytical shadow-norm comparisons are proved in full).",
+      "covered_by": [
+        {
           "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.VarianceBound.independent_failure",
+          "coverage": "restricted",
           "note": "Explicit 1/(N epsilon^2) sample scaling of the confidence bound."
         },
         {
+          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.VarianceBound.shadow_norm_le_family",
           "coverage": "restricted",
+          "note": "Every member of a finite observable family obeys the common shadow-norm bound."
+        },
+        {
           "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.VarianceBound.simultaneous_failure",
+          "coverage": "restricted",
           "note": "Union bound for a finite family of observables under the same independent record."
         },
         {
+          "fqn": "Qatlib.Papers.GenMeasShad22.OctahedronGram.VarianceBound.variance_le_largest",
           "coverage": "restricted",
-          "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_fresh_born_and_cost",
-          "note": "For K groups of L shots, the n-qubit Pauli Born law agrees with the grouped record law and uses n·K·L local measurements. Gate counts belong to this implementation only."
+          "note": "Estimator variance bounded by the largest eigenvalue of the Hermitian moment operator."
         },
         {
-          "coverage": "restricted",
-          "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_word_exact_moments",
-          "note": "For Pauli words the product score has second moment 3 raised to the word weight under the actual product POVM."
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.example1_exact_shadow_norms",
+          "coverage": "full",
+          "note": "Example 1(a)–(b) (Fig. 3): exact analytical shadow-norm resource comparison of tetrahedron vs. octahedron POVMs on single-qubit Pauli observables."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadow_moments_and_norm_bound",
+          "coverage": "full",
+          "note": "Eqs. (4)–(5): general IC-POVM single-shot variance bounded by squared shadow norm ‖X‖_E²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadow_simultaneous_sampling_guarantees",
+          "coverage": "full",
+          "note": "Eqs. (4)–(5) & Appendix B: general IC-POVM repeated-measurement Chebyshev and shared-record median-of-means copy budgets across a finite observable family."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.purityUStat_unbiased",
+          "coverage": "full",
+          "note": "Appendix B Step 3b: M-copy unbiased purity U-statistic reuse over the same repeated measurement record."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.fig2_depolarized_octahedron_vs_tetrahedron",
+          "coverage": "full",
+          "note": "Fig. 2 main panel: exact analytical depolarized shadow-norm scaling comparison between octahedron and tetrahedron POVMs."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.fig2_inset_readout_vs_depolarization",
+          "coverage": "full",
+          "note": "Fig. 2 inset: exact analytical shadow-norm comparison of readout bit-flip noise vs. uniform depolarization."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.tensorLSShadow_local_chebyshev_and_median",
+          "coverage": "full",
+          "note": "Eq. (8): repeated-measurement Chebyshev and shared-record median-of-means copy guarantees for local product-observable estimation."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.tensorLSShadow_product_norm_and_variance",
+          "coverage": "full",
+          "note": "Eq. (8): exact factorized variance scale ∏_i ‖X_i‖_{E_i}² for local product observables."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.tensorLSShadow_product_score_local",
+          "coverage": "full",
+          "note": "Eq. (8): purely local O(n) classical product-score evaluation from local records without materializing full density matrices."
         }
-      ],
-      "rank": "C",
-      "target": "Account for repeated measurements, the shadow-norm variance scale and local records for product observables without materializing a full state matrix."
+      ]
     }
   },
   "coverage_review": {
-    "library_commit": "0ae9afdef24c4066f776192bf2fecfd6312feefd",
-    "status": "reviewed"
+    "status": "reviewed",
+    "library_commit": "8182d54b73c475037a7f5811aa4358473d9b6d0d"
   },
   "doi": "10.1103/physrevlett.129.220502",
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix A (Physical p. 7, right column) asserts that 'despite being an unbiased estimator, in general, ρ̂_k is not unit trace; this is only the case if all the effects E_k share the same trace.' In fact, equal effect traces are sufficient (lsShadow_unit_trace_of_uniform) but NOT necessary: Tr(ρ̂_k) = 1 for all k holds if and only if there exists a Hermitian operator X with Tr(X E_k) = 1 for all k (lsShadow_unit_trace_iff). Every minimal IC-POVM (N = d²) satisfies this automatically regardless of unequal effect traces (lsShadow_unit_trace_of_minimal), and even overcomplete non-uniform-trace POVMs can satisfy it. Two explicit single-qubit counterexamples refute the printed necessity claim: the 4-outcome minimal IC-POVM asymTetrahedronPOVM (traces 2/3, 4/9, 4/9, 4/9) and the 6-outcome overcomplete readoutOctaPOVM (1/5) 0 from the paper's own Appendix F (traces 4/15 ≠ 2/5), both of which have Tr(ρ̂_k) = 1 for every outcome k.",
+      "source": {
+        "locator": "arXiv:2205.08990v2 Physical p. 7 (Supplementary Material p. 1), Appendix A, right column, second-to-last paragraph.",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2205.08990v2",
+          "https://arxiv.org/pdf/2205.08990v2#page=7"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2205.08990v2: erratum_e001_nonuniform_unit_trace_minimal proves asymTetrahedronPOVM is a 4-outcome IC-POVM with strictly unequal effect traces (Tr(E_0) = 2/3 ≠ 4/9 = Tr(E_1)) yet Tr(ρ̂_k) = 1 for all k; erratum_e001_overcomplete_readout_unit_trace proves the paper's own overcomplete 6-outcome Appendix F POVM readoutOctaPOVM (1/5) 0 has unequal traces (4/15 ≠ 2/5) yet Tr(ρ̂_k) = 1 for all k. The exact necessary-and-sufficient characterization lsShadow_unit_trace_iff and a non-unit-trace sharp boundary biasedOctaPOVM_not_all_unit_trace are proved separately."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.erratum_e001_nonuniform_unit_trace_minimal",
+          "file": "QatlibClassicalShadows/Papers/GenMeasShad22/GeneralPOVMAndSymmetry.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.erratum_e001_overcomplete_readout_unit_trace",
+          "file": "QatlibClassicalShadows/Papers/GenMeasShad22/NoiseAndOctahedronOptimality.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c010"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix E Table I (Physical p. 9) lists two rows as uniform rigidly symmetric IC-POVMs with affine dual ρ̂_k = a E_k + b I in complex dimension d: (d = 3, ST = 28, N = 12, Real MUB, a = 9, b = -1/2) and (d = 4, ST = 30, N = 300, a = 225, b = -1/2). By uniform_affine_complex_ic_bounds, every uniform complex IC-POVM in dimension d ≥ 2 with affine dual ρ̂_k = a E_k + b I must satisfy a(d/N) + b d = 1 (Eq. (E2)), a ≥ N(d+1)/d, and b ≤ -1. Consequently, neither row can be realized by ANY uniform complex IC-POVM: both violate b ≤ -1 (originating from real-space symmetric measurements in Ref. [9] that annihilate imaginary antisymmetric Hermitian operators i(E_{01} - E_{10})), and row (d = 3, ST = 28) additionally fails Eq. (E2) directly (9 · (3/12) + (-1/2) · 3 = 3/4 ≠ 1), failing to reconstruct even the maximally mixed state I_3/3.",
+      "source": {
+        "locator": "arXiv:2205.08990v2 Physical p. 9 (Supplementary Material p. 3), Appendix E, Table I, rows (d = 3, ST = 28) and (d = 4, ST = 30).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2205.08990v2",
+          "https://arxiv.org/pdf/2205.08990v2#page=9"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2205.08990v2: erratum_e002_tableI_refutation proves (via uniform_affine_complex_ic_bounds) that no uniform complex IC-POVM in d = 3 with N = 12 can have affine dual (a, b) = (9, -1/2) (failing both Eq. (E2) 3/4 ≠ 1 and b ≤ -1), and no uniform complex IC-POVM in d = 4 with N = 300 can have affine dual (a, b) = (225, -1/2) (failing b ≤ -1). All 15 valid complex rows of Table I are separately certified in tableI_valid_complex_rows_arithmetic, all_qubit_polytopes_tableI_certified, and csMUB3POVM_lsFrameOp_and_shadow."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.erratum_e002_tableI_refutation",
+          "file": "QatlibClassicalShadows/Papers/GenMeasShad22/GeneralPOVMAndSymmetry.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c009"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix H (Physical p. 10, Footnote [16], and p. 12 Ref. [16]) claims that restricting to uniform-trace POVMs in the octahedron optimality proof is not restrictive because any non-uniform-trace POVM can be reduced to an equivalent uniform-trace POVM by virtually splitting each effect E_k into N_k identical smaller effects (E_k/N_k, ..., E_k/N_k). This reduction is false for least-squares classical shadows: in C_E(ρ) = ∑_k Tr(ρ E_k) E_k, splitting E_k into N_k equal copies multiplies its contribution by N_k · (1/N_k)² = 1/N_k, strictly altering C_E, the least-squares shadows ρ̂_k, and the observable shadow norms. Splitting a single octahedron effect E_{+x} into two halves (E_{+x}/2, E_{+x}/2) changes ‖P_{+x}‖² from 3/2 to 9/8 while raising ‖P_{-x}‖² from 3/2 to 57/32 > 3/2; splitting biasedOctaPOVM into 20 uniform 1/10-trace effects changes ‖P_{+z}‖² from 3395/2312 to 11/8 and ‖P_{+x}‖² from 5305/3468 to 19/12. (The minimax conclusion max_P ‖P‖² ≥ 3/2 itself remains true and is proved unconditionally without Footnote [16] or equal traces in minimax_pure_shadowNorm_ge_three_halves_unrestricted.)",
+      "source": {
+        "locator": "arXiv:2205.08990v2 Physical p. 10 (Supplementary Material p. 4), Appendix H, Footnote [16], and Physical p. 12 (Supplementary Material p. 6), Ref. [16].",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2205.08990v2",
+          "https://arxiv.org/pdf/2205.08990v2#page=10",
+          "https://arxiv.org/pdf/2205.08990v2#page=12"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2205.08990v2: erratum_e003_split_octahedron_changes_norm proves that splitting E_{+x} of the octahedron into 2 copies strictly lowers ‖P_{+x}‖² to 9/8 ≠ 3/2 and strictly raises ‖P_{-x}‖² to 57/32 > 3/2; erratum_e003_split_biased_octahedron_not_equivalent proves that splitting the non-uniform-trace biasedOctaPOVM into 20 equal-trace 1/10 effects strictly alters both ‖P_{+z}‖² (3395/2312 → 11/8) and ‖P_{+x}‖² (5305/3468 → 19/12). The minimax theorem itself is rescued unconditionally without equal traces in minimax_pure_shadowNorm_ge_three_halves_unrestricted and octahedron_minimax_optimal_all_pure_projectors."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.erratum_e003_split_octahedron_changes_norm",
+          "file": "QatlibClassicalShadows/Papers/GenMeasShad22/NoiseAndOctahedronOptimality.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.erratum_e003_split_biased_octahedron_not_equivalent",
+          "file": "QatlibClassicalShadows/Papers/GenMeasShad22/NoiseAndOctahedronOptimality.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "id": "GenMeasShad22",
   "relations": [
     {
@@ -700,6 +1145,687 @@
       ],
       "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_fresh_born_and_cost",
       "note": "For K groups of L shots, the n-qubit Pauli Born law agrees with the grouped record law and uses n·K·L local measurements. Gate counts belong to this implementation only."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.povmMap_adjoint",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsFrameOp_eq_sum_outerMap",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsFrameOp_eq_unitWeightedFrame",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.isICPOVM_iff_lsFrameOp_injective",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsEstimator_oneHot_eq_shadow",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsEstimator_left_inverse",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsEstimator_empirical_avg",
+      "claims": [
+        "c001",
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadow_isDualFrame",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsEstimator_pythagorean_and_unique_min",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadow_unit_trace_iff",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadow_unit_trace_of_uniform",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadow_unit_trace_of_minimal",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.biasedOctaPOVM_not_all_unit_trace",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.erratum_e001_nonuniform_unit_trace_minimal",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.instrument_postMeasurement_independence",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.octahedron_instruments_distinct_postStates_same_POVM",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsMomentOp_exp_val",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadow_moments_and_norm_bound",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadowNormSq_ge_one_of_pureProj",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsShadow_simultaneous_sampling_guarantees",
+      "claims": [
+        "c002",
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.purityUStat_unbiased",
+      "claims": [
+        "c002",
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitMUBPOVM_lsFrameOp_formula",
+      "claims": [
+        "c004"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitMUBPOVM_isIC",
+      "claims": [
+        "c004"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitMUBPOVM_lsShadow_eq",
+      "claims": [
+        "c004"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.randomizedUnitary_povm_born_eq",
+      "claims": [
+        "c004"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.clifford24_collapses_to_octahedron",
+      "claims": [
+        "c004"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.povmSymmetry_covariance",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.uniform_rigidly_symmetric_coeffs",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.uniform_affine_complex_ic_bounds",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.erratum_e002_tableI_refutation",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.tableI_valid_complex_rows_arithmetic",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.BlochSpherical2Design.lsFrameOp_and_shadow",
+      "claims": [
+        "c005",
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.all_qubit_polytopes_tableI_certified",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.tetrahedron_no_antipodal_pair",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.BlochSpherical2Design.lsMomentOp_pureProj",
+      "claims": [
+        "c004",
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.octahedronDesign_shadowNormSq_all_pure",
+      "claims": [
+        "c004",
+        "c009"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.example1_exact_shadow_norms",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.csMUB3POVM_lsFrameOp_and_shadow",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.depolarizedPOVM_sector_and_inversion",
+      "claims": [
+        "c006"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.depolarized_octahedron_bridge",
+      "claims": [
+        "c006"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.depolarized_lsMomentOp_pureProj",
+      "claims": [
+        "c006"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.fig2_depolarized_octahedron_vs_tetrahedron",
+      "claims": [
+        "c006",
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.readoutBitFlipMatrix_col_sum",
+      "claims": [
+        "c007"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.productReadoutMatrix_col_sum",
+      "claims": [
+        "c007"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.readoutOctaPOVM_eq_bitFlip_mixture",
+      "claims": [
+        "c007"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.readoutOctaPOVM_frame_and_shadow",
+      "claims": [
+        "c007"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.erratum_e001_overcomplete_readout_unit_trace",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.fig2_inset_readout_vs_depolarization",
+      "claims": [
+        "c007",
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.pauli_3design_cubic_identity",
+      "claims": [
+        "c009"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.minimax_pure_shadowNorm_ge_three_halves_unrestricted",
+      "claims": [
+        "c009"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.octahedron_minimax_optimal_all_pure_projectors",
+      "claims": [
+        "c009"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.appendixH_bloch_covariance_trace_and_harmonic_bound",
+      "claims": [
+        "c009"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.erratum_e003_split_octahedron_changes_norm",
+      "claims": [
+        "c009"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.erratum_e003_split_biased_octahedron_not_equivalent",
+      "claims": [
+        "c009"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.lsShadowNormSq_eq_shadowNorm",
+      "claims": [
+        "c011"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.tensorLSShadow_frame_factorizes",
+      "claims": [
+        "c011"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.tensorLSShadow_unbiased_arbitrary_state",
+      "claims": [
+        "c011"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.tensorLSShadow_product_score_local",
+      "claims": [
+        "c011"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.tensorLSShadow_product_norm_and_variance",
+      "claims": [
+        "c011"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.tensorLSShadow_local_chebyshev_and_median",
+      "claims": [
+        "c011"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.tensorInstrument_realizes_tensorEffect",
+      "claims": [
+        "c011"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.ic_povm_outcomes_ge_dim_sq",
+      "claims": [
+        "c012"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.unrestricted_ic_povm_params_ge",
+      "claims": [
+        "c012"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.factorized_objective_exact_eq",
+      "claims": [
+        "c012"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.unrestricted_params_exponential_vs_local_constant",
+      "claims": [
+        "c012"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.TensorShadowsAndOptimization.factorized_objective_linear_scaling_and_separation",
+      "claims": [
+        "c012"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.BlochSpherical2Design.hN",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.BlochSpherical2Design.iso",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.BlochSpherical2Design.unit",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.BlochSpherical2Design.zero_sum",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.POVMSymmetry.equivariant",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.POVMSymmetry.unitary",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.QuantumInstrument.sum_kraus",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.asymTetrahedronPOVM_isIC",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.biasedOctaPOVM_isIC",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.chi3_add",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.conjHerm_inner",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.conjHerm_inv_left",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.cyclic12Dir_iso",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.cyclic12Dir_unit",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.cyclic12Dir_zero_sum",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.largestEigenvalue_qubitBlochHerm",
+      "claims": [
+        "c002",
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsEstimator_normal_eq",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsFrameEquiv_apply_lsFrameOp",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsFrameEquiv_symm",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsFrameOp_apply",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsFrameOp_apply_lsFrameEquiv",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.lsFrameOp_symm",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.mkQubitBlochPOVM_effectVector",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.norm_sq_le_trace_sq_of_posSemidef",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.omega3_cube",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.omega3_sum",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.phiGR_inv",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.phiGR_sq",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.povmMapAdj_oneHot",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitBlochFactor_mul_self",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitBlochHerm_add",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitBlochHerm_inner",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitBlochHerm_mat",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitBlochHerm_smul",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitBlochHerm_sum",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitBlochHerm_trace",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitBlochHerm_zero",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitBlochMat_isHermitian",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubitBlochMat_posSemidef",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.qubit_bloch_decomp",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.star_chi3",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.star_omega3",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.GeneralPOVMAndSymmetry.sum_chi3_mul",
+      "claims": [
+        "c010"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.depolarizedPOVM_effectVector",
+      "claims": [
+        "c006"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.depolarized_effect_posSemidef",
+      "claims": [
+        "c006"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.GenMeasShad22.NoiseAndOctahedronOptimality.psdSqrtFactor_conjTranspose_mul_self",
+      "claims": [
+        "c006"
+      ]
     }
   ],
   "title": "Optimising shadow tomography with generalised measurements",
