@@ -56822,6 +56822,1555 @@
     "statement": "theorem unitaryDeriv_apply : ∀ {D : ℕ} (p : Fin D → ℝ) (H : Qatlib.Foundations.PureStateMath.Operator D) (i j : Fin D),\n  QatlibClassicalShadows.Papers.RandomQFI21.SuperfidelityAndQFI.unitaryDeriv p H i j =\n    -Complex.I * ((↑(p j) - ↑(p i)) * H i j)",
     "statement_sha256": "1bdafc6dc297b3d6c2c8e2c0cdd816d287c4c86fbb0b2412ee12ed264fe93f61"
   },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxImagKet_inner_auxReal": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "theorem auxImagKet_inner_auxReal : ∀ {D : ℕ} {vac ψi ψj : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet vac →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner vac ψi = 0 →\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner vac ψj = 0 →\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner\n            (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxImagKet vac ψi)\n            (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet vac ψj) =\n          (1 - Complex.I * QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψi ψj) / 2",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem auxImagKet_inner_auxReal : ∀ {D : ℕ} {vac ψi ψj : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet vac →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner vac ψi = 0 →\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner vac ψj = 0 →\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner\n            (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxImagKet vac ψi)\n            (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet vac ψj) =\n          (1 - Complex.I * QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψi ψj) / 2",
+    "statement_sha256": "d81917c75f536cd9e3d64cb459cf4b92e16cbec3553366b6952f6c9b0d7ef2b1"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet_inner": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "theorem auxRealKet_inner : ∀ {D : ℕ} {vac ψi ψj : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet vac →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner vac ψi = 0 →\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner vac ψj = 0 →\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner\n            (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet vac ψi)\n            (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet vac ψj) =\n          (1 + QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψi ψj) / 2",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem auxRealKet_inner : ∀ {D : ℕ} {vac ψi ψj : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet vac →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner vac ψi = 0 →\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner vac ψj = 0 →\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner\n            (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet vac ψi)\n            (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet vac ψj) =\n          (1 + QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψi ψj) / 2",
+    "statement_sha256": "af34d53ba2b407586de06f46669621e887d57aba295c21a5a66541338a0777bd"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxiliary_density_overlap_reconstruction": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "Eqs. (21)–(23) & Appendix B Eqs. (B1)–(B2): Exact state-level density-matrix overlap\nreconstruction from reference states `|ψ_i⟩, |ψ_j⟩` and vacuum-anchored auxiliary states\n`|ψ_i^R⟩, |ψ_i^I⟩, |ψ_j^R⟩`, directly bridging to preserved `AuxiliaryOverlap`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem auxiliary_density_overlap_reconstruction : ∀ {D : ℕ} {vac ψi ψj : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet vac →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner vac ψi = 0 →\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner vac ψj = 0 →\n        have Sij := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψi ψj;\n        (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψi *\n                  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψj).trace.re =\n            Complex.normSq Sij ∧\n          2 *\n                  (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj\n                          (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet vac ψi) *\n                        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj\n                          (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet vac\n                            ψj)).trace.re -\n                1 / 2 *\n                  (1 +\n                    (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψi *\n                          QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψj).trace.re) =\n              Sij.re ∧\n            2 *\n                  (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj\n                          (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxImagKet vac ψi) *\n                        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj\n                          (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet vac\n                            ψj)).trace.re -\n                1 / 2 *\n                  (1 +\n                    (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψi *\n                          QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψj).trace.re) =\n              Sij.im",
+    "statement_sha256": "b9d8b2ce29686e62a6485f6559d0d694481375ca7f2145927df6c592eb7f07bb"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxiliary_hamiltonian_recovery_zero_overlap": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "**Repaired Zero-Overlap Auxiliary Hamiltonian Recovery (§IV.B)**:\nWhen `H` preserves particle number relative to the vacuum (`⟨vac|H|ψ_i⟩ = ⟨vac|H|ψ_j⟩ = 0`,\n`⟨vac|ψ_i⟩ = ⟨vac|ψ_j⟩ = 0`), the auxiliary density trace satisfies\n`Tr(|ψ_j^R⟩⟨ψ_j^R| |ψ_i^R⟩⟨ψ_i^R| H) = (1 / 4) (1 + S_{ij}^*) (⟨vac|H|vac⟩ + H_{ij})`,\nwhich remains nonsingular and recovers `H_{ij}` even at exact orthogonality `S_{ij} = 0`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem auxiliary_hamiltonian_recovery_zero_overlap : ∀ {D : ℕ} {vac ψi ψj : Fin D → ℂ} {H : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian H →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet vac →\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner vac ψi = 0 →\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner vac ψj = 0 →\n          QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp vac H ψi = 0 →\n            QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp vac H ψj = 0 →\n              (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj\n                          (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet vac ψj) *\n                        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj\n                          (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet vac ψi) *\n                      H).trace =\n                  1 / 4 *\n                      (1 + star (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψi ψj)) *\n                    (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp vac H vac +\n                      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψi H ψj) ∧\n                (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψi ψj = 0 →\n                  4 *\n                        (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj\n                                (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet vac ψj) *\n                              QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj\n                                (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet vac ψi) *\n                            H).trace -\n                      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp vac H vac =\n                    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψi H ψj)",
+    "statement_sha256": "75e9469dc700586334b0ab30e1140494ad801c10653df5c6490a9198356cd3f8"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp_conj_symm": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "theorem braKetOp_conj_symm : ∀ {D : ℕ} {H : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian H →\n    ∀ (u v : Fin D → ℂ),\n      star (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp u H v) =\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp v H u",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem braKetOp_conj_symm : ∀ {D : ℕ} {H : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian H →\n    ∀ (u v : Fin D → ℂ),\n      star (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp u H v) =\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp v H u",
+    "statement_sha256": "01606e7252610d5024c6d6f6ba62833e0b2423ef45b07c2f6abaa38d65381dea"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordChannel_inversion": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "Eqs. (13)–(16): Exact two-sided inversion `M⁻¹(M(ρ)) = ρ` and `M(M⁻¹(σ)) = σ` on all\n`D × D` complex matrices (`D ≥ 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem cliffordChannel_inversion : ∀ {D : ℕ},\n  1 ≤ D →\n    ∀ (X : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp\n            (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordChannelOp X) =\n          X ∧\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordChannelOp\n            (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp X) =\n          X",
+    "statement_sha256": "284819a7bcf2f52b5dcc5e0e2165ebe9f89d783e98e458e2a687c004074ecbdb"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp_isHermitian": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "theorem cliffordShadowOp_isHermitian : ∀ {D : ℕ} {σ : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian σ →\n    Matrix.IsHermitian (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp σ)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem cliffordShadowOp_isHermitian : ∀ {D : ℕ} {σ : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian σ →\n    Matrix.IsHermitian (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp σ)",
+    "statement_sha256": "d7203688e0d15defdcb1a0678431a543a6a481fe2b2516c9e918c5c45688c3da"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp_trace_one": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "For any rank-1 projector `σ` (`Tr(σ) = 1`), `cliffordShadowOp σ = (D + 1) σ - I` has trace `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem cliffordShadowOp_trace_one : ∀ {D : ℕ} {σ : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.trace σ = 1 →\n    Matrix.trace (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp σ) = 1",
+    "statement_sha256": "00f678d3b8f1dc079e4b121465475cca62d59fa902455b20ce790c32f2a52bdf"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.clifford_linear_m1_sample_complexity": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "Section III.B Eq. (18): For any weighted 3-design (e.g., global Clifford shadows) and any\nfamily of `K` traceless Hermitian observables with `‖O_l‖_HS² ≤ B`, the shared-record\nmedian-of-means estimator uses `medianShotBudget K (3 * B) ε δ = O(log(K/δ) B / ε²)` fresh\ncopies to estimate all `K` expectation values simultaneously within additive error `ε`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem clifford_linear_m1_sample_complexity : ∀ {J Z : Type} [inst : Fintype J] [inst_1 : DecidableEq J] [inst_2 : Fintype Z] [DecidableEq Z] [Nonempty Z] {D : ℕ}\n  (hD : 1 ≤ D) {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J D}\n  (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E)\n  (h3 : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R)\n  {ρ : Qatlib.Foundations.PureStateMath.Operator D} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (Os : Z → HermitianMat (Fin D) ℂ),\n  (∀ (z : Z), (Os z).trace = 0) →\n    ∀ {B ε δ : ℝ},\n      (∀ (z : Z), ‖Os z‖ ^ 2 ≤ B) →\n        0 < ε →\n          0 < δ →\n            have h2d := ⋯;\n            have htight := ⋯;\n            have hic := ⋯;\n            let p_can := fun i => (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace / ↑D;\n            have hp := ⋯;\n            have D_can :=\n              Qatlib.Papers.GenFrameShad23.MainResults.weightedDual p_can\n                (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic;\n            have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize (3 * B) ε;\n            have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n            ∑ record with\n                ∃ z,\n                  ε <\n                    |Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotMedian (fun i => inner ℝ (Os z) (D_can i)) r m\n                          record -\n                        inner ℝ (Os z)\n                          (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ)|,\n                (Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotLaw\n                      (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ) r m).prob\n                  record ≤\n              δ",
+    "statement_sha256": "0ee1ed7249ba14a1590c179a43eb429b8f2a922a23f7dc43207bd18b2ed4db64"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.clifford_shadow_sandwich_exact": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "Exact closed-form evaluation `𝔼[ρ̂_i X ρ̂_i] = cliffordSandwichOp ρ X` for every weighted\ncomplex projective 3-design `R`, unit-trace `ρ`, and arbitrary `D × D` matrix `X`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem clifford_shadow_sandwich_exact : ∀ {J : Type} [inst : Fintype J] {D : ℕ},\n  1 ≤ D →\n    ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J D}\n      (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R →\n        ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n          Matrix.trace ρ = 1 →\n            ∀ (X : Qatlib.Foundations.PureStateMath.Operator D),\n              ∑ i,\n                  (E.effect i * ρ).trace •\n                    (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp ↑(R.proj i) *\n                        X *\n                      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp ↑(R.proj i)) =\n                QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordSandwichOp ρ X",
+    "statement_sha256": "63aece05d4b98a3b4973fc202e6ca664955b81cd4d84981f1e1e50e1c63a02d1"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.clifford_shadow_second_moment_lemma1": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "**Lemma 1 (Appendix D.3 Eq. (D13), Lemma 34 of [50])**:\nFor EVERY weighted complex projective 3-design `R` in arbitrary dimension `D ≥ 1` (including any\n`N`-qubit unitary 3-design / global Clifford ensemble) and EVERY unit-trace matrix `ρ` (`Tr(ρ) = 1`),\nthe exact second moment of the classical shadow `ρ̂_i = (D + 1) σ_i - I` is:\n`𝔼[ρ̂ ⊗ ρ̂] = (I⊗I + I⊗ρ + ρ⊗I) * (((D + 1)/(D + 2)) W - (1/(D + 2)) I⊗I)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem clifford_shadow_second_moment_lemma1 : ∀ {J : Type} [inst : Fintype J] {D : ℕ},\n  1 ≤ D →\n    ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J D}\n      (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R →\n        ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n          Matrix.trace ρ = 1 →\n            ∑ i,\n                (E.effect i * ρ).trace •\n                  Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                    (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp ↑(R.proj i))\n                    (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp ↑(R.proj i)) =\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 1 + Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 ρ +\n                  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ρ 1) *\n                (((↑D + 1) / (↑D + 2)) • QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp (Fin D) -\n                  (1 / (↑D + 2)) • Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 1)",
+    "statement_sha256": "f166787e941a85ae62e060814852e0c6e3ed0f8cde17c8166287a34aea69fa48"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.erratum_e001_eq24_conjugation_refutation": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "**Erratum `e001` (Complex-Conjugation Counterexample to Printed Eq. (24), §IV.B p. 6)**:\nFor `|ψ_i⟩ = |0⟩`, `|ψ_j⟩ = (|0⟩ + i|1⟩)/√2`, and Hermitian Pauli `H = X`, we have\n`S_{ij} = 1/√2`, `H_{ij} = i/√2`, so printed LHS `H_{ij} S_{ij} = +i/2`, whereas printed RHS\n`Tr(|ψ_i⟩⟨ψ_i| |ψ_j⟩⟨ψ_j| H) = -i/2 ≠ +i/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem erratum_e001_eq24_conjugation_refutation : have ψi := ![1, 0];\nhave ψj := ![(↑√2)⁻¹, Complex.I * (↑√2)⁻¹];\nhave H := !![0, 1; 1, 0];\nQatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψi ∧\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψj ∧\n    Matrix.IsHermitian H ∧\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψi ψj ≠ 0 ∧\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψi H ψj *\n              QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψi ψj =\n            Complex.I / 2 ∧\n          (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψi *\n                    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψj *\n                  H).trace =\n              -Complex.I / 2 ∧\n            QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψi H ψj *\n                QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψi ψj ≠\n              (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψi *\n                    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψj *\n                  H).trace",
+    "statement_sha256": "77dfedde96c5eb81781d922154d48f9d1a637c54a253e3d167aa1fe16f68a1e1"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.erratum_e001_eq24_zero_overlap_unidentifiable": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "**Erratum `e001` (Zero-Overlap Non-Identifiability Witness, §IV.B p. 6 Eq. (24))**:\nFor orthogonal reference states `|ψ_i⟩ = |0⟩`, `|ψ_j⟩ = |1⟩` (`S_{ij} = 0`), two distinct\nHermitian Hamiltonians `H₁ = X` (`H_{ij} = 1`) and `H₂ = 0` (`H_{ij} = 0`) yield identical\nEq. (24) traces `Tr(ρ_i ρ_j H₁) = Tr(ρ_i ρ_j H₂) = 0`, showing division by `S_{ij}` fails\nand `H_{ij}` cannot be recovered from Eq. (24) alone when `S_{ij} = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem erratum_e001_eq24_zero_overlap_unidentifiable : have ψi := ![1, 0];\nhave ψj := ![0, 1];\nhave H₁ := !![0, 1; 1, 0];\nhave H₂ := 0;\nQatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψi ∧\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψj ∧\n    Matrix.IsHermitian H₁ ∧\n      Matrix.IsHermitian H₂ ∧\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψi ψj = 0 ∧\n          QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψi H₁ ψj = 1 ∧\n            QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψi H₂ ψj = 0 ∧\n              (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψi *\n                        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψj *\n                      H₁).trace =\n                  0 ∧\n                (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψi *\n                        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψj *\n                      H₂).trace =\n                  0",
+    "statement_sha256": "27575c0489e39c8d7ef9986c645c8082d4dfbd64f05346f9f27b83763757483f"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.erratum_e002_pauli_l1_le_uniform_bound": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "**Erratum `e002` (Universal Reversed Inequality, Appendix D.2 p. 21 below Eq. (D8))**:\nThe paper asserts that the `ℓ₁` importance-sampling Pauli bound `(∑ |w_k|)² / ε²` is *larger*\nthan Eq. (D8) `B Ω / (D ε²)`. By Cauchy–Schwarz, the exact opposite inequality ALWAYS holds:\n`(∑_{k : Fin Ω} |w_k|)² / ε² ≤ (Ω / ε²) ∑ w_k² = Ω Tr(H²) / (D ε²) ≤ B Ω / (D ε²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem erratum_e002_pauli_l1_le_uniform_bound : ∀ {D Ω : ℕ},\n  0 < D → ∀ (w : Fin Ω → ℝ) {B ε : ℝ}, ↑D * ∑ k, w k ^ 2 ≤ B → 0 < ε → (∑ k, |w k|) ^ 2 / ε ^ 2 ≤ B * ↑Ω / (↑D * ε ^ 2)",
+    "statement_sha256": "286f28e0f192230ec212dd812d5e97f7bc4209c924aec5b3652234a6a6df3f28"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.erratum_e002_pauli_strict_gap_witness": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "**Erratum `e002` (Strict Separation Witness, Appendix D.2 p. 21)**:\nFor every `Ω ≥ 2`, `D ≥ 1`, and `ε > 0`, on `w = (1, 0, …, 0)` with exact `B = D ∑ w_k² = D`,\nthe `ℓ₁` bound equals `1 / ε²` while Eq. (D8) equals `Ω / ε²`, strictly `Ω` times larger.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem erratum_e002_pauli_strict_gap_witness : ∀ {D Ω : ℕ},\n  0 < D →\n    2 ≤ Ω →\n      ∀ {ε : ℝ},\n        0 < ε →\n          have w := fun k => if ↑k = 0 then 1 else 0;\n          have B := ↑D * ∑ k, w k ^ 2;\n          B = ↑D ∧\n            (∑ k, |w k|) ^ 2 / ε ^ 2 = 1 / ε ^ 2 ∧\n              B * ↑Ω / (↑D * ε ^ 2) = ↑Ω / ε ^ 2 ∧ (∑ k, |w k|) ^ 2 / ε ^ 2 < B * ↑Ω / (↑D * ε ^ 2)",
+    "statement_sha256": "008b14a9df96df11314244be9a00d99f882b692aa70de7281b301e042917946b"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.independent_shadow_bilinear_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "Independent shadow unbiasedness for bilinear trace functionals `Tr(ρ̂_i ρ̂_j O)`:\nfor ANY two independent weighted 2-design shadow ensembles on `ρ_i` and `ρ_j`, replacing\n`ρ_i, ρ_j` by their shadow estimators yields an unbiased estimator of `Tr(ρ_i ρ_j O)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem independent_shadow_bilinear_unbiased : ∀ {J₁ J₂ : Type} [inst : Fintype J₁] [inst_1 : Fintype J₂] {D : ℕ},\n  1 ≤ D →\n    ∀ {E₁ : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J₁ D}\n      (R₁ : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E₁),\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted2Design R₁ →\n        ∀ {E₂ : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J₂ D}\n          (R₂ : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E₂),\n          QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted2Design R₂ →\n            ∀ (ρi ρj O : Qatlib.Foundations.PureStateMath.Operator D),\n              ∑ a,\n                  ∑ b,\n                    (E₁.effect a * ρi).trace * (E₂.effect b * ρj).trace *\n                      (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp\n                              ↑(R₁.proj a) *\n                            QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp\n                              ↑(R₂.proj b) *\n                          O).trace =\n                (ρi * ρj * O).trace",
+    "statement_sha256": "57d4cc9a35469e23423f37b9040159157fe99b2b773ffd1940ac1c0ad928a1e9"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner_conj_symm": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "theorem ketInner_conj_symm : ∀ {D : ℕ} (u v : Fin D → ℂ),\n  star (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner u v) =\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner v u",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem ketInner_conj_symm : ∀ {D : ℕ} (u v : Fin D → ℂ),\n  star (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner u v) =\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner v u",
+    "statement_sha256": "6b52cee506c979f4b317929a9a9f8c1fcb7d9d29e8f4d8ea27df2d47d59cc2f5"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner_self_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "theorem ketInner_self_nonneg : ∀ {D : ℕ} (u : Fin D → ℂ),\n  0 ≤ (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner u u).re ∧\n    (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner u u).im = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem ketInner_self_nonneg : ∀ {D : ℕ} (u : Fin D → ℂ),\n  0 ≤ (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner u u).re ∧\n    (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner u u).im = 0",
+    "statement_sha256": "4ed588b811a0016c8d6b767f45dacf22ffcdaf06ec0dfd51a015e5190cc4e979"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.modified_hadamard_test_expectations": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "Eqs. (5)–(8): Exact expectation values of `I ⊗ Z` and `H ⊗ Z` on the modified Hadamard-test\nstate `|ϕ^{end}_{ij}(θ)⟩`:\n- For general `θ`: `⟨ϕ^{end}|A ⊗ Z|ϕ^{end}⟩ = Re(e^{iθ} ⟨ψ_i|A|ψ_j⟩)` for every Hermitian `A`;\n- At `θ = 0`: recovers `Re(S_{ij})` (Eq. (6)) and `Re(H_{ij})` (Eq. (8));\n- At `θ = -π/2` (equivalently `e^{-iπ/2} = -i`, or `θ = π/2` up to sign): recovers `Im(S_{ij})`\n  and `Im(H_{ij})`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem modified_hadamard_test_expectations : ∀ {D : ℕ} (ψi ψj : Fin D → ℂ) {A : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian A →\n    ∀ (θ : ℝ),\n      have zSign := fun b => if b = 0 then 1 else -1;\n      have expAZ :=\n        ∑ p,\n          ∑ q,\n            (star (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.hadamardEndKet ψi ψj θ p) *\n                if p.2 = q.2 then A p.1 q.1 * zSign p.2 else 0) *\n              QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.hadamardEndKet ψi ψj θ q;\n      expAZ =\n        ↑(Complex.exp (Complex.I * ↑θ) *\n              QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψi A ψj).re",
+    "statement_sha256": "a009ea34387c4bcaef5084ba47266fb6e4f91f30a3c0f27a1ddca4e5073ff865"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.modified_hadamard_test_real_imag": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "Specialization of `modified_hadamard_test_expectations` to `θ = 0` and `θ = -π/2`,\nrecovering `Re(S_{ij})`, `Im(S_{ij})` (Eq. (6)) and `Re(H_{ij})`, `Im(H_{ij})` (Eq. (8)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem modified_hadamard_test_real_imag : ∀ {D : ℕ} (ψi ψj : Fin D → ℂ) (H : Qatlib.Foundations.PureStateMath.Operator D),\n  (Complex.exp (Complex.I * ↑0) *\n          QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψi 1 ψj).re =\n      (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψi ψj).re ∧\n    (Complex.exp (Complex.I * -(↑Real.pi / 2)) *\n            QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψi 1 ψj).re =\n        (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψi ψj).im ∧\n      (Complex.exp (Complex.I * ↑0) *\n              QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψi H ψj).re =\n          (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψi H ψj).re ∧\n        (Complex.exp (Complex.I * -(↑Real.pi / 2)) *\n              QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψi H ψj).re =\n          (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψi H ψj).im",
+    "statement_sha256": "ecee3490a4e1a06b0ba91a22cb8f5b4e8239ba2ca25371fdf4533f79906b8f03"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.noqe_generalized_eigenproblem": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "Eqs. (2)–(4): Hermiticity of `S` and `H_mat`, Gram identity `c† S c = ⟨Φ(c)|Φ(c)⟩ ≥ 0`,\nHamiltonian quadratic form `c† H_mat c = ⟨Φ(c)|H|Φ(c)⟩`, and exact Rayleigh-quotient eigenvalue\nrelation for any solution of the NOQE generalized eigenproblem `H_mat c = E S c`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem noqe_generalized_eigenproblem : ∀ {D M : ℕ} {H : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian H →\n    ∀ (ψ : Fin M → Fin D → ℂ),\n      (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.noqeOverlapMat ψ).IsHermitian ∧\n        (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.noqeHamMat H ψ).IsHermitian ∧\n          (∀ (c : Fin M → ℂ),\n              QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp c\n                  (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.noqeOverlapMat ψ) c =\n                QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner\n                  (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.noqeTrialKet ψ c)\n                  (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.noqeTrialKet ψ c)) ∧\n            (∀ (c : Fin M → ℂ),\n                QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp c\n                    (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.noqeHamMat H ψ) c =\n                  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp\n                    (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.noqeTrialKet ψ c) H\n                    (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.noqeTrialKet ψ c)) ∧\n              ∀ (c : Fin M → ℂ) (E : ℂ),\n                (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.noqeHamMat H ψ).mulVec c =\n                    E • (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.noqeOverlapMat ψ).mulVec c →\n                  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp c\n                      (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.noqeHamMat H ψ) c =\n                    E *\n                      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp c\n                        (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.noqeOverlapMat ψ) c",
+    "statement_sha256": "7b8d23db581394040e08375842988741494f76e01aa20535262c2559804172a1"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.original_noqe_pauli_variance_and_samples": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "Eqs. (10)–(11) & Appendix D.2 Eqs. (D6)–(D8): Given independent ±1 Bernoulli estimates for\n`Ω` Pauli terms each using `ñ` shots, the combined estimator `ĥ = ∑ w_k p̂_k` has variance at most\n`∑ w_k² / ñ ≤ B / (D ñ)`. Setting `ñ ≥ B / (D ε² δ)` yields Chebyshev error `≤ ε` with failure\nprobability `≤ δ` at total shot count `n = Ω ñ ≥ B Ω / (D ε² δ)` per matrix element, and\n`M² B Ω / (D ε² δ)` across all `M²` matrix elements.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem original_noqe_pauli_variance_and_samples : ∀ {D Ω : ℕ},\n  0 < D →\n    ∀ (w : Fin Ω → ℝ) {B : ℝ},\n      ↑D * ∑ k, w k ^ 2 ≤ B →\n        ∀ {nTilde : ℝ},\n          0 < nTilde →\n            ∀ {ε δ : ℝ},\n              0 < ε →\n                0 < δ →\n                  ∑ k, w k ^ 2 * (1 / nTilde) ≤ B / (↑D * nTilde) ∧\n                    (B / (↑D * ε ^ 2 * δ) ≤ nTilde → (∑ k, w k ^ 2 * (1 / nTilde)) / ε ^ 2 ≤ δ) ∧\n                      (B / (↑D * ε ^ 2 * δ) ≤ nTilde → B * ↑Ω / (↑D * ε ^ 2 * δ) ≤ ↑Ω * nTilde)",
+    "statement_sha256": "33823e9dfc83e459f325e3ce981cb4d7ac347a2ea3e1c76d42ca0a060dd118e8"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.particle_conserving_ucc_prepares_aux": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "Eq. (20) & Fig. 3: Any particle-conserving unitary `U` fixing the vacuum (`U |vac⟩ = |vac⟩`)\nmaps the GHZ-anchored superposition `(|vac⟩ + |ψ_HF⟩)/√2` directly to `|ψ^R⟩ = (|vac⟩ + U|ψ_HF⟩)/√2`\nand `(|vac⟩ + i|ψ_HF⟩)/√2` directly to `|ψ^I⟩ = (|vac⟩ + i U|ψ_HF⟩)/√2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c004"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem particle_conserving_ucc_prepares_aux : ∀ {D : ℕ} (U : Qatlib.Foundations.PureStateMath.Operator D) (vac ψHF : Fin D → ℂ),\n  Matrix.mulVec U vac = vac →\n    Matrix.mulVec U (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet vac ψHF) =\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet vac (Matrix.mulVec U ψHF) ∧\n      Matrix.mulVec U (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxImagKet vac ψHF) =\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxImagKet vac (Matrix.mulVec U ψHF)",
+    "statement_sha256": "d1b5f86bdea4619777a9eb3d9619785eca43749f672ea47e31208c499b2b2b34"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pauli_decomp_frobenius_sq": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "Eqs. (9), (D5): If `H = ∑_{k : Fin Ω} w_k P_k` with orthogonal Hermitian trace-`D` Pauli\noperators (`Tr(P_k P_l) = D δ_{kl}`), then `Tr(H²) = D ∑_k w_k²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem pauli_decomp_frobenius_sq : ∀ {D Ω : ℕ} (w : Fin Ω → ℝ) (P : Fin Ω → Qatlib.Foundations.PureStateMath.Operator D),\n  (∀ (k l : Fin Ω), (P k * P l).trace = if k = l then ↑D else 0) →\n    have H := ∑ k, ↑(w k) • P k;\n    (H * H).trace = ↑↑D * ↑(∑ k, w k ^ 2)",
+    "statement_sha256": "7adc680d0fa0ff4829267c8e9d9dddb7d5a3f718c5f59ba44214913eb1d31f6c"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj_isHermitian": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "theorem pureProj_isHermitian : ∀ {D : ℕ} (ψ : Fin D → ℂ),\n  Matrix.IsHermitian (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem pureProj_isHermitian : ∀ {D : ℕ} (ψ : Fin D → ℂ),\n  Matrix.IsHermitian (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ)",
+    "statement_sha256": "3b26191556b27507e35ca97dd82bc3784aafb7937fe3756d7a444630eb511636"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj_mul_self": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "theorem pureProj_mul_self : ∀ {D : ℕ} {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ *\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ =\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem pureProj_mul_self : ∀ {D : ℕ} {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ *\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ =\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ",
+    "statement_sha256": "62bd39f8f0afc1e3d890e8bee61db8b0689251a7f9fd3a2ba49b1ddc06c6771e"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj_trace": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "theorem pureProj_trace : ∀ {D : ℕ} (ψ : Fin D → ℂ),\n  Matrix.trace (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ) =\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψ ψ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem pureProj_trace : ∀ {D : ℕ} (ψ : Fin D → ℂ),\n  Matrix.trace (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ) =\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψ ψ",
+    "statement_sha256": "ed62b44df0feb5e02304935a285c54da9bf32b7829d511caa1d9cfe2dc77e864"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.repaired_hamiltonian_trace_eq": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "**Repaired Eq. (24) (§IV.B p. 6)**:\nFor arbitrary states `|ψ_i⟩, |ψ_j⟩` and any Hermitian Hamiltonian `H`:\n1. `Tr(|ψ_i⟩⟨ψ_i| |ψ_j⟩⟨ψ_j| H) = S_{ij} H_{ji} = S_{ij} (H_{ij})^*` (NOT `H_{ij} S_{ij}`);\n2. `Tr(|ψ_j⟩⟨ψ_j| |ψ_i⟩⟨ψ_i| H) = (S_{ij})^* H_{ij}`;\n3. Whenever `S_{ij} ≠ 0`, `H_{ij} = Tr(|ψ_j⟩⟨ψ_j| |ψ_i⟩⟨ψ_i| H) / (S_{ij})^* = star (Tr(|ψ_i⟩⟨ψ_i| |ψ_j⟩⟨ψ_j| H) / S_{ij})`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem repaired_hamiltonian_trace_eq : ∀ {D : ℕ} (ψi ψj : Fin D → ℂ) {H : Qatlib.Foundations.PureStateMath.Operator D},\n  Matrix.IsHermitian H →\n    have Sij := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψi ψj;\n    have Hij := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψi H ψj;\n    (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψi *\n              QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψj *\n            H).trace =\n        Sij * star Hij ∧\n      (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψj *\n                QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψi *\n              H).trace =\n          star Sij * Hij ∧\n        (Sij ≠ 0 →\n          (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψj *\n                      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψi *\n                    H).trace /\n                star Sij =\n              Hij ∧\n            star\n                ((QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψi *\n                        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψj *\n                      H).trace /\n                  Sij) =\n              Hij)",
+    "statement_sha256": "a9905dfb33617c05a967b9c9c5ee10e494b6f61ab6761ed1c377eeb372862d25"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.shadow_noqe_circuit_and_preparation_ledger": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "§V Table I & App. A.5: Exact circuit-width and state-preparation-family resource ledger:\n1. Shadow-based NOQE strictly halves the parallel Hadamard-test width (`2 N < 2 N + 1`) and uses\n   strictly fewer qubits than the `N + 1` sequential baseline;\n2. For all `M ≥ 6`, shadow-NOQE's `3M` state-preparation families are strictly fewer than\n   the `M(M + 1)/2` pairwise Hadamard-test pairs (with equality at `M = 5`), and\n   `3M / (M(M+1)/2) → 0` as `M → ∞`;\n3. Auxiliary state preparation adds at most `N/2 + 2` elementary gates on top of the UCC circuit.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem shadow_noqe_circuit_and_preparation_ledger : (∀ (N : ℕ),\n    2 * QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.shadowNOQEQubits N <\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.originalNOQEParallelQubits N ∧\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.shadowNOQEQubits N <\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.originalNOQESequentialQubits N) ∧\n  (∀ (M : ℕ),\n      6 ≤ M →\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.shadowNOQEPrepFamilies M <\n          QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.originalNOQEPairs M) ∧\n    (∀ (N : ℕ),\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.shadowNOQEAuxOverheadGates N ≤ N + 2) ∧\n      Filter.Tendsto\n        (fun M =>\n          ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.shadowNOQEPrepFamilies M) /\n            ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.originalNOQEPairs M))\n        Filter.atTop (nhds 0)",
+    "statement_sha256": "068d0b4bd90a0491a22f0f84f0361a74e11f3347c93d896a0171bbaeeca1b3c1"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.trace_pureProj_mul_op": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "theorem trace_pureProj_mul_op : ∀ {D : ℕ} (ψ : Fin D → ℂ) (A : Qatlib.Foundations.PureStateMath.Operator D),\n  (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ * A).trace =\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψ A ψ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem trace_pureProj_mul_op : ∀ {D : ℕ} (ψ : Fin D → ℂ) (A : Qatlib.Foundations.PureStateMath.Operator D),\n  (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ * A).trace =\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψ A ψ",
+    "statement_sha256": "69a56f513c10ee60df3644e78fd988942719433f5c0860ac33a982b97a4654f7"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.trace_pureProj_mul_pureProj": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "theorem trace_pureProj_mul_pureProj : ∀ {D : ℕ} (ψ φ : Fin D → ℂ),\n  (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ *\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj φ).trace =\n    ↑(Complex.normSq (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψ φ))",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem trace_pureProj_mul_pureProj : ∀ {D : ℕ} (ψ φ : Fin D → ℂ),\n  (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ *\n        QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj φ).trace =\n    ↑(Complex.normSq (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψ φ))",
+    "statement_sha256": "2a7661337cdb9400f6dcf3e14f540e4fc01ddf0dcfd1675765d71b38da50d1e9"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.trace_pureProj_mul_pureProj_mul_op": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "theorem trace_pureProj_mul_pureProj_mul_op : ∀ {D : ℕ} (ψ φ : Fin D → ℂ) (A : Qatlib.Foundations.PureStateMath.Operator D),\n  (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ *\n          QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj φ *\n        A).trace =\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψ φ *\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp φ A ψ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem trace_pureProj_mul_pureProj_mul_op : ∀ {D : ℕ} (ψ φ : Fin D → ℂ) (A : Qatlib.Foundations.PureStateMath.Operator D),\n  (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ *\n          QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj φ *\n        A).trace =\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner ψ φ *\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp φ A ψ",
+    "statement_sha256": "0db1cf70c2e0e556a64e41999bbeb1fb6a8f72e7707824c354f697191915e7de"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.weighted2Design_clifford_channel_and_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary",
+    "note": "Eqs. (12)–(17): For ANY weighted complex projective 2-design `R` (in particular, any global\nunitary 2-design or 3-design measurement ensemble via `covariant_unitary2Design_hkp_equivalence`),\nthe Born-weighted expectation of the rank-1 snapshot `σ_i = R.proj i` equals\n`M(ρ) = (ρ + Tr(ρ) I) / (D + 1)`, and the Born-weighted expectation of the classical shadow\n`ρ̂_i = (D + 1) σ_i - I` equals `ρ` identically for every matrix `ρ` (and hence `𝔼[Tr(ρ̂ O)] = Tr(ρ O)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem weighted2Design_clifford_channel_and_unbiased : ∀ {J : Type} [inst : Fintype J] {D : ℕ},\n  1 ≤ D →\n    ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J D}\n      (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted2Design R →\n        ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator D),\n          ∑ i, (E.effect i * ρ).trace • ↑(R.proj i) =\n              QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordChannelOp ρ ∧\n            ∑ i,\n                  (E.effect i * ρ).trace •\n                    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp ↑(R.proj i) =\n                ρ ∧\n              ∀ (O : Qatlib.Foundations.PureStateMath.Operator D),\n                ∑ i,\n                    (E.effect i * ρ).trace *\n                      (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp ↑(R.proj i) *\n                          O).trace =\n                  (ρ * O).trace",
+    "statement_sha256": "d1fda34825279e60eac55d7d5a14602093fa4bfb4ae34babad7c80b9189eaa82"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.erratum_e003_distillation_coherent_bias_persists": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/ShadowDistillationAndErrata.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata",
+    "note": "**Erratum `e003` (Persistent Coherent Bias Under Small Non-Orthogonal Noise `ε = 9/20 < 1/2`)**:\nWith target `|ψ⟩ = |0⟩` and small noise `ε = 9/20 < 1/2`, the non-orthogonal PSD density\noperator `ρ_err` chosen so that `ρ = (11/20)|0⟩⟨0| + (9/20) ρ_err = (4/5)|v⟩⟨v| + (1/5)|v⊥⟩⟨v⊥|`\nwith `|v⟩ = (12/13)|0⟩ + (5/13)|1⟩` satisfies `Tr(ρ_err) = 1` and `ρ_err ⪰ 0`, yet\n`⟨Z⟩^{(m)} → ⟨v|Z|v⟩ = 119/169 ≠ 1 = ⟨0|Z|0⟩` as `m → ∞` — proving that orthogonality\n(or eigenvector invariance) cannot be omitted even when `ε < 1/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem erratum_e003_distillation_coherent_bias_persists : have v := ![↑(12 / 13), ↑(5 / 13)];\nhave vPerp := ![↑(5 / 13), -↑(12 / 13)];\nhave ρ :=\n  ↑(4 / 5) • QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj v +\n    ↑(1 / 5) • QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj vPerp;\nhave ρ_err :=\n  ↑(20 / 9) • (ρ - ↑(11 / 20) • QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ![1, 0]);\nhave Z := !![1, 0; 0, -1];\nρ = QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.noisyTargetState (9 / 20) ![1, 0] ρ_err ∧\n  Qatlib.Foundations.PureStateMath.IsDensityOperator ρ_err ∧\n    Filter.Tendsto (fun m => QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.distilledExp ρ Z m)\n        Filter.atTop (nhds (119 / 169)) ∧\n      119 / 169 ≠ (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ![1, 0] Z ![1, 0]).re",
+    "statement_sha256": "f11562ac75387ef23246e49f76b46499adf4e3a98f0f944fa1114c5e90486b75"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.erratum_e003_distillation_noise_threshold_amplification": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/ShadowDistillationAndErrata.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata",
+    "note": "**Erratum `e003` (Error Amplification Above Threshold `ε = 3/5 > 1/2`)**:\nWithout the dominant-eigenstate condition `ε < 1/2`, raising `ρ` to power `m` amplifies the\nerror instead of suppressing it: for `|ψ⟩ = |0⟩`, `ρ_err = |1⟩⟨1|`, `O = Z`, and `ε = 3/5`,\nthe error `|⟨Z⟩^{(m)} - ⟨0|Z|0⟩| = 2 · (3/5)^m / ((2/5)^m + (3/5)^m)` is strictly increasing\nin `m` and converges to `2` as `m → ∞` (failing to converge to `0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem erratum_e003_distillation_noise_threshold_amplification : have ψ := ![1, 0];\nhave ρ_err := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ![0, 1];\nhave Z := !![1, 0; 0, -1];\nhave ρ := QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.noisyTargetState (3 / 5) ψ ρ_err;\n(∀ (m : ℕ),\n    1 ≤ m →\n      |QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.distilledExp ρ Z m -\n            (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψ Z ψ).re| =\n        2 * (3 / 5) ^ m / ((2 / 5) ^ m + (3 / 5) ^ m)) ∧\n  (∀ (m : ℕ),\n      1 ≤ m →\n        |QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.distilledExp ρ Z m -\n              (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψ Z ψ).re| <\n          |QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.distilledExp ρ Z (m + 1) -\n              (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψ Z ψ).re|) ∧\n    Filter.Tendsto\n      (fun m =>\n        |QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.distilledExp ρ Z m -\n            (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψ Z ψ).re|)\n      Filter.atTop (nhds 2)",
+    "statement_sha256": "3626a7245e46989086527cba3a5fec6e66e783cabc0bb29d597556d1e310fcf1"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.erratum_e003_distillation_zero_expectation_relative_failure": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/ShadowDistillationAndErrata.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata",
+    "note": "**Erratum `e003` (Failure of Multiplicative Relative-Error Eq. (34) at `⟨ψ|O|ψ⟩ = 0`)**:\nFor `|ψ⟩ = |0⟩`, orthogonal noise `ρ_err = |1⟩⟨1|`, and Hermitian observable `O = |1⟩⟨1|`,\nwe have `⟨ψ|O|ψ⟩ = 0` so the printed multiplicative RHS `⟨ψ|O|ψ⟩ (1 + O((ε/(1-ε))^m))`\nvanishes identically for every constant, whereas `⟨O⟩^{(m)} = ε^m / ((1-ε)^m + ε^m) > 0`\nfor every `ε ∈ (0, 1)` and every `m ≥ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem erratum_e003_distillation_zero_expectation_relative_failure : ∀ {ε : ℝ},\n  0 < ε →\n    ε < 1 →\n      ∀ (m : ℕ),\n        1 ≤ m →\n          have ψ := ![1, 0];\n          have ρ_err := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ![0, 1];\n          have O := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ![0, 1];\n          have ρ := QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.noisyTargetState ε ψ ρ_err;\n          QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ ∧\n            ρ_err * QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ = 0 ∧\n              (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψ O ψ).re = 0 ∧\n                QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.distilledExp ρ O m =\n                    ε ^ m / ((1 - ε) ^ m + ε ^ m) ∧\n                  0 < QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.distilledExp ρ O m",
+    "statement_sha256": "040b492d1824642bc9a0108f0f97bc7f4b69fbf4ad5f65f97afdb0baf3357422"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.h2_two_by_two_generalized_eigenproblem": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/ShadowDistillationAndErrata.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata",
+    "note": "Section VII Eq. (35): For any 2×2 Hermitian NOQE system `H = [[h11, h12], [h12*, h22]]` and\noverlap matrix `S = [[1, s12], [s12*, 1]]` with `|s12|² < 1`:\n1. `S` is strictly positive definite (`det S = 1 - |s12|² > 0` and `c† S c > 0` for all `c ≠ 0`);\n2. The secular determinant `det(H - E S) = 0` is the exact real quadratic\n   `(1 - |s12|²) E² - (h11 + h22 - 2 Re(h12 s12*)) E + (h11 h22 - |h12|²) = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem h2_two_by_two_generalized_eigenproblem : ∀ (h11 h22 : ℝ) (h12 s12 : ℂ),\n  Complex.normSq s12 < 1 →\n    have H := !![↑h11, h12; star h12, ↑h22];\n    have S := !![1, s12; star s12, 1];\n    H.IsHermitian ∧\n      S.IsHermitian ∧\n        S.det = ↑(1 - Complex.normSq s12) ∧\n          0 < S.det.re ∧\n            (∀ (c : Fin 2 → ℂ),\n                c ≠ 0 → 0 < (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp c S c).re) ∧\n              ∀ (E : ℝ),\n                (H - ↑E • S).det =\n                  ↑((1 - Complex.normSq s12) * E ^ 2 - (h11 + h22 - 2 * (h12 * star s12).re) * E +\n                      (h11 * h22 - Complex.normSq h12))",
+    "statement_sha256": "9bd6d596eec28c00525175cccf1d6624d172c5f7bdbaad22882169bdccee364f"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.noisyTargetState_pow_orthogonal": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/ShadowDistillationAndErrata.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata",
+    "note": "Exact matrix-power decomposition under orthogonal noise (`ρ_err * |ψ⟩⟨ψ| = 0`):\nfor every `m ≥ 1`, `ρ^m = (1 - ε)^m |ψ⟩⟨ψ| + ε^m ρ_err^m`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem noisyTargetState_pow_orthogonal : ∀ {D : ℕ} (ε : ℝ) {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    ∀ {ρ_err : Qatlib.Foundations.PureStateMath.Operator D},\n      Matrix.IsHermitian ρ_err →\n        ρ_err * QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ = 0 →\n          ∀ (m : ℕ),\n            1 ≤ m →\n              QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.noisyTargetState ε ψ ρ_err ^ m =\n                ↑((1 - ε) ^ m) • QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ +\n                  ↑(ε ^ m) • ρ_err ^ m",
+    "statement_sha256": "ac78dafc0eeef682edbe8dee8e36e0922fb07e69723550da05a1ada143fc05a1"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.psd_density_power_trace_and_obs_bound": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/ShadowDistillationAndErrata.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata",
+    "note": "Spectral power bounds for any positive-semidefinite density matrix `A`:\nfor every `m ≥ 1`, `A^m` is PSD, `0 ≤ Tr(A^m).re ≤ 1`, and for any Hermitian observable `O`\nwith operator-norm bound `M` (`∀ v, |⟨v|O|v⟩| ≤ M ‖v‖²`), `|(O * A^m).trace.re| ≤ M * (A^m).trace.re`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem psd_density_power_trace_and_obs_bound : ∀ {D : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator D},\n  Qatlib.Foundations.PureStateMath.IsDensityOperator A →\n    ∀ {O : Qatlib.Foundations.PureStateMath.Operator D},\n      Matrix.IsHermitian O →\n        ∀ {M : ℝ},\n          0 ≤ M →\n            (∀ (v : Fin D → ℂ),\n                |(QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp v O v).re| ≤\n                  M * (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner v v).re) →\n              ∀ {m : ℕ},\n                1 ≤ m →\n                  0 ≤ (Matrix.trace (A ^ m)).re ∧\n                    (Matrix.trace (A ^ m)).re ≤ 1 ∧ |(O * A ^ m).trace.re| ≤ M * (Matrix.trace (A ^ m)).re",
+    "statement_sha256": "4c68bc49eeba07f0557cae288dd592ced9edb233cb377062fee6415c478c1c27"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.shadow_distillation_exponential_suppression": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/ShadowDistillationAndErrata.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata",
+    "note": "**Repaired Shadow Distillation Theorem (`c005`, §VI Eqs. (32)–(34))**:\nFor `ρ = (1 - ε)|ψ⟩⟨ψ| + ε ρ_err` with unit `|ψ⟩`, PSD unit-trace `ρ_err` orthogonal to `|ψ⟩`\n(`ρ_err |ψ⟩⟨ψ| = 0`), Hermitian observable `O` with `‖O‖_∞ ≤ M`, and `0 ≤ ε < 1`:\n1. Exact closed-form denominator `Tr(ρ^m).re = (1 - ε)^m + ε^m Tr(ρ_err^m).re > 0`;\n2. Exact additive error bound:\n   `|⟨O⟩^{(m)} - ⟨ψ|O|ψ⟩| ≤ 2 M Tr(ρ_err^m).re (ε / (1 - ε))^m ≤ 2 M (ε / (1 - ε))^m`;\n3. Zero bias on pure states (`ε = 0 ⇒ ⟨O⟩^{(m)} = ⟨ψ|O|ψ⟩`);\n4. Exponential convergence `⟨O⟩^{(m)} → ⟨ψ|O|ψ⟩` as `m → ∞` whenever `0 ≤ ε < 1/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem shadow_distillation_exponential_suppression : ∀ {D : ℕ} {ε M : ℝ},\n  0 ≤ ε →\n    ε < 1 →\n      0 ≤ M →\n        ∀ {ψ : Fin D → ℂ},\n          QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n            ∀ {ρ_err : Qatlib.Foundations.PureStateMath.Operator D},\n              Qatlib.Foundations.PureStateMath.IsDensityOperator ρ_err →\n                ρ_err * QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ = 0 →\n                  ∀ {O : Qatlib.Foundations.PureStateMath.Operator D},\n                    Matrix.IsHermitian O →\n                      (∀ (v : Fin D → ℂ),\n                          |(QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp v O v).re| ≤\n                            M * (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner v v).re) →\n                        have ρ :=\n                          QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.noisyTargetState ε ψ\n                            ρ_err;\n                        have target :=\n                          (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp ψ O ψ).re;\n                        (∀ (m : ℕ),\n                            1 ≤ m →\n                              (Matrix.trace (ρ ^ m)).re = (1 - ε) ^ m + ε ^ m * (Matrix.trace (ρ_err ^ m)).re ∧\n                                0 < (Matrix.trace (ρ ^ m)).re ∧\n                                  |QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.distilledExp ρ\n                                            O m -\n                                          target| ≤\n                                      2 * M * (Matrix.trace (ρ_err ^ m)).re * (ε / (1 - ε)) ^ m ∧\n                                    |QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.distilledExp\n                                            ρ O m -\n                                          target| ≤\n                                      2 * M * (ε / (1 - ε)) ^ m) ∧\n                          (ε = 0 →\n                              ∀ (m : ℕ),\n                                1 ≤ m →\n                                  QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.distilledExp ρ\n                                      O m =\n                                    target) ∧\n                            (ε < 1 / 2 →\n                              Filter.Tendsto\n                                (fun m =>\n                                  QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.distilledExp ρ\n                                    O m)\n                                Filter.atTop (nhds target))",
+    "statement_sha256": "bcd46c80120f31c0f5a502f593073823cf6f4395c610574b2f02e42d5c036443"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.shadow_distillation_zero_extra_shots": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/ShadowDistillationAndErrata.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata",
+    "note": "Zero-extra-shot classical postprocessing property (§VI p. 9): given ANY `m`-order U-statistic\nmatrix estimator `ρ̂_U` whose expectation equals `ρ^m`, the shadow-distillation numerator\n`Tr(O ρ̂_U)` and denominator `Tr(ρ̂_U)` are simultaneously unbiased estimators of `Tr(O ρ^m)`\nand `Tr(ρ^m)` computed from the exact same shadow record with zero additional quantum shots.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem shadow_distillation_zero_extra_shots : ∀ {Ω : Type} [inst : Fintype Ω] {D : ℕ} (μ : Ω → ℝ) (ρhatU : Ω → Qatlib.Foundations.PureStateMath.Operator D)\n  (ρ O : Qatlib.Foundations.PureStateMath.Operator D) (m : ℕ),\n  ∑ ω, ↑(μ ω) • ρhatU ω = ρ ^ m →\n    ∑ ω, ↑(μ ω) * (O * ρhatU ω).trace = (O * ρ ^ m).trace ∧ ∑ ω, ↑(μ ω) * Matrix.trace (ρhatU ω) = Matrix.trace (ρ ^ m)",
+    "statement_sha256": "da13a036a710dfd7f0356657a75754e707533cf1793d1e99266afd86ba1848e4"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU1_median_sample_complexity": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "**Eq. (29) & Appendix D.3 Eq. (D21) (Simultaneous `K`-Observable Median-of-Means for `m = 1` Bilinear Shadows)**:\nUsing `2 * medianHalfWidth K δ + 1 = O(log(K / δ))` independent blocks of\n`n ≥ max(1, 256 M2 / ε², 20 √(D B) / ε)` shadows per state, `bilinearU1Est` estimates all `K`\nbilinear functionals `Tr(O_z ρ σ)` simultaneously within error `ε` with failure probability `≤ δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem bilinearU1_median_sample_complexity : ∀ {J₁ J₂ Z : Type} [inst : Fintype J₁] [inst_1 : DecidableEq J₁] [inst_2 : Fintype J₂] [inst_3 : DecidableEq J₂]\n  [inst_4 : Fintype Z] [DecidableEq Z] [Nonempty Z] {D n : ℕ},\n  1 ≤ D →\n    1 ≤ n →\n      ∀ {E₁ : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J₁ D}\n        (R₁ : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E₁),\n        QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R₁ →\n          ∀ {E₂ : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J₂ D}\n            (R₂ : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E₂),\n            QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R₂ →\n              ∀ {ψ φ : Fin D → ℂ} (hψ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ)\n                (hφ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet φ)\n                (Os : Z → Qatlib.Foundations.PureStateMath.Operator D) {M2 B ε δ : ℝ},\n                (∀ (z : Z),\n                    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.OpNormSqBound (Os z) M2) →\n                  (∀ (z : Z),\n                      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq (Os z) ≤ B) →\n                    0 < ε →\n                      0 < δ →\n                        256 * M2 / ε ^ 2 ≤ ↑n →\n                          20 * √(↑D * B) / ε ≤ ↑n →\n                            let ρ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ;\n                            let σ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj φ;\n                            have hρ := ⋯;\n                            have hσ := ⋯;\n                            have law :=\n                              QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.prodFinDist\n                                (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowTapeLaw\n                                  E₁ ρ hρ n)\n                                (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowTapeLaw\n                                  E₂ σ hσ n);\n                            have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n                            ∑ record with\n                                ∃ z,\n                                  ε <\n                                    |Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotMedian\n                                          (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU1Est\n                                            R₁ R₂ (Os z))\n                                          r 1 record -\n                                        (Os z * ρ * σ).trace.re|,\n                                (Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotLaw law r 1).prob record ≤\n                              δ",
+    "statement_sha256": "696d1009e3e2a5f1ae6ead9e33c0cac46c8943f3d5689d7f44b8b5a12116f789"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU1_unbiased_and_variance": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "**Eq. (29) & Appendix D.3 Eqs. (D20)–(D21) (Order `m = 1` Bilinear Shadow Unbiasedness & Variance)**:\nFor ANY two independent weighted 3-design ensembles on pure states `ρ = |ψ⟩⟨ψ|` and `σ = |φ⟩⟨φ|`,\n`n ≥ 1`, and observable `O` with `OpNormSqBound O M2` and `hsNormSq O ≤ B`:\n1. `𝔼[bilinearU1Est] = (O * ρ * σ).trace.re` (unbiased!);\n2. `Var[bilinearU1Est] ≤ 8 * M2 / n + 12 * D * B / n²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem bilinearU1_unbiased_and_variance : ∀ {J₁ J₂ : Type} [inst : Fintype J₁] [inst_1 : Fintype J₂] {D n : ℕ},\n  1 ≤ D →\n    1 ≤ n →\n      ∀ {E₁ : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J₁ D}\n        (R₁ : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E₁),\n        QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R₁ →\n          ∀ {E₂ : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J₂ D}\n            (R₂ : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E₂),\n            QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R₂ →\n              ∀ {ψ φ : Fin D → ℂ} (hψ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ)\n                (hφ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet φ)\n                (O : Qatlib.Foundations.PureStateMath.Operator D) {M2 B : ℝ},\n                QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.OpNormSqBound O M2 →\n                  QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq O ≤ B →\n                    let ρ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ;\n                    let σ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj φ;\n                    have hρ := ⋯;\n                    have hσ := ⋯;\n                    have law :=\n                      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.prodFinDist\n                        (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowTapeLaw E₁ ρ hρ\n                          n)\n                        (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowTapeLaw E₂ σ hσ\n                          n);\n                    law.expect\n                          (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU1Est R₁ R₂\n                            O) =\n                        (O * ρ * σ).trace.re ∧\n                      law.variance\n                          (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU1Est R₁ R₂\n                            O) ≤\n                        8 * M2 / ↑n + 12 * ↑D * B / ↑n ^ 2",
+    "statement_sha256": "6740b2d29a9eda3a1a3779edd7c776082fed1157d219f911b66d4d07ac949af7"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU3_median_sample_complexity": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "**Eqs. (30)–(31) & Appendix D.5 Eq. (D56) (Simultaneous `K`-Observable Median-of-Means for `m = 3` Bilinear U-Statistics)**:\nUsing `2 * medianHalfWidth K δ + 1 = O(log(K / δ))` independent blocks of\n`n ≥ max(3, C₁ M2 / ε², C₂ D^{5/6} B^{1/6} / ε^{1/3})` shadows per state, `bilinearU3Est`\nestimates all `K` bilinear functionals `Tr(O_z ρ σ)` simultaneously within error `ε` with failure\nprobability `≤ δ`. In the worst-case regime `B ≤ D` (Eq. (31)), `D^{5/6} B^{1/6} / ε^{1/3} ≤ D / ε^{1/3}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem bilinearU3_median_sample_complexity : ∀ {J₁ J₂ Z : Type} [inst : Fintype J₁] [inst_1 : DecidableEq J₁] [inst_2 : Fintype J₂] [inst_3 : DecidableEq J₂]\n  [inst_4 : Fintype Z] [DecidableEq Z] [Nonempty Z] {D n : ℕ},\n  1 ≤ D →\n    3 ≤ n →\n      ∀ {E₁ : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J₁ D}\n        (R₁ : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E₁),\n        QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R₁ →\n          ∀ {E₂ : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J₂ D}\n            (R₂ : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E₂),\n            QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R₂ →\n              ∀ {ψ φ : Fin D → ℂ} (hψ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ)\n                (hφ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet φ)\n                (Os : Z → Qatlib.Foundations.PureStateMath.Operator D) {M2 B ε δ : ℝ},\n                (∀ (z : Z),\n                    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.OpNormSqBound (Os z) M2) →\n                  (∀ (z : Z),\n                      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq (Os z) ≤ B) →\n                    0 < ε →\n                      0 < δ →\n                        2688000000 * M2 / ε ^ 2 ≤ ↑n →\n                          40 * (↑D ^ (5 / 6) * B ^ (1 / 6)) / ε ^ (1 / 3) ≤ ↑n →\n                            let ρ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ;\n                            let σ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj φ;\n                            have hρ := ⋯;\n                            have hσ := ⋯;\n                            have law :=\n                              QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.prodFinDist\n                                (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowTapeLaw\n                                  E₁ ρ hρ n)\n                                (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowTapeLaw\n                                  E₂ σ hσ n);\n                            have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n                            ∑ record with\n                                  ∃ z,\n                                    ε <\n                                      |Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotMedian\n                                            (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU3Est\n                                              R₁ R₂ (Os z))\n                                            r 1 record -\n                                          (Os z * ρ * σ).trace.re|,\n                                  (Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotLaw law r 1).prob record ≤\n                                δ ∧\n                              (B ≤ ↑D → ↑D ^ (5 / 6) * B ^ (1 / 6) / ε ^ (1 / 3) ≤ ↑D / ε ^ (1 / 3))",
+    "statement_sha256": "5eeb90cc9fb4e1892e2af1910670f5f675e81145c9075b9f59e2470747e53f95"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU3_unbiased_and_variance": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "**Eqs. (30)–(31) & Appendix D.5 Eqs. (D55)–(D56) (Order `m = 3` Bilinear U-Statistic Unbiasedness & Variance)**:\nFor ANY two independent weighted 3-design ensembles on pure states `ρ = |ψ⟩⟨ψ|` and `σ = |φ⟩⟨φ|`,\n`n ≥ 3`, and observable `O` with `OpNormSqBound O M2` and `hsNormSq O ≤ B`:\n1. `𝔼[bilinearU3Est] = (O * ρ * σ).trace.re` (unbiased!);\n2. `Var[bilinearU3Est] ≤ C₁ * M2 / n + C₂ * D⁵ * B / n⁶` (with explicit non-asymptotic constants\n   `C₁ = 46656000` and `C₂ = 64371600`, absorbing ALL intermediate overlap orders `1 ≤ a + b ≤ 5`!).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem bilinearU3_unbiased_and_variance : ∀ {J₁ J₂ : Type} [inst : Fintype J₁] [inst_1 : Fintype J₂] {D n : ℕ},\n  1 ≤ D →\n    3 ≤ n →\n      ∀ {E₁ : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J₁ D}\n        (R₁ : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E₁),\n        QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R₁ →\n          ∀ {E₂ : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J₂ D}\n            (R₂ : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E₂),\n            QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R₂ →\n              ∀ {ψ φ : Fin D → ℂ} (hψ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ)\n                (hφ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet φ)\n                (O : Qatlib.Foundations.PureStateMath.Operator D) {M2 B : ℝ},\n                QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.OpNormSqBound O M2 →\n                  QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq O ≤ B →\n                    let ρ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ;\n                    let σ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj φ;\n                    have hρ := ⋯;\n                    have hσ := ⋯;\n                    have law :=\n                      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.prodFinDist\n                        (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowTapeLaw E₁ ρ hρ\n                          n)\n                        (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowTapeLaw E₂ σ hσ\n                          n);\n                    law.expect\n                          (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU3Est R₁ R₂\n                            O) =\n                        (O * ρ * σ).trace.re ∧\n                      law.variance\n                          (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU3Est R₁ R₂\n                            O) ≤\n                        84000000 * M2 / ↑n + 102000000 * ↑D ^ 5 * B / ↑n ^ 6",
+    "statement_sha256": "cb864df5142c3d91b79db21c8d5d541effe34fa14cf92a550f8047b5b44a7f38"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.card_distinctPairs": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem card_distinctPairs : ∀ (n : ℕ),\n  (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.distinctPairs n).card = n * (n - 1)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem card_distinctPairs : ∀ (n : ℕ),\n  (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.distinctPairs n).card = n * (n - 1)",
+    "statement_sha256": "f5657b90f2c502e773c602de2e4801bc99dd3416bd6e13dd7f6d34a059cb8960"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.card_distinctTriples": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem card_distinctTriples : ∀ (n : ℕ),\n  (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.distinctTriples n).card =\n    n * (n - 1) * (n - 2)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem card_distinctTriples : ∀ (n : ℕ),\n  (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.distinctTriples n).card =\n    n * (n - 1) * (n - 2)",
+    "statement_sha256": "568952ae82bcc48d0a27e31a8a6caf8333a9eff58b349d2dea98adbca3398a68"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.clifford_sandwich_hs_bound": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "**Master Contraction Lemma A (Weighted 3-Design Sandwich HS Bound)**:\nFor ANY weighted complex projective 3-design `R`, ANY pure state `ρ = |ψ⟩⟨ψ|`, and ANY matrices\n`L, Rop : Operator D`, the Born-averaged Hilbert–Schmidt norm squared of `L ρ̂_i Rop` satisfies\n`𝔼[‖L ρ̂ Rop‖_HS²] ≤ 3 ‖L‖_HS² ‖Rop‖_HS²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem clifford_sandwich_hs_bound : ∀ {J : Type} [inst : Fintype J] {D : ℕ},\n  1 ≤ D →\n    ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J D}\n      (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R →\n        ∀ {ψ : Fin D → ℂ} (hψ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ)\n          (L Rop : Qatlib.Foundations.PureStateMath.Operator D),\n          let ρ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ;\n          have hρ := ⋯;\n          ∑ i,\n              (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).prob i *\n                QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq\n                  (L * QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp ↑(R.proj i) *\n                    Rop) ≤\n            3 * QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq L *\n              QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq Rop",
+    "statement_sha256": "e4aaafefd6d42db5ee65eef36ec66018207f624cb76b0b65b22afdc889de9058"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.clifford_trace_sq_bound": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "**Master Contraction Lemma B (Weighted 3-Design Trace Contraction)**:\nFor ANY weighted complex projective 3-design `R`, ANY pure state `ρ = |ψ⟩⟨ψ|`, and ANY matrix\n`A : Operator D` (not necessarily Hermitian or traceless),\n`𝔼[|Tr(A ρ̂)|²] ≤ 4 ‖A‖_HS²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem clifford_trace_sq_bound : ∀ {J : Type} [inst : Fintype J] {D : ℕ},\n  1 ≤ D →\n    ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J D}\n      (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R →\n        ∀ {ψ : Fin D → ℂ} (hψ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ)\n          (A : Qatlib.Foundations.PureStateMath.Operator D),\n          let ρ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ;\n          have hρ := ⋯;\n          ∑ i,\n              (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).prob i *\n                Complex.normSq\n                  (A *\n                      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp\n                        ↑(R.proj i)).trace ≤\n            4 * QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A",
+    "statement_sha256": "0d7285ffa8a09742314491bff0251fd5702351a5a0afe9d7892df8f38cc68df7"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.cond_expect_nodup_shadowProd": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Conditional expectation of ANY `Nodup` list of classical shadows given `η` on `I ⊆ us.toFinset`\nreplaces every coordinate `u ∉ I` by `ρ` (`condProd`)!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem cond_expect_nodup_shadowProd : ∀ {J : Type} [inst : Fintype J] {D n : ℕ},\n  1 ≤ D →\n    ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J D}\n      (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted2Design R →\n        ∀ {ψ : Fin D → ℂ} (hψ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ)\n          (j₀ : J),\n          let ρ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ;\n          have hρ := ⋯;\n          have p := Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ;\n          ∀ (us : List (Fin n)),\n            us.Nodup →\n              ∀ I ⊆ us.toFinset,\n                ∀ (η : ↥I → J),\n                  ∑ ξ,\n                      ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p\n                            (us.toFinset \\ I) ξ) •\n                        QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.rawShadowProd R\n                          (fun t =>\n                            if hI : t ∈ I then η ⟨t, hI⟩ else if hA : t ∈ us.toFinset \\ I then ξ ⟨t, hA⟩ else j₀)\n                          us =\n                    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.condProd R ρ I η us",
+    "statement_sha256": "6934b2e695954cbeb9c6c0c9eeaf2727024cc4bc1b1290a43708e52b28d32e55"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainHS_bound": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem expectChainHS_bound : ∀ {D : ℕ},\n  1 ≤ D →\n    ∀ (xs : List (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.FactorStep D))\n      (M : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainHS M xs ≤\n        (3 * ↑D) ^ QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowCount xs *\n          QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq M",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem expectChainHS_bound : ∀ {D : ℕ},\n  1 ≤ D →\n    ∀ (xs : List (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.FactorStep D))\n      (M : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainHS M xs ≤\n        (3 * ↑D) ^ QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowCount xs *\n          QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq M",
+    "statement_sha256": "7e8ecac068ed9389d122d37f03610a12bd3d810310469f8a3e0d17dfde4af6c8"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainHS_bound_with_pair": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "When a chain contains an adjacent `(shadow, proj)` pair, Master Lemma A with `Rop = pureProj ψ`\nsaves one full factor of `D`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem expectChainHS_bound_with_pair : ∀ {D : ℕ},\n  1 ≤ D →\n    ∀ (xs : List (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.FactorStep D))\n      (M : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hasShadowProjPair xs →\n        QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainHS M xs ≤\n          3 ^ QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowCount xs *\n              ↑D ^ (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowCount xs - 1) *\n            QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq M",
+    "statement_sha256": "e5a64e68da822c774eb1fbdccda29eb538c94322c7ad1c98fb4317468171e510"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainTraceSq_snoc_proj": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Cyclic trace shift: moving a trailing deterministic projector `pureProj φ` to the left of `M`\npreserves `expectChainTraceSq` identically!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem expectChainTraceSq_snoc_proj : ∀ {D : ℕ} {φ : Fin D → ℂ} (hφ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet φ)\n  (xs : List (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.FactorStep D))\n  (M : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainTraceSq M\n      (xs ++ [QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.FactorStep.proj φ hφ]) =\n    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainTraceSq\n      (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj φ * M) xs",
+    "statement_sha256": "900a25ed11eeca0d58d4ce6836e6b640592e4914723d16c27031580ce1feff7e"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainTraceSq_snoc_shadow": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Exact trace-squared contraction for ANY chain ending in a shadow step:\n`expectChainTraceSq M (xs ++ [.shadow ...]) ≤ 4 * expectChainHS M xs`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem expectChainTraceSq_snoc_shadow : ∀ {D : ℕ},\n  1 ≤ D →\n    ∀ {J : Type} [inst : Fintype J] (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J D)\n      (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E)\n      (h3 : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R) {ψ : Fin D → ℂ}\n      (hψ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ)\n      (xs : List (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.FactorStep D))\n      (M : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainTraceSq M\n          (xs ++\n            [QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.FactorStep.shadow J E R h3 ψ\n                hψ]) ≤\n        4 * QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainHS M xs",
+    "statement_sha256": "f0af1a8bf1961b941962fbbb35426bb4b8d2a2c237f6ab278c01a85c39d38eea"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.factor_list_trace_sq_bound_general": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "**Universal Factor-List Second-Moment Theorem**:\nFor ANY list `xs : List (FactorStep D)` with `k = shadowCount xs ≥ 1`:\n1. Always `expectChainTraceSq O xs ≤ 4 * (3 * D)^(k - 1) * hsNormSq O`;\n2. If `k < xs.length` (at least one deterministic pure-state projector appears anywhere in `xs`)\n   and `OpNormSqBound O M2`, then\n   `expectChainTraceSq O xs ≤ 4 * (3 * D)^(k - 1) * min M2 (hsNormSq O)`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem factor_list_trace_sq_bound_general : ∀ {D : ℕ},\n  1 ≤ D →\n    ∀ (xs : List (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.FactorStep D))\n      (M : Qatlib.Foundations.PureStateMath.Operator D),\n      1 ≤ QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowCount xs →\n        QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainTraceSq M xs ≤\n          4 *\n              (3 * ↑D) ^\n                (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowCount xs - 1) *\n            QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq M",
+    "statement_sha256": "692eac70589ed2d6e6a46d41d4f2e37095327ba92ecfc94ea25a86876e285896"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.factor_list_trace_sq_bound_mixed": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "**Strict-Mixture Universal Bound**: Whenever a list `xs` has `1 ≤ shadowCount xs < xs.length`\n(at least one shadow AND at least one deterministic pure projector), the factor `hsNormSq O`\ndrops to `min M2 (hsNormSq O)`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem factor_list_trace_sq_bound_mixed : ∀ {D : ℕ},\n  1 ≤ D →\n    ∀ {O : Qatlib.Foundations.PureStateMath.Operator D} {M2 : ℝ},\n      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.OpNormSqBound O M2 →\n        ∀ (xs : List (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.FactorStep D)),\n          1 ≤ QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowCount xs →\n            QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowCount xs < xs.length →\n              QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainTraceSq O xs ≤\n                4 *\n                    (3 * ↑D) ^\n                      (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowCount xs - 1) *\n                  min M2 (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq O)",
+    "statement_sha256": "198f34e9261373068ba3bcc1a45ffb8743c49de43f170395a5a239f3396eb6b8"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.finDist_variance_re_le": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Real variance of `Re(U)` is bounded by the complex second central moment `𝔼[|U - μ|²]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem finDist_variance_re_le : ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (U : Ω → ℂ) (μ : ℂ),\n  ∑ ω, ↑(p.prob ω) * U ω = μ →\n    (p.expect fun ω => (U ω).re) = μ.re ∧\n      (p.variance fun ω => (U ω).re) ≤ (∑ ω, ↑(p.prob ω) * ((U ω - μ) * star (U ω - μ))).re",
+    "statement_sha256": "08946c356c8a30c7c65b6bb81f99ccfd3a58a0cc79462730463485d2117f0650"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_conjTranspose": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem hsNormSq_conjTranspose : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq (Matrix.conjTranspose A) =\n    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem hsNormSq_conjTranspose : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq (Matrix.conjTranspose A) =\n    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A",
+    "statement_sha256": "557a4397c48d62af36dfc8cd9744f300a7bbc0477662a333586d521a8a156ed2"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_eq_trace_conjTranspose_mul": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem hsNormSq_eq_trace_conjTranspose_mul : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  (Matrix.conjTranspose A * A).trace =\n    ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem hsNormSq_eq_trace_conjTranspose_mul : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  (Matrix.conjTranspose A * A).trace =\n    ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A)",
+    "statement_sha256": "f39e9690df0e64004da7c904b2bef2022879dd9e028fc79cf49bace8d4db0f04"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_eq_trace_mul_conjTranspose": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem hsNormSq_eq_trace_mul_conjTranspose : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  (A * Matrix.conjTranspose A).trace =\n    ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem hsNormSq_eq_trace_mul_conjTranspose : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  (A * Matrix.conjTranspose A).trace =\n    ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A)",
+    "statement_sha256": "c097d062ab1004236500427b4b2d3005c6fa7354f7581b16cdc3c92ddd417cf0"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_le_dim_mul_opSq": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Every operator-norm-squared bound `M2` controls the Frobenius norm: `‖A‖_HS² ≤ D · M2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem hsNormSq_le_dim_mul_opSq : ∀ {D : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator D} {M2 : ℝ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.OpNormSqBound A M2 →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A ≤ ↑D * M2",
+    "statement_sha256": "1e420ec4fd41e27f0989eec76d40faac98113c4021da87bda5fa47b70476b670"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_mul_pureProj": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem hsNormSq_mul_pureProj : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D) {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq\n        (A * QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ) =\n      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq (Matrix.mulVec A ψ)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem hsNormSq_mul_pureProj : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D) {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq\n        (A * QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ) =\n      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq (Matrix.mulVec A ψ)",
+    "statement_sha256": "2b3d03a99252d7c9748166bcd2a527b5a95501179d2d0e8d859ec84838695753"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_mul_pureProj_le": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem hsNormSq_mul_pureProj_le : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D) {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq\n        (A * QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ) ≤\n      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem hsNormSq_mul_pureProj_le : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D) {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq\n        (A * QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ) ≤\n      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A",
+    "statement_sha256": "9581448d63e389229992b212ea98d72bc76995c5df9f9fc55cc1bfbcc421dc75"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_mul_pureProj_le_op": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem hsNormSq_mul_pureProj_le_op : ∀ {D : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator D} {M2 : ℝ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.OpNormSqBound A M2 →\n    ∀ {ψ : Fin D → ℂ},\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n        QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq\n            (A * QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ) ≤\n          min M2 (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem hsNormSq_mul_pureProj_le_op : ∀ {D : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator D} {M2 : ℝ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.OpNormSqBound A M2 →\n    ∀ {ψ : Fin D → ℂ},\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n        QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq\n            (A * QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ) ≤\n          min M2 (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A)",
+    "statement_sha256": "8c8515ff231b985a940b73d34940e8116bd8cdb9f4af986f314df977999e0e74"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem hsNormSq_nonneg : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  0 ≤ QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem hsNormSq_nonneg : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  0 ≤ QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A",
+    "statement_sha256": "84bc36fe7cf7e5308bc4e9ec572275b691b5bbfe649833107b78f41cdaf3e448"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_one": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem hsNormSq_one : ∀ {D : ℕ}, QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq 1 = ↑D",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem hsNormSq_one : ∀ {D : ℕ}, QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq 1 = ↑D",
+    "statement_sha256": "74155787b1ef5d6dca3de4259f500d0d050fcbccbc7ad995969afe13fcee726d"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_pureProj": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem hsNormSq_pureProj : ∀ {D : ℕ} {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq\n        (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ) =\n      1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem hsNormSq_pureProj : ∀ {D : ℕ} {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq\n        (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ) =\n      1",
+    "statement_sha256": "85c8c2a3049cc03c4703f55f790b4c7ccb23baec0bf08951ea632cf8cc56789d"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_pureProj_mul": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem hsNormSq_pureProj_mul : ∀ {D : ℕ} {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq\n          (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ * A) =\n        QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq\n          ((Matrix.conjTranspose A).mulVec ψ)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem hsNormSq_pureProj_mul : ∀ {D : ℕ} {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq\n          (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ * A) =\n        QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq\n          ((Matrix.conjTranspose A).mulVec ψ)",
+    "statement_sha256": "6401476bd108f1f33b0d8e2cc4a5b1a8684a763ec92f62818929a363a8e2f53b"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_pureProj_mul_le": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem hsNormSq_pureProj_mul_le : ∀ {D : ℕ} {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq\n          (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ * A) ≤\n        QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem hsNormSq_pureProj_mul_le : ∀ {D : ℕ} {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator D),\n      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq\n          (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ * A) ≤\n        QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A",
+    "statement_sha256": "0692d531895220315f1a4398fea9f0ce94cb276d23bfac045cabc7a848ed61ae"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_pureProj_mul_le_op": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem hsNormSq_pureProj_mul_le_op : ∀ {D : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator D} {M2 : ℝ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.OpNormSqBound A M2 →\n    ∀ {ψ : Fin D → ℂ},\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n        QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq\n            (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ * A) ≤\n          min M2 (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem hsNormSq_pureProj_mul_le_op : ∀ {D : ℕ} {A : Qatlib.Foundations.PureStateMath.Operator D} {M2 : ℝ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.OpNormSqBound A M2 →\n    ∀ {ψ : Fin D → ℂ},\n      QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n        QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq\n            (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ * A) ≤\n          min M2 (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A)",
+    "statement_sha256": "374de5c2ffc3ba53b8e2857fa1b076304ccba15f170e95f42b8cfc2401e898c7"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq_eq_ketInner": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem ketNormSq_eq_ketInner : ∀ {D : ℕ} (v : Fin D → ℂ),\n  ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq v) =\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner v v",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem ketNormSq_eq_ketInner : ∀ {D : ℕ} (v : Fin D → ℂ),\n  ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq v) =\n    QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner v v",
+    "statement_sha256": "dfeea078d686ba9bc15c8587770712482eb658afb212836f8d612670ce09af7a"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq_mulVec_le_hsNormSq": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Matrix–vector Hilbert–Schmidt bound: `‖A v‖² ≤ ‖A‖_HS² ‖v‖²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem ketNormSq_mulVec_le_hsNormSq : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D) (v : Fin D → ℂ),\n  QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq (Matrix.mulVec A v) ≤\n    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A *\n      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq v",
+    "statement_sha256": "5e593f5a7036cda21570b64a414b0441105c8ada326ef18720b57a270b4a5e08"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem ketNormSq_nonneg : ∀ {D : ℕ} (v : Fin D → ℂ), 0 ≤ QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq v",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem ketNormSq_nonneg : ∀ {D : ℕ} (v : Fin D → ℂ), 0 ≤ QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq v",
+    "statement_sha256": "701892e13c97e300f2b443e0a4bd7fcfd232a5a67557679d58520726b58961e0"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq_unit": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem ketNormSq_unit : ∀ {D : ℕ} {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq ψ = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem ketNormSq_unit : ∀ {D : ℕ} {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq ψ = 1",
+    "statement_sha256": "d9bee69714830469ae85b2c7455ce776673cc7b6edd1e89ffc8f927cdbda70a3"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU2_median_sample_complexity": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "**Eq. (26) & Eq. (D25) (Simultaneous `K`-Observable Median-of-Means for `m = 2` Linear U-Statistics)**:\nUsing `2 * medianHalfWidth K δ + 1 = O(log(K / δ))` independent blocks of\n`n ≥ max(2, 1024 M2 / ε², ⌈40 √(D B) / ε⌉)` global Clifford shadows, `linearU2Est` estimates all `K`\nobservables simultaneously within additive error `ε` with failure probability `≤ δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem linearU2_median_sample_complexity : ∀ {J Z : Type} [inst : Fintype J] [inst_1 : DecidableEq J] [inst_2 : Fintype Z] [DecidableEq Z] [Nonempty Z] {D n : ℕ},\n  1 ≤ D →\n    2 ≤ n →\n      ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J D}\n        (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n        QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R →\n          ∀ {ψ : Fin D → ℂ} (hψ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ)\n            (Os : Z → Qatlib.Foundations.PureStateMath.Operator D) {M2 B ε δ : ℝ},\n            (∀ (z : Z),\n                QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.OpNormSqBound (Os z) M2) →\n              (∀ (z : Z),\n                  QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq (Os z) ≤ B) →\n                0 < ε →\n                  0 < δ →\n                    1024 * M2 / ε ^ 2 ≤ ↑n →\n                      40 * √(↑D * B) / ε ≤ ↑n →\n                        let ρ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ;\n                        have hρ := ⋯;\n                        have law :=\n                          QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowTapeLaw E ρ hρ\n                            n;\n                        have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n                        ∑ record with\n                            ∃ z,\n                              ε <\n                                |Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotMedian\n                                      (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU2Est\n                                        R (Os z))\n                                      r 1 record -\n                                    (Os z * ρ).trace.re|,\n                            (Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotLaw law r 1).prob record ≤\n                          δ",
+    "statement_sha256": "fa7098cb6bb31adee956d8ef67dc8efe8b167d3603b24d2718b6f62d55f3431d"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU2_unbiased_and_variance": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "**Eqs. (25)–(26) & Appendix D.4 Eq. (D25) (Order `m = 2` Linear U-Statistic Unbiasedness & Variance)**:\nFor EVERY weighted 3-design `R`, EVERY pure state `ρ = |ψ⟩⟨ψ|`, EVERY `n ≥ 2`, and EVERY observable `O`\nwith `OpNormSqBound O M2` and `hsNormSq O ≤ B`:\n1. `𝔼[linearU2Est] = (O * ρ).trace.re` (unbiased!);\n2. `Var[linearU2Est] ≤ 16 * M2 / n + 48 * D * B / n²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem linearU2_unbiased_and_variance : ∀ {J : Type} [inst : Fintype J] {D n : ℕ},\n  1 ≤ D →\n    2 ≤ n →\n      ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J D}\n        (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n        QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R →\n          ∀ {ψ : Fin D → ℂ} (hψ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ)\n            (O : Qatlib.Foundations.PureStateMath.Operator D) {M2 B : ℝ},\n            QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.OpNormSqBound O M2 →\n              QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq O ≤ B →\n                let ρ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ;\n                have hρ := ⋯;\n                have law :=\n                  QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowTapeLaw E ρ hρ n;\n                law.expect (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU2Est R O) =\n                    (O * ρ).trace.re ∧\n                  law.variance\n                      (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU2Est R O) ≤\n                    32 * M2 / ↑n + 48 * ↑D * B / ↑n ^ 2",
+    "statement_sha256": "099616acedc486f966ed64e9c9816e3c4b7fe3ff7803413be85c48a013b72605"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU3_median_sample_complexity": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "**Eq. (28) & Appendix D.4 Eq. (D49) (Simultaneous `K`-Observable Median-of-Means for `m = 3` Linear U-Statistics)**:\nUsing `2 * medianHalfWidth K δ + 1 = O(log(K / δ))` independent blocks of\n`n ≥ max(3, 69120 M2 / ε², 60 D^{2/3} B^{1/3} / ε^{2/3})` global Clifford shadows, `linearU3Est`\nestimates all `K` observables simultaneously within additive error `ε` with failure probability `≤ δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem linearU3_median_sample_complexity : ∀ {J Z : Type} [inst : Fintype J] [inst_1 : DecidableEq J] [inst_2 : Fintype Z] [DecidableEq Z] [Nonempty Z] {D n : ℕ},\n  1 ≤ D →\n    3 ≤ n →\n      ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J D}\n        (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n        QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R →\n          ∀ {ψ : Fin D → ℂ} (hψ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ)\n            (Os : Z → Qatlib.Foundations.PureStateMath.Operator D) {M2 B ε δ : ℝ},\n            (∀ (z : Z),\n                QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.OpNormSqBound (Os z) M2) →\n              (∀ (z : Z),\n                  QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq (Os z) ≤ B) →\n                0 < ε →\n                  0 < δ →\n                    69120 * M2 / ε ^ 2 ≤ ↑n →\n                      60 * (↑D ^ (2 / 3) * B ^ (1 / 3)) / ε ^ (2 / 3) ≤ ↑n →\n                        let ρ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ;\n                        have hρ := ⋯;\n                        have law :=\n                          QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowTapeLaw E ρ hρ\n                            n;\n                        have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n                        ∑ record with\n                            ∃ z,\n                              ε <\n                                |Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotMedian\n                                      (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU3Est\n                                        R (Os z))\n                                      r 1 record -\n                                    (Os z * ρ).trace.re|,\n                            (Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotLaw law r 1).prob record ≤\n                          δ",
+    "statement_sha256": "b596c325eac4eed039a0375dfdfc2f25f86ddcea5c960c48892062801faccffa"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU3_unbiased_and_variance": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "**Eqs. (27)–(28) & Appendix D.4 Eq. (D49) (Order `m = 3` Linear U-Statistic Unbiasedness & Variance)**:\nFor EVERY weighted 3-design `R`, EVERY pure state `ρ = |ψ⟩⟨ψ|`, EVERY `n ≥ 3`, and EVERY observable `O`\nwith `OpNormSqBound O M2` and `hsNormSq O ≤ B`:\n1. `𝔼[linearU3Est] = (O * ρ).trace.re` (unbiased!);\n2. `Var[linearU3Est] ≤ 2160 * M2 / n + 6480 * D² * B / n³` (absorbing the intermediate `D / n²` term!).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem linearU3_unbiased_and_variance : ∀ {J : Type} [inst : Fintype J] {D n : ℕ},\n  1 ≤ D →\n    3 ≤ n →\n      ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J D}\n        (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n        QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R →\n          ∀ {ψ : Fin D → ℂ} (hψ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ)\n            (O : Qatlib.Foundations.PureStateMath.Operator D) {M2 B : ℝ},\n            QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.OpNormSqBound O M2 →\n              QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq O ≤ B →\n                let ρ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ;\n                have hρ := ⋯;\n                have law :=\n                  QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadowTapeLaw E ρ hρ n;\n                law.expect (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU3Est R O) =\n                    (O * ρ).trace.re ∧\n                  law.variance\n                      (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU3Est R O) ≤\n                    2160 * M2 / ↑n + 6480 * ↑D ^ 2 * B / ↑n ^ 3",
+    "statement_sha256": "688ecf501cbb6f61ba7b573d2c776a86562a1c7c7ecb4791ba005c892b6c6999"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.medianBlockSize_quarter_sq": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Whenever a block estimator already achieves `Var ≤ ε² / 16`, `medianBlockSize (ε² / 16) ε = 1`,\nso `shared_shot_median_confidence` requires only `2 * medianHalfWidth K δ + 1 = O(log(K / δ))`\nindependent blocks of `n` shadows each!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem medianBlockSize_quarter_sq : ∀ {ε : ℝ}, 0 < ε → Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize (ε ^ 2 / 16) ε = 1",
+    "statement_sha256": "58a2fc30ac7ebfa366156f8b533696b9321e0ff7b9a23852df76c69e68946cc8"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.normSq_ketInner_le": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Complex Cauchy–Schwarz on `Fin D`: `|⟨u | v⟩|² ≤ ‖u‖² ‖v‖²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem normSq_ketInner_le : ∀ {D : ℕ} (u v : Fin D → ℂ),\n  Complex.normSq (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner u v) ≤\n    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq u *\n      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq v",
+    "statement_sha256": "8861174795d22aae9395c205b7fa2e991bd4287820aaa4ff0111fc6d7d6ae033"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.normSq_trace_le_dim_mul_hsNormSq": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem normSq_trace_le_dim_mul_hsNormSq : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  Complex.normSq (Matrix.trace A) ≤\n    ↑D * QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem normSq_trace_le_dim_mul_hsNormSq : ∀ {D : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator D),\n  Complex.normSq (Matrix.trace A) ≤\n    ↑D * QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq A",
+    "statement_sha256": "94220ad862a27963210fddc1d125a78b4b14149e5b24d66d65f88aeb9b94a8af"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.povm_trace_ofReal": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Real-valued Born probability `p_i = Tr(E_i ρ).re` agrees with `(E_i ρ).trace` in `ℂ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem povm_trace_ofReal : ∀ {J : Type} [inst : Fintype J] {D : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J D)\n  {ρ : Qatlib.Foundations.PureStateMath.Operator D} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (i : J),\n  ↑((Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).prob i) =\n    (E.effect i * ρ).trace",
+    "statement_sha256": "9109b6006dc6c5d137362e4e0b303f9c86c9c4c9d9154746491cd29846ec835b"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.pow_le_one_add_pow": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Elementary power absorption without `rpow`: for `t ≥ 0` and `j ≤ m`, `t^j ≤ 1 + t^m`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem pow_le_one_add_pow : ∀ {t : ℝ}, 0 ≤ t → ∀ {j m : ℕ}, j ≤ m → t ^ j ≤ 1 + t ^ m",
+    "statement_sha256": "47cae3b2e8dcd04a5bde844e7892fe4c3f4ca571a5b687281b843908cef69224"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.pureProj_isDensityOperator": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem pureProj_isDensityOperator : ∀ {D : ℕ} {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator\n      (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem pureProj_isDensityOperator : ∀ {D : ℕ} {ψ : Fin D → ℂ},\n  QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ →\n    Qatlib.Foundations.PureStateMath.IsDensityOperator\n      (QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ)",
+    "statement_sha256": "aaa0f4dd32c190314560e68f7b6704245334ba692b2a6b373c821e9c113f44bc"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadow_noqe_vs_qst_table2": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "**§V Table II (Dominance of Shadow-NOQE over Independent QST `D³/ε²` and Joint QST `D²/ε²`)**:\nFor every dimension `D ≥ 2` and precision `ε ∈ (0, 1]`:\n1. `1/ε² + D / ε^{1/3} ≤ 2 D² / ε² ≤ 2 D³ / ε²`;\n2. As `D → ∞` (fixed `ε > 0`), both `(1/ε² + D / ε^{1/3}) / (D² / ε²) → 0` and\n   `(1/ε² + D / ε^{1/3}) / (D³ / ε²) → 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem shadow_noqe_vs_qst_table2 : (∀ {D ε : ℝ},\n    1 ≤ D → 0 < ε → ε ≤ 1 → 1 / ε ^ 2 + D / ε ^ (1 / 3) ≤ 2 * (D ^ 2 / ε ^ 2) ∧ D ^ 2 / ε ^ 2 ≤ D ^ 3 / ε ^ 2) ∧\n  ∀ {ε : ℝ},\n    0 < ε →\n      Filter.Tendsto (fun D => (1 / ε ^ 2 + ↑D / ε ^ (1 / 3)) / (↑D ^ 2 / ε ^ 2)) Filter.atTop (nhds 0) ∧\n        Filter.Tendsto (fun D => (1 / ε ^ 2 + ↑D / ε ^ (1 / 3)) / (↑D ^ 3 / ε ^ 2)) Filter.atTop (nhds 0)",
+    "statement_sha256": "3cdb550cd25672e2bfda73102dc3b803233e03b7977b0ba918304fe2a7fc2c2e"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadow_vs_original_noqe_crossover": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "**§V Table I & Fig. 6 (Shadow-NOQE vs Original-NOQE Sample-Complexity Crossover & Separations)**:\nComparing Shadow-NOQE `S(M, D, ε) = M (1/ε² + D / ε^{1/3})` against Original-NOQE\n`O(M, D, P, ε) = M² P / ε²` (where `P = polylog(D) ≥ 1`):\n1. **Exact crossover (§V p. 8)**: whenever `M * P ≥ 2` and `ε ≤ ((M * P - 1) / D)^{3/5}`\n   (asymptotically `ε ≲ (M P / D)^{3/5}`), Shadow-NOQE strictly improves on Original-NOQE:\n   `M (1/ε² + D / ε^{1/3}) ≤ M² P / ε²`;\n2. **Large-`M` separation (Fig. 6(a))**: for fixed `D, P, ε > 0`, `S(M, D, ε) / O(M, D, P, ε) → 0`\n   as `M → ∞`;\n3. **High-precision `ε → 0⁺` separation (Fig. 6(a))**: for fixed `M, D, P > 0`,\n   `S(M, D, ε) / O(M, D, P, ε) → 1 / (M * P)` as `ε → 0⁺` (strictly `< 1` whenever `M * P > 1`);\n4. **Large-`D` crossover (Fig. 6(b))**: for fixed `M, ε > 0` and any polylogarithmic `P(D)` with\n   `P(D) / D → 0` as `D → ∞`, `O(M, D, P(D), ε) / S(M, D, ε) → 0` as `D → ∞` (original NOQE wins at\n   large qubit counts).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem shadow_vs_original_noqe_crossover : (∀ {M D P ε : ℝ},\n    0 < M →\n      0 < D →\n        0 < P →\n          0 < ε → 1 < M * P → ε ≤ ((M * P - 1) / D) ^ (3 / 5) → M * (1 / ε ^ 2 + D / ε ^ (1 / 3)) ≤ M ^ 2 * P / ε ^ 2) ∧\n  (∀ {D P ε : ℝ},\n      0 < D →\n        0 < P →\n          0 < ε →\n            Filter.Tendsto (fun M => ↑M * (1 / ε ^ 2 + D / ε ^ (1 / 3)) / (↑M ^ 2 * P / ε ^ 2)) Filter.atTop (nhds 0)) ∧\n    (∀ {M D P : ℝ},\n        0 < M →\n          0 < D →\n            0 < P →\n              Filter.Tendsto (fun ε => M * (1 / ε ^ 2 + D / ε ^ (1 / 3)) / (M ^ 2 * P / ε ^ 2))\n                (nhdsWithin 0 (Set.Ioi 0)) (nhds (1 / (M * P)))) ∧\n      ∀ {M ε : ℝ} {P : ℕ → ℝ},\n        0 < M →\n          0 < ε →\n            (∀ (D : ℕ), 0 ≤ P D) →\n              Filter.Tendsto (fun D => P D / ↑D) Filter.atTop (nhds 0) →\n                Filter.Tendsto (fun D => M ^ 2 * P D / ε ^ 2 / (M * (1 / ε ^ 2 + ↑D / ε ^ (1 / 3)))) Filter.atTop\n                  (nhds 0)",
+    "statement_sha256": "5bc6cfc2243857c0647b0c0c356c103f356fabcb7857ebd01e1b36ec6ff38321"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem subTapeProb_nonneg : ∀ {J : Type} [inst : Fintype J] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist J) {n : ℕ}\n  (S : Finset (Fin n)) (η : ↥S → J),\n  0 ≤ QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p S η",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem subTapeProb_nonneg : ∀ {J : Type} [inst : Fintype J] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist J) {n : ℕ}\n  (S : Finset (Fin n)) (η : ↥S → J),\n  0 ≤ QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p S η",
+    "statement_sha256": "156155b31ca6c78a628989e8aaa171243c8d042bff9c2c63c6898be44989653a"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb_sum_one": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "theorem subTapeProb_sum_one : ∀ {J : Type} [inst : Fintype J] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist J) {n : ℕ}\n  (S : Finset (Fin n)),\n  ∑ η, QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p S η = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem subTapeProb_sum_one : ∀ {J : Type} [inst : Fintype J] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist J) {n : ℕ}\n  (S : Finset (Fin n)),\n  ∑ η, QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p S η = 1",
+    "statement_sha256": "b938a90ee73f4bd0dbe55213400cb0b8e2438a4489566aae8b7b168749bf3b3f"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTape_expectChainTraceSq_nodup": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Exact link between `subTapeProb`-expectation of `condProd` and `expectChainTraceSq` (with arbitrary\ncontinuation `tail` — immediately handles BOTH single-tape linear AND two-tape bilinear U-statistics!).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem subTape_expectChainTraceSq_nodup : ∀ {J : Type} [inst : Fintype J] {D n : ℕ}\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J D}\n  (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E)\n  (h3 : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R) {ψ : Fin D → ℂ}\n  (hψ : QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.IsUnitKet ψ),\n  let ρ := QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj ψ;\n  have hρ := ⋯;\n  have p := Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ;\n  ∀ (us : List (Fin n)),\n    us.Nodup →\n      ∀ I ⊆ us.toFinset,\n        ∀ (M : Qatlib.Foundations.PureStateMath.Operator D)\n          (tail : List (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.FactorStep D)),\n          ∑ η,\n              QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p I η *\n                QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainTraceSq\n                  (M * QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.condProd R ρ I η us)\n                  tail =\n            QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainTraceSq M\n              (QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.stepListOf R h3 hψ I us ++\n                tail)",
+    "statement_sha256": "97a2281b0a8078c05ab116bd28c2cfa5e15cd16a6b289f8536113689454be303"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.tape_cov_re_le_cond": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Pointwise covariance upper bound from conditional expectation:\nif `f` depends only on `A` and `g` depends only on `B` (`I = A ∩ B`), both having mean `μ`:\n- when `I = ∅`, `𝔼[(f - μ) star(g - μ)] = 0`;\n- for any `I`, `Re(𝔼[(f - μ) star(g - μ)]) ≤ (𝔼[|condF|²] + 𝔼[|condG|²]) / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem tape_cov_re_le_cond : ∀ {J : Type} [inst : Fintype J] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist J) (j₀ : J) {n : ℕ}\n  (A B : Finset (Fin n)) (f g : (Fin n → J) → ℂ) (μ : ℂ),\n  (∀ (ω₁ ω₂ : Fin n → J), (∀ t ∈ A, ω₁ t = ω₂ t) → f ω₁ = f ω₂) →\n    (∀ (ω₁ ω₂ : Fin n → J), (∀ t ∈ B, ω₁ t = ω₂ t) → g ω₁ = g ω₂) →\n      ∑ ω, ↑(∏ t, p.prob (ω t)) * f ω = μ →\n        ∑ ω, ↑(∏ t, p.prob (ω t)) * g ω = μ →\n          have I := A ∩ B;\n          have condF := fun η =>\n            ∑ ξ,\n              ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p (A \\ I) ξ) *\n                f fun t => if hI : t ∈ I then η ⟨t, hI⟩ else if hA : t ∈ A \\ I then ξ ⟨t, hA⟩ else j₀;\n          have condG := fun η =>\n            ∑ ζ,\n              ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p (B \\ I) ζ) *\n                g fun t => if hI : t ∈ I then η ⟨t, hI⟩ else if hB : t ∈ B \\ I then ζ ⟨t, hB⟩ else j₀;\n          (I = ∅ → ∑ ω, ↑(∏ t, p.prob (ω t)) * ((f ω - μ) * star (g ω - μ)) = 0) ∧\n            (∑ ω, ↑(∏ t, p.prob (ω t)) * ((f ω - μ) * star (g ω - μ))).re ≤\n              (∑ η,\n                    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p I η *\n                      Complex.normSq (condF η) +\n                  ∑ η,\n                    QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p I η *\n                      Complex.normSq (condG η)) /\n                2",
+    "statement_sha256": "2f7037a2be09c5a3bb9d154e584fe93f3ded6dc45ba4617a2f5f3010ebbfd172"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.tape_expect_cond_prod": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Clean self-contained conditional factorization (takes an explicit default `j₀ : J`):\nif `f` depends only on `A` and `g` depends only on `B` (`I = A ∩ B`), then integrating out\n`A \\ I` and `B \\ I` independently given `η : {t // t ∈ I} → J` yields exact factorization.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem tape_expect_cond_prod : ∀ {J : Type} [inst : Fintype J] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist J) (j₀ : J) {n : ℕ}\n  (A B : Finset (Fin n)) (f g : (Fin n → J) → ℂ),\n  (∀ (ω₁ ω₂ : Fin n → J), (∀ t ∈ A, ω₁ t = ω₂ t) → f ω₁ = f ω₂) →\n    (∀ (ω₁ ω₂ : Fin n → J), (∀ t ∈ B, ω₁ t = ω₂ t) → g ω₁ = g ω₂) →\n      have I := A ∩ B;\n      have extendA := fun η ξ t => if hI : t ∈ I then η ⟨t, hI⟩ else if hA : t ∈ A \\ I then ξ ⟨t, hA⟩ else j₀;\n      have extendB := fun η ζ t => if hI : t ∈ I then η ⟨t, hI⟩ else if hB : t ∈ B \\ I then ζ ⟨t, hB⟩ else j₀;\n      have condF := fun η =>\n        ∑ ξ,\n          ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p (A \\ I) ξ) *\n            f (extendA η ξ);\n      have condG := fun η =>\n        ∑ ζ,\n          ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p (B \\ I) ζ) *\n            g (extendB η ζ);\n      ∑ ω, ↑(∏ t, p.prob (ω t)) * (f ω * g ω) =\n        ∑ η,\n          ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p I η) *\n            (condF η * condG η)",
+    "statement_sha256": "b2ab426b814b536e97709df33015d0b2b1c43f52697a18e02ca5a529d1692dc3"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.tape_sum_marginal_subset": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Marginalization over any subset `S : Finset (Fin n)` of i.i.d. tape coordinates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem tape_sum_marginal_subset : ∀ {J : Type} [inst : Fintype J] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist J) {n : ℕ}\n  (S : Finset (Fin n)) (f : (↥S → J) → ℂ),\n  (∑ ω, ↑(∏ t, p.prob (ω t)) * f fun t => ω ↑t) =\n    ∑ η, ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p S η) * f η",
+    "statement_sha256": "b9f368b5551f87c0256f7254f7bacbd56209673fffb058755495638c65ff89db"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.tape_sum_marginal_subset_real": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Real-valued version of `tape_sum_marginal_subset`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem tape_sum_marginal_subset_real : ∀ {J : Type} [inst : Fintype J] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist J) {n : ℕ}\n  (S : Finset (Fin n)) (f : (↥S → J) → ℝ),\n  (∑ ω, (∏ t, p.prob (ω t)) * f fun t => ω ↑t) =\n    ∑ η, QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p S η * f η",
+    "statement_sha256": "4556b54c3e8c159a987fa3bb7751c4dc28967f9cf88995fd62b75cc739c22b7e"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.triple_overlap_ratio_le": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Uniform overlap count bound for ordered triples (`n ≥ 3`):\nfor every fixed `α ∈ distinctTriples n` and every `a ∈ {0, 1, 2, 3}`,\n`# {β ∈ distinctTriples n | |{β.1, β.2.1, β.2.2} ∩ {α.1, α.2.1, α.2.2}| = a} / |distinctTriples n| ≤ 135 / n^a`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem triple_overlap_ratio_le : ∀ {n : ℕ},\n  3 ≤ n →\n    ∀ (α : Fin n × Fin n × Fin n) (a : ℕ),\n      have A := {α.1, α.2.1, α.2.2};\n      have S :=\n        {β ∈ QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.distinctTriples n |\n          ({β.1, β.2.1, β.2.2} ∩ A).card = a};\n      ↑S.card / ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.distinctTriples n).card ≤\n        135 / ↑n ^ a",
+    "statement_sha256": "9638b42c051293b1fbc3e00fd2e3bc61f255d4a1ca60e4c6d3c4874730195266"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.twoTape_cov_re_le_cond": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "Two-tape conditional covariance bound: if `f(ω₁, ω₂)` depends on `(A₁, A₂)` and `g(ω₁, ω₂)`\ndepends on `(B₁, B₂)` with `I₁ = A₁ ∩ B₁` and `I₂ = A₂ ∩ B₂`, both having mean `μ`:\n- when `I₁ = ∅ ∧ I₂ = ∅`, `Cov(f, g) = 0`;\n- always `Re(Cov(f, g)) ≤ (𝔼[|condF|²] + 𝔼[|condG|²]) / 2`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem twoTape_cov_re_le_cond : ∀ {J₁ J₂ : Type} [inst : Fintype J₁] [inst_1 : Fintype J₂]\n  (p₁ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist J₁)\n  (p₂ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist J₂) (j₁ : J₁) (j₂ : J₂) {n : ℕ}\n  (A₁ B₁ A₂ B₂ : Finset (Fin n)) (f g : (Fin n → J₁) × (Fin n → J₂) → ℂ) (μ : ℂ),\n  (∀ (ω₁ ω₁' : Fin n → J₁) (ω₂ ω₂' : Fin n → J₂),\n      (∀ t ∈ A₁, ω₁ t = ω₁' t) → (∀ t ∈ A₂, ω₂ t = ω₂' t) → f (ω₁, ω₂) = f (ω₁', ω₂')) →\n    (∀ (ω₁ ω₁' : Fin n → J₁) (ω₂ ω₂' : Fin n → J₂),\n        (∀ t ∈ B₁, ω₁ t = ω₁' t) → (∀ t ∈ B₂, ω₂ t = ω₂' t) → g (ω₁, ω₂) = g (ω₁', ω₂')) →\n      ∑ ω, ↑((∏ t, p₁.prob (ω.1 t)) * ∏ t, p₂.prob (ω.2 t)) * f ω = μ →\n        ∑ ω, ↑((∏ t, p₁.prob (ω.1 t)) * ∏ t, p₂.prob (ω.2 t)) * g ω = μ →\n          have I₁ := A₁ ∩ B₁;\n          have I₂ := A₂ ∩ B₂;\n          have condF := fun η₁ η₂ =>\n            ∑ ξ₁,\n              ∑ ξ₂,\n                ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p₁ (A₁ \\ I₁)\n                        ξ₁ *\n                      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p₂ (A₂ \\ I₂)\n                        ξ₂) *\n                  f\n                    (fun t => if hI : t ∈ I₁ then η₁ ⟨t, hI⟩ else if hA : t ∈ A₁ \\ I₁ then ξ₁ ⟨t, hA⟩ else j₁, fun t =>\n                      if hI : t ∈ I₂ then η₂ ⟨t, hI⟩ else if hA : t ∈ A₂ \\ I₂ then ξ₂ ⟨t, hA⟩ else j₂);\n          have condG := fun η₁ η₂ =>\n            ∑ ζ₁,\n              ∑ ζ₂,\n                ↑(QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p₁ (B₁ \\ I₁)\n                        ζ₁ *\n                      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p₂ (B₂ \\ I₂)\n                        ζ₂) *\n                  g\n                    (fun t => if hI : t ∈ I₁ then η₁ ⟨t, hI⟩ else if hB : t ∈ B₁ \\ I₁ then ζ₁ ⟨t, hB⟩ else j₁, fun t =>\n                      if hI : t ∈ I₂ then η₂ ⟨t, hI⟩ else if hB : t ∈ B₂ \\ I₂ then ζ₂ ⟨t, hB⟩ else j₂);\n          (I₁ = ∅ ∧ I₂ = ∅ → ∑ ω, ↑((∏ t, p₁.prob (ω.1 t)) * ∏ t, p₂.prob (ω.2 t)) * ((f ω - μ) * star (g ω - μ)) = 0) ∧\n            (∑ ω, ↑((∏ t, p₁.prob (ω.1 t)) * ∏ t, p₂.prob (ω.2 t)) * ((f ω - μ) * star (g ω - μ))).re ≤\n              (∑ η₁,\n                    ∑ η₂,\n                      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p₁ I₁ η₁ *\n                          QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p₂ I₂\n                            η₂ *\n                        Complex.normSq (condF η₁ η₂) +\n                  ∑ η₁,\n                    ∑ η₂,\n                      QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p₁ I₁ η₁ *\n                          QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb p₂ I₂\n                            η₂ *\n                        Complex.normSq (condG η₁ η₂)) /\n                2",
+    "statement_sha256": "3e7379187d38b46fdc7c016ced00aa375a90f8cd341f0339ca41537474673b7c"
+  },
+  "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ustat_fig4_precision_regimes": {
+    "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/UStatisticsAndSampleComplexity.lean",
+    "module": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity",
+    "note": "**Figure 4 Precision Thresholds (`c003`, §IV.C p. 7)**:\n1. For `m = 2` (`1/ε² + √(B D)/ε`), the `B, D`-independent `1/ε²` term dominates iff `ε ≤ 1 / √(B D)`;\n2. For `m = 3` (`1/ε² + D^{2/3} B^{1/3}/ε^{2/3}`), the `1/ε²` term dominates iff\n   `ε ≤ 1 / (B^{1/4} D^{1/2})` — strictly LARGER threshold than `1 / √(B D)` whenever `B > 1`!\n3. For `ε ≤ √(B / D)` (with `B ≥ 1`), both `m = 2` and `m = 3` improve on standard `m = 1` (`B / ε²`):\n   `√(B D) / ε ≤ B / ε²` and `D^{2/3} B^{1/3} / ε^{2/3} ≤ B / ε²`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShadowNOQE25"
+      }
+    ],
+    "statement": "theorem ustat_fig4_precision_regimes : ∀ {B D ε : ℝ},\n  0 < B →\n    0 < D →\n      0 < ε →\n        (√(B * D) / ε ≤ 1 / ε ^ 2 ↔ ε ≤ 1 / √(B * D)) ∧\n          (D ^ (2 / 3) * B ^ (1 / 3) / ε ^ (2 / 3) ≤ 1 / ε ^ 2 ↔ ε ≤ 1 / (B ^ (1 / 4) * D ^ (1 / 2))) ∧\n            (√(B * D) / ε ≤ B / ε ^ 2 ↔ ε ≤ √(B / D)) ∧ (1 < B → 1 / √(B * D) < 1 / (B ^ (1 / 4) * D ^ (1 / 2)))",
+    "statement_sha256": "c1dbe9d948146ee4a42b2be74bf71a9059e2a180d92fb1ce7868f5c0728f3eb3"
+  },
   "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.HLMTest.case_i": {
     "file": "QatlibClassicalShadows/Papers/ShadowTomoAar18/AmplifiedTests.lean",
     "module": "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests",

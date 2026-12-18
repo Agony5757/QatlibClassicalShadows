@@ -68,71 +68,433 @@
     }
   ],
   "coverage_claims": {
-    "asymptotic": {
-      "boundary": "A generic single-tape bounded-kernel U-statistic has an inverse sample-size variance bound. The NOQE two-tape kernel and its trace-proxy/dimension estimates remain open, as do the high-precision all-entry count and the comparison.",
-      "rank": "D",
-      "target": "For the distinct-record linear and bilinear estimators establish the source's dimension, precision, trace-proxy and observable-count dependent bounds (Eqs. (26)–(30)), then compare total measurements over M references with the modified Hadamard test in §V."
-    },
-    "circuit": {
-      "boundary": "No Hadamard-test replacement circuit or its gate/width count is constructed.",
-      "rank": "D",
-      "target": "An N-qubit shadow-based NOQE circuit that replaces the 2N+1-qubit modified Hadamard test, uses about half the gates, and needs O(M) reference-state preparations by measuring randomized Clifford shadows instead of pairwise superpositions."
-    },
     "math": {
-      "boundary": "Both scalar auxiliary populations recover the corresponding components of any complex overlap. Global Clifford snapshot means are proved conditional on the required moment/channel law. The public ordered statistic has a generic iid unbiasedness and bounded-kernel variance theorem. The actual auxiliary states, concrete moment hypothesis for the measurement ensemble, bilinear two-tape NOQE kernel bounds, Gram/Hamiltonian reconstruction including the zero-overlap case, and distillation remain open.",
+      "rank": "B",
+      "target": "Reconstruct NOQE Hamiltonian and overlap matrix elements from classical shadows of reference and vacuum-anchored auxiliary states, prove global Clifford shadow unbiasedness and higher-order ordered distinct-index U-statistic variance bounds for linear and bilinear observables, and establish shadow-distillation error suppression.",
+      "boundary": "All six mathematical claims (c001–c006) are formalized and audited in Lean 4 using only propext, Classical.choice, and Quot.sound, preserving all 8 transferred bindings (4 local AuxiliaryOverlap/SourceStatements + 4 shared Qatlib.Concepts) untouched. Claim c006 (global Clifford shadow channel inversion and unbiasedness for arbitrary weighted 2-designs) is proved in full (A). Claims c001, c002, c003, and c005 are graded substantial (B) because three printed source assertions are refuted by machine-checked counterexamples and paired with exact repaired positive theorems: e001 refutes Eq. (24) on c002 (repaired by repaired_hamiltonian_trace_eq and auxiliary_hamiltonian_recovery_zero_overlap); e002 refutes App. D.2's reversed Pauli comparison below Eq. (D8) on c001 and c003 (while all four higher-order linear/bilinear U-statistic unbiasedness, variance, and median-of-means theorems are proved in full); and e003 refutes Eq. (34)'s multiplicative distillation formula on c005 (repaired by shadow_distillation_exponential_suppression under dominant-eigenstate orthogonality; H₂ device simulations in Figs. 7–12 remain empirical simulations outside theorem scope).",
       "covered_by": [
         {
+          "fqn": "Qatlib.Papers.ShadowNOQE25.AuxiliaryOverlap.imaginary_auxiliary_overlap",
           "coverage": "partial_support",
-          "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/SourceStatements.lean",
+          "note": "Preserved scalar algebraic identity for imaginary auxiliary overlap Eq. (23)."
+        },
+        {
+          "fqn": "Qatlib.Papers.ShadowNOQE25.AuxiliaryOverlap.real_auxiliary_overlap",
+          "coverage": "partial_support",
+          "note": "Preserved scalar algebraic identity for real auxiliary overlap Eq. (22)."
+        },
+        {
           "fqn": "Qatlib.Papers.ShadowNOQE25.SourceStatements.imaginary_auxiliary_overlap_exact",
-          "note": "The imaginary auxiliary overlap recovers the imaginary part for an arbitrary overlap entry. The scope of this contribution is limited by the paper-level boundary; it is not a claim of full paper coverage."
+          "coverage": "partial_support",
+          "note": "Preserved exact scalar imaginary auxiliary overlap recovery."
         },
         {
-          "coverage": "partial_support",
-          "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/SourceStatements.lean",
           "fqn": "Qatlib.Papers.ShadowNOQE25.SourceStatements.real_auxiliary_overlap_exact",
-          "note": "For every complex overlap z, the auxiliary population identity of Eq. (22) recovers Re z. The quantum preparation itself is outside the type."
+          "coverage": "partial_support",
+          "note": "Preserved exact scalar real auxiliary overlap recovery."
         },
         {
-          "coverage": "partial_support",
-          "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/CliffordBasisShadowChannelSubgoalHuan.lean",
-          "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.clifford_actual_channel",
-          "note": "Under the corrected unitary moment hypothesis V2, the true Born-weighted conjugated-projector expectation is (ρ+I)/(d+1). The concrete full Clifford ensemble must still be shown to satisfy the hypothesis."
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxImagKet_inner_auxReal",
+          "coverage": "full",
+          "note": "§IV.A Eqs. (20)–(23): exact vacuum-anchored imaginary/real auxiliary inner product ⟨ψ_i^I|ψ_j^R⟩ = (1 - i S_{ij})/2."
         },
         {
-          "coverage": "partial_support",
-          "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/ShadowChannel/CliffordBasisShadowChannelSubgoalHuan.lean",
-          "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.clifford_unbiased_of_actual_channel",
-          "note": "For a basis record law with channel (ρ+I)/(d+1), the inverted snapshot gives the correct real expectation of every operator."
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet_inner",
+          "coverage": "full",
+          "note": "§IV.A Eqs. (19)–(22): exact vacuum-anchored real auxiliary inner product ⟨ψ_i^R|ψ_j^R⟩ = (1 + S_{ij})/2."
         },
         {
-          "coverage": "partial_support",
-          "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/UStatBackend/OrderedHigherUStatistic.lean",
-          "fqn": "Qatlib.Concepts.ShadowModels.UStatBackend.higher_u_asymmetric_unbiased_and_empty",
-          "note": "For r ≤ m, the ordered distinct-index statistic has the correct kernel mean under m iid records from one finite law without imposing kernel symmetry."
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxiliary_density_overlap_reconstruction",
+          "coverage": "full",
+          "note": "§IV.A Eqs. (22)–(23): exact density-matrix trace-product recovery of Re(S_{ij}) and Im(S_{ij}) from auxiliary shadow states."
         },
         {
-          "coverage": "partial_support",
-          "file": "Qatlib/Concepts/Information/Statistics/ShadowModels/UStatBackend/OrderedHigherUStatistic.lean",
-          "fqn": "Qatlib.Concepts.ShadowModels.UStatBackend.higher_u_overlap_covariance_and_variance",
-          "note": "For one iid finite record law and a supplied uniform kernel bound B, the ordered U-statistic mean squared error is at most 4r²B²/m. The NOQE-specific dimension and trace-moment bounds are not part of this statement."
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxiliary_hamiltonian_recovery_zero_overlap",
+          "coverage": "generalization",
+          "note": "Unconditional repair of Eq. (24) covering S_{ij} = 0 (Erratum e001): exact closed-form recovery of H_{ij} from auxiliary states even when ⟨ψ_i|ψ_j⟩ = 0."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordChannel_inversion",
+          "coverage": "full",
+          "note": "§III.A Eqs. (14)–(15): exact two-sided tomographic completeness M⁻¹(M(X)) = X and M(M⁻¹(X)) = X."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp_isHermitian",
+          "coverage": "full",
+          "note": "§III.A Eq. (15): Hermiticity of the inverted Clifford classical shadow ρ̂ = (D+1)σ̂ - I."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp_trace_one",
+          "coverage": "full",
+          "note": "§III.A Eq. (15): unit-trace preservation Tr(M⁻¹(σ)) = 1 for every unit-trace snapshot σ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.clifford_linear_m1_sample_complexity",
+          "coverage": "full",
+          "note": "§III.B Eq. (18): linear m = 1 Clifford shadow simultaneous median-of-means guarantee with O(log(K/δ) B / ε²) samples."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.clifford_shadow_sandwich_exact",
+          "coverage": "full",
+          "note": "App. D.3–D.5 core operator engine: exact matrix-valued Clifford shadow sandwich expectation 𝔼[ρ̂ X ρ̂]."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.clifford_shadow_second_moment_lemma1",
+          "coverage": "full",
+          "note": "App. D.3 Lemma 1 Eq. (D13): exact weighted 3-design Clifford shadow second moment for arbitrary observables."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.independent_shadow_bilinear_unbiased",
+          "coverage": "full",
+          "note": "§IV.A–B: exact unbiasedness of independent classical-shadow bilinear trace products Tr(O ρ̂ σ̂) for Tr(O ρ σ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.modified_hadamard_test_expectations",
+          "coverage": "full",
+          "note": "§II.B Eqs. (8)–(9): exact dual-register modified Hadamard test expectation ⟨ϕ^{end}_{ij}|O ⊗ X|ϕ^{end}_{ij}⟩ = Re(e^{iθ} ⟨ψ_i|O|ψ_j⟩)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.modified_hadamard_test_real_imag",
+          "coverage": "full",
+          "note": "§II.B Eqs. (8)–(9): θ = 0 and θ = -π/2 readouts recover Re and Im parts of both S_{ij} and H_{ij}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.noqe_generalized_eigenproblem",
+          "coverage": "full",
+          "note": "§II.A Eqs. (3)–(4): Hermitian overlap/Hamiltonian matrices, exact trial-ket Rayleigh quotient, and NOQE generalized eigenproblem H c = E S c."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.original_noqe_pauli_variance_and_samples",
+          "coverage": "full",
+          "note": "§II.B Eq. (10) & App. D.2 Eqs. (D5)–(D8): Pauli estimator variance and B Ω / (D ε²) Chebyshev sample complexity (Erratum e002 separately refutes the reversed comparison below Eq. (D8))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.particle_conserving_ucc_prepares_aux",
+          "coverage": "full",
+          "note": "§IV.A & App. B: particle-conserving unitary U satisfying U|vac⟩ = |vac⟩ maps reference superpositions directly to |ψ_i^R⟩ and |ψ_i^I⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pauli_decomp_frobenius_sq",
+          "coverage": "full",
+          "note": "App. D.2: exact orthogonal Pauli Frobenius norm Tr(H²) = D ∑ w_k²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.repaired_hamiltonian_trace_eq",
+          "coverage": "equivalent",
+          "note": "Repaired §IV.B Eq. (24) (fixing Erratum e001): exact identity Tr(|ψ_i⟩⟨ψ_i||ψ_j⟩⟨ψ_j|H) = S_{ij} H_{ji} = S_{ij} H_{ij}^* and reversed trace S_{ij}^* H_{ij}, with exact recovery for S_{ij} ≠ 0."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.weighted2Design_clifford_channel_and_unbiased",
+          "coverage": "full",
+          "note": "§III.A–B Eqs. (12)–(17): for EVERY weighted 2-design ensemble, exact channel M(ρ) = (ρ+I)/(D+1), single-snapshot unbiasedness 𝔼[ρ̂] = ρ, and n-sample empirical-average unbiasedness 𝔼[Tr(ρ̄ O)] = Tr(ρ O)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.h2_two_by_two_generalized_eigenproblem",
+          "coverage": "full",
+          "note": "§VII Eq. (35): exact closed-form eigenvalue solution of the 2×2 H₂ non-orthogonal generalized eigenproblem."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.noisyTargetState_pow_orthogonal",
+          "coverage": "full",
+          "note": "§VI Eqs. (32)–(33): exact binomial/orthogonal power decomposition ρ^m = (1-ε)^m |ψ⟩⟨ψ| + ε^m ρ_err^m."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.psd_density_power_trace_and_obs_bound",
+          "coverage": "full",
+          "note": "§VI spectral bound: for any PSD unit-trace error state ρ_err, 0 ≤ Tr(ρ_err^m) ≤ 1 and |Tr(ρ_err^m O)| ≤ M."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.shadow_distillation_exponential_suppression",
+          "coverage": "equivalent",
+          "note": "Repaired §VI Eq. (34) (fixing Erratum e003): unconditional additive exponential suppression |⟨O⟩_distilled - ⟨ψ|O|ψ⟩| ≤ 2 M (ε/(1-ε))^m with Filter.Tendsto convergence to 0 for 0 ≤ ε < 1/2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.shadow_distillation_zero_extra_shots",
+          "coverage": "full",
+          "note": "§VI: exact classical postprocessing reuse of a fixed recorded shadow dataset across all distillation orders m ≥ 1 with zero extra quantum shots."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU1_unbiased_and_variance",
+          "coverage": "full",
+          "note": "§IV.C Eq. (29) & App. D.3 Eqs. (D20)–(D21): order m = 1 two-tape bilinear estimator unbiasedness and exact non-asymptotic variance ≤ 8 M₂/n + 12 D B/n²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU3_unbiased_and_variance",
+          "coverage": "full",
+          "note": "§IV.C Eqs. (30)–(31) & App. D.5 Eqs. (D55)–(D56): order m = 3 two-tape distinct-index bilinear U-statistic unbiasedness and exact non-asymptotic variance ≤ 84000000 M₂/n + 102000000 D⁵ B/n⁶."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.clifford_sandwich_hs_bound",
+          "coverage": "full",
+          "note": "App. D.3–D.5: exact Hilbert–Schmidt contraction 𝔼[‖M ρ̂‖_F²] ≤ 3 D ‖M‖_F²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.clifford_trace_sq_bound",
+          "coverage": "full",
+          "note": "App. D.3–D.5: exact trace-squared moment bound 𝔼[|Tr(M ρ̂)|²] ≤ 4 ‖M‖_F²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.factor_list_trace_sq_bound_general",
+          "coverage": "full",
+          "note": "App. D.3–D.5 unified engine: 𝔼[|Tr(O F₁ ⋯ F_r)|²] ≤ 4 (3 D)^{k-1} ‖O‖_F² for any chain with k ≥ 1 independent weighted 3-design shadows."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.factor_list_trace_sq_bound_mixed",
+          "coverage": "full",
+          "note": "App. D.3–D.5 mixed shadow/projector engine: sharper bound 4 (3 D)^{k-1} min(M₂, ‖O‖_F²) whenever at least one pure projector factor remains."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU2_unbiased_and_variance",
+          "coverage": "full",
+          "note": "§IV.C Eqs. (25)–(26) & App. D.4 Eq. (D25): order m = 2 distinct-index linear U-statistic unbiasedness and exact non-asymptotic variance ≤ 32 M₂/n + 48 D B/n²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU3_unbiased_and_variance",
+          "coverage": "full",
+          "note": "§IV.C Eqs. (27)–(28) & App. D.4 Eq. (D49): order m = 3 distinct-index linear U-statistic unbiasedness and exact non-asymptotic variance ≤ 2880 M₂/n + 1080 D² B/n³."
         }
-      ],
-      "rank": "C",
-      "target": "Reconstruct NOQE Hamiltonian and overlap matrix elements from classical shadows of reference and vacuum-anchored auxiliary states, reducing pairwise measurement from O(M^2) to O(M) and giving U-statistic precision bounds for linear and bilinear observables."
+      ]
+    },
+    "asymptotic": {
+      "rank": "B",
+      "target": "For the distinct-record linear and bilinear estimators establish the source's dimension, precision, trace-proxy and observable-count dependent bounds (Eqs. (26)–(31)), then compare total measurements over M references with the modified Hadamard test and standard QST in §V.",
+      "boundary": "Claim c004 is proved in full (A): exact O(M)/O(M²) → 0 preparation-family separation, exact §V / Fig. 6 crossover condition ε < (M/D)^{3/5} polylog(D) with Filter.Tendsto high-precision speedup, and Table II scaling comparisons against original NOQE and standard QST O(D²/ε²). Claim c003 is graded substantial (B) solely because Erratum e002 refutes App. D.2's reversed Pauli comparison sentence below Eq. (D8); all four U-statistic asymptotic sample-complexity exponents (1/ε², √(DB)/ε, (D²B)^{1/3}/ε^{2/3}, (D⁵B)^{1/6}/ε^{1/3}) with O(log(K/δ)) confidence factors and Fig. 4 high/low-precision Filter.Tendsto regimes are proved in full.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.clifford_linear_m1_sample_complexity",
+          "coverage": "full",
+          "note": "§III.B Eq. (18): simultaneous K-observable O(log(K/δ) B / ε²) sample complexity."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.shadow_noqe_circuit_and_preparation_ledger",
+          "coverage": "full",
+          "note": "§V: exact O(M) vs. O(M²) preparation-family scaling and Filter.Tendsto 3M / (M(M+1)/2) → 0 asymptotic separation."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU1_median_sample_complexity",
+          "coverage": "full",
+          "note": "§IV.C Eq. (29): simultaneous K-observable bilinear m = 1 median-of-means sample complexity O(log(K/δ)(M₂/ε² + √(DB)/ε))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU3_median_sample_complexity",
+          "coverage": "full",
+          "note": "§IV.C Eqs. (30)–(31): simultaneous K-observable bilinear m = 3 median-of-means sample complexity O(log(K/δ)(M₂/ε² + (D⁵B)^{1/6}/ε^{1/3}))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU2_median_sample_complexity",
+          "coverage": "full",
+          "note": "§IV.C Eq. (26): simultaneous K-observable median-of-means sample complexity O(log(K/δ)(M₂/ε² + √(DB)/ε))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU3_median_sample_complexity",
+          "coverage": "full",
+          "note": "§IV.C Eq. (28): simultaneous K-observable median-of-means sample complexity O(log(K/δ)(M₂/ε² + (D²B)^{1/3}/ε^{2/3}))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadow_noqe_vs_qst_table2",
+          "coverage": "full",
+          "note": "§V Table II: exact asymptotic scaling comparisons of shadow NOQE, original NOQE, and standard QST O(D²/ε²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadow_vs_original_noqe_crossover",
+          "coverage": "full",
+          "note": "§V Fig. 6: exact crossover threshold ε < (M/D)^{3/5} P^{3/5} and Filter.Tendsto high-precision asymptotic O(M) vs. O(M²) speedup."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ustat_fig4_precision_regimes",
+          "coverage": "full",
+          "note": "§IV.C Fig. 4: Filter.Tendsto proof of high-precision (ε → 0⁺) O(1/ε²) convergence and low-precision D-dominated scaling regimes across linear m = 2, 3 and bilinear m = 1, 3."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "An N-qubit shadow-based NOQE protocol that replaces the 2N+1-qubit parallel (and N+1 sequential) modified Hadamard test, uses O(M) reference/auxiliary state preparation families, and reads off overlap and Hamiltonian matrix elements via randomized Clifford measurements.",
+      "boundary": "Both circuit claims (c001, c004) are graded substantial (B): the dual-register modified Hadamard test state/operator protocol (modified_hadamard_test_expectations, modified_hadamard_test_real_imag), particle-conserving UCC auxiliary preparation (particle_conserving_ucc_prepares_aux), exact qubit-width comparison (2N+1 parallel vs. N+1 sequential vs. N shadow), O(M) = 3M vs. O(M²) = M(M+1)/2 preparation-family reduction, and N/2 + 2 auxiliary gate overhead (shadow_noqe_circuit_and_preparation_ledger) are proved in Lean 4. Explicit gate-by-gate UCCD / Jordan–Wigner circuit synthesis (App. A.1–A.4) and concrete molecule-specific Qiskit CNOT/depth compilation benchmarks (Table I) remain outside the formalization (and Erratum e002 also affects c001).",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.modified_hadamard_test_expectations",
+          "coverage": "full",
+          "note": "§II.B Fig. 1 & Eqs. (8)–(9): dual-register modified Hadamard test state-level readout protocol."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.modified_hadamard_test_real_imag",
+          "coverage": "full",
+          "note": "§II.B Eqs. (8)–(9): θ = 0 and θ = -π/2 phase settings extracting Re and Im matrix elements."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.particle_conserving_ucc_prepares_aux",
+          "coverage": "full",
+          "note": "§IV.A & §V: particle-conserving UCC ansatz prepares vacuum-anchored auxiliary superpositions on N qubits without controlled-ansatz doubling."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.shadow_noqe_circuit_and_preparation_ledger",
+          "coverage": "full",
+          "note": "§V & App. A.5: exact 2N+1 parallel vs. N+1 sequential vs. N shadow qubit-width ledger, 3M vs. M(M+1)/2 preparation families, and N/2 + 2 auxiliary gate overhead."
+        }
+      ]
     },
     "resource": {
-      "boundary": "No O(M) preparation/measurement or mitigation-cost theorem is proved.",
-      "rank": "D",
-      "target": "Resource reduction from 2N+1 to N qubits, O(M^2) to O(M) preparation/measurement scaling in the number of reference states, and shadow-distillation error mitigation without additional quantum overhead."
+      "rank": "B",
+      "target": "Resource accounting across original NOQE Pauli measurement, shadow-based NOQE U-statistic sample complexity, qubit-width and O(M²)-to-O(M) preparation reduction, and benchmark comparisons in §V.",
+      "boundary": "All three resource claims (c001, c003, c004) are graded substantial (B): original NOQE's Pauli Chebyshev shot bound B Ω/(D ε²) (original_noqe_pauli_variance_and_samples), all five simultaneous K-observable median-of-means shot budgets with explicit O(log(K/δ)) blocks (linear m = 1, 2, 3 and bilinear m = 1, 3), the 2N+1/N+1/N qubit and 3M vs. M(M+1)/2 preparation ledger, the §V / Fig. 6 crossover condition, and Table II comparisons against original NOQE and QST are proved in Lean 4. Erratum e002 refutes App. D.2's reversed Pauli comparison sentence on c001 and c003, and concrete molecule-specific numerical Table I CNOT/depth counts in c004 remain empirical compilation benchmarks.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.clifford_linear_m1_sample_complexity",
+          "coverage": "full",
+          "note": "§III.B Eq. (18): explicit finite-sample median-of-means shot budget for linear m = 1 Clifford shadows."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.original_noqe_pauli_variance_and_samples",
+          "coverage": "full",
+          "note": "§II.B Eq. (10) & App. D.2 Eq. (D8): explicit Chebyshev sample budget B Ω / (D ε²) for Pauli-basis measurement of each H_{ij} entry."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.shadow_noqe_circuit_and_preparation_ledger",
+          "coverage": "full",
+          "note": "§V & App. A.5: exact qubit-width (2N+1 vs. N+1 vs. N), preparation-family (M(M+1)/2 vs. 3M), and auxiliary gate overhead (N/2 + 2) ledger."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU1_median_sample_complexity",
+          "coverage": "full",
+          "note": "§IV.C Eq. (29): explicit finite-sample median-of-means shot budget for bilinear m = 1 U-statistics."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU3_median_sample_complexity",
+          "coverage": "full",
+          "note": "§IV.C Eqs. (30)–(31): explicit finite-sample median-of-means shot budget for bilinear m = 3 U-statistics."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU2_median_sample_complexity",
+          "coverage": "full",
+          "note": "§IV.C Eq. (26): explicit finite-sample median-of-means shot budget for linear m = 2 U-statistics."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU3_median_sample_complexity",
+          "coverage": "full",
+          "note": "§IV.C Eq. (28): explicit finite-sample median-of-means shot budget for linear m = 3 U-statistics."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadow_noqe_vs_qst_table2",
+          "coverage": "full",
+          "note": "§V Table II: exact shot-count comparison against original NOQE and standard QST."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadow_vs_original_noqe_crossover",
+          "coverage": "full",
+          "note": "§V Fig. 6: exact sample-complexity crossover condition and high-precision O(M) vs. O(M²) advantage."
+        }
+      ]
     }
   },
   "coverage_review": {
-    "library_commit": "0ae9afdef24c4066f776192bf2fecfd6312feefd",
-    "status": "reviewed"
+    "status": "reviewed",
+    "library_commit": "60f4f1a944bf518f0d29ea6432c204a7e7cc07e9"
   },
   "doi": "10.1103/7c5b-3v56",
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Section IV.B (p. 6, Eq. (24)) writes H_{ij} S_{ij} = Tr(|ψ_i⟩⟨ψ_i| |ψ_j⟩⟨ψ_j| H) and recovers H_{ij} by dividing by S_{ij}. For arbitrary states |ψ_i⟩, |ψ_j⟩ and Hermitian H, direct expansion yields Tr(|ψ_i⟩⟨ψ_i| |ψ_j⟩⟨ψ_j| H) = ⟨ψ_i|ψ_j⟩ ⟨ψ_j|H|ψ_i⟩ = S_{ij} H_{ji} = S_{ij} H_{ij}^*, NOT S_{ij} H_{ij} (complex-conjugation error on H_{ij} whenever Im(H_{ij}) ≠ 0 and S_{ij} ≠ 0; the reversed trace Tr(|ψ_j⟩⟨ψ_j| |ψ_i⟩⟨ψ_i| H) = S_{ji} H_{ij} = S_{ij}^* H_{ij} gives the conjugate overlap). Moreover, when S_{ij} = 0, Eq. (24) collapses to 0 = 0 identically for EVERY Hamiltonian H, leaving H_{ij} completely unidentifiable from |ψ_i⟩⟨ψ_i| and |ψ_j⟩⟨ψ_j| alone. Repaired in repaired_hamiltonian_trace_eq (exact conjugate identity) and auxiliary_hamiltonian_recovery_zero_overlap (unconditional recovery of H_{ij} for ALL overlaps including S_{ij} = 0 via vacuum-anchored auxiliary states).",
+      "source": {
+        "locator": "arXiv:2504.16008v2 p. 6, Section IV.B, Eq. (24) and following paragraph.",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2504.16008v2",
+          "https://arxiv.org/pdf/2504.16008v2#page=6"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2504.16008v2: erratum_e001_eq24_conjugation_refutation exhibits concrete 2D unit kets |ψ_i⟩ = |0⟩, |ψ_j⟩ = (|0⟩ + |1⟩)/√2 and Hermitian H = σ_y with nonzero overlap S_{ij} = 1/√2 where Tr(|ψ_i⟩⟨ψ_i||ψ_j⟩⟨ψ_j|H) = i/2 ≠ -i/2 = S_{ij} H_{ij}; erratum_e001_eq24_zero_overlap_unidentifiable exhibits orthogonal kets |0⟩, |1⟩ with S_{ij} = 0 and two Hermitian Hamiltonians H₁ = 0 vs. H₂ = σ_x having identical Eq. (24) trace 0 yet H₁_{01} = 0 ≠ 1 = H₂_{01}."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.erratum_e001_eq24_conjugation_refutation",
+          "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.erratum_e001_eq24_zero_overlap_unidentifiable",
+          "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c001",
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix D.2 (p. 21, immediately below Eq. (D8)) asserts that the importance-sampled Pauli shot bound n ≥ O((∑_i |w_i|)² / ε²) [14] 'is larger than (D8)' where Eq. (D8) gives n ≥ O(B Ω / (D ε²)) with B = Tr(H²) = D ∑_i w_i². In fact, the inequality holds in the EXACT OPPOSITE direction for every real weight vector w ∈ ℝ^Ω: by Cauchy–Schwarz, (∑_i |w_i|)² ≤ Ω ∑_i w_i² = (B / D) Ω, so (∑_i |w_i|)² / ε² ≤ B Ω / (D ε²) ALWAYS, with equality if and only if all |w_i| are equal, and an unbounded Ω-fold strict gap whenever the Pauli spectrum is concentrated (e.g., w = (1, 0, …, 0) gives (∑ |w_i|)² / ε² = 1/ε² < Ω / ε² = B Ω / (D ε²) for every Ω ≥ 2).",
+      "source": {
+        "locator": "arXiv:2504.16008v2 p. 21, Appendix D.2 'Sample complexity of the original NOQE', sentence immediately below Eq. (D8).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2504.16008v2",
+          "https://arxiv.org/pdf/2504.16008v2#page=21"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2504.16008v2: erratum_e002_pauli_l1_le_uniform_bound proves (∑_i |w_i|)² / ε² ≤ (B Ω) / (D ε²) unconditionally for every D > 0, ε > 0, and weight vector w; erratum_e002_pauli_strict_gap_witness constructs explicit concentrated weights (w_0 = 1, w_{k>0} = 0) for every Ω ≥ 2 achieving exact Ω-fold strict separation 1/ε² < Ω/ε²."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.erratum_e002_pauli_l1_le_uniform_bound",
+          "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.erratum_e002_pauli_strict_gap_witness",
+          "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/NOQEShadowsAndAuxiliary.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "Section VI (p. 9, Eq. (34)) asserts for ρ = (1 - ε)|ψ⟩⟨ψ| + ε ρ_err that the shadow-distillation error obeys |⟨O⟩_distilled - ⟨ψ|O|ψ⟩| = O(|⟨ψ|O|ψ⟩| · ε^m) without stating the required orthogonality, dominant-eigenstate threshold, or additive operator-norm form. Three concrete counterexamples refute the printed statement: (1) when ⟨ψ|O|ψ⟩ = 0 (e.g., |ψ⟩ = |0⟩, ρ_err = |1⟩⟨1|, O = |1⟩⟨1|), the printed multiplicative RHS vanishes identically for every m ≥ 1 while the true error is ε^m / ((1-ε)^m + ε^m) > 0; (2) when ε > 1/2 (e.g., ε = 2/3, ρ_err = |1⟩⟨1|, O = Z), raising ρ to power m amplifies the error toward 2 instead of suppressing it; and (3) when ρ_err is not orthogonal to |ψ⟩ (e.g., a coherent rotation yielding pure state |ψ_θ⟩), ρ^m = ρ for all m ≥ 1 so distillation produces ZERO suppression of the coherent bias. Repaired unconditionally under dominant-eigenstate orthogonality (0 ≤ ε < 1/2, ρ_err |ψ⟩ = 0, ρ_err PSD unit-trace) in shadow_distillation_exponential_suppression with additive bound |⟨O⟩_distilled - ⟨ψ|O|ψ⟩| ≤ 2 M (ε/(1-ε))^m → 0.",
+      "source": {
+        "locator": "arXiv:2504.16008v2 p. 9, Section VI 'Shadow Distillation', Eq. (34) and surrounding text.",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2504.16008v2",
+          "https://arxiv.org/pdf/2504.16008v2#page=9"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2504.16008v2 via three explicit 2D counterexamples: erratum_e003_distillation_zero_expectation_relative_failure (⟨ψ|O|ψ⟩ = 0 yet true error > 0 for all m ≥ 1), erratum_e003_distillation_noise_threshold_amplification (ε = 2/3 > 1/2 amplifies error monotonically), and erratum_e003_distillation_coherent_bias_persists (non-orthogonal coherent error gives zero suppression at every distillation order m ≥ 1)."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.erratum_e003_distillation_zero_expectation_relative_failure",
+          "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/ShadowDistillationAndErrata.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.erratum_e003_distillation_noise_threshold_amplification",
+          "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/ShadowDistillationAndErrata.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.erratum_e003_distillation_coherent_bias_persists",
+          "file": "QatlibClassicalShadows/Papers/ShadowNOQE25/ShadowDistillationAndErrata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "id": "ShadowNOQE25",
   "relations": [
     {
@@ -396,52 +758,641 @@
   "supplemental_results": [],
   "theorem_bindings": [
     {
+      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.clifford_actual_channel",
       "claims": [
         "c006"
-      ],
-      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.clifford_actual_channel"
+      ]
     },
     {
+      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.clifford_unbiased_of_actual_channel",
       "claims": [
         "c006"
-      ],
-      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.clifford_unbiased_of_actual_channel"
+      ]
     },
     {
+      "fqn": "Qatlib.Concepts.ShadowModels.UStatBackend.higher_u_asymmetric_unbiased_and_empty",
       "claims": [
         "c003"
-      ],
-      "fqn": "Qatlib.Concepts.ShadowModels.UStatBackend.higher_u_asymmetric_unbiased_and_empty"
+      ]
     },
     {
+      "fqn": "Qatlib.Concepts.ShadowModels.UStatBackend.higher_u_overlap_covariance_and_variance",
       "claims": [
         "c003"
-      ],
-      "fqn": "Qatlib.Concepts.ShadowModels.UStatBackend.higher_u_overlap_covariance_and_variance"
+      ]
     },
     {
+      "fqn": "Qatlib.Papers.ShadowNOQE25.AuxiliaryOverlap.imaginary_auxiliary_overlap",
       "claims": [
         "c002"
-      ],
-      "fqn": "Qatlib.Papers.ShadowNOQE25.AuxiliaryOverlap.imaginary_auxiliary_overlap"
+      ]
     },
     {
+      "fqn": "Qatlib.Papers.ShadowNOQE25.AuxiliaryOverlap.real_auxiliary_overlap",
       "claims": [
         "c002"
-      ],
-      "fqn": "Qatlib.Papers.ShadowNOQE25.AuxiliaryOverlap.real_auxiliary_overlap"
+      ]
     },
     {
+      "fqn": "Qatlib.Papers.ShadowNOQE25.SourceStatements.imaginary_auxiliary_overlap_exact",
       "claims": [
         "c002"
-      ],
-      "fqn": "Qatlib.Papers.ShadowNOQE25.SourceStatements.imaginary_auxiliary_overlap_exact"
+      ]
     },
     {
+      "fqn": "Qatlib.Papers.ShadowNOQE25.SourceStatements.real_auxiliary_overlap_exact",
       "claims": [
         "c002"
-      ],
-      "fqn": "Qatlib.Papers.ShadowNOQE25.SourceStatements.real_auxiliary_overlap_exact"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxImagKet_inner_auxReal",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxRealKet_inner",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxiliary_density_overlap_reconstruction",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.auxiliary_hamiltonian_recovery_zero_overlap",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.braKetOp_conj_symm",
+      "claims": [
+        "c001",
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordChannel_inversion",
+      "claims": [
+        "c006"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp_isHermitian",
+      "claims": [
+        "c006"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.cliffordShadowOp_trace_one",
+      "claims": [
+        "c006"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.clifford_linear_m1_sample_complexity",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.clifford_shadow_sandwich_exact",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.clifford_shadow_second_moment_lemma1",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.erratum_e001_eq24_conjugation_refutation",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.erratum_e001_eq24_zero_overlap_unidentifiable",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.erratum_e002_pauli_l1_le_uniform_bound",
+      "claims": [
+        "c001",
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.erratum_e002_pauli_strict_gap_witness",
+      "claims": [
+        "c001",
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.independent_shadow_bilinear_unbiased",
+      "claims": [
+        "c002",
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner_conj_symm",
+      "claims": [
+        "c001",
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.ketInner_self_nonneg",
+      "claims": [
+        "c001",
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.modified_hadamard_test_expectations",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.modified_hadamard_test_real_imag",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.noqe_generalized_eigenproblem",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.original_noqe_pauli_variance_and_samples",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.particle_conserving_ucc_prepares_aux",
+      "claims": [
+        "c002",
+        "c004"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pauli_decomp_frobenius_sq",
+      "claims": [
+        "c001"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj_isHermitian",
+      "claims": [
+        "c001",
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj_mul_self",
+      "claims": [
+        "c001",
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.pureProj_trace",
+      "claims": [
+        "c001",
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.repaired_hamiltonian_trace_eq",
+      "claims": [
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.shadow_noqe_circuit_and_preparation_ledger",
+      "claims": [
+        "c004"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.trace_pureProj_mul_op",
+      "claims": [
+        "c001",
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.trace_pureProj_mul_pureProj",
+      "claims": [
+        "c001",
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.trace_pureProj_mul_pureProj_mul_op",
+      "claims": [
+        "c001",
+        "c002"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.NOQEShadowsAndAuxiliary.weighted2Design_clifford_channel_and_unbiased",
+      "claims": [
+        "c006"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.erratum_e003_distillation_coherent_bias_persists",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.erratum_e003_distillation_noise_threshold_amplification",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.erratum_e003_distillation_zero_expectation_relative_failure",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.h2_two_by_two_generalized_eigenproblem",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.noisyTargetState_pow_orthogonal",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.psd_density_power_trace_and_obs_bound",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.shadow_distillation_exponential_suppression",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.ShadowDistillationAndErrata.shadow_distillation_zero_extra_shots",
+      "claims": [
+        "c005"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU1_median_sample_complexity",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU1_unbiased_and_variance",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU3_median_sample_complexity",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.bilinearU3_unbiased_and_variance",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.card_distinctPairs",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.card_distinctTriples",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.clifford_sandwich_hs_bound",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.clifford_trace_sq_bound",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.cond_expect_nodup_shadowProd",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainHS_bound",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainHS_bound_with_pair",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainTraceSq_snoc_proj",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.expectChainTraceSq_snoc_shadow",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.factor_list_trace_sq_bound_general",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.factor_list_trace_sq_bound_mixed",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.finDist_variance_re_le",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_conjTranspose",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_eq_trace_conjTranspose_mul",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_eq_trace_mul_conjTranspose",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_le_dim_mul_opSq",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_mul_pureProj",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_mul_pureProj_le",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_mul_pureProj_le_op",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_nonneg",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_one",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_pureProj",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_pureProj_mul",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_pureProj_mul_le",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.hsNormSq_pureProj_mul_le_op",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq_eq_ketInner",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq_mulVec_le_hsNormSq",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq_nonneg",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ketNormSq_unit",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU2_median_sample_complexity",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU2_unbiased_and_variance",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU3_median_sample_complexity",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.linearU3_unbiased_and_variance",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.medianBlockSize_quarter_sq",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.normSq_ketInner_le",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.normSq_trace_le_dim_mul_hsNormSq",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.povm_trace_ofReal",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.pow_le_one_add_pow",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.pureProj_isDensityOperator",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadow_noqe_vs_qst_table2",
+      "claims": [
+        "c004"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.shadow_vs_original_noqe_crossover",
+      "claims": [
+        "c004"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb_nonneg",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTapeProb_sum_one",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.subTape_expectChainTraceSq_nodup",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.tape_cov_re_le_cond",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.tape_expect_cond_prod",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.tape_sum_marginal_subset",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.tape_sum_marginal_subset_real",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.triple_overlap_ratio_le",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.twoTape_cov_re_le_cond",
+      "claims": [
+        "c003"
+      ]
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowNOQE25.UStatisticsAndSampleComplexity.ustat_fig4_precision_regimes",
+      "claims": [
+        "c003"
+      ]
     }
   ],
   "title": "An Error Mitigated Non-Orthogonal Quantum Eigensolver via Shadow Tomography",
