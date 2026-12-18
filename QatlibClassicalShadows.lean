@@ -105,7 +105,9 @@ public import QatlibClassicalShadows.Papers.ElbenRandMeas19.MainResults.ProductS
 public import QatlibClassicalShadows.Papers.ElbenRandMeas19.MainResults.RetainedSubsystem
 public import QatlibClassicalShadows.Papers.ElbenRandMeas19.MainResults.SymbolSwap
 public import QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls
+public import QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl
 public import QatlibClassicalShadows.Papers.ElbenTopo19.MainResults.ConjugateTwirl
+public import QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants
 public import QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMixedQuad
 public import QatlibClassicalShadows.Papers.EquatStabSh25.ComplexMomentSupport
