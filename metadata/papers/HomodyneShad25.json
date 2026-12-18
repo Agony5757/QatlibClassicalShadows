@@ -53,55 +53,280 @@
     }
   ],
   "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Establish the binned Hermite–Gaussian effects, normalization, frame reconstruction, informational completeness (IV.1–IV.2), variance (V.1) and multimode extension.",
+      "boundary": "All five source claims (c001–c005) are formalized and audited in Lean 4 using only propext, Classical.choice, and Quot.sound, preserving VacuumBins untouched. c005 (full-line and finite-window vacuum laws) and c004 (arbitrary-state multimode unbiasedness, exact Eq. (68) shadow-norm product equality, S-independent marginalized local estimator, and trace-preserving identity shadow norm) are proved in full (A). Three printed source assertions are refuted by machine-checked counterexamples and paired with repaired theorems: e004 refutes printed range-free Bernstein Eqs. (16)–(17) on c001 (repaired with explicit range R and range-free Chebyshev/MoM); e003 refutes Algorithm 1 on symmetric bins for n_max+1 ≤ M ≤ 2 n_max on c002 (while existential Theorem IV.1 and necessary Theorem IV.2 are proved in full); and e002 refutes Eq. (53) λ_min(C_E) ≥ 1/(NL) and unconditional Theorem V.1 Eq. (49) on c003 (repaired via true spectral floor λ_min and conditional Eq. (49)). §VII numerical coherent-state plots remain outside theorem scope.",
+      "covered_by": [
+        {
+          "fqn": "Qatlib.Papers.HomodyneShad25.VacuumBins.bin_eq_halfopen",
+          "coverage": "full",
+          "note": "Preserved vacuum Gaussian half-open interval identity."
+        },
+        {
+          "fqn": "Qatlib.Papers.HomodyneShad25.VacuumBins.bin_mass_lt",
+          "coverage": "full",
+          "note": "Preserved single-bin vacuum mass < 1."
+        },
+        {
+          "fqn": "Qatlib.Papers.HomodyneShad25.VacuumBins.phase_mass_lt",
+          "coverage": "restricted",
+          "note": "Preserved finite-window phase-averaged vacuum mass deficit (< 1)."
+        },
+        {
+          "fqn": "Qatlib.Papers.HomodyneShad25.VacuumBins.window_mass_lt",
+          "coverage": "full",
+          "note": "Preserved finite-window vacuum mass < 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneEffect_posSemidef",
+          "coverage": "full",
+          "note": "Positive semidefiniteness of every binned discrete homodyne effect Π_{S,k} (Eqs. (2), (8))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneEffect_sum_all_eq_one",
+          "coverage": "full",
+          "note": "Exact full POVM normalization ∑_{i,k} Π_{i,k} = I (Eq. (4)) giving genuine FinitePOVM homodynePOVM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneEffect_sum_phase_eq",
+          "coverage": "full",
+          "note": "Exact phase-conditional resolution ∑_i Π_{i,k} = (1/N) I on any full real-line partition (resolving e001)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneEffect_vacuum_entry",
+          "coverage": "full",
+          "note": "Phase-independence of vacuum entry (Π_{S,k})_{0,0} = (1/N) H_S^{(0,0)} (Eqs. (2), (8), (43))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneIntegral_Ico_vacuum",
+          "coverage": "full",
+          "note": "Exact bridge homodyneIntegral (Ico a b) 0 0 = VacuumBins.vacuumBinMass a b."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneIntegral_Ico_vacuum_lt_one",
+          "coverage": "full",
+          "note": "Strict upper bound < 1 for every bounded half-open vacuum bin."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneIntegral_univ",
+          "coverage": "full",
+          "note": "Exact full-line orthonormality H_ℝ^{(m,n)} = δ_{m,n} for Fock quadrature wavefunctions (Eq. (7)–(8))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneIntegral_vacuum_nonneg",
+          "coverage": "full",
+          "note": "Nonnegativity of every vacuum bin integral."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneSnapshot_unbiased_obs",
+          "coverage": "full",
+          "note": "Eq. (14): exact unbiased observable estimation 𝔼[Tr(X ρ̂)] = Tr(X ρ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneSnapshot_unbiased_state",
+          "coverage": "full",
+          "note": "Eqs. (9)–(13): exact unbiased state reconstruction 𝔼[ρ̂] = ρ for C_E⁻¹(Π_{i,k}/w_i)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyne_chebyshev_sample_guarantee",
+          "coverage": "full",
+          "note": "Range-free Chebyshev concentration guarantee using shadowNorm."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyne_medianOfMeans_sample_guarantee",
+          "coverage": "full",
+          "note": "Range-free shared-record median-of-means multi-observable guarantee using shadowNorm."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.integral_physHermite_mul_gaussian",
+          "coverage": "full",
+          "note": "Exact full-line orthogonality and normalization of physicist's Hermite polynomials ∫ H_m H_n e^{-x²} = δ_{m,n} 2^n n! √π."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.repaired_homodyne_bernstein_tail",
+          "coverage": "restricted",
+          "note": "Repaired Eqs. (16)–(17) scalar Bernstein tail restoring explicit single-shot range R (refuted as printed in e004)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.sum_vacuum_realLinePartition",
+          "coverage": "full",
+          "note": "Full real-line partition vacuum masses sum exactly to 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.variance_le_shadowNorm",
+          "coverage": "full",
+          "note": "Eq. (15): single-shot variance upper-bounded by shadow norm var(X̂) ≤ ‖X‖_E = λ_max(X̃)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.homodyne_effects_complete_of_blocks",
+          "coverage": "full",
+          "note": "Eqs. (26)–(33): exact block decoupling reducing operator completeness to Hermite block rank H_a."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.lemma1_phase_fullColumnRank",
+          "coverage": "full",
+          "note": "Lemma 1 (p. 5 Eqs. (34)–(36)): full column rank of uniform-phase matrix A for N ≥ 2 n_max + 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.lemma2_realLinePartition_fullRank",
+          "coverage": "full",
+          "note": "Lemma 2 (p. 5 Eq. (37)): simultaneous full column rank of all n_max + 1 Hermite blocks on a full real-line partition for M ≥ n_max + 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.theoremIV1_bounded_IC",
+          "coverage": "full",
+          "note": "Theorem IV.1 (bounded finite-bin version, pp. 4–5): existence of strictly increasing finite bins separating all operators."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.theoremIV1_fullLine_IC",
+          "coverage": "full",
+          "note": "Theorem IV.1 (full-line normalized version, pp. 4–5 Eq. (18)): existence of IC homodynePOVM for N ≥ 2 n_max + 1, M ≥ n_max + 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.theoremIV2_homodynePOVM",
+          "coverage": "full",
+          "note": "Theorem IV.2 specialization directly to normalized homodynePOVM."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.theoremIV2_necessary_phase_condition",
+          "coverage": "full",
+          "note": "Theorem IV.2 (pp. 6–7 Eqs. (41)–(48)): necessary phase condition N ≥ 2 n_max + 1 or (n_max < N ≤ 2 n_max ∧ Odd N) for any binning."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_theoremV1_equalWidth",
+          "coverage": "restricted",
+          "note": "Conditional recovery of printed Eq. (49) N(n_max + 1) M² ‖X‖_∞² under explicit spectral floor λ_min(C_E) ≥ 1/(N L) and equal bin weights L/M."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.density_rayleigh_ge_inv_NL",
+          "coverage": "restricted",
+          "note": "Valid domain of Eqs. (50)–(52): ⟪C_E ρ, ρ⟫_ℝ ≥ 1/(N L) holds for unit-trace Hermitian operators Tr ρ = 1 (fails for traceless A per e002)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.effect_hs_sq_le_inv_N",
+          "coverage": "full",
+          "note": "Eqs. (64)–(65): exact Hilbert–Schmidt effect bound ‖Π_{i,k}‖_HS² ≤ (n_max + 1)/N² ≤ 1/N for N ≥ n_max + 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiModeVarOp_eq_product",
+          "coverage": "full",
+          "note": "Eq. (68): exact tensor-product factorization X̃_multi = ⊗_j X̃_j of the multi-mode variance operator."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_local_marginalized_unbiased_and_var",
+          "coverage": "full",
+          "note": "§VI p. 10: marginalized support-V local estimator is unconditionally unbiased with S-independent variance ≤ ∏_{j ∈ V} ‖X_j‖_{E,j} for ANY dual frames."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_shadowNorm_eq_prod",
+          "coverage": "full",
+          "note": "Eq. (68): exact shadow-norm factorization ‖X̃_multi‖_∞ = ∏_j ‖X_j‖_{E,j} (both Loewner upper bound and top-eigenvector lower bound)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_snapshot_unbiased",
+          "coverage": "full",
+          "note": "Eqs. (66)–(67): exact multi-mode tensor-product snapshot unbiasedness 𝔼[⊗_j ρ̂_{j, o_j}] = ρ for arbitrary (possibly entangled) states ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_variance_le_prod",
+          "coverage": "full",
+          "note": "Eq. (68): multi-mode single-shot variance upper bound var_ρ(X̂) ≤ ∏_j ‖X_j‖_{E,j} for arbitrary entangled states."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.repaired_theoremV1_spectral",
+          "coverage": "restricted",
+          "note": "Repaired Theorem V.1 (valid Eqs. (54)–(63)): var_ρ(X̂) ≤ ‖X‖_E ≤ (n_max + 1) ‖X‖_∞² B for any true spectral floor λ_min > 0 of C_E."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.tracePreserving_identity_shadowNorm_eq_one",
+          "coverage": "full",
+          "note": "§VI p. 10: trace-preserving snapshots (Tr(ρ̂_j) = 1) automatically satisfy ‖I_j‖_{E,j} = 1."
+        }
+      ]
+    },
     "asymptotic": {
-      "boundary": "The vacuum identities give no bound on copy growth. The frame spectral estimate, variance-to-precision argument and tensor extension remain open.",
-      "rank": "D",
-      "target": "For linearly many phases and bins, derive the copy scaling O(nmax⁴ ‖X‖∞²/Δ²) and its support-dependent multimode analogue, including the comparison on p. 9."
+      "rank": "B",
+      "target": "For linearly many phases and bins, derive the copy scaling O(nmax⁴ ‖X‖∞²/Δ²) and its support-dependent multimode analogue, including the comparison on p. 9.",
+      "boundary": "Because unconditional Eq. (49) is refuted by e002, the single-mode O(n_max^4) bound and its p. 9 comparison against [13] CvShadowPrec22's O(n_max^{13/3} log n_max) are established conditionally under the true spectral floor λ_min(C_E) ≥ 1/(N L), while the S-independent multimode product scaling ∏_{j ∈ V} ‖X_j‖_{E,j} holds unconditionally and specializes conditionally to ∏_{j ∈ V} 24 n_max,j^4 ‖X_j‖_∞².",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.asymptotic_nmax4_beats_nmax13over3_log",
+          "coverage": "full",
+          "note": "Exact p. 9 asymptotic comparison against [13] CvShadowPrec22: n_max^4 / (n_max^{13/3} log n_max) → 0 as n_max → ∞."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_asymptotic_O_nmax4",
+          "coverage": "restricted",
+          "note": "Conditional p. 9 scaling: at N = 2 n_max + 1, M = n_max + 1 (n_max ≥ 1), N (n_max + 1) M² ≤ 24 n_max^4."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_multiMode_local_copy_complexity",
+          "coverage": "restricted",
+          "note": "Conditional O((∏_{j ∈ V} n_max,j^4 ‖X_j‖_∞²) / (ε² δ)) support-V copy scaling independent of total mode count S (Eq. (69))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_singleMode_copy_complexity",
+          "coverage": "restricted",
+          "note": "Conditional O(n_max^4 ‖X‖_∞² / (ε² δ)) Chebyshev copy scaling under explicit spectral floor λ_min ≥ 1/(N L)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_local_marginalized_unbiased_and_var",
+          "coverage": "full",
+          "note": "Exact S-independent variance scaling ∏_{j ∈ V} ‖X_j‖_{E,j} depending only on active support V."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_shadowNorm_eq_prod",
+          "coverage": "full",
+          "note": "Exact product scaling ‖X̃_multi‖_∞ = ∏_j ‖X_j‖_{E,j} (Eq. (68))."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper studies continuous-variable homodyne detection and shadow estimation with discretised local-oscillator phases and quadrature bins; it contains no circuit-level construction or gate-level result, and the shard formalises only measure-theoretic bin masses."
-    },
-    "math": {
-      "boundary": "For real monotone endpoints and a positive number of uniform phases the vacuum mass of the finite window is strictly below one, even after phase averaging. General matrix elements, tail completion, invertibility, variance and multimode guarantees are open.",
-      "covered_by": [
-        {
-          "fqn": "Qatlib.Papers.HomodyneShad25.VacuumBins.gauss_intg"
-        },
-        {
-          "fqn": "Qatlib.Papers.HomodyneShad25.VacuumBins.gauss_integral"
-        },
-        {
-          "fqn": "Qatlib.Papers.HomodyneShad25.VacuumBins.bin_eq_halfopen"
-        },
-        {
-          "fqn": "Qatlib.Papers.HomodyneShad25.VacuumBins.window_mass_lt"
-        },
-        {
-          "fqn": "Qatlib.Papers.HomodyneShad25.VacuumBins.bin_mass_lt"
-        },
-        {
-          "fqn": "Qatlib.Papers.HomodyneShad25.VacuumBins.phase_mass_lt"
-        },
-        {
-          "coverage": "restricted",
-          "file": "QatlibClassicalShadows/Papers/HomodyneShad25/VacuumBins.lean",
-          "fqn": "Qatlib.Papers.HomodyneShad25.VacuumBins.vacuum_tail_law",
-          "note": "The complete finite-window vacuum deficit, including the 1/N phase average."
-        }
-      ],
-      "rank": "C",
-      "target": "Establish the binned Hermite–Gaussian effects, normalization, frame reconstruction, informational completeness (IV.1–IV.2), variance (V.1) and multimode extension."
+      "reason": "The paper studies continuous-variable optical homodyne detection with discretized local-oscillator phases and quadrature bins; it contains no gate-level or circuit-level construction."
     },
     "resource": {
-      "boundary": "No copy-count or resource theorem is formalised in this shard; the declarations supply only exact normalisation facts about vacuum bin masses.",
-      "rank": "D",
-      "target": "Sample complexity (number of measurement copies) T ~ O(n_max^4 ||X||_∞^2 / Δ^2) from the single-mode variance bound and T ~ O(∏_{j∈V} n_max,j^4 / Δ^2) for observables supported on modes V in the multi-mode extension (Eqs. (65), (69))."
+      "rank": "B",
+      "target": "Sample complexity (number of measurement copies) T ~ O(n_max^4 ||X||_∞^2 / Δ^2) from the single-mode variance bound and T ~ O(∏_{j∈V} n_max,j^4 / Δ^2) for observables supported on modes V in the multi-mode extension (Eqs. (65), (69)).",
+      "boundary": "Explicit copy-count guarantees (Chebyshev and shared-record median-of-means) are proved unconditionally in terms of the true shadow norm ‖X‖_E and support-V product ∏_{j ∈ V} ‖X_j‖_{E,j} (independent of total mode count S). Instantiating the explicit O(n_max^4) and ∏_{j ∈ V} O(n_max,j^4) budgets requires the conditional spectral-floor hypothesis λ_min(C_E) ≥ 1/(N L) because unconditional Theorem V.1 Eq. (49) is refuted by e002.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyne_chebyshev_sample_guarantee",
+          "coverage": "full",
+          "note": "Unconditional single-mode Chebyshev copy bound T ≥ ‖X‖_E / (ε² δ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyne_medianOfMeans_sample_guarantee",
+          "coverage": "full",
+          "note": "Unconditional shared-record median-of-means multi-observable copy bound with logarithmic scaling in |Z|/δ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_multiMode_local_copy_complexity",
+          "coverage": "restricted",
+          "note": "Conditional Eq. (69) support-V copy budget T ≥ (∏_{j ∈ V} 24 n_max,j^4 ‖X_j‖_∞²) / (ε² δ) independent of total mode count S."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_singleMode_copy_complexity",
+          "coverage": "restricted",
+          "note": "Conditional Eq. (65) single-mode copy budget T ≥ 24 n_max^4 ‖X‖_∞² / (ε² δ) under spectral floor λ_min ≥ 1/(N L)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_local_chebyshev_guarantee",
+          "coverage": "full",
+          "note": "Unconditional S-independent Chebyshev copy budget T ≥ (∏_{j ∈ V} ‖X_j‖_{E,j}) / (ε² δ) for any support-V local observable (Eq. (69))."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_local_medianOfMeans_guarantee",
+          "coverage": "full",
+          "note": "Unconditional S-independent shared-record median-of-means copy budget across |Z| local observables."
+        }
+      ]
     }
   },
   "coverage_review": {
-    "library_commit": "0ae9afdef24c4066f776192bf2fecfd6312feefd",
-    "status": "reviewed"
+    "status": "reviewed",
+    "library_commit": "7e470e43f59b3a8cb743ff9e4b585d139757806e"
   },
   "errata": [
     {
@@ -128,6 +353,100 @@
         "locator": "PDF p. 2, Eqs. (2), (4), (8) and the equal-phase sentence below Eq. (4)"
       },
       "summary": "Normalize phase selection and specify how the tails of the quadrature partition are handled."
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Theorem V.1 (p. 7 Eq. (49)) and its derivation (pp. 8–9 Eqs. (50)–(53), (60)–(65)) assert λ_min(C_E) ≥ 1 / (N L) and var(X̂) ≤ N (n_max + 1) M² ‖X‖_∞² unconditionally for equal-width informationally complete homodyne bins. In Eqs. (50)–(52), Cauchy–Schwarz relies on ∑_{i=1}^M Tr(ρ Π_{i,k}) = 1 / N, which holds ONLY for unit-trace operators (Tr ρ = 1) and fails for traceless Hermitian operators (Tr A = 0), where ∑_i Tr(A Π_{i,k}) = 0. On the exact normalized full real-line n_max = 1, N = 3, M = 2 IC-POVM (I₁ = (-∞, c), I₂ = [c, ∞), ∑_{i,k} Π_{i,k} = I₂ identically, zero tail deficit), for EVERY c > 0 and EVERY equal bin weight w > 0 (L = 2w), the unit-HS traceless operator A = (|0⟩⟨0| - |1⟩⟨1|)/√2 satisfies ⟨A|C_E|A⟩ = c² e^{-2c²} / (3 π w) < 1 / (6 w) = 1 / (N L), refuting Eq. (53). At c = 1/10, for X = |0⟩⟨0| - |1⟩⟨1| (‖X‖_∞ = 1) and ρ = I₂/2, EVERY unbiased dual frame D (including the canonical snapshot for any positive weights) satisfies var(X̂) > 45 > 24 = N (n_max + 1) M² ‖X‖_∞², refuting unconditional Eq. (49). Even on the symmetric 3-bin full-line IC-POVM (-∞, -3), [-3, 3), [3, ∞) (n_max = 1, N = 3, M = 3), every unbiased dual frame satisfies var(X̂) > 80 > 54 = N (n_max + 1) M² ‖X‖_∞².",
+      "source": {
+        "locator": "arXiv:2512.13146v1 PDF pp. 7–9, §V Theorem V.1 Eq. (49) and Eqs. (50)–(53), (60)–(65).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2512.13146v1",
+          "https://arxiv.org/pdf/2512.13146v1#page=7",
+          "https://arxiv.org/pdf/2512.13146v1#page=8",
+          "https://arxiv.org/pdf/2512.13146v1#page=9"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2512.13146v1: erratum_e002_lambda_min_refutation proves that on the exact full-line IC-POVM twoBinHomodynePOVM c (n_max = 1, N = 3, M = 2), the unit-HS traceless operator unitTracelessZ satisfies ⟪C_E A, A⟫_ℝ = c² e^{-2c²}/(3πw) < 1/(6w) for ALL c > 0 and w > 0, refuting Eq. (53); erratum_e002_theoremV1_refutation proves at c = 1/10 that EVERY unbiased dual frame D has obsVariance > 45 > 24 = N (n_max + 1) M² ‖Z‖_∞²; erratum_e002_symmetric_M3_refutation proves on symmetric 3-bin (-∞, -3), [-3, 3), [3, ∞) that EVERY unbiased dual frame D has obsVariance > 80 > 54 = N (n_max + 1) M² ‖Z‖_∞². The valid Eqs. (50)–(52) on unit-trace states and valid spectral Eqs. (54)–(65) are delivered separately in density_rayleigh_ge_inv_NL, repaired_theoremV1_spectral, and conditional_theoremV1_equalWidth."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.erratum_e002_lambda_min_refutation",
+          "file": "QatlibClassicalShadows/Papers/HomodyneShad25/VarianceAndMultimode.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.erratum_e002_theoremV1_refutation",
+          "file": "QatlibClassicalShadows/Papers/HomodyneShad25/VarianceAndMultimode.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.erratum_e002_symmetric_M3_refutation",
+          "file": "QatlibClassicalShadows/Papers/HomodyneShad25/VarianceAndMultimode.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Algorithm 1 (p. 6, 'Choosing bins for informational completeness') initializes symmetric equal-spaced bins I_i = [-L + (2L/M) i, -L + (2L/M)(i+1)) around 0 on [-L, L] and loops 'while ¬isComplete do L ← L + ΔL'. Because every diagonal Hermite–Gaussian density ψ_m(x)² = c_m² H_m(x)² e^{-x²} is even, reflected bins satisfy H_i^{(m,m)} = H_{M-1-i}^{(m,m)} for EVERY m and EVERY L > 0. Consequently rank(H_0) ≤ ⌈M / 2⌉ ≤ n_max < n_max + 1 whenever n_max ≥ 1 and 1 ≤ M ≤ 2 n_max (including ALL n_max + 1 ≤ M ≤ 2 n_max permitted by Algorithm 1's input specification): there always exists a nonzero diagonal Hermitian matrix orthogonal to every POVM element for every L > 0, so Algorithm 1 never terminates. (Existential Theorem IV.1 itself remains true using asymmetric bins, proved separately in theoremIV1_fullLine_IC and theoremIV1_bounded_IC.)",
+      "source": {
+        "locator": "arXiv:2512.13146v1 PDF p. 6, §IV Algorithm 1 (lines 1–12).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2512.13146v1",
+          "https://arxiv.org/pdf/2512.13146v1#page=6"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2512.13146v1: erratum_e003_algorithm1_symmetric_rank_deficient proves that for EVERY n_max ≥ 1, EVERY 1 ≤ M ≤ 2 n_max, EVERY phase count N, and EVERY half-width L > 0, there exists a nonzero diagonal Hermitian matrix D orthogonal to EVERY Algorithm 1 POVM element homodyneEffect nmax N (alg1Bin L M i) k, proving the measurement matrix is permanently rank-deficient across all iterations of Algorithm 1."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.erratum_e003_algorithm1_symmetric_rank_deficient",
+          "file": "QatlibClassicalShadows/Papers/HomodyneShad25/InformationalCompleteness.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Section III (p. 3 Eqs. (16)–(17)) prints scalar Bernstein's inequality for the empirical mean of T snapshots as Pr(|X̂ - ⟨X⟩| ≥ ε) ≤ 2 exp(-T ε² / (2 (‖X‖_E + 2 ε / 3))), hard-coding a constant 2 ε / 3 in the linear denominator instead of R ε / 3 where R = max_α |Tr(ρ̂_α X) - ⟨X⟩| is the single-shot snapshot range. For unboundedly large single-shot snapshot ranges R >> 2, the printed bound fails even at T = 1: on a concrete 2-outcome zero-mean distribution with p = 1/1000, outcomes +1000 and -1000/999, Var ≤ v = 1002, and ε = 1000, the actual tail probability 1/1000 strictly exceeds the printed right-hand side 2 exp(-1000² / (2(1002 + 2000/3))).",
+      "source": {
+        "locator": "arXiv:2512.13146v1 PDF p. 3, §III Eqs. (16)–(17).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2512.13146v1",
+          "https://arxiv.org/pdf/2512.13146v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2512.13146v1: erratum_e004_bernstein_missing_range exhibits an explicit 2-outcome zero-mean FinDist (p = 1/1000, Y = +1000 vs -1000/999, Var ≤ 1002, ε = 1000, T = 1) where Pr(|avg Y - E[Y]| ≥ ε) = 1/1000 > 2 exp(-ε² / (2(v + 2ε/3))), refuting printed Eqs. (16)–(17). The repaired bounded-range Bernstein tail (with explicit R ε / 3) and range-free Chebyshev / median-of-means guarantees are proved separately in repaired_homodyne_bernstein_tail, homodyne_chebyshev_sample_guarantee, and homodyne_medianOfMeans_sample_guarantee."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.erratum_e004_bernstein_missing_range",
+          "file": "QatlibClassicalShadows/Papers/HomodyneShad25/HomodynePOVMAndShadow.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
     }
   ],
   "id": "HomodyneShad25",
@@ -446,6 +765,630 @@
         "c005"
       ],
       "fqn": "Qatlib.Papers.HomodyneShad25.VacuumBins.window_mass_lt"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.RealLinePartition.bin_measurable"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.RealLinePartition.bin_pairwiseDisjoint"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.RealLinePartition.iUnion_bin_eq_univ"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.RealLinePartition.mono"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.RealLinePartition.pos"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.erratum_e004_bernstein_missing_range"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.fockWavefn_mul_eq"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.hasDerivAt_physHermite_mul_gaussian"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.hermiteNormConst_pos"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneEffect_isHermitian"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneEffect_posSemidef"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneEffect_sum_all_eq_one"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneEffect_sum_phase_eq"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneEffect_vacuum_entry"
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneIntegral_Ico_vacuum"
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneIntegral_Ico_vacuum_lt_one"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneIntegral_symm"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneIntegral_univ"
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneIntegral_vacuum_nonneg"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneSnapshot_unbiased_obs"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneSnapshot_unbiased_state"
+    },
+    {
+      "claims": [
+        "c001",
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyne_chebyshev_sample_guarantee"
+    },
+    {
+      "claims": [
+        "c001",
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyne_medianOfMeans_sample_guarantee"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.integrable_fockWavefn_mul"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.integrable_poly_mul_gaussian"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.integrable_pow_mul_gaussian"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.integral_physHermite_mul_gaussian"
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.physHermite_deg_lead"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.physHermite_derivative"
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.physHermite_leadingCoeff"
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.physHermite_natDegree"
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.physHermite_ne_zero"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.physHermite_one"
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.physHermite_parity"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.physHermite_succ_succ"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.physHermite_zero"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.psdFactor_conjTranspose_mul_self"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.repaired_homodyne_bernstein_tail"
+    },
+    {
+      "claims": [
+        "c001",
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.shadowNorm_le_of_loewner"
+    },
+    {
+      "claims": [
+        "c001",
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.shadowNorm_nonneg"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.sum_homodyneIntegral_realLinePartition"
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.sum_vacuum_realLinePartition"
+    },
+    {
+      "claims": [
+        "c001",
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.variance_le_shadowNorm"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.alg1Bin_diagonal_symm"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.erratum_e003_algorithm1_symmetric_rank_deficient"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.exists_simultaneous_nonzero_of_tail_mono"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.hermite_comb_poly_ne_zero"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.homodyneIntegral_neg_Ico_diag"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.homodyne_effects_complete_of_blocks"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.lemma1_phase_fullColumnRank"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.lemma1_phase_fullColumnRank_real"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.lemma2_realLinePartition_fullRank"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.phaseTestDensity_indistinguishable"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.phaseTestDensity_isDensity"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.poly_eventually_const_sign"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.sum_exp_homodyneAngle"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.theoremIV1_bounded_IC"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.theoremIV1_fullLine_IC"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.theoremIV2_homodynePOVM"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.theoremIV2_necessary_phase_condition"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.asymptotic_nmax4_beats_nmax13over3_log"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_asymptotic_O_nmax4"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_multiMode_local_copy_complexity"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_singleMode_copy_complexity"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_theoremV1_equalWidth"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.density_rayleigh_ge_inv_NL"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.effect_hs_sq_le_inv_N"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.erratum_e002_lambda_min_refutation"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.erratum_e002_symmetric_M3_refutation"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.erratum_e002_theoremV1_refutation"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.fockPauliZ_inner_self"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.fockPauliZ_opNorm"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.hermitian_hs_sq_le_dim_mul_opNorm_sq"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.homodyneIntegral_Ici_diag_diff"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.homodyneIntegral_Ici_offdiag"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.homodyneIntegral_Iio_diag_diff"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.homodyneIntegral_Iio_offdiag"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.integral_one_sub_two_sq_exp_Ici"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.integral_one_sub_two_sq_exp_Iio"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.integral_two_mul_exp_Ici"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.integral_two_mul_exp_Iio"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.maxMixedQubit_isDensity"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiModeVarOp_eq_product"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_local_chebyshev_guarantee"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_local_marginalized_unbiased_and_var"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_local_medianOfMeans_guarantee"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_shadowNorm_eq_prod"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_snapshot_unbiased"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_variance_le_prod"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.repaired_theoremV1_spectral"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.threeBinHomodynePOVM_isIC"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.threeBinPartition_bin0"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.threeBinPartition_bin1"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.threeBinPartition_bin2"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.tracePreserving_identity_shadowNorm_eq_one"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.twoBinHomodynePOVM_isIC"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.twoBinPartition_bin0"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.twoBinPartition_bin1"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.unitTracelessZ_norm_sq"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.unitTracelessZ_trace"
     }
   ],
   "title": "Practical Homodyne Shadow Estimation",

@@ -1,0 +1,330 @@
+{
+  "paper_id": "HomodyneShad25",
+  "source_sha256": "8ec8355bfa1545fb8703e8effd755bbe6858028f2bdaafc2068937c5ced8d3e3",
+  "library_commit": "7e470e43f59b3a8cb743ff9e4b585d139757806e",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§§II–III pp. 2–4 Eqs. (1)–(17)：离散相位与分箱零差 POVM、Hermite-Gaussian 矩阵元、加权帧逆算符 C_E⁻¹ 与无偏经典阴影快照（含 e001 尾质量边界与 e004 Bernstein 缺失范围反例及修正）": [
+        "c001"
+      ],
+      "§IV pp. 4–7 Theorems IV.1–IV.2, Lemmas 1–2, Algorithm 1：离散零差 POVM 信息完备性充分条件（N≥2nmax+1, M≥nmax+1）与相位必要条件（含 e003 Algorithm 1 对称分箱秩亏反例）": [
+        "c002"
+      ],
+      "§V pp. 7–9 Theorem V.1 Eqs. (49)–(65)：单模阴影范数与方差谱下界分析、条件恢复 Eq. (49) 与 O(nmax⁴) 渐近对比（含 e002 对 Eq. (53) 与无条件 Eq. (49) 的机器检验反例）": [
+        "c003"
+      ],
+      "§VI pp. 9–10 Eqs. (66)–(69)：多模张量积零差 POVM、纠缠态无偏重构、阴影范数精确乘法分解与局域支撑 V 的 S-无关样本复杂度": [
+        "c004"
+      ],
+      "§II pp. 2–3 Eqs. (2)–(8) & §IV p. 7 Eq. (43)：真空态零差矩阵元相位无关性、有限区间归一化高斯质量严格小于 1 与全实轴划分总质量等于 1": [
+        "c005"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "逐行核对 §§II–III pp. 2–4 Eqs. (1)–(17)：（1）确认 Eq. (2) 省略了 Eq. (4) 所需的 1/N 均匀相位概率因子，且有限区间分箱遗漏严格正的高斯尾质量（沿用已记录的 e001），在全实轴划分 RealLinePartition 下严格恢复 ∑_i Π_{i,k} = (1/N)I 与 ∑_{i,k} Π_{i,k} = I（homodynePOVM）；（2）严格验证物理 Hermite 多项式全实轴正交归一化、POVM 半正定性、C_E 可逆性与快照无偏性（Eqs. (9)–(14)）及方差受限于阴影范数（Eq. (15)）；（3）查出 Eqs. (16)–(17) 印本 Bernstein 尾界遗漏单次快照范围因子 R（将 Rε/3 硬编码为 2ε/3），以具体 2 结果零均值分布机器检验反驳（e004: erratum_e004_bernstein_missing_range），并补充带显式范围 R 的修正 Bernstein 尾界（repaired_homodyne_bernstein_tail）与无范围 Chebyshev / median-of-means 样本保证。",
+        "errata": [
+          "e001",
+          "e004"
+        ]
+      },
+      "c002": {
+        "test": "逐行核对 §IV pp. 4–7 Lemmas 1–2、Theorems IV.1–IV.2 与 Algorithm 1：（1）验证 Lemma 1 离散傅里叶正交性与 Eqs. (26)–(33) 对角块解耦完全成立（lemma1_phase_fullColumnRank, homodyne_effects_complete_of_blocks）；（2）验证 Lemma 2 虽在 p. 5 将积分 F(x_3) 误称为多项式（实为导数等于多项式乘高斯），但由各阶 Hermite 乘积次数严格互异及尾部单调性，存在性结论对全实轴划分与有界区间均严格成立（theoremIV1_fullLine_IC, theoremIV1_bounded_IC）；（3）验证 Theorem IV.2 必要相位条件成立（并修正 Eqs. (47)–(48) 中印成 -1 的 (-1)^k 相位因子，theoremIV2_necessary_phase_condition, theoremIV2_homodynePOVM）；（4）查出 p. 6 Algorithm 1 致命缺陷：对称等宽分箱 [-L, L] 因 ψ_m(x)² 为偶函数导致对所有 nmax ≥ 1、1 ≤ M ≤ 2 nmax 与所有 L > 0 必有 rank(H_0) ≤ ⌈M/2⌉ ≤ nmax < nmax+1，存在非零对角厄米矩阵与全部 POVM 元正交，算法死循环永不终止（e003: erratum_e003_algorithm1_symmetric_rank_deficient）。",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c003": {
+        "test": "逐行核对 §V pp. 7–9 Theorem V.1 Eq. (49) 及 Eqs. (50)–(65)：（1）查出 Eqs. (50)–(53) 核心理论错误：Cauchy–Schwarz 步使用 ∑_i Tr(ρ Π_{i,k}) = 1/N，仅对单位迹算符（Tr ρ = 1）成立（density_rayleigh_ge_inv_NL），对无迹厄米算符（Tr A = 0）失效（∑_i Tr(A Π_{i,k}) = 0）；（2）在零尾缺失的精确全实轴 nmax=1, N=3, M=2 IC-POVM（I₁=(-∞,c), I₂=[c,∞)）上，对任意 c>0 与等权 w>0（L=2w）解析证明单位 HS 范数无迹算符 A=(|0⟩⟨0|-|1⟩⟨1|)/√2 满足 ⟨A|C_E|A⟩ = c²e^{-2c²}/(3πw) < 1/(6w) = 1/(NL)（erratum_e002_lambda_min_refutation），直接推翻 Eq. (53)；（3）在 c=1/10（M=2）及对称三箱 (-∞,-3), [-3,3), [3,∞)（M=3）上，证明对 X=|0⟩⟨0|-|1⟩⟨1|（‖X‖_∞=1）与 ρ=I₂/2，任意无偏对偶帧 D 均违反 Eq. (49)（var > 45 > 24 与 var > 80 > 54，erratum_e002_theoremV1_refutation, erratum_e002_symmetric_M3_refutation），记为 confirmed 反例 e002；（4）验证 Eqs. (54)–(65) 有效步骤并交付基于真实谱下界 λ_min 的修正定理（repaired_theoremV1_spectral）、显式谱下界假设下的条件恢复（conditional_theoremV1_equalWidth, conditional_singleMode_copy_complexity）及 O(nmax⁴) 严优于 [13] CvShadowPrec22 O(nmax^{13/3} log nmax) 的渐近证明（asymptotic_nmax4_beats_nmax13over3_log）。",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c004": {
+        "test": "逐行核对 §VI pp. 9–10 Eqs. (66)–(69)：严格验证任意（含纠缠）多模态 ρ 上张量积 POVM（Eq. (66)）与张量积快照（Eq. (67)）的精确无偏性（multiMode_snapshot_unbiased），严格证明多模方差算符精确分解 X̃_multi = ⊗_j X̃_j（multiModeVarOp_eq_product）及精确阴影范数乘积等式 ‖X̃_multi‖_∞ = ∏_j ‖X_j‖_{E,j} 与方差上界（Eq. (68), multiMode_shadowNorm_eq_prod, multiMode_variance_le_prod）。对于支撑在 V ⊆ Fin S 的局域可观测量，额外验证非对称分箱下一般对偶帧未必保迹（Tr(ρ̂_j)≠1），通过边缘化非支撑模（multiMode_local_marginalized_unbiased_and_var）对任意对偶帧无条件得到严格独立于总模数 S 的方差上界 ∏_{j∈V} ‖X_j‖_{E,j} 及 Eq. (69) Chebyshev / median-of-means 样本保证，同时证明保迹对偶帧自动满足 ‖I_j‖_{E,j} = 1（tracePreserving_identity_shadowNorm_eq_one）。多模代数框架本身无理论错误（仅将单模 O(nmax⁴) 截断因子代入时继承 e002 条件）。",
+        "errata": []
+      },
+      "c005": {
+        "test": "逐行核对 §II pp. 2–3 Eqs. (2)–(8) 与 §IV p. 7 Eq. (43)：验证真空矩阵元 (Π_{S,k})_{0,0} = (1/N) H_S^{(0,0)} 与相位 θ_k 无关（homodyneEffect_vacuum_entry），在半开区间 [a,b) 上精确桥接保留模块 VacuumBins.vacuumBinMass（homodyneIntegral_Ico_vacuum），非负且严格小于 1（homodyneIntegral_vacuum_nonneg, homodyneIntegral_Ico_vacuum_lt_one, VacuumBins.window_mass_lt, bin_mass_lt, phase_mass_lt），而在全实轴划分 RealLinePartition 上总真空质量精确等于 1（sum_vacuum_realLinePartition）。保留既有边界记录 e001。",
+        "errata": [
+          "e001"
+        ]
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Establish the binned Hermite–Gaussian effects, normalization, frame reconstruction, informational completeness (IV.1–IV.2), variance (V.1) and multimode extension.",
+      "boundary": "All five source claims (c001–c005) are formalized and audited in Lean 4 using only propext, Classical.choice, and Quot.sound, preserving VacuumBins untouched. c005 (full-line and finite-window vacuum laws) and c004 (arbitrary-state multimode unbiasedness, exact Eq. (68) shadow-norm product equality, S-independent marginalized local estimator, and trace-preserving identity shadow norm) are proved in full (A). Three printed source assertions are refuted by machine-checked counterexamples and paired with repaired theorems: e004 refutes printed range-free Bernstein Eqs. (16)–(17) on c001 (repaired with explicit range R and range-free Chebyshev/MoM); e003 refutes Algorithm 1 on symmetric bins for n_max+1 ≤ M ≤ 2 n_max on c002 (while existential Theorem IV.1 and necessary Theorem IV.2 are proved in full); and e002 refutes Eq. (53) λ_min(C_E) ≥ 1/(NL) and unconditional Theorem V.1 Eq. (49) on c003 (repaired via true spectral floor λ_min and conditional Eq. (49)). §VII numerical coherent-state plots remain outside theorem scope.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.HomodyneShad25.VacuumBins.phase_mass_lt": {
+              "coverage": "restricted",
+              "note": "Preserved finite-window phase-averaged vacuum mass deficit (< 1)."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.integral_physHermite_mul_gaussian": {
+              "coverage": "full",
+              "note": "Exact full-line orthogonality and normalization of physicist's Hermite polynomials ∫ H_m H_n e^{-x²} = δ_{m,n} 2^n n! √π."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneIntegral_univ": {
+              "coverage": "full",
+              "note": "Exact full-line orthonormality H_ℝ^{(m,n)} = δ_{m,n} for Fock quadrature wavefunctions (Eq. (7)–(8))."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneEffect_posSemidef": {
+              "coverage": "full",
+              "note": "Positive semidefiniteness of every binned discrete homodyne effect Π_{S,k} (Eqs. (2), (8))."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneEffect_sum_phase_eq": {
+              "coverage": "full",
+              "note": "Exact phase-conditional resolution ∑_i Π_{i,k} = (1/N) I on any full real-line partition (resolving e001)."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneEffect_sum_all_eq_one": {
+              "coverage": "full",
+              "note": "Exact full POVM normalization ∑_{i,k} Π_{i,k} = I (Eq. (4)) giving genuine FinitePOVM homodynePOVM."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneSnapshot_unbiased_state": {
+              "coverage": "full",
+              "note": "Eqs. (9)–(13): exact unbiased state reconstruction 𝔼[ρ̂] = ρ for C_E⁻¹(Π_{i,k}/w_i)."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneSnapshot_unbiased_obs": {
+              "coverage": "full",
+              "note": "Eq. (14): exact unbiased observable estimation 𝔼[Tr(X ρ̂)] = Tr(X ρ)."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.variance_le_shadowNorm": {
+              "coverage": "full",
+              "note": "Eq. (15): single-shot variance upper-bounded by shadow norm var(X̂) ≤ ‖X‖_E = λ_max(X̃)."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.repaired_homodyne_bernstein_tail": {
+              "coverage": "restricted",
+              "note": "Repaired Eqs. (16)–(17) scalar Bernstein tail restoring explicit single-shot range R (refuted as printed in e004)."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyne_chebyshev_sample_guarantee": {
+              "coverage": "full",
+              "note": "Range-free Chebyshev concentration guarantee using shadowNorm."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyne_medianOfMeans_sample_guarantee": {
+              "coverage": "full",
+              "note": "Range-free shared-record median-of-means multi-observable guarantee using shadowNorm."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.lemma1_phase_fullColumnRank": {
+              "coverage": "full",
+              "note": "Lemma 1 (p. 5 Eqs. (34)–(36)): full column rank of uniform-phase matrix A for N ≥ 2 n_max + 1."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.homodyne_effects_complete_of_blocks": {
+              "coverage": "full",
+              "note": "Eqs. (26)–(33): exact block decoupling reducing operator completeness to Hermite block rank H_a."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.lemma2_realLinePartition_fullRank": {
+              "coverage": "full",
+              "note": "Lemma 2 (p. 5 Eq. (37)): simultaneous full column rank of all n_max + 1 Hermite blocks on a full real-line partition for M ≥ n_max + 1."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.theoremIV1_fullLine_IC": {
+              "coverage": "full",
+              "note": "Theorem IV.1 (full-line normalized version, pp. 4–5 Eq. (18)): existence of IC homodynePOVM for N ≥ 2 n_max + 1, M ≥ n_max + 1."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.theoremIV1_bounded_IC": {
+              "coverage": "full",
+              "note": "Theorem IV.1 (bounded finite-bin version, pp. 4–5): existence of strictly increasing finite bins separating all operators."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.theoremIV2_necessary_phase_condition": {
+              "coverage": "full",
+              "note": "Theorem IV.2 (pp. 6–7 Eqs. (41)–(48)): necessary phase condition N ≥ 2 n_max + 1 or (n_max < N ≤ 2 n_max ∧ Odd N) for any binning."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.InformationalCompleteness.theoremIV2_homodynePOVM": {
+              "coverage": "full",
+              "note": "Theorem IV.2 specialization directly to normalized homodynePOVM."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.density_rayleigh_ge_inv_NL": {
+              "coverage": "restricted",
+              "note": "Valid domain of Eqs. (50)–(52): ⟪C_E ρ, ρ⟫_ℝ ≥ 1/(N L) holds for unit-trace Hermitian operators Tr ρ = 1 (fails for traceless A per e002)."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.effect_hs_sq_le_inv_N": {
+              "coverage": "full",
+              "note": "Eqs. (64)–(65): exact Hilbert–Schmidt effect bound ‖Π_{i,k}‖_HS² ≤ (n_max + 1)/N² ≤ 1/N for N ≥ n_max + 1."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.repaired_theoremV1_spectral": {
+              "coverage": "restricted",
+              "note": "Repaired Theorem V.1 (valid Eqs. (54)–(63)): var_ρ(X̂) ≤ ‖X‖_E ≤ (n_max + 1) ‖X‖_∞² B for any true spectral floor λ_min > 0 of C_E."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_theoremV1_equalWidth": {
+              "coverage": "restricted",
+              "note": "Conditional recovery of printed Eq. (49) N(n_max + 1) M² ‖X‖_∞² under explicit spectral floor λ_min(C_E) ≥ 1/(N L) and equal bin weights L/M."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_snapshot_unbiased": {
+              "coverage": "full",
+              "note": "Eqs. (66)–(67): exact multi-mode tensor-product snapshot unbiasedness 𝔼[⊗_j ρ̂_{j, o_j}] = ρ for arbitrary (possibly entangled) states ρ."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiModeVarOp_eq_product": {
+              "coverage": "full",
+              "note": "Eq. (68): exact tensor-product factorization X̃_multi = ⊗_j X̃_j of the multi-mode variance operator."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_shadowNorm_eq_prod": {
+              "coverage": "full",
+              "note": "Eq. (68): exact shadow-norm factorization ‖X̃_multi‖_∞ = ∏_j ‖X_j‖_{E,j} (both Loewner upper bound and top-eigenvector lower bound)."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_variance_le_prod": {
+              "coverage": "full",
+              "note": "Eq. (68): multi-mode single-shot variance upper bound var_ρ(X̂) ≤ ∏_j ‖X_j‖_{E,j} for arbitrary entangled states."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_local_marginalized_unbiased_and_var": {
+              "coverage": "full",
+              "note": "§VI p. 10: marginalized support-V local estimator is unconditionally unbiased with S-independent variance ≤ ∏_{j ∈ V} ‖X_j‖_{E,j} for ANY dual frames."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.tracePreserving_identity_shadowNorm_eq_one": {
+              "coverage": "full",
+              "note": "§VI p. 10: trace-preserving snapshots (Tr(ρ̂_j) = 1) automatically satisfy ‖I_j‖_{E,j} = 1."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.HomodyneShad25.VacuumBins.bin_eq_halfopen": {
+              "coverage": "full",
+              "note": "Preserved vacuum Gaussian half-open interval identity."
+            },
+            "Qatlib.Papers.HomodyneShad25.VacuumBins.bin_mass_lt": {
+              "coverage": "full",
+              "note": "Preserved single-bin vacuum mass < 1."
+            },
+            "Qatlib.Papers.HomodyneShad25.VacuumBins.window_mass_lt": {
+              "coverage": "full",
+              "note": "Preserved finite-window vacuum mass < 1."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneEffect_vacuum_entry": {
+              "coverage": "full",
+              "note": "Phase-independence of vacuum entry (Π_{S,k})_{0,0} = (1/N) H_S^{(0,0)} (Eqs. (2), (8), (43))."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneIntegral_Ico_vacuum": {
+              "coverage": "full",
+              "note": "Exact bridge homodyneIntegral (Ico a b) 0 0 = VacuumBins.vacuumBinMass a b."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneIntegral_vacuum_nonneg": {
+              "coverage": "full",
+              "note": "Nonnegativity of every vacuum bin integral."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyneIntegral_Ico_vacuum_lt_one": {
+              "coverage": "full",
+              "note": "Strict upper bound < 1 for every bounded half-open vacuum bin."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.sum_vacuum_realLinePartition": {
+              "coverage": "full",
+              "note": "Full real-line partition vacuum masses sum exactly to 1."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "For linearly many phases and bins, derive the copy scaling O(nmax⁴ ‖X‖∞²/Δ²) and its support-dependent multimode analogue, including the comparison on p. 9.",
+      "boundary": "Because unconditional Eq. (49) is refuted by e002, the single-mode O(n_max^4) bound and its p. 9 comparison against [13] CvShadowPrec22's O(n_max^{13/3} log n_max) are established conditionally under the true spectral floor λ_min(C_E) ≥ 1/(N L), while the S-independent multimode product scaling ∏_{j ∈ V} ‖X_j‖_{E,j} holds unconditionally and specializes conditionally to ∏_{j ∈ V} 24 n_max,j^4 ‖X_j‖_∞².",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_asymptotic_O_nmax4": {
+              "coverage": "restricted",
+              "note": "Conditional p. 9 scaling: at N = 2 n_max + 1, M = n_max + 1 (n_max ≥ 1), N (n_max + 1) M² ≤ 24 n_max^4."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.asymptotic_nmax4_beats_nmax13over3_log": {
+              "coverage": "full",
+              "note": "Exact p. 9 asymptotic comparison against [13] CvShadowPrec22: n_max^4 / (n_max^{13/3} log n_max) → 0 as n_max → ∞."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_singleMode_copy_complexity": {
+              "coverage": "restricted",
+              "note": "Conditional O(n_max^4 ‖X‖_∞² / (ε² δ)) Chebyshev copy scaling under explicit spectral floor λ_min ≥ 1/(N L)."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_shadowNorm_eq_prod": {
+              "coverage": "full",
+              "note": "Exact product scaling ‖X̃_multi‖_∞ = ∏_j ‖X_j‖_{E,j} (Eq. (68))."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_local_marginalized_unbiased_and_var": {
+              "coverage": "full",
+              "note": "Exact S-independent variance scaling ∏_{j ∈ V} ‖X_j‖_{E,j} depending only on active support V."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_multiMode_local_copy_complexity": {
+              "coverage": "restricted",
+              "note": "Conditional O((∏_{j ∈ V} n_max,j^4 ‖X_j‖_∞²) / (ε² δ)) support-V copy scaling independent of total mode count S (Eq. (69))."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "reason": "The paper studies continuous-variable optical homodyne detection with discretized local-oscillator phases and quadrature bins; it contains no gate-level or circuit-level construction.",
+      "claims": {}
+    },
+    "resource": {
+      "target": "Sample complexity (number of measurement copies) T ~ O(n_max^4 ||X||_∞^2 / Δ^2) from the single-mode variance bound and T ~ O(∏_{j∈V} n_max,j^4 / Δ^2) for observables supported on modes V in the multi-mode extension (Eqs. (65), (69)).",
+      "boundary": "Explicit copy-count guarantees (Chebyshev and shared-record median-of-means) are proved unconditionally in terms of the true shadow norm ‖X‖_E and support-V product ∏_{j ∈ V} ‖X_j‖_{E,j} (independent of total mode count S). Instantiating the explicit O(n_max^4) and ∏_{j ∈ V} O(n_max,j^4) budgets requires the conditional spectral-floor hypothesis λ_min(C_E) ≥ 1/(N L) because unconditional Theorem V.1 Eq. (49) is refuted by e002.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyne_chebyshev_sample_guarantee": {
+              "coverage": "full",
+              "note": "Unconditional single-mode Chebyshev copy bound T ≥ ‖X‖_E / (ε² δ)."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.HomodynePOVMAndShadow.homodyne_medianOfMeans_sample_guarantee": {
+              "coverage": "full",
+              "note": "Unconditional shared-record median-of-means multi-observable copy bound with logarithmic scaling in |Z|/δ."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_singleMode_copy_complexity": {
+              "coverage": "restricted",
+              "note": "Conditional Eq. (65) single-mode copy budget T ≥ 24 n_max^4 ‖X‖_∞² / (ε² δ) under spectral floor λ_min ≥ 1/(N L)."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_local_chebyshev_guarantee": {
+              "coverage": "full",
+              "note": "Unconditional S-independent Chebyshev copy budget T ≥ (∏_{j ∈ V} ‖X_j‖_{E,j}) / (ε² δ) for any support-V local observable (Eq. (69))."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.multiMode_local_medianOfMeans_guarantee": {
+              "coverage": "full",
+              "note": "Unconditional S-independent shared-record median-of-means copy budget across |Z| local observables."
+            },
+            "QatlibClassicalShadows.Papers.HomodyneShad25.VarianceAndMultimode.conditional_multiMode_local_copy_complexity": {
+              "coverage": "restricted",
+              "note": "Conditional Eq. (69) support-V copy budget T ≥ (∏_{j ∈ V} 24 n_max,j^4 ‖X_j‖_∞²) / (ε² δ) independent of total mode count S."
+            }
+          }
+        }
+      }
+    }
+  }
+}
