@@ -93,53 +93,598 @@
     }
   ],
   "coverage_claims": {
-    "asymptotic": {
-      "boundary": "The public reduction-moment and benchmark proofs provide exact witness soundness and one negative benchmark entry. The Haar estimator and its dimension-independent sample scaling have yet to be proved. The isotropic threshold p_3rd(d) = 2/d + O(d^-2) is a property of the witness under changing dimension and remains a mathematical target.",
-      "rank": "D",
-      "target": "Dimension-independent certification shot scaling at fixed normalized tolerance and confidence, with the dimension dependence of the PPT-tomography comparison discussed in Sections IV–VI."
-    },
-    "circuit": {
-      "boundary": "No full local Haar setting/projective measurement reconstruction circuit.",
-      "rank": "D",
-      "target": "Local randomized measurement protocol: Haar-random local unitary settings followed by fixed-basis projective readout, with setting-conditioned i.i.d. shots, and tomography-free reconstruction of the third-order local invariant vector from the ten outcome index-equality classes."
-    },
     "math": {
-      "boundary": "The central reduction and quadratic-form soundness, partial-transpose-symmetrized positive witnesses for separable states, and exact negative maximally-entangled benchmark entry are established. Actual local Haar measurement and ten-invariant reconstruction, affine noisy certificate, concentration/sample count, minimal eigenvalue formula and other detection thresholds remain open.",
+      "rank": "B",
+      "target": "Project the reduction criteria R_A and R_B onto {I, ρ_A ⊗ I_B, I_A ⊗ ρ_B, ρ} to obtain 4×4 partial-transpose-symmetrized moment matrices M̄_{A/B}(ρ) PSD on separable states; reconstruct the 9-component local invariant vector from 10 local 3-design outcome classes via Weingarten calculus; normalize by spectral Lipschitz constants C_α = ‖B_{α,d}‖_op to obtain 1-Lipschitz sign-preserving finite-sample Chebyshev and McDiarmid certificates; and prove exact maximally entangled, isotropic, and biased two-qubit benchmark thresholds.",
+      "boundary": "All ten mathematical claims (c001–c010) are formalized and audited in Lean 4 using only propext, Classical.choice, and Quot.sound, preserving all 64 transferred bindings and 43 supplemental results untouched. Claims c001 (reduction maps and moment-matrix quadratic forms), c002 (PT-symmetrized witness and certificateE soundness), c003 (maximally entangled benchmark), and c009 (exact isotropic threshold p_3rd(d) and full-range biased two-qubit superiority/asymmetry) are proved in full (A). Claim c004 is graded substantial (B): the finite local unitary Born readout, setting-conditioned i.i.d. shot law, 10-class U-statistic unbiasedness, and 3-copy permutation trace identity are proved unconditionally, while continuous Haar integration over U(d_A) × U(d_B) enters via the explicit finite local 3-design moment contract HasLocalHaar3rdMoments. Claims c005, c006, c007, c008, and c010 are graded substantial (B) due to three confirmed source counterexamples: Erratum e001 (Sec. III Eq. (3.5) class cardinalities and App. A Eq. (A12) R-matrix pole/mismatch, affecting c005 and c010, paired with our repaired pole-free W_inv valid for all d_A, d_B ≥ 1), Erratum e002 (Sec. IV Eq. (4.29) C_A ≈ λ_+ = O(d) and O(d²) vs O(d⁴) PPT-tomography comparison refuted since C_A(d,d) = Ω(d⁴) implies Ω(d⁸), affecting c006, c007, and c008, paired with exact fixed-normalized-tolerance Chebyshev/McDiarmid bounds), and Erratum e003 (App. B Eqs. (B3)–(B6) unequal-dimension M̄_A/M̄_B swap on |Φ_{d_A, d_B}⟩, affecting c008, paired with our repaired Loewner order M̄_A ⪰ M̄_B and exact spectrum of M̄_B).",
       "covered_by": [
         {
-          "coverage": "partial_support",
-          "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/SourceStatements.lean",
-          "fqn": "Qatlib.Papers.ThirdOrderEnt26.SourceStatements.reduction_moment_exact",
-          "note": "The paper proof modules establish the entire versioned proposition of\nEqs. (2.1)-(2.2). The scope of this contribution is limited by the paper-level boundary; it is not a claim of full paper coverage."
+          "fqn": "Qatlib.Papers.ThirdOrderEnt26.BipartiteTrace.isSeparable_partialTransposeRef",
+          "coverage": "full",
+          "note": "Preserved: partial transposition preserves separability."
         },
         {
-          "coverage": "partial_support",
-          "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/SourceStatements.lean",
-          "fqn": "Qatlib.Papers.ThirdOrderEnt26.SourceStatements.symmetrized_witness_exact",
-          "note": "The paper proof modules establish the entire versioned proposition of\nEqs. (3.11)-(3.13). The scope of this contribution is limited by the paper-level boundary; it is not a claim of full paper coverage."
+          "fqn": "Qatlib.Papers.ThirdOrderEnt26.BipartiteTrace.reductionA_posSemidef",
+          "coverage": "full",
+          "note": "Preserved Eq. (2.1): R_A(ρ) = ρ_A ⊗ I_B − ρ ⪰ 0 on separable ρ."
         },
         {
-          "coverage": "partial_support",
-          "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/SourceStatements.lean",
+          "fqn": "Qatlib.Papers.ThirdOrderEnt26.BipartiteTrace.reductionB_posSemidef",
+          "coverage": "full",
+          "note": "Preserved Eq. (2.1): R_B(ρ) = I_A ⊗ ρ_B − ρ ⪰ 0 on separable ρ."
+        },
+        {
+          "fqn": "Qatlib.Papers.ThirdOrderEnt26.MomentWitness.momentMatrixGen_posSemidef",
+          "coverage": "full",
+          "note": "Preserved Eq. (2.2): M(ρ, R) ⪰ 0 whenever R ⪰ 0."
+        },
+        {
+          "fqn": "Qatlib.Papers.ThirdOrderEnt26.MomentWitness.not_isSeparable_maxEntState",
+          "coverage": "full",
+          "note": "Preserved: witness certifies |Φ_d⟩ entangled for all d ≥ 2."
+        },
+        {
+          "fqn": "Qatlib.Papers.ThirdOrderEnt26.MomentWitness.quadraticForm_momentMatrixGen",
+          "coverage": "full",
+          "note": "Preserved Eq. (2.2): exact quadratic form aᵀ M(ρ, R) a = Tr[(∑ a_i V_i)² R]."
+        },
+        {
+          "fqn": "Qatlib.Papers.ThirdOrderEnt26.MomentWitness.separable_symMomentMatrixA_posSemidef",
+          "coverage": "full",
+          "note": "Preserved Eq. (3.11): M̄_A(ρ) ⪰ 0 on separable states."
+        },
+        {
+          "fqn": "Qatlib.Papers.ThirdOrderEnt26.MomentWitness.separable_symMomentMatrixB_posSemidef",
+          "coverage": "full",
+          "note": "Preserved Eq. (3.11): M̄_B(ρ) ⪰ 0 on separable states."
+        },
+        {
+          "fqn": "Qatlib.Papers.ThirdOrderEnt26.MomentWitness.symMomentMatrixA_maxEnt_apply33",
+          "coverage": "full",
+          "note": "Preserved: exact (3,3) entry 1/d − 1/2 − 1/(2d²) on |Φ_d⟩."
+        },
+        {
           "fqn": "Qatlib.Papers.ThirdOrderEnt26.SourceStatements.max_ent_benchmark_exact",
-          "note": "The paper proof modules establish the entire versioned proposition of the\nApp. B benchmark. The scope of this contribution is limited by the paper-level boundary; it is not a claim of full paper coverage."
+          "coverage": "full",
+          "note": "Preserved packaged maximally entangled benchmark theorem."
+        },
+        {
+          "fqn": "Qatlib.Papers.ThirdOrderEnt26.SourceStatements.reduction_moment_exact",
+          "coverage": "full",
+          "note": "Preserved packaged Eqs. (2.1)–(2.2) theorem."
+        },
+        {
+          "fqn": "Qatlib.Papers.ThirdOrderEnt26.SourceStatements.symmetrized_witness_exact",
+          "coverage": "full",
+          "note": "Preserved packaged Eqs. (3.11)–(3.13) witness theorem."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.biasedTwoQubitState_trace_and_inv",
+          "coverage": "full",
+          "note": "Eq. (5.6): unit trace and all 9 exact invariants of biased two-qubit state ρ_{x,p}."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.biasedTwoQubit_affine_superiority_and_asymmetry",
+          "coverage": "full",
+          "note": "Sec. V.A: strict superiority of affine 4×4 witness over 2nd-order purity and homogeneous 3×3 block, plus x ↔ 1 − x asymmetry."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.biasedTwoQubit_certified_entangled",
+          "coverage": "full",
+          "note": "Eq. (5.6): full-range certification E(ρ_{x,p}) < 0 for all x ∈ (0,1), p ∈ (1/2, 1] including degenerate curves and p = 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.biasedTwoQubit_det_exact",
+          "coverage": "full",
+          "note": "Eq. (5.6): exact closed-form 4×4 determinant of M̄_A(ρ_{x,p})."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.invVec_maxEntRectState",
+          "coverage": "full",
+          "note": "App. B Eq. (B1): exact all-9 local invariants of rectangular |Φ_{d_A, d_B}⟩."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.isotropicState_marginals",
+          "coverage": "full",
+          "note": "Eq. (5.2): maximally mixed marginals trA = trB = (1/d) I."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.isotropicState_moment_matrix_schur",
+          "coverage": "full",
+          "note": "App. B Eqs. (B10)–(B12): exact rank-2 Schur decomposition of M̄_A(ρ_iso) and symmetry M̄_B^{(1↔2)} = M̄_A."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.isotropicState_trace",
+          "coverage": "full",
+          "note": "Eq. (5.2): unit trace of isotropic state ρ_iso(d, p)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.isotropic_exact_threshold_and_comparisons",
+          "coverage": "full",
+          "note": "Eq. (5.5) & Eqs. (B13)–(B15): exact iff threshold p_3rd(d), strict ordering p_PPT < p_3rd < p_purity for d ≥ 3, p_3rd(3) ∈ (0.4605, 0.4606) < 10^{-1/3}, and Filter.Tendsto d·p_3rd(d) → 2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.maxEntRect_exact_minEig_and_asymptotics",
+          "coverage": "equivalent",
+          "note": "Repaired Eq. (5.1) & Eqs. (B7)–(B9) (fixing e003): λ_min(M̄_B) = E(|Φ_{d_A, d_B}⟩) = λ_-(d_A) < 0, d = 2 value (11 - √265)/16 ∈ (-0.3300, -0.3299), and limit → -1/2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.maxEntRect_loewner_and_rank2",
+          "coverage": "equivalent",
+          "note": "Repaired App. B Eqs. (B3)–(B6) (fixing e003): exact Loewner order M̄_A - M̄_B^{(1↔2)} = (d_B - d_A) u₀ u₀ᵀ ⪰ 0 and exact rank-2 form of M̄_B."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.chebyshev_observed_certificate_eq427",
+          "coverage": "equivalent",
+          "note": "Eq. (4.27): observed-data false-positive guarantee P(Ễ ≤ -τ) ≤ (2/5)δ ≤ δ for N_tot ≥ 15/(2 δ τ²), validated via sharp Eq. (D2)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.chebyshev_sample_complexity_eq426",
+          "coverage": "full",
+          "note": "Eq. (4.26): dimension-independent Chebyshev guarantee N_tot = 3 N_U ≥ 15/(ε² δ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.exists_unit_l2Norm10_eq_opNorm10",
+          "coverage": "full",
+          "note": "Tightness of the spectral operator norm C_α = ‖B_{α,d}‖_op."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_chebyshev_l2",
+          "coverage": "full",
+          "note": "Eq. (4.25): Chebyshev tail P(‖Ŷ - Y‖₂ ≥ ε) ≤ 1/(N_U ε²) ≤ 5/(N_U ε²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_err_bounded_diff",
+          "coverage": "full",
+          "note": "App. D: exact per-setting McDiarmid bounded-difference constant c_s = √2 / N_U."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_expect_l2_le_inv_sqrt",
+          "coverage": "full",
+          "note": "App. D: Jensen mean-error bound E[‖Ŷ - Y‖₂] ≤ 1/√N_U."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_mcdiarmid_tail",
+          "coverage": "full",
+          "note": "App. D: exponential McDiarmid tail P(‖Ŷ - Y‖₂ ≥ 1/√N_U + t) ≤ exp(-N_U t²) via Qatlib's finite_product_bounded_differences_tail."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_mse_bounds",
+          "coverage": "full",
+          "note": "Eq. (4.24) & Eq. (D2): exact trace-covariance MSE identity and bounds E[‖Ŷ - Y‖₂²] ≤ 1/N_U ≤ 5/N_U."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.lamMinusMaxEnt_bounds",
+          "coverage": "full",
+          "note": "Eq. (5.1)/(B7): exact bounds -1/2 < λ_-(d) < 0 for all d ≥ 2."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.law_of_total_variance_singleSetting",
+          "coverage": "full",
+          "note": "Eqs. (4.14)–(4.21): exact Law of Total Variance for the hierarchical single-setting distribution."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.lipConstA_ge_entry99",
+          "coverage": "full",
+          "note": "Exact deterministic lower bound C_A(d_A, d_B) ≥ (d_A² + 1)(d_B - 1)²/4 > 0."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.lipConstB_ge_entry99",
+          "coverage": "full",
+          "note": "Exact deterministic lower bound C_B(d_A, d_B) ≥ (d_B² + 1)(d_A - 1)²/4 > 0."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.mcdiarmid_observed_certificate_eq431",
+          "coverage": "full",
+          "note": "Eq. (4.31): observed-data McDiarmid false-positive guarantee P(Ễ ≤ -τ) ≤ δ on all separable states."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.mcdiarmid_sample_complexity_eq430",
+          "coverage": "full",
+          "note": "Eq. (4.30): dimension-independent McDiarmid guarantee N_tot = 3 N_U ≥ (3/ε²)(1 + √ln(1/δ))²."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.minEig4_weyl_hs",
+          "coverage": "full",
+          "note": "Weyl spectral perturbation |λ_min(A) - λ_min(B)| ≤ ‖A - B‖_HS."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE_eq_on_haar",
+          "coverage": "restricted",
+          "note": "Eq. (4.6): exact identification of normCertificateE on ensembleClassProb with normalized E(ρ) under HasLocalHaar3rdMoments."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE_lipschitz",
+          "coverage": "full",
+          "note": "Eq. (4.6): 1-Lipschitz stability |Ẽ(Y₁) - Ẽ(Y₂)| ≤ ‖Y₁ - Y₂‖₂."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE_sign_preserving",
+          "coverage": "full",
+          "note": "Eqs. (4.5)–(4.6): exact sign preservation (Ẽ < 0 ↔ E < 0 and Ẽ ≥ 0 ↔ E ≥ 0)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normReconMatrixA_hs_lipschitz",
+          "coverage": "full",
+          "note": "Eq. (4.5): 1-Lipschitz Hilbert–Schmidt stability ‖M̃_A(Y₁) - M̃_A(Y₂)‖_HS ≤ ‖Y₁ - Y₂‖₂."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normReconMatrixB_hs_lipschitz",
+          "coverage": "full",
+          "note": "Eq. (4.5): 1-Lipschitz Hilbert–Schmidt stability ‖M̃_B(Y₁) - M̃_B(Y₂)‖_HS ≤ ‖Y₁ - Y₂‖₂."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.opNorm10_mulVec_le",
+          "coverage": "full",
+          "note": "Eq. (4.4): exact spectral operator-norm bound ‖B v‖₂ ≤ ‖B‖_op ‖v‖₂."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.popoviciu_unit_interval",
+          "coverage": "full",
+          "note": "App. C Prop. 1 (Eqs. (C1)–(C3)): Var(f) ≤ E[f](1-E[f]) ≤ 1/4 with exact iff equality characterization."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.simplex_sum_variance_le_one",
+          "coverage": "full",
+          "note": "App. D Eq. (D2): sharp simplex sum-of-variances bound ∑_μ Var(Z_μ) ≤ 1 - ∑_μ E[Z_μ]² ≤ 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.svec4_l2Norm_eq_hsNorm",
+          "coverage": "full",
+          "note": "Exact Hilbert–Schmidt isometry ‖svec(M)‖₂ = ‖M‖_HS."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.B_map_A_entry99",
+          "coverage": "full",
+          "note": "App. A Eq. (A13): exact entry (9,9) of B_{A,d} = -(d_A² + 1)(d_B - 1)² / 4."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.B_map_B_entry99",
+          "coverage": "full",
+          "note": "App. A Eq. (A13): exact entry (9,9) of B_{B,d} = -(d_B² + 1)(d_A - 1)² / 4."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.K_mul_M_true_eq_P_fwd",
+          "coverage": "equivalent",
+          "note": "Repaired Eq. (3.7) (fixing e001): exact forward factorization K * M_true = P_fwd using true class cardinalities."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.L_Kinv_apply",
+          "coverage": "equivalent",
+          "note": "Repaired Eq. (3.8) & App. A Eq. (A12): explicit 9×10 linear map L K⁻¹ = projP · W_inv reconstructing invVec ρ from Y."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.P_fwd_mul_W_inv",
+          "coverage": "equivalent",
+          "note": "Repaired Eq. (3.8) & App. A Eq. (A12) (fixing e001): exact pole-free right inverse P_fwd * W_inv = 1 valid for all d_A, d_B ≥ 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.W_inv_mul_P_fwd",
+          "coverage": "equivalent",
+          "note": "Repaired Eq. (3.8) & App. A Eq. (A12) (fixing e001): exact pole-free left inverse W_inv * P_fwd = 1 valid for all d_A, d_B ≥ 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.certificateE_soundness",
+          "coverage": "full",
+          "note": "Eq. (3.13): E(ρ) = min(λ_min M̄_A(ρ), λ_min M̄_B(ρ)) ≥ 0 on separable ρ, so E(ρ) < 0 certifies entanglement."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.condClassProb_in_simplex",
+          "coverage": "full",
+          "note": "Setting-conditioned 10-class probability vector lies in the probability simplex Δ_9."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.cubic_moment_x9_local_obstruction",
+          "coverage": "full",
+          "note": "Eqs. (3.9)–(3.10): exact local indistinguishability obstruction proving Tr(ρ³) cannot be separated from Tr((ρ^{T_A})³) by local 3-designs."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst_unbiased",
+          "coverage": "full",
+          "note": "Eq. (3.5): exact unconditional unbiasedness of globalEst over independent settings for all N_U ≥ 1, N_S ≥ 3."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localBornProb_nonneg",
+          "coverage": "full",
+          "note": "Eq. (3.2): local computational-basis Born probabilities are nonnegative."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localBornProb_sum_one",
+          "coverage": "full",
+          "note": "Eq. (3.2): local computational-basis Born probabilities sum to 1."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localUnitary_unitary",
+          "coverage": "full",
+          "note": "Eq. (3.1): Kronecker product U_A ⊗ U_B of local unitaries is unitary."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.local_third_order_reconstruction",
+          "coverage": "restricted",
+          "note": "Repaired Eqs. (3.6)–(3.8): end-to-end unbiased local 3-design reconstruction of invVec ρ from single-copy shots under explicit finite local 3-design moment contract HasLocalHaar3rdMoments."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.minEig4_nonneg_iff_posSemidef",
+          "coverage": "full",
+          "note": "Exact equivalence λ_min(M) ≥ 0 ↔ M ⪰ 0 for real symmetric 4×4 matrices."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.momentMatrixA_entries_eq_inv",
+          "coverage": "full",
+          "note": "Exact invariant representation of all 16 entries of M_A(ρ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.momentMatrixB_entries_eq_inv",
+          "coverage": "full",
+          "note": "Exact invariant representation of all 16 entries of M_B(ρ)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.projP_mulVec_fullInvVec",
+          "coverage": "full",
+          "note": "Exact projection from 10-invariant vector fullInvVec ρ to 9-invariant vector invVec ρ (merging x_9 + x_10 = x_S)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst_cond_unbiased",
+          "coverage": "full",
+          "note": "Eqs. (3.3)–(3.4): exact conditional unbiasedness of settingEst for all N_S ≥ 3."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst_in_simplex",
+          "coverage": "full",
+          "note": "Eq. (3.4): per-setting 3-shot U-statistic estimator lies in the probability simplex Δ_9."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.sum_trueClassCard",
+          "coverage": "full",
+          "note": "Exact 10-class partition of outcome triples summing to d_A³ d_B³."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.svec4_symMatrixA_eq",
+          "coverage": "full",
+          "note": "Eq. (4.2) & App. A Eqs. (A1)–(A11): exact explicit affine vectorization svec(M̄_A) = A_{M̄_A} x + b_A."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.svec4_symMatrixB_eq",
+          "coverage": "full",
+          "note": "Eq. (4.2) & App. A Eqs. (A1)–(A11): exact explicit affine vectorization svec(M̄_B) = A_{M̄_B} x + b_B."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.symMomentMatrixA_eq_invMatrix",
+          "coverage": "full",
+          "note": "Eq. (3.12): exact closed-form M̄_A(ρ) in terms of the 9 local invariants invVec ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.symMomentMatrixB_reindexed_eq_invMatrix",
+          "coverage": "full",
+          "note": "Eq. (3.12): exact closed-form reindexed M̄_B(ρ) in terms of invVec ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.trace_permOp3_mul_tensor3",
+          "coverage": "full",
+          "note": "Exact Weingarten 3-copy permutation trace identity linking Tr((W_{πA} ⊗ W_{πB}) ρ^{⊗3}) to fullInvVec ρ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.twoQubit_maxEnt_pole_free_reconstruction",
+          "coverage": "equivalent",
+          "note": "Repaired qubit d = 2 witness (fixing e001 pole): exact pole-free reconstruction on two-qubit Bell state |Φ_2⟩."
         }
-      ],
-      "rank": "C",
-      "target": "Project the reduction criterion R_A = rho_A (x) I_B - rho and R_B = I_A (x) rho_B - rho onto the four-dimensional local operator subspace {I, rho_A (x) I_B, I_A (x) rho_B, rho}, giving 4x4 moment matrices whose partial-transpose symmetrization is positive semidefinite on separable states; the minimum eigenvalue defines the entanglement certificate E(rho). The entries are degree-three polynomials in local invariants reconstructed by Weingarten calculus over ten index-equality classes."
+      ]
+    },
+    "asymptotic": {
+      "rank": "B",
+      "target": "Dimension-independent certification shot scaling at fixed normalized tolerance and confidence, with the dimension dependence of the PPT-tomography comparison discussed in Sections IV–VI.",
+      "boundary": "Claim c007 is graded substantial (B): at fixed normalized tolerance ε and failure probability δ, both Chebyshev (N_tot ≥ 15/(ε² δ), Eq. (4.26)) and McDiarmid (N_tot ≥ (3/ε²)(1 + √ln(1/δ))², Eq. (4.30)) sample-complexity guarantees are proved dimension-independently in Lean 4 (along with observed-data guarantees Eqs. (4.27) and (4.31) and sharp simplex variance Eq. (D2)). However, confirmed Erratum e002 refutes the paper's unnormalized dimension-scaling claim Eq. (4.29) (O(d²) beating O(d⁴) PPT tomography): because lipConstA_ge_entry99 proves C_A(d,d) ≥ (d² + 1)(d - 1)²/4 = Ω(d⁴), the required normalized-margin sample budget on |Φ_d⟩ scales as Ω(d⁸), strictly worse than d⁴ for all d ≥ 3 (erratum_e002_eq429_asymptotic_and_ppt_comparison_refutation).",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.chebyshev_sample_complexity_eq426",
+          "coverage": "full",
+          "note": "Eq. (4.26): dimension-independent Chebyshev scaling N_tot = 3 N_U ≥ 15/(ε² δ) at fixed normalized tolerance ε."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_mse_bounds",
+          "coverage": "full",
+          "note": "Eq. (4.24) & Eq. (D2): dimension-independent MSE bound ≤ 1/N_U ≤ 5/N_U."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.lipConstA_ge_entry99",
+          "coverage": "full",
+          "note": "Exact Ω(d⁴) lower bound C_A(d_A, d_B) ≥ (d_A² + 1)(d_B - 1)²/4 quantifying the normalization cost as dimension grows."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.mcdiarmid_sample_complexity_eq430",
+          "coverage": "full",
+          "note": "Eq. (4.30): dimension-independent McDiarmid scaling N_tot = 3 N_U ≥ (3/ε²)(1 + √ln(1/δ))² at fixed normalized tolerance ε."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Local randomized measurement protocol: Haar-random local unitary settings followed by fixed-basis projective readout, with setting-conditioned i.i.d. shots, and tomography-free reconstruction of the third-order local invariant vector from the ten outcome index-equality classes.",
+      "boundary": "Claim c004 is graded substantial (B): the single-copy local unitary evolution U_A ⊗ U_B (localUnitary_unitary), computational-basis projective Born distribution (localBornProb_nonneg, localBornProb_sum_one), setting-conditioned i.i.d. shot sampling (iidLaw, singleSettingLaw, globalExpLaw), exact 10-class index-equality partition (sum_trueClassCard), simplex-valued U-statistic estimators and unbiasedness (settingEst_in_simplex, settingEst_cond_unbiased, globalEst_unbiased), and 3-copy Weingarten permutation trace identity (trace_permOp3_mul_tensor3) are proved unconditionally for all local dimensions d_A, d_B ≥ 1 and shot counts N_S ≥ 3, N_U ≥ 1. Continuous Haar measure integration over U(d_A) × U(d_B) is abstracted via the finite local 3-design moment contract HasLocalHaar3rdMoments in local_third_order_reconstruction.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst_unbiased",
+          "coverage": "full",
+          "note": "Eq. (3.5): exact unconditional unbiasedness across independent local unitary settings."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localBornProb_nonneg",
+          "coverage": "full",
+          "note": "Eq. (3.2): computational-basis projective Born probabilities are nonnegative."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localBornProb_sum_one",
+          "coverage": "full",
+          "note": "Eq. (3.2): computational-basis projective Born probabilities form a valid probability distribution."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localUnitary_unitary",
+          "coverage": "full",
+          "note": "Eq. (3.1): local unitary circuit U_A ⊗ U_B is unitary."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.local_third_order_reconstruction",
+          "coverage": "restricted",
+          "note": "Eqs. (3.6)–(3.8): tomography-free invariant reconstruction from the 10 outcome classes under HasLocalHaar3rdMoments."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst_cond_unbiased",
+          "coverage": "full",
+          "note": "Eqs. (3.3)–(3.4): exact conditional unbiasedness of setting-conditioned i.i.d. shots for all N_S ≥ 3."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst_in_simplex",
+          "coverage": "full",
+          "note": "Eq. (3.4): per-setting 3-shot empirical class frequency estimator lies in Δ_9."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.sum_trueClassCard",
+          "coverage": "full",
+          "note": "Exact 10-class outcome-triple partition covering all d_A³ d_B³ computational triples."
+        }
+      ]
     },
     "resource": {
-      "boundary": "No dimension-independent Chebyshev/McDiarmid finite-sample sign-certification bound.",
-      "rank": "D",
-      "target": "Dimension-independent finite-sample sign-certification guarantees: the Chebyshev-type bound N_tot >= 15/(eps^2 delta) and the McDiarmid-type bound N_tot >= (3/eps^2)(1 + sqrt(ln(1/delta)))^2, in contrast with the quadratic dimension factor of PPT certification via tomography."
+      "rank": "B",
+      "target": "Dimension-independent finite-sample sign-certification guarantees: the Chebyshev-type bound N_tot >= 15/(eps^2 delta) and the McDiarmid-type bound N_tot >= (3/eps^2)(1 + sqrt(ln(1/delta)))^2, in contrast with the quadratic dimension factor of PPT certification via tomography.",
+      "boundary": "Claim c007 is graded substantial (B): both explicit finite-sample shot budgets at N_S = 3 shots per setting — Chebyshev N_tot = 3 N_U ≥ 15/(ε² δ) (Eq. (4.26)), observed-data Chebyshev N_tot ≥ 15/(2 δ τ²) (Eq. (4.27), validated with factor 2/5 via Eq. (D2)), McDiarmid N_tot ≥ (3/ε²)(1 + √ln(1/δ))² (Eq. (4.30)), and observed-data McDiarmid N_tot ≥ (3/τ²)(1 + √ln(1/δ))² (Eq. (4.31)) — are proved rigorously in Lean 4 at fixed normalized tolerance ε or threshold τ. However, confirmed Erratum e002 refutes the paper's unnormalized resource advantage claim over O(d⁴) PPT tomography (Sec. IV Eq. (4.29)), showing that the exact normalization factor C_A(d,d) ≥ (d² + 1)(d - 1)²/4 forces Ω(d⁸) shots on |Φ_d⟩, strictly larger than d⁴ for all d ≥ 3.",
+      "covered_by": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.chebyshev_observed_certificate_eq427",
+          "coverage": "equivalent",
+          "note": "Eq. (4.27): explicit observed-data shot budget N_tot ≥ 15/(2 δ τ²) for false-positive rate ≤ (2/5)δ ≤ δ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.chebyshev_sample_complexity_eq426",
+          "coverage": "full",
+          "note": "Eq. (4.26): explicit shot budget N_tot = 3 N_U ≥ 15/(ε² δ) for P(|Ễ - Ẽ| ≥ ε) ≤ δ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_mcdiarmid_tail",
+          "coverage": "full",
+          "note": "App. D: exact finite-setting exponential concentration P(‖Ŷ - Y‖₂ ≥ 1/√N_U + t) ≤ exp(-N_U t²)."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.mcdiarmid_observed_certificate_eq431",
+          "coverage": "full",
+          "note": "Eq. (4.31): explicit observed-data McDiarmid shot budget N_tot ≥ (3/τ²)(1 + √ln(1/δ))² for false-positive rate ≤ δ."
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.mcdiarmid_sample_complexity_eq430",
+          "coverage": "full",
+          "note": "Eq. (4.30): explicit shot budget N_tot = 3 N_U ≥ (3/ε²)(1 + √ln(1/δ))² for P(|Ễ - Ẽ| ≥ ε) ≤ δ."
+        }
+      ]
     }
   },
   "coverage_review": {
-    "library_commit": "0ae9afdef24c4066f776192bf2fecfd6312feefd",
-    "status": "reviewed"
+    "status": "reviewed",
+    "library_commit": "4e5daf29addea9a31c18bd50520ff3fa8180a112"
   },
   "doi": "10.48550/arXiv.2604.13165",
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c005",
+        "c010"
+      ],
+      "classification": "counterexample",
+      "summary": "Two algebraic defects affect the 10-class Weingarten reconstruction in Sec. III and Appendix A of arXiv:2604.13165v2: (1) In Sec. III Eq. (3.5) / Appendix A Eq. (A12), the printed class cardinalities |Ω_μ| fail to partition the d_A³ d_B³ outcome triples (their sum is strictly less than d_A³ d_B³ for all d_A, d_B ≥ 2; at d_A = d_B = 2, the printed counts sum to 36 ≠ 64 = 2⁶, omitting permutations of the asymmetric match patterns). (2) In Appendix A Eq. (A12), the printed 10×10 Weingarten inversion matrix R(d_A, d_B) has a spurious pole at d = 2 (factor 1/(d - 2) from an uncancelled 3-cycle denominator) and fails R(d_A, d_B) M_true(d_A, d_B) = I even for d ≥ 3 (e.g., at d_A = d_B = 3, entry (2, 0) equals -1/12 ≠ 0 and entry (0, 0) fails to equal 1). In reality, the exact local 3-design forward matrix P_fwd = K M_true is invertible with a pole-free closed-form inverse W_inv valid for ALL local dimensions d_A, d_B ≥ 1, including qubits d = 2, proved separately in W_inv_mul_P_fwd, P_fwd_mul_W_inv, K_mul_M_true_eq_P_fwd, local_third_order_reconstruction, and twoQubit_maxEnt_pole_free_reconstruction.",
+      "source": {
+        "locator": "arXiv:2604.13165v2 PDF p. 3 Sec. III Eq. (3.5), p. 4 Eq. (3.8), and pp. 10–11 App. A Eq. (A12).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2604.13165v2",
+          "https://arxiv.org/pdf/2604.13165v2#page=3",
+          "https://arxiv.org/pdf/2604.13165v2#page=4",
+          "https://arxiv.org/pdf/2604.13165v2#page=10",
+          "https://arxiv.org/pdf/2604.13165v2#page=11"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2604.13165v2: erratum_e001_class_cardinalities_sum_refutation proves that the printed class cardinalities sum to 36 ≠ 64 at d_A = d_B = 2 (and strictly less than d_A³ d_B³ for all d_A, d_B ≥ 2), while trueClassCard sums identically to d_A³ d_B³ (sum_trueClassCard); erratum_e001_appA_R_matrix_refutation refutes the printed Appendix A Eq. (A12) matrix R at d_A = d_B = 3 (showing (R M_true)_{2,0} = -1/12 ≠ 0) and records its d = 2 pole, whereas W_inv_mul_P_fwd proves the repaired pole-free inverse W_inv * P_fwd = 1 for all d_A, d_B ≥ 1."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.erratum_e001_class_cardinalities_sum_refutation",
+          "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/LocalWeingartenAndReconstruction.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.erratum_e001_appA_R_matrix_refutation",
+          "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/LocalWeingartenAndReconstruction.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c006",
+        "c007",
+        "c008"
+      ],
+      "classification": "counterexample",
+      "summary": "In Sec. IV Eq. (4.29) (pp. 7–8) and the PPT-tomography comparison, arXiv:2604.13165v2 approximates the deterministic Lipschitz constant C_α(d_A, d_B) = ‖B_{α,d}‖_op by the largest eigenvalue λ_+(M̄(|Φ_d⟩)) = O(d), inferring a normalized signal |Ẽ(|Φ_d⟩)| ≈ |λ_-| / λ_+ = Θ(1/d) and an unnormalized sample complexity scaling N_tot = O(d²) purportedly beating full-tomography PPT certification O(d⁴). In reality, entry (9, 9) of the exact reconstruction matrix B_{A,d} equals -(d_A² + 1)(d_B - 1)² / 4, so for equal dimensions d_A = d_B = d, C_A(d, d) ≥ (d² + 1)(d - 1)² / 4 = Ω(d⁴), which ALREADY exceeds λ_+(d) at d = 3 (C_A(3, 3) ≥ 10 > 3.2 > λ_+(3)) and grows as Ω(d⁴) rather than O(d) (C_A(d, d) / λ_+(d) → ∞). Consequently, at fixed unnormalized gap |E(|Φ_d⟩)| → 1/2, the normalized margin satisfies |Ẽ(|Φ_d⟩)| = |E| / C_A(d, d) = O(d⁻⁴), forcing the McDiarmid/Chebyshev shot budget N_tot ≥ 3 / |Ẽ|² to scale as Ω(d⁸) — strictly WORSE than O(d⁴) PPT tomography for all d ≥ 3. By contrast, the fixed-normalized-tolerance Chebyshev Eq. (4.26) and McDiarmid Eq. (4.30) bounds ARE exact and dimension-independent, proved separately in chebyshev_sample_complexity_eq426 and mcdiarmid_sample_complexity_eq430.",
+      "source": {
+        "locator": "arXiv:2604.13165v2 PDF pp. 7–8, Sec. IV Eq. (4.29) and surrounding discussion comparing with PPT tomography O(d⁴).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2604.13165v2",
+          "https://arxiv.org/pdf/2604.13165v2#page=7",
+          "https://arxiv.org/pdf/2604.13165v2#page=8"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2604.13165v2: B_map_A_entry99 and lipConstA_ge_entry99 prove C_A(d, d) ≥ (d² + 1)(d - 1)² / 4 for all d; erratum_e002_lip_vs_lamPlus_d3_refutation proves at d = 3 that lamPlusMaxEnt 3 < 3.2 < 10 ≤ lipConstA 3 3; erratum_e002_eq429_asymptotic_and_ppt_comparison_refutation proves for all d ≥ 3 that lipConstA d d > lamPlusMaxEnt d, that lipConstA d d / lamPlusMaxEnt d → ∞ as d → ∞, and that the required normalized-margin budget 3 / (|λ_-(d)| / C_A(d, d))² ≥ 12 (C_A(d, d))² ≥ (3/4)(d² + 1)²(d - 1)⁴ grows as Ω(d⁸) and strictly exceeds d⁴ for every d ≥ 3."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.erratum_e002_lip_vs_lamPlus_d3_refutation",
+          "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/FiniteSampleCertification.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.erratum_e002_eq429_asymptotic_and_ppt_comparison_refutation",
+          "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/FiniteSampleCertification.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c008"
+      ],
+      "classification": "counterexample",
+      "summary": "In Appendix B Eqs. (B3)–(B6) (pp. 11–12) and Sec. V Eq. (5.1) (p. 8) for rectangular maximally entangled states |Φ_{d_A, d_B}⟩ with d_A < d_B, arXiv:2604.13165v2 swaps the roles of M̄_A and M̄_B: it claims M̄_A ⪯ M̄_B and assigns the exact rank-2 matrix and closed-form minimal eigenvalue λ_-(d_A) = (d_A - 1)(2 d_A² - d_A + 5 - √s) / (4 d_A²) to M̄_A. In reality, M̄_A(|Φ_{d_A, d_B}⟩) has (0,0)-entry d_B - 1 whereas M̄_B has (0,0)-entry d_A - 1, and their exact difference is M̄_A - M̄_B^{(1↔2)} = (d_B - d_A) u₀ u₀ᵀ ⪰ 0 with u₀ = (1, 1/d_A, 0, 0), reversing the Loewner order to M̄_A ⪰ M̄_B. Therefore M̄_B (not M̄_A) realizes the exact Eq. (B6) rank-2 form and minimal eigenvalue λ_min(M̄_B) = λ_-(d_A) = E(|Φ_{d_A, d_B}⟩), while λ_min(M̄_A) is STRICTLY LARGER for d_A < d_B (at d_A = 2, d_B = 3: M̄_A(0,0) = 2 ≠ 1 = M̄_B(0,0) and λ_-(2) = (11 - √265)/16 < -0.3299 < -0.3 ≤ λ_min(M̄_A)). The repaired Loewner order, exact rank-2 decomposition of M̄_B, and certificate value E(|Φ_{d_A, d_B}⟩) = λ_-(d_A) are proved separately in maxEntRect_loewner_and_rank2 and maxEntRect_exact_minEig_and_asymptotics.",
+      "source": {
+        "locator": "arXiv:2604.13165v2 PDF p. 8 Sec. V Eq. (5.1) and pp. 11–12 App. B Eqs. (B3)–(B7).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2604.13165v2",
+          "https://arxiv.org/pdf/2604.13165v2#page=8",
+          "https://arxiv.org/pdf/2604.13165v2#page=11",
+          "https://arxiv.org/pdf/2604.13165v2#page=12"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 2604.13165v2: erratum_e003_unequal_dim_MA_swap_refutation proves on |Φ_{2,3}⟩ (d_A = 2 < 3 = d_B) that symMomentMatrixA ρ 0 0 = 2, (symMomentMatrixB ρ).submatrix swap12 swap12 0 0 = 1, minEig4 (symMomentMatrixB_isHermitian ρ) = lamMinusMaxEnt 2, and strictly lamMinusMaxEnt 2 < -0.3299 < -3/10 ≤ minEig4 (symMomentMatrixA_isHermitian ρ) (via an explicit rational LDLᵀ sum-of-squares certificate for M̄_A + (3/10)I)."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.erratum_e003_unequal_dim_MA_swap_refutation",
+          "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/BenchmarksAndThresholds.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "id": "ThirdOrderEnt26",
   "relations": [
     {
@@ -921,6 +1466,66 @@
       "id": "s043",
       "scope": "Auxiliary public theorem for the indicated finite algebraic model, with the exact parameters and hypotheses in the compiled declaration. This is not independently asserted as a paper result.",
       "statement": "The partial trace over the second factor preserves the full trace."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/LocalWeingartenAndReconstruction.lean — fin4Vec/fin9Vec/fin10Vec accessors",
+        "note": "Supporting finite-vector component evaluation lemmas used across the third-order Weingarten and benchmark modules; not asserted as separate paper claims."
+      },
+      "id": "s044",
+      "scope": "Auxiliary `@[simp]` coordinate evaluation lemmas for the polymorphic `Fin 4`, `Fin 9`, and `Fin 10` vector builders.",
+      "statement": "Explicit coordinate-evaluation equations for `fin4Vec`, `fin9Vec`, and `fin10Vec` on numerals and `Fin.mk` indices."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/LocalWeingartenAndReconstruction.lean — partial-transpose trace, combinatorial triple, and svec4 linearity helpers",
+        "note": "Supporting algebraic and combinatorial lemmas for partial-transpose invariance, ordered triple counting, i.i.d. triple expectation, and `svec4` linearity."
+      },
+      "id": "s045",
+      "scope": "Auxiliary public lemmas supporting `symMomentMatrixA/B_eq_invMatrix`, `settingEst_cond_unbiased`, and `svec4_symMatrixA/B_eq`.",
+      "statement": "Partial-transpose trace/marginal identities, ordered-triple cardinality `NS(NS-1)(NS-2)`, local pattern cardinality `card_localPattern`, i.i.d. triple product expectation, and linearity of `svec4`."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/FiniteSampleCertification.lean — Euclidean, Hilbert–Schmidt, Rayleigh, and operator-norm helpers",
+        "note": "Supporting finite-dimensional linear-algebra and spectral-norm lemmas for `l2Norm10`, `hsNorm4`, `opNorm10`, `minEig4`, `unSvec4`, and normalized reconstructed matrices."
+      },
+      "id": "s046",
+      "scope": "Auxiliary public lemmas for norms, Rayleigh-quotient spectral attainment, permutation/positive-scalar covariance of `minEig4`, `unSvec4` bijectivity/linearity, and symmetry of reconstructed matrices.",
+      "statement": "Basic nonnegativity, triangle/reverse-triangle, scalar-homogeneity, Rayleigh-quotient, operator-norm entry bound, and `unSvec4`/`svec4` inverse properties in finite dimensions 4 and 10."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/FiniteSampleCertification.lean — finite-distribution Markov, monotonicity, and variance-expansion helpers",
+        "note": "Supporting discrete probability lemmas on `FinDist` underlying the Chebyshev and McDiarmid concentration bounds."
+      },
+      "id": "s047",
+      "scope": "Auxiliary public lemmas for `eventProb_mono`, `finDist_markov`, and `finDist_variance_eq_expect_sq_sub`.",
+      "statement": "Event-probability monotonicity, Markov's inequality, and the second-moment variance expansion `Var(f) = E[f²] - E[f]²` on arbitrary finite distributions `FinDist`."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/BenchmarksAndThresholds.lean — determinant and 3x3 Sylvester criterion helpers",
+        "note": "Supporting real symmetric matrix helpers used to certify negative eigenvalues and strict positive definiteness of 3x3 homogeneous blocks."
+      },
+      "id": "s048",
+      "scope": "Auxiliary public lemmas `not_posSemidef_of_det_neg`, `posDef_fin3_of_leading_minors`, and `det_fin_four`.",
+      "statement": "Negative determinant implies non-PSD for real symmetric matrices; strictly positive leading principal minors imply strict positive definiteness for 3×3 real symmetric matrices; explicit Laplace expansion for 4×4 determinants."
     }
   ],
   "theorem_bindings": [
@@ -1264,6 +1869,992 @@
         "c002"
       ],
       "fqn": "Qatlib.Papers.ThirdOrderEnt26.SourceStatements.symmetrized_witness_exact"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.biasedTwoQubitState_trace_and_inv"
+    },
+    {
+      "claims": [
+        "c003",
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.biasedTwoQubit_affine_superiority_and_asymmetry"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.biasedTwoQubit_certified_entangled"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.biasedTwoQubit_det_exact"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.det_fin_four",
+      "supplemental": "s048"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.erratum_e003_unequal_dim_MA_swap_refutation"
+    },
+    {
+      "claims": [
+        "c003",
+        "c008"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.invVec_maxEntRectState"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.isotropicState_marginals"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.isotropicState_moment_matrix_schur"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.isotropicState_trace"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.isotropic_exact_threshold_and_comparisons"
+    },
+    {
+      "claims": [
+        "c003",
+        "c008"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.maxEntRectState_trace_and_psd"
+    },
+    {
+      "claims": [
+        "c003",
+        "c008"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.maxEntRectVec_norm"
+    },
+    {
+      "claims": [
+        "c003",
+        "c008"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.maxEntRect_exact_minEig_and_asymptotics"
+    },
+    {
+      "claims": [
+        "c003",
+        "c008"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.maxEntRect_loewner_and_rank2"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.not_posSemidef_of_det_neg",
+      "supplemental": "s048"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.posDef_fin3_of_leading_minors",
+      "supplemental": "s048"
+    },
+    {
+      "claims": [
+        "c003",
+        "c008"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.trA_maxEntRectState"
+    },
+    {
+      "claims": [
+        "c003",
+        "c008"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.trB_maxEntRectState"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.abs_entry_le_opNorm10",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.abs_l2Norm10_sub_le",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.chebyshev_observed_certificate_eq427"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.chebyshev_sample_complexity_eq426"
+    },
+    {
+      "claims": [
+        "c006",
+        "c007",
+        "c008"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.erratum_e002_eq429_asymptotic_and_ppt_comparison_refutation"
+    },
+    {
+      "claims": [
+        "c006",
+        "c007",
+        "c008"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.erratum_e002_lip_vs_lamPlus_d3_refutation"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb_mono",
+      "supplemental": "s047"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.exists_unit_l2Norm10_eq_opNorm10"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.exists_unit_rayleigh_eq_minEig4",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.finDist_markov",
+      "supplemental": "s047"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.finDist_variance_eq_expect_sq_sub",
+      "supplemental": "s047"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_chebyshev_l2"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_err_bounded_diff"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_expect_l2_le_inv_sqrt"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_mcdiarmid_tail"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_mse_bounds"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.hsNorm4_nonneg",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.hsNorm4_sq",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.isHermitian_smul_real",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10_add_le",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10_nonneg",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10_smul",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10_sq",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10_sub_comm",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.lamMinusMaxEnt_bounds"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.law_of_total_variance_singleSetting"
+    },
+    {
+      "claims": [
+        "c006",
+        "c007"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.lipConstA_ge_entry99"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.lipConstA_pos"
+    },
+    {
+      "claims": [
+        "c006",
+        "c007"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.lipConstB_ge_entry99"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.lipConstB_pos"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.mcdiarmid_observed_certificate_eq431"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.mcdiarmid_sample_complexity_eq430"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.minEig4_mul_norm_sq_le",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.minEig4_smul_pos",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.minEig4_submatrix_equiv",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.minEig4_weyl_hs"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE_eq_on_haar"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE_lipschitz"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE_sign_preserving"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normReconMatrixA_hs_lipschitz"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normReconMatrixA_isHermitian",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normReconMatrixB_hs_lipschitz"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normReconMatrixB_isHermitian",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.opNorm10_mulVec_le"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.opNorm10_nonneg",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.opNorm10_sq",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.popoviciu_unit_interval"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.rayleigh_attained_eigenvalue",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.rayleigh_eq_sum_eigenvalues",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.reconMatrixA_isHermitian",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.reconMatrixB_isHermitian",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.simplex_l2_diff_le_sqrt_two"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.simplex_sum_variance_le_one"
+    },
+    {
+      "claims": [
+        "c006",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.svec4_l2Norm_eq_hsNorm"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.svec4_unSvec4",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.transpose_mul_self_eigenvalues_nonneg",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.transpose_mul_self_isHermitian",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.unSvec4_isHermitian",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.unSvec4_smul",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.unSvec4_sub",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.unSvec4_svec4",
+      "supplemental": "s046"
+    },
+    {
+      "claims": [
+        "c006",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.B_map_A_entry99"
+    },
+    {
+      "claims": [
+        "c006",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.B_map_B_entry99"
+    },
+    {
+      "claims": [
+        "c005",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.K_mul_M_true_eq_P_fwd"
+    },
+    {
+      "claims": [
+        "c005",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.L_Kinv_apply"
+    },
+    {
+      "claims": [
+        "c005",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.P_fwd_mul_W_inv"
+    },
+    {
+      "claims": [
+        "c005",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.W_inv_mul_P_fwd"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.card_localPattern",
+      "supplemental": "s045"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.card_orderedTriples",
+      "supplemental": "s045"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.certificateE_soundness"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.condClassProb_in_simplex"
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.cubic_moment_x9_local_obstruction"
+    },
+    {
+      "claims": [
+        "c005",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.erratum_e001_appA_R_matrix_refutation"
+    },
+    {
+      "claims": [
+        "c005",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.erratum_e001_class_cardinalities_sum_refutation"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_0",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_1",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_2",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_3",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_4",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_5",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_6",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_7",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_8",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_9",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_mk0",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_mk1",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_mk2",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_mk3",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_mk4",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_mk5",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_mk6",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_mk7",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_mk8",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin10Vec_mk9",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin4Vec_0",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin4Vec_1",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin4Vec_2",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin4Vec_3",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin4Vec_mk0",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin4Vec_mk1",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin4Vec_mk2",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin4Vec_mk3",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_0",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_1",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_2",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_3",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_4",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_5",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_6",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_7",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_8",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_mk0",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_mk1",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_mk2",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_mk3",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_mk4",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_mk5",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_mk6",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_mk7",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fin9Vec_mk8",
+      "supplemental": "s044"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst_unbiased"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.iidLaw_expect_triple",
+      "supplemental": "s045"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.invVec_partialTransposeRef",
+      "supplemental": "s045"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localBornProb_nonneg"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localBornProb_sum_one"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localUnitary_unitary"
+    },
+    {
+      "claims": [
+        "c004",
+        "c005",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.local_third_order_reconstruction"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.minEig4_nonneg_iff_posSemidef"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.momentMatrixA_entries_eq_inv"
+    },
+    {
+      "claims": [
+        "c001",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.momentMatrixB_entries_eq_inv"
+    },
+    {
+      "claims": [
+        "c005",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.projP_mulVec_fullInvVec"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst_cond_unbiased"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst_in_simplex"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.sum_hClass_eq_one"
+    },
+    {
+      "claims": [
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.sum_trueClassCard"
+    },
+    {
+      "claims": [
+        "c006",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.svec4_norm_sq_eq_hs"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.svec4_smul",
+      "supplemental": "s045"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.svec4_sub",
+      "supplemental": "s045"
+    },
+    {
+      "claims": [
+        "c006",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.svec4_symMatrixA_eq"
+    },
+    {
+      "claims": [
+        "c006",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.svec4_symMatrixB_eq"
+    },
+    {
+      "claims": [
+        "c002",
+        "c005",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.symMomentMatrixA_eq_invMatrix"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.symMomentMatrixA_isHermitian"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.symMomentMatrixB_isHermitian"
+    },
+    {
+      "claims": [
+        "c002",
+        "c005",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.symMomentMatrixB_reindexed_eq_invMatrix"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.trA_partialTransposeRef",
+      "supplemental": "s045"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.trA_sq_partialTransposeRef",
+      "supplemental": "s045"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.trB_partialTransposeRef",
+      "supplemental": "s045"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.trB_sq_partialTransposeRef",
+      "supplemental": "s045"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.trace_kronecker_eq",
+      "supplemental": "s045"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.trace_marg_mul_partialTransposeRef",
+      "supplemental": "s045"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.trace_one_kronecker_mul",
+      "supplemental": "s045"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.trace_partialTransposeRef",
+      "supplemental": "s045"
+    },
+    {
+      "claims": [
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.trace_permOp3_mul_tensor3"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.trace_sq_partialTransposeRef",
+      "supplemental": "s045"
+    },
+    {
+      "claims": [
+        "c005",
+        "c010"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.twoQubit_maxEnt_pole_free_reconstruction"
     }
   ],
   "title": "Finite-size Entanglement Certification via Third-Order Local Randomized Measurements",

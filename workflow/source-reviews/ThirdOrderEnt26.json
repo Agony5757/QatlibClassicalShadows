@@ -1,0 +1,593 @@
+{
+  "paper_id": "ThirdOrderEnt26",
+  "source_sha256": "21a37c50d0353a2c16a672cb0292f137be6e82f116232c8af583a8a57bfea1ba",
+  "library_commit": "4e5daf29addea9a31c18bd50520ff3fa8180a112",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "PDF p. 2, Sec. II, Eqs. (2.1)–(2.2): Positivity of the reduction maps R_A(ρ) = ρ_A ⊗ I_B − ρ and R_B(ρ) = I_A ⊗ ρ_B − ρ on separable states and resulting 4×4 reduction moment matrices M_{A/B}(ρ) with quadratic form aᵀ M_{A/B}(ρ) a = Tr[(∑ a_i V_i)² R_{A/B}(ρ)] ≥ 0": [
+        "c001"
+      ],
+      "PDF p. 4, Sec. III, Eqs. (3.11)–(3.13): Partial-transpose symmetrized third-order moment matrices M̄_{A/B}(ρ) = (M_{A/B}(ρ) + M_{A/B}(ρ^Γ))/2 PSD on separable states and spectral entanglement certificate E(ρ) = min(λ_min M̄_A(ρ), λ_min M̄_B(ρ)) < 0": [
+        "c002"
+      ],
+      "PDF pp. 11–12, App. B, Eqs. (B1)–(B8): Exact maximally entangled state |Φ_d⟩ (3,3)-entry 1/d − 1/2 − 1/(2d²) < 0 for d ≥ 2 certifying entanglement": [
+        "c003"
+      ],
+      "PDF p. 3, Sec. III, Eqs. (3.1)–(3.5): Local randomized measurement protocol with local unitary settings, computational-basis projective Born readout, setting-conditioned i.i.d. outcome shots, 10 index-equality outcome classes, and unbiased setting/global U-statistic class-probability estimators": [
+        "c004"
+      ],
+      "PDF pp. 3–4, Sec. III, Eqs. (3.6)–(3.10): Third-order local invariant vector x = (x_1, …, x_8, x_S), pole-free Weingarten linear reconstruction x = L K⁻¹ Y from the 10-class vector Y, moment-matrix entries as exact polynomials in x, and proof that the global cubic moment x_9 = Tr(ρ³) is the unique local obstruction (with confirmed Erratum e001)": [
+        "c005"
+      ],
+      "PDF p. 5, Sec. IV, Eqs. (4.2)–(4.6): Affine reconstruction m_α = A_{M̄_α} x + b_α = B_{α,d} Y + b_α of vectorized symmetrized moment matrices, deterministic spectral Lipschitz constants C_α(d_A, d_B) = ‖B_{α,d}‖_op, Hilbert–Schmidt 1-Lipschitz normalized matrices M̃_α = M̄_α / C_α, Weyl perturbation, and sign-preserving 1-Lipschitz certificate Ẽ(Y) (with confirmed Erratum e002)": [
+        "c006"
+      ],
+      "PDF pp. 5–8, Sec. IV, Eqs. (4.14)–(4.31) with App. C Prop. 1 and App. D: Popoviciu variance bound, sharp simplex variance sum ≤ 1 (Eq. (D2)), Law of Total Variance, MSE ≤ 1/N_U ≤ 5/N_U, Chebyshev bounds N_tot ≥ 15/(ε² δ) and observed-data Eq. (4.27), McDiarmid bounded-differences concentration N_tot ≥ (3/ε²)(1 + √(ln(1/δ)))² and observed-data Eq. (4.31), and dimension-independence at fixed normalized tolerance vs. refuted Eq. (4.29) unnormalized scaling comparison (with confirmed Erratum e002)": [
+        "c007"
+      ],
+      "PDF p. 8, Sec. V, Eq. (5.1) and App. B, Eqs. (B1)–(B9): Rectangular maximally entangled state |Φ_{d_A, d_B}⟩ invariants, repaired Loewner order M̄_A ⪰ M̄_B and exact rank-2 Eq. (B6) form of M̄_B, closed-form minimal eigenvalue λ_-(d_A) = (d_A − 1)(2 d_A² − d_A + 5 − √s)/(4 d_A²), d = 2 value (11 − √265)/16 ∈ (-0.3300, -0.3299), and limit λ_-(d) → -1/2 (with confirmed Errata e002 and e003)": [
+        "c008"
+      ],
+      "PDF pp. 7–8, Sec. V, Eqs. (5.2)–(5.6) and App. B, Eqs. (B10)–(B15): Exact isotropic-state rank-2 Schur decomposition and threshold p_3rd(d) = (4 − d² + d√(d² + 8))/(4(d + 1)) (with p_PPT < p_3rd < p_purity for d ≥ 3, p_3rd(3) ∈ (0.4605, 0.4606) < 10^{-1/3}, and d·p_3rd(d) → 2), plus full-range biased two-qubit family ρ_{x,p} = (1 − p)|00⟩⟨00| + p|ψ_x⟩⟨ψ_x| certification for all x ∈ (0,1), p ∈ (1/2, 1], strict superiority over 2nd-order purity and homogeneous 3×3 block, and x ↔ 1 − x asymmetry": [
+        "c009"
+      ],
+      "PDF pp. 10–11, App. A, Eqs. (A1)–(A13): Explicit vectorizations svec(M̄_{A/B}), coefficient matrices A_{M̄_α} and offsets b_α, repaired pole-free 9×10 Weingarten inverse map L K⁻¹ = projP · W_inv valid for all d_A, d_B ≥ 1, and full map B_{α,d} with exact entry (9, 9) = -(d_A² + 1)(d_B - 1)²/4 (with confirmed Erratum e001)": [
+        "c010"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Checked PDF p. 2 Sec. II Eqs. (2.1)–(2.2) line by line: preserved all transferred proofs (reduction_moment_exact, reductionA_posSemidef, reductionB_posSemidef, quadraticForm_momentMatrixGen, momentMatrixGen_posSemidef) and proved exact entrywise invariant expressions momentMatrixA_entries_eq_inv and momentMatrixB_entries_eq_inv. No mathematical defect found in c001.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Checked PDF p. 4 Sec. III Eqs. (3.11)–(3.13) line by line: preserved all transferred proofs (symmetrized_witness_exact, separable_symMomentMatrixA_posSemidef, separable_symMomentMatrixB_posSemidef, isSeparable_partialTransposeRef) and proved exact spectral certificate soundness (minEig4_nonneg_iff_posSemidef, certificateE_soundness) and invariant-matrix identities symMomentMatrixA_eq_invMatrix, symMomentMatrixB_reindexed_eq_invMatrix. No mathematical defect found in c002.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Checked PDF pp. 11–12 App. B Eqs. (B1)–(B8) for equal-dimension |Φ_d⟩: preserved all transferred proofs (max_ent_benchmark_exact, maxEnt_entry_source_form, symMomentMatrixA_maxEnt_apply33, not_isSeparable_maxEntState) and extended to full rectangular |Φ_{d_A, d_B}⟩ invariants, exact rank-2 spectrum, and affine-witness superiority over homogeneous/purity witnesses. No mathematical defect found in c003 itself (the unequal-dimension M̄_A/M̄_B swap in App. B Eqs. (B3)–(B6) affects c008 and is recorded under e003).",
+        "errata": []
+      },
+      "c004": {
+        "test": "Checked PDF p. 3 Sec. III Eqs. (3.1)–(3.5) line by line: proved localUnitary_unitary, Born simplex properties localBornProb_nonneg / localBornProb_sum_one, exact 10-class cardinality partition sum_trueClassCard (d_A³ d_B³), conditional class probability simplex condClassProb_in_simplex, setting-level U-statistic simplex membership settingEst_in_simplex and unbiasedness settingEst_cond_unbiased for all N_S ≥ 3, global unbiasedness globalEst_unbiased for all N_U ≥ 1, N_S ≥ 3, Weingarten 3-copy permutation trace bridge trace_permOp3_mul_tensor3, and local_third_order_reconstruction under the explicit finite local 3-design moment contract HasLocalHaar3rdMoments. No defect found in c004 (the printed Eq. (3.5) class cardinality errors belong to c005/c010 and are recorded under e001).",
+        "errata": []
+      },
+      "c005": {
+        "test": "Checked PDF pp. 3–4 Sec. III Eqs. (3.6)–(3.10) line by line: (1) confirmed Erratum e001 via erratum_e001_class_cardinalities_sum_refutation (printed |Ω_μ| sum to 36 ≠ 64 at d_A = d_B = 2) and erratum_e001_appA_R_matrix_refutation (printed App. A R matrix diverges at d = 2 and fails R M_true = I at d = 3 with entry (2,0) = -1/12 ≠ 0); (2) proved repaired pole-free exact two-sided inverse W_inv_mul_P_fwd and P_fwd_mul_W_inv for all d_A, d_B ≥ 1 (including qubits d = 2), forward-model factorization K_mul_M_true_eq_P_fwd, exact reconstruction local_third_order_reconstruction and twoQubit_maxEnt_pole_free_reconstruction, and proved the local indistinguishability obstruction cubic_moment_x9_local_obstruction showing x_9 = Tr(ρ³) cannot be separated from x_10 = Tr((ρ^{T_A})³) by any local 3-design (since ρ and ρ^{T_A} share all 10 class probabilities on |Φ_d⟩ while differing in Tr(ρ³) vs Tr((ρ^{T_A})³)).",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c006": {
+        "test": "Checked PDF p. 5 Sec. IV Eqs. (4.2)–(4.6) and pp. 7–8 Eq. (4.29) line by line: (1) proved exact affine vectorization svec4_symMatrixA_eq / svec4_symMatrixB_eq, Hilbert–Schmidt isometry svec4_l2Norm_eq_hsNorm, exact spectral operator-norm bound and tightness opNorm10_mulVec_le / exists_unit_l2Norm10_eq_opNorm10, 1-Lipschitz Hilbert–Schmidt perturbation normReconMatrixA_hs_lipschitz / normReconMatrixB_hs_lipschitz, Weyl's inequality minEig4_weyl_hs, sign preservation normCertificateE_sign_preserving, exact Haar-expectation identification normCertificateE_eq_on_haar, and 1-Lipschitz certificate normCertificateE_lipschitz; (2) confirmed Erratum e002 via lipConstA_ge_entry99, erratum_e002_lip_vs_lamPlus_d3_refutation (C_A(3,3) ≥ 10 > 3.2 > λ_+(3)), and erratum_e002_eq429_asymptotic_and_ppt_comparison_refutation (C_A(d,d) = Ω(d⁴) vs. λ_+(d) = O(d)).",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c007": {
+        "test": "Checked PDF pp. 5–8 Sec. IV Eqs. (4.14)–(4.31), App. C Prop. 1, and App. D line by line: (1) proved App. C Prop. 1 popoviciu_unit_interval (Var ≤ E[f](1-E[f]) ≤ 1/4 with iff equality characterization), sharp App. D Eq. (D2) simplex_sum_variance_le_one (∑ Var ≤ 1), Law of Total Variance law_of_total_variance_singleSetting, MSE bounds globalEst_mse_bounds (≤ 1/N_U ≤ 5/N_U), Chebyshev tail globalEst_chebyshev_l2, Eq. (4.26) chebyshev_sample_complexity_eq426 (N_tot ≥ 15/(ε² δ)), observed-data Eq. (4.27) chebyshev_observed_certificate_eq427 (noting a harmless factor-2 slip in the paper's prose derivation from 5/N_U vs 15/(2δτ²), which is in fact VALIDATED with spare factor 2/5 by the sharp simplex bound 1/N_U of Eq. (D2)!), McDiarmid bounded differences globalEst_err_bounded_diff (c_s = √2/N_U), Jensen mean error globalEst_expect_l2_le_inv_sqrt, exponential tail globalEst_mcdiarmid_tail via Qatlib's finite_product_bounded_differences_tail, Eq. (4.30) mcdiarmid_sample_complexity_eq430 (N_tot ≥ (3/ε²)(1 + √ln(1/δ))²), and observed-data Eq. (4.31) mcdiarmid_observed_certificate_eq431 (noting harmless sign typo 'ε < Ễ' on PDF p. 6 / line 640 for '-ε' / 'Ễ ≤ -τ'); (2) confirmed Erratum e002 refuting the unnormalized O(d²) vs. O(d⁴) PPT-tomography comparison of Eq. (4.29) (actual scaling Ω(d⁸) strictly worse than d⁴ for all d ≥ 3).",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c008": {
+        "test": "Checked PDF p. 8 Sec. V Eq. (5.1) and pp. 11–12 App. B Eqs. (B1)–(B9) line by line: (1) confirmed Erratum e003 via erratum_e003_unequal_dim_MA_swap_refutation (at |Φ_{2,3}⟩, M̄_A(0,0) = 2 ≠ 1 = M̄_B(0,0), Loewner order is reversed M̄_A ⪰ M̄_B, and λ_min(M̄_A) ≥ -0.3 > -0.3299 > λ_-(2) = λ_min(M̄_B)); (2) confirmed Erratum e002 regarding the misuse of λ_+(d) as a proxy for C_A(d,d); (3) proved repaired theorems invVec_maxEntRectState (Eq. (B1)), maxEntRect_loewner_and_rank2 (exact M̄_A - M̄_B = (d_B - d_A) u₀ u₀ᵀ ⪰ 0 and exact Eq. (B6) rank-2 form of M̄_B), and maxEntRect_exact_minEig_and_asymptotics (exact λ_min(M̄_B) = E(|Φ_{d_A, d_B}⟩) = λ_-(d_A), Eq. (B9) d = 2 value (11 - √265)/16 ∈ (-0.3300, -0.3299), and Filter.Tendsto limit λ_-(d) → -1/2); (4) noted harmless App. B Eq. (B2) print typo omitting '/2' on x_S (restored in Eq. (B3)).",
+        "errata": [
+          "e002",
+          "e003"
+        ]
+      },
+      "c009": {
+        "test": "Checked PDF pp. 7–8 Sec. V Eqs. (5.2)–(5.6) and p. 12 App. B Eqs. (B10)–(B15) line by line: (1) proved exact isotropic-state trace, marginals, rank-2 Schur decomposition isotropicState_moment_matrix_schur, and full iff threshold theorem isotropic_exact_threshold_and_comparisons (PosSemidef ↔ p ≤ p_3rd(d), E < 0 ↔ p_3rd(d) < p, p_PPT < p_3rd < p_purity for all d ≥ 3, p_3rd(3) ∈ (0.4605, 0.4606) strictly beating Ref. [43]'s 10^{-1/3}, and Filter.Tendsto d·p_3rd(d) → 2); (2) proved exact biased two-qubit family ρ_{x,p} = (1-p)|00⟩⟨00| + p|ψ_x⟩⟨ψ_x| invariants biasedTwoQubitState_trace_and_inv, exact determinant biasedTwoQubit_det_exact, full-range entanglement certification biasedTwoQubit_certified_entangled for ALL x ∈ (0,1) and p ∈ (1/2, 1] including both degenerate curves 2px = 1, 2p(1-x) = 1 and p = 1, plus biasedTwoQubit_affine_superiority_and_asymmetry proving strict superiority over 2nd-order purity and the homogeneous 3×3 block and x ↔ 1-x asymmetry. No mathematical defect found in c009.",
+        "errata": []
+      },
+      "c010": {
+        "test": "Checked PDF pp. 10–11 App. A Eqs. (A1)–(A13) line by line: (1) confirmed Erratum e001 refuting the printed App. A Eq. (A12) matrix R(d_A, d_B) (pole at d = 2 and entry mismatch at d = 3); (2) proved exact App. A vectorizations svec4_symMatrixA_eq / svec4_symMatrixB_eq (Eqs. (A1)–(A11)), exact pole-free 10×10 Weingarten inverse W_inv_mul_P_fwd / P_fwd_mul_W_inv and forward factorization K_mul_M_true_eq_P_fwd, 9×10 map L_Kinv_apply (repaired Eq. (A12)), and exact corner entries B_map_A_entry99 / B_map_B_entry99 (Eq. (A13)).",
+        "errata": [
+          "e001"
+        ]
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Project the reduction criteria R_A and R_B onto {I, ρ_A ⊗ I_B, I_A ⊗ ρ_B, ρ} to obtain 4×4 partial-transpose-symmetrized moment matrices M̄_{A/B}(ρ) PSD on separable states; reconstruct the 9-component local invariant vector from 10 local 3-design outcome classes via Weingarten calculus; normalize by spectral Lipschitz constants C_α = ‖B_{α,d}‖_op to obtain 1-Lipschitz sign-preserving finite-sample Chebyshev and McDiarmid certificates; and prove exact maximally entangled, isotropic, and biased two-qubit benchmark thresholds.",
+      "boundary": "All ten mathematical claims (c001–c010) are formalized and audited in Lean 4 using only propext, Classical.choice, and Quot.sound, preserving all 64 transferred bindings and 43 supplemental results untouched. Claims c001 (reduction maps and moment-matrix quadratic forms), c002 (PT-symmetrized witness and certificateE soundness), c003 (maximally entangled benchmark), and c009 (exact isotropic threshold p_3rd(d) and full-range biased two-qubit superiority/asymmetry) are proved in full (A). Claim c004 is graded substantial (B): the finite local unitary Born readout, setting-conditioned i.i.d. shot law, 10-class U-statistic unbiasedness, and 3-copy permutation trace identity are proved unconditionally, while continuous Haar integration over U(d_A) × U(d_B) enters via the explicit finite local 3-design moment contract HasLocalHaar3rdMoments. Claims c005, c006, c007, c008, and c010 are graded substantial (B) due to three confirmed source counterexamples: Erratum e001 (Sec. III Eq. (3.5) class cardinalities and App. A Eq. (A12) R-matrix pole/mismatch, affecting c005 and c010, paired with our repaired pole-free W_inv valid for all d_A, d_B ≥ 1), Erratum e002 (Sec. IV Eq. (4.29) C_A ≈ λ_+ = O(d) and O(d²) vs O(d⁴) PPT-tomography comparison refuted since C_A(d,d) = Ω(d⁴) implies Ω(d⁸), affecting c006, c007, and c008, paired with exact fixed-normalized-tolerance Chebyshev/McDiarmid bounds), and Erratum e003 (App. B Eqs. (B3)–(B6) unequal-dimension M̄_A/M̄_B swap on |Φ_{d_A, d_B}⟩, affecting c008, paired with our repaired Loewner order M̄_A ⪰ M̄_B and exact spectrum of M̄_B).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.ThirdOrderEnt26.BipartiteTrace.reductionA_posSemidef": {
+              "coverage": "full",
+              "note": "Preserved Eq. (2.1): R_A(ρ) = ρ_A ⊗ I_B − ρ ⪰ 0 on separable ρ."
+            },
+            "Qatlib.Papers.ThirdOrderEnt26.BipartiteTrace.reductionB_posSemidef": {
+              "coverage": "full",
+              "note": "Preserved Eq. (2.1): R_B(ρ) = I_A ⊗ ρ_B − ρ ⪰ 0 on separable ρ."
+            },
+            "Qatlib.Papers.ThirdOrderEnt26.MomentWitness.quadraticForm_momentMatrixGen": {
+              "coverage": "full",
+              "note": "Preserved Eq. (2.2): exact quadratic form aᵀ M(ρ, R) a = Tr[(∑ a_i V_i)² R]."
+            },
+            "Qatlib.Papers.ThirdOrderEnt26.MomentWitness.momentMatrixGen_posSemidef": {
+              "coverage": "full",
+              "note": "Preserved Eq. (2.2): M(ρ, R) ⪰ 0 whenever R ⪰ 0."
+            },
+            "Qatlib.Papers.ThirdOrderEnt26.SourceStatements.reduction_moment_exact": {
+              "coverage": "full",
+              "note": "Preserved packaged Eqs. (2.1)–(2.2) theorem."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.momentMatrixA_entries_eq_inv": {
+              "coverage": "full",
+              "note": "Exact invariant representation of all 16 entries of M_A(ρ)."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.momentMatrixB_entries_eq_inv": {
+              "coverage": "full",
+              "note": "Exact invariant representation of all 16 entries of M_B(ρ)."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.ThirdOrderEnt26.BipartiteTrace.isSeparable_partialTransposeRef": {
+              "coverage": "full",
+              "note": "Preserved: partial transposition preserves separability."
+            },
+            "Qatlib.Papers.ThirdOrderEnt26.MomentWitness.separable_symMomentMatrixA_posSemidef": {
+              "coverage": "full",
+              "note": "Preserved Eq. (3.11): M̄_A(ρ) ⪰ 0 on separable states."
+            },
+            "Qatlib.Papers.ThirdOrderEnt26.MomentWitness.separable_symMomentMatrixB_posSemidef": {
+              "coverage": "full",
+              "note": "Preserved Eq. (3.11): M̄_B(ρ) ⪰ 0 on separable states."
+            },
+            "Qatlib.Papers.ThirdOrderEnt26.SourceStatements.symmetrized_witness_exact": {
+              "coverage": "full",
+              "note": "Preserved packaged Eqs. (3.11)–(3.13) witness theorem."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.symMomentMatrixA_eq_invMatrix": {
+              "coverage": "full",
+              "note": "Eq. (3.12): exact closed-form M̄_A(ρ) in terms of the 9 local invariants invVec ρ."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.symMomentMatrixB_reindexed_eq_invMatrix": {
+              "coverage": "full",
+              "note": "Eq. (3.12): exact closed-form reindexed M̄_B(ρ) in terms of invVec ρ."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.minEig4_nonneg_iff_posSemidef": {
+              "coverage": "full",
+              "note": "Exact equivalence λ_min(M) ≥ 0 ↔ M ⪰ 0 for real symmetric 4×4 matrices."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.certificateE_soundness": {
+              "coverage": "full",
+              "note": "Eq. (3.13): E(ρ) = min(λ_min M̄_A(ρ), λ_min M̄_B(ρ)) ≥ 0 on separable ρ, so E(ρ) < 0 certifies entanglement."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.ThirdOrderEnt26.MomentWitness.symMomentMatrixA_maxEnt_apply33": {
+              "coverage": "full",
+              "note": "Preserved: exact (3,3) entry 1/d − 1/2 − 1/(2d²) on |Φ_d⟩."
+            },
+            "Qatlib.Papers.ThirdOrderEnt26.MomentWitness.not_isSeparable_maxEntState": {
+              "coverage": "full",
+              "note": "Preserved: witness certifies |Φ_d⟩ entangled for all d ≥ 2."
+            },
+            "Qatlib.Papers.ThirdOrderEnt26.SourceStatements.max_ent_benchmark_exact": {
+              "coverage": "full",
+              "note": "Preserved packaged maximally entangled benchmark theorem."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.invVec_maxEntRectState": {
+              "coverage": "full",
+              "note": "App. B Eq. (B1): exact all-9 local invariants of rectangular |Φ_{d_A, d_B}⟩."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.maxEntRect_exact_minEig_and_asymptotics": {
+              "coverage": "equivalent",
+              "note": "Repaired Eq. (5.1) & Eqs. (B7)–(B9) (fixing e003): λ_min(M̄_B) = E(|Φ_{d_A, d_B}⟩) = λ_-(d_A) < 0, d = 2 value (11 - √265)/16 ∈ (-0.3300, -0.3299), and limit → -1/2."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localUnitary_unitary": {
+              "coverage": "full",
+              "note": "Eq. (3.1): Kronecker product U_A ⊗ U_B of local unitaries is unitary."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localBornProb_nonneg": {
+              "coverage": "full",
+              "note": "Eq. (3.2): local computational-basis Born probabilities are nonnegative."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localBornProb_sum_one": {
+              "coverage": "full",
+              "note": "Eq. (3.2): local computational-basis Born probabilities sum to 1."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.sum_trueClassCard": {
+              "coverage": "full",
+              "note": "Exact 10-class partition of outcome triples summing to d_A³ d_B³."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.condClassProb_in_simplex": {
+              "coverage": "full",
+              "note": "Setting-conditioned 10-class probability vector lies in the probability simplex Δ_9."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst_in_simplex": {
+              "coverage": "full",
+              "note": "Eq. (3.4): per-setting 3-shot U-statistic estimator lies in the probability simplex Δ_9."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst_cond_unbiased": {
+              "coverage": "full",
+              "note": "Eqs. (3.3)–(3.4): exact conditional unbiasedness of settingEst for all N_S ≥ 3."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst_unbiased": {
+              "coverage": "full",
+              "note": "Eq. (3.5): exact unconditional unbiasedness of globalEst over independent settings for all N_U ≥ 1, N_S ≥ 3."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.trace_permOp3_mul_tensor3": {
+              "coverage": "full",
+              "note": "Exact Weingarten 3-copy permutation trace identity linking Tr((W_{πA} ⊗ W_{πB}) ρ^{⊗3}) to fullInvVec ρ."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.local_third_order_reconstruction": {
+              "coverage": "restricted",
+              "note": "Repaired Eqs. (3.6)–(3.8): end-to-end unbiased local 3-design reconstruction of invVec ρ from single-copy shots under explicit finite local 3-design moment contract HasLocalHaar3rdMoments."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.projP_mulVec_fullInvVec": {
+              "coverage": "full",
+              "note": "Exact projection from 10-invariant vector fullInvVec ρ to 9-invariant vector invVec ρ (merging x_9 + x_10 = x_S)."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.W_inv_mul_P_fwd": {
+              "coverage": "equivalent",
+              "note": "Repaired Eq. (3.8) & App. A Eq. (A12) (fixing e001): exact pole-free left inverse W_inv * P_fwd = 1 valid for all d_A, d_B ≥ 1."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.P_fwd_mul_W_inv": {
+              "coverage": "equivalent",
+              "note": "Repaired Eq. (3.8) & App. A Eq. (A12) (fixing e001): exact pole-free right inverse P_fwd * W_inv = 1 valid for all d_A, d_B ≥ 1."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.K_mul_M_true_eq_P_fwd": {
+              "coverage": "equivalent",
+              "note": "Repaired Eq. (3.7) (fixing e001): exact forward factorization K * M_true = P_fwd using true class cardinalities."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.L_Kinv_apply": {
+              "coverage": "equivalent",
+              "note": "Repaired Eq. (3.8) & App. A Eq. (A12): explicit 9×10 linear map L K⁻¹ = projP · W_inv reconstructing invVec ρ from Y."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.local_third_order_reconstruction": {
+              "coverage": "restricted",
+              "note": "Repaired Eqs. (3.6)–(3.8): end-to-end unbiased local 3-design reconstruction of invVec ρ from single-copy shots under explicit finite local 3-design moment contract HasLocalHaar3rdMoments."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.cubic_moment_x9_local_obstruction": {
+              "coverage": "full",
+              "note": "Eqs. (3.9)–(3.10): exact local indistinguishability obstruction proving Tr(ρ³) cannot be separated from Tr((ρ^{T_A})³) by local 3-designs."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.twoQubit_maxEnt_pole_free_reconstruction": {
+              "coverage": "equivalent",
+              "note": "Repaired qubit d = 2 witness (fixing e001 pole): exact pole-free reconstruction on two-qubit Bell state |Φ_2⟩."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.svec4_symMatrixA_eq": {
+              "coverage": "full",
+              "note": "Eq. (4.2) & App. A Eqs. (A1)–(A11): exact explicit affine vectorization svec(M̄_A) = A_{M̄_A} x + b_A."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.svec4_symMatrixB_eq": {
+              "coverage": "full",
+              "note": "Eq. (4.2) & App. A Eqs. (A1)–(A11): exact explicit affine vectorization svec(M̄_B) = A_{M̄_B} x + b_B."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.svec4_l2Norm_eq_hsNorm": {
+              "coverage": "full",
+              "note": "Exact Hilbert–Schmidt isometry ‖svec(M)‖₂ = ‖M‖_HS."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.opNorm10_mulVec_le": {
+              "coverage": "full",
+              "note": "Eq. (4.4): exact spectral operator-norm bound ‖B v‖₂ ≤ ‖B‖_op ‖v‖₂."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.exists_unit_l2Norm10_eq_opNorm10": {
+              "coverage": "full",
+              "note": "Tightness of the spectral operator norm C_α = ‖B_{α,d}‖_op."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.lipConstA_ge_entry99": {
+              "coverage": "full",
+              "note": "Exact deterministic lower bound C_A(d_A, d_B) ≥ (d_A² + 1)(d_B - 1)²/4 > 0."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.lipConstB_ge_entry99": {
+              "coverage": "full",
+              "note": "Exact deterministic lower bound C_B(d_A, d_B) ≥ (d_B² + 1)(d_A - 1)²/4 > 0."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normReconMatrixA_hs_lipschitz": {
+              "coverage": "full",
+              "note": "Eq. (4.5): 1-Lipschitz Hilbert–Schmidt stability ‖M̃_A(Y₁) - M̃_A(Y₂)‖_HS ≤ ‖Y₁ - Y₂‖₂."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normReconMatrixB_hs_lipschitz": {
+              "coverage": "full",
+              "note": "Eq. (4.5): 1-Lipschitz Hilbert–Schmidt stability ‖M̃_B(Y₁) - M̃_B(Y₂)‖_HS ≤ ‖Y₁ - Y₂‖₂."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.minEig4_weyl_hs": {
+              "coverage": "full",
+              "note": "Weyl spectral perturbation |λ_min(A) - λ_min(B)| ≤ ‖A - B‖_HS."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE_sign_preserving": {
+              "coverage": "full",
+              "note": "Eqs. (4.5)–(4.6): exact sign preservation (Ẽ < 0 ↔ E < 0 and Ẽ ≥ 0 ↔ E ≥ 0)."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE_eq_on_haar": {
+              "coverage": "restricted",
+              "note": "Eq. (4.6): exact identification of normCertificateE on ensembleClassProb with normalized E(ρ) under HasLocalHaar3rdMoments."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE_lipschitz": {
+              "coverage": "full",
+              "note": "Eq. (4.6): 1-Lipschitz stability |Ẽ(Y₁) - Ẽ(Y₂)| ≤ ‖Y₁ - Y₂‖₂."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.popoviciu_unit_interval": {
+              "coverage": "full",
+              "note": "App. C Prop. 1 (Eqs. (C1)–(C3)): Var(f) ≤ E[f](1-E[f]) ≤ 1/4 with exact iff equality characterization."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.simplex_sum_variance_le_one": {
+              "coverage": "full",
+              "note": "App. D Eq. (D2): sharp simplex sum-of-variances bound ∑_μ Var(Z_μ) ≤ 1 - ∑_μ E[Z_μ]² ≤ 1."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.law_of_total_variance_singleSetting": {
+              "coverage": "full",
+              "note": "Eqs. (4.14)–(4.21): exact Law of Total Variance for the hierarchical single-setting distribution."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_mse_bounds": {
+              "coverage": "full",
+              "note": "Eq. (4.24) & Eq. (D2): exact trace-covariance MSE identity and bounds E[‖Ŷ - Y‖₂²] ≤ 1/N_U ≤ 5/N_U."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_chebyshev_l2": {
+              "coverage": "full",
+              "note": "Eq. (4.25): Chebyshev tail P(‖Ŷ - Y‖₂ ≥ ε) ≤ 1/(N_U ε²) ≤ 5/(N_U ε²)."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.chebyshev_sample_complexity_eq426": {
+              "coverage": "full",
+              "note": "Eq. (4.26): dimension-independent Chebyshev guarantee N_tot = 3 N_U ≥ 15/(ε² δ)."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.chebyshev_observed_certificate_eq427": {
+              "coverage": "equivalent",
+              "note": "Eq. (4.27): observed-data false-positive guarantee P(Ễ ≤ -τ) ≤ (2/5)δ ≤ δ for N_tot ≥ 15/(2 δ τ²), validated via sharp Eq. (D2)."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_err_bounded_diff": {
+              "coverage": "full",
+              "note": "App. D: exact per-setting McDiarmid bounded-difference constant c_s = √2 / N_U."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_expect_l2_le_inv_sqrt": {
+              "coverage": "full",
+              "note": "App. D: Jensen mean-error bound E[‖Ŷ - Y‖₂] ≤ 1/√N_U."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_mcdiarmid_tail": {
+              "coverage": "full",
+              "note": "App. D: exponential McDiarmid tail P(‖Ŷ - Y‖₂ ≥ 1/√N_U + t) ≤ exp(-N_U t²) via Qatlib's finite_product_bounded_differences_tail."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.mcdiarmid_sample_complexity_eq430": {
+              "coverage": "full",
+              "note": "Eq. (4.30): dimension-independent McDiarmid guarantee N_tot = 3 N_U ≥ (3/ε²)(1 + √ln(1/δ))²."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.mcdiarmid_observed_certificate_eq431": {
+              "coverage": "full",
+              "note": "Eq. (4.31): observed-data McDiarmid false-positive guarantee P(Ễ ≤ -τ) ≤ δ on all separable states."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.lamMinusMaxEnt_bounds": {
+              "coverage": "full",
+              "note": "Eq. (5.1)/(B7): exact bounds -1/2 < λ_-(d) < 0 for all d ≥ 2."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.invVec_maxEntRectState": {
+              "coverage": "full",
+              "note": "App. B Eq. (B1): exact all-9 local invariants of rectangular |Φ_{d_A, d_B}⟩."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.maxEntRect_loewner_and_rank2": {
+              "coverage": "equivalent",
+              "note": "Repaired App. B Eqs. (B3)–(B6) (fixing e003): exact Loewner order M̄_A - M̄_B^{(1↔2)} = (d_B - d_A) u₀ u₀ᵀ ⪰ 0 and exact rank-2 form of M̄_B."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.maxEntRect_exact_minEig_and_asymptotics": {
+              "coverage": "equivalent",
+              "note": "Repaired Eq. (5.1) & Eqs. (B7)–(B9) (fixing e003): λ_min(M̄_B) = E(|Φ_{d_A, d_B}⟩) = λ_-(d_A) < 0, d = 2 value (11 - √265)/16 ∈ (-0.3300, -0.3299), and limit → -1/2."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.isotropicState_trace": {
+              "coverage": "full",
+              "note": "Eq. (5.2): unit trace of isotropic state ρ_iso(d, p)."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.isotropicState_marginals": {
+              "coverage": "full",
+              "note": "Eq. (5.2): maximally mixed marginals trA = trB = (1/d) I."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.isotropicState_moment_matrix_schur": {
+              "coverage": "full",
+              "note": "App. B Eqs. (B10)–(B12): exact rank-2 Schur decomposition of M̄_A(ρ_iso) and symmetry M̄_B^{(1↔2)} = M̄_A."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.isotropic_exact_threshold_and_comparisons": {
+              "coverage": "full",
+              "note": "Eq. (5.5) & Eqs. (B13)–(B15): exact iff threshold p_3rd(d), strict ordering p_PPT < p_3rd < p_purity for d ≥ 3, p_3rd(3) ∈ (0.4605, 0.4606) < 10^{-1/3}, and Filter.Tendsto d·p_3rd(d) → 2."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.biasedTwoQubitState_trace_and_inv": {
+              "coverage": "full",
+              "note": "Eq. (5.6): unit trace and all 9 exact invariants of biased two-qubit state ρ_{x,p}."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.biasedTwoQubit_det_exact": {
+              "coverage": "full",
+              "note": "Eq. (5.6): exact closed-form 4×4 determinant of M̄_A(ρ_{x,p})."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.biasedTwoQubit_certified_entangled": {
+              "coverage": "full",
+              "note": "Eq. (5.6): full-range certification E(ρ_{x,p}) < 0 for all x ∈ (0,1), p ∈ (1/2, 1] including degenerate curves and p = 1."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds.biasedTwoQubit_affine_superiority_and_asymmetry": {
+              "coverage": "full",
+              "note": "Sec. V.A: strict superiority of affine 4×4 witness over 2nd-order purity and homogeneous 3×3 block, plus x ↔ 1 − x asymmetry."
+            }
+          }
+        },
+        "c010": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.svec4_symMatrixA_eq": {
+              "coverage": "full",
+              "note": "Eq. (4.2) & App. A Eqs. (A1)–(A11): exact explicit affine vectorization svec(M̄_A) = A_{M̄_A} x + b_A."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.svec4_symMatrixB_eq": {
+              "coverage": "full",
+              "note": "Eq. (4.2) & App. A Eqs. (A1)–(A11): exact explicit affine vectorization svec(M̄_B) = A_{M̄_B} x + b_B."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.W_inv_mul_P_fwd": {
+              "coverage": "equivalent",
+              "note": "Repaired Eq. (3.8) & App. A Eq. (A12) (fixing e001): exact pole-free left inverse W_inv * P_fwd = 1 valid for all d_A, d_B ≥ 1."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.P_fwd_mul_W_inv": {
+              "coverage": "equivalent",
+              "note": "Repaired Eq. (3.8) & App. A Eq. (A12) (fixing e001): exact pole-free right inverse P_fwd * W_inv = 1 valid for all d_A, d_B ≥ 1."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.L_Kinv_apply": {
+              "coverage": "equivalent",
+              "note": "Repaired Eq. (3.8) & App. A Eq. (A12): explicit 9×10 linear map L K⁻¹ = projP · W_inv reconstructing invVec ρ from Y."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.B_map_A_entry99": {
+              "coverage": "full",
+              "note": "App. A Eq. (A13): exact entry (9,9) of B_{A,d} = -(d_A² + 1)(d_B - 1)² / 4."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.B_map_B_entry99": {
+              "coverage": "full",
+              "note": "App. A Eq. (A13): exact entry (9,9) of B_{B,d} = -(d_B² + 1)(d_A - 1)² / 4."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Dimension-independent certification shot scaling at fixed normalized tolerance and confidence, with the dimension dependence of the PPT-tomography comparison discussed in Sections IV–VI.",
+      "boundary": "Claim c007 is graded substantial (B): at fixed normalized tolerance ε and failure probability δ, both Chebyshev (N_tot ≥ 15/(ε² δ), Eq. (4.26)) and McDiarmid (N_tot ≥ (3/ε²)(1 + √ln(1/δ))², Eq. (4.30)) sample-complexity guarantees are proved dimension-independently in Lean 4 (along with observed-data guarantees Eqs. (4.27) and (4.31) and sharp simplex variance Eq. (D2)). However, confirmed Erratum e002 refutes the paper's unnormalized dimension-scaling claim Eq. (4.29) (O(d²) beating O(d⁴) PPT tomography): because lipConstA_ge_entry99 proves C_A(d,d) ≥ (d² + 1)(d - 1)²/4 = Ω(d⁴), the required normalized-margin sample budget on |Φ_d⟩ scales as Ω(d⁸), strictly worse than d⁴ for all d ≥ 3 (erratum_e002_eq429_asymptotic_and_ppt_comparison_refutation).",
+      "claims": {
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_mse_bounds": {
+              "coverage": "full",
+              "note": "Eq. (4.24) & Eq. (D2): dimension-independent MSE bound ≤ 1/N_U ≤ 5/N_U."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.chebyshev_sample_complexity_eq426": {
+              "coverage": "full",
+              "note": "Eq. (4.26): dimension-independent Chebyshev scaling N_tot = 3 N_U ≥ 15/(ε² δ) at fixed normalized tolerance ε."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.mcdiarmid_sample_complexity_eq430": {
+              "coverage": "full",
+              "note": "Eq. (4.30): dimension-independent McDiarmid scaling N_tot = 3 N_U ≥ (3/ε²)(1 + √ln(1/δ))² at fixed normalized tolerance ε."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.lipConstA_ge_entry99": {
+              "coverage": "full",
+              "note": "Exact Ω(d⁴) lower bound C_A(d_A, d_B) ≥ (d_A² + 1)(d_B - 1)²/4 quantifying the normalization cost as dimension grows."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "Local randomized measurement protocol: Haar-random local unitary settings followed by fixed-basis projective readout, with setting-conditioned i.i.d. shots, and tomography-free reconstruction of the third-order local invariant vector from the ten outcome index-equality classes.",
+      "boundary": "Claim c004 is graded substantial (B): the single-copy local unitary evolution U_A ⊗ U_B (localUnitary_unitary), computational-basis projective Born distribution (localBornProb_nonneg, localBornProb_sum_one), setting-conditioned i.i.d. shot sampling (iidLaw, singleSettingLaw, globalExpLaw), exact 10-class index-equality partition (sum_trueClassCard), simplex-valued U-statistic estimators and unbiasedness (settingEst_in_simplex, settingEst_cond_unbiased, globalEst_unbiased), and 3-copy Weingarten permutation trace identity (trace_permOp3_mul_tensor3) are proved unconditionally for all local dimensions d_A, d_B ≥ 1 and shot counts N_S ≥ 3, N_U ≥ 1. Continuous Haar measure integration over U(d_A) × U(d_B) is abstracted via the finite local 3-design moment contract HasLocalHaar3rdMoments in local_third_order_reconstruction.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localUnitary_unitary": {
+              "coverage": "full",
+              "note": "Eq. (3.1): local unitary circuit U_A ⊗ U_B is unitary."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localBornProb_nonneg": {
+              "coverage": "full",
+              "note": "Eq. (3.2): computational-basis projective Born probabilities are nonnegative."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localBornProb_sum_one": {
+              "coverage": "full",
+              "note": "Eq. (3.2): computational-basis projective Born probabilities form a valid probability distribution."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.sum_trueClassCard": {
+              "coverage": "full",
+              "note": "Exact 10-class outcome-triple partition covering all d_A³ d_B³ computational triples."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst_in_simplex": {
+              "coverage": "full",
+              "note": "Eq. (3.4): per-setting 3-shot empirical class frequency estimator lies in Δ_9."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst_cond_unbiased": {
+              "coverage": "full",
+              "note": "Eqs. (3.3)–(3.4): exact conditional unbiasedness of setting-conditioned i.i.d. shots for all N_S ≥ 3."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst_unbiased": {
+              "coverage": "full",
+              "note": "Eq. (3.5): exact unconditional unbiasedness across independent local unitary settings."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.local_third_order_reconstruction": {
+              "coverage": "restricted",
+              "note": "Eqs. (3.6)–(3.8): tomography-free invariant reconstruction from the 10 outcome classes under HasLocalHaar3rdMoments."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Dimension-independent finite-sample sign-certification guarantees: the Chebyshev-type bound N_tot >= 15/(eps^2 delta) and the McDiarmid-type bound N_tot >= (3/eps^2)(1 + sqrt(ln(1/delta)))^2, in contrast with the quadratic dimension factor of PPT certification via tomography.",
+      "boundary": "Claim c007 is graded substantial (B): both explicit finite-sample shot budgets at N_S = 3 shots per setting — Chebyshev N_tot = 3 N_U ≥ 15/(ε² δ) (Eq. (4.26)), observed-data Chebyshev N_tot ≥ 15/(2 δ τ²) (Eq. (4.27), validated with factor 2/5 via Eq. (D2)), McDiarmid N_tot ≥ (3/ε²)(1 + √ln(1/δ))² (Eq. (4.30)), and observed-data McDiarmid N_tot ≥ (3/τ²)(1 + √ln(1/δ))² (Eq. (4.31)) — are proved rigorously in Lean 4 at fixed normalized tolerance ε or threshold τ. However, confirmed Erratum e002 refutes the paper's unnormalized resource advantage claim over O(d⁴) PPT tomography (Sec. IV Eq. (4.29)), showing that the exact normalization factor C_A(d,d) ≥ (d² + 1)(d - 1)²/4 forces Ω(d⁸) shots on |Φ_d⟩, strictly larger than d⁴ for all d ≥ 3.",
+      "claims": {
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.chebyshev_sample_complexity_eq426": {
+              "coverage": "full",
+              "note": "Eq. (4.26): explicit shot budget N_tot = 3 N_U ≥ 15/(ε² δ) for P(|Ễ - Ẽ| ≥ ε) ≤ δ."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.chebyshev_observed_certificate_eq427": {
+              "coverage": "equivalent",
+              "note": "Eq. (4.27): explicit observed-data shot budget N_tot ≥ 15/(2 δ τ²) for false-positive rate ≤ (2/5)δ ≤ δ."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_mcdiarmid_tail": {
+              "coverage": "full",
+              "note": "App. D: exact finite-setting exponential concentration P(‖Ŷ - Y‖₂ ≥ 1/√N_U + t) ≤ exp(-N_U t²)."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.mcdiarmid_sample_complexity_eq430": {
+              "coverage": "full",
+              "note": "Eq. (4.30): explicit shot budget N_tot = 3 N_U ≥ (3/ε²)(1 + √ln(1/δ))² for P(|Ễ - Ẽ| ≥ ε) ≤ δ."
+            },
+            "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.mcdiarmid_observed_certificate_eq431": {
+              "coverage": "full",
+              "note": "Eq. (4.31): explicit observed-data McDiarmid shot budget N_tot ≥ (3/τ²)(1 + √ln(1/δ))² for false-positive rate ≤ δ."
+            }
+          }
+        }
+      }
+    }
+  }
+}
