@@ -24431,6 +24431,1523 @@
     "statement": "theorem depth_zero : Qatlib.Papers.TNShadow23.SourceStatements.DepthZero",
     "statement_sha256": "abe6850a720fb39fdf1ccc70cc83bc5ff2f1d54b0437fdad9cb45cfe7262d44c"
   },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner_conj": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "theorem cInner_conj : ∀ {d : ℕ} (ψ φ : Fin d → ℂ),\n  star (Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner ψ φ) =\n    Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner φ ψ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem cInner_conj : ∀ {d : ℕ} (ψ φ : Fin d → ℂ),\n  star (Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner ψ φ) =\n    Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner φ ψ",
+    "statement_sha256": "5b1f594eef9c504a69fe58a6a8a342e7b202cf8ab83c70bfbc177d6ad128ced1"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner_self": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "theorem cInner_self : ∀ {d : ℕ} (ψ : Fin d → ℂ),\n  Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner ψ ψ = ↑(Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq ψ)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem cInner_self : ∀ {d : ℕ} (ψ : Fin d → ℂ),\n  Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner ψ ψ = ↑(Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq ψ)",
+    "statement_sha256": "8275a5400e57d65ca9fe7efddaa9f5b28498eabf1f75bfc3c90b075e373b96a5"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "theorem cNormSq_nonneg : ∀ {d : ℕ} (ψ : Fin d → ℂ), 0 ≤ Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq ψ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem cNormSq_nonneg : ∀ {d : ℕ} (ψ : Fin d → ℂ), 0 ≤ Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq ψ",
+    "statement_sha256": "8ce31abe6f259ece493af55ac61a3ef6a6ab0c4b2587aea66038f2864628cafd"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq_sub_proj": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "Orthogonal decomposition `‖v - ⟨ψ|v⟩ ψ‖² = ‖v‖² - |⟨ψ|v⟩|²` for any unit vector `ψ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem cNormSq_sub_proj : ∀ {d : ℕ} (ψ v : Fin d → ℂ),\n  Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq ψ = 1 →\n    (Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq fun i =>\n        v i - Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner ψ v * ψ i) =\n      Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq v -\n        ‖Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner ψ v‖ ^ 2",
+    "statement_sha256": "06a487eacf6fddffa962c1e5d8993f6e5e723a1b7d0d67bc38b963f69e70f625"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.erratum_e001_non_symmetric_2x2": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Erratum `e001` (part 3 — Non-symmetry in `r = 2`)**:\nfor symmetric positive-definite `H = diag(1, 2)` and `Γ = [[2, 1], [1, 2]]`,\nthe paper's `(Hᵀ)⁻¹ Γ H` has `(0, 1)` entry `2` and `(1, 0)` entry `1/2`, so it is\nnot even symmetric and cannot be a covariance matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem erratum_e001_non_symmetric_2x2 : have H := !![1, 0; 0, 2];\nhave Γ := !![2, 1; 1, 2];\nH.transpose = H ∧\n  Γ.transpose = Γ ∧\n    Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.paperCovFormula H Γ 0 1 = 2 ∧\n      Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.paperCovFormula H Γ 1 0 = 1 / 2 ∧\n        (Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.paperCovFormula H Γ).transpose ≠\n          Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.paperCovFormula H Γ",
+    "statement_sha256": "a7f32b7ee030b519878999f3cee4bdc3d542f58a307f6883ec50aa54beb4a1e0"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.erratum_e001_not_scale_invariant": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Erratum `e001` (part 2 — Scale non-invariance under `ω ↦ c ω`)**:\nrescaling the estimating form `ω ↦ c ω` (`c = 2`) scales `H ↦ c H` and `Γ ↦ c² Γ` without\nchanging the MLE estimator `∑ ω = 0`, yet `paperCovFormula` multiplies by `c² = 4 ≠ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem erratum_e001_not_scale_invariant : have H := 1;\nhave Γ := 1;\nQatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.sandwichCov (2 • H) (4 • Γ) =\n    Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.sandwichCov H Γ ∧\n  Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.paperCovFormula (2 • H) (4 • Γ) ≠\n    Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.paperCovFormula H Γ",
+    "statement_sha256": "7abffc64e4bd7e2b8444bce9c504206f51b27ba765cd308be5a4ffcc6979b588"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.erratum_e001_scalar_covariance_mismatch": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Erratum `e001` (part 1 — 1D Gaussian counterexample, Eqs. (B2)–(B4) vs (B44)/(B51))**:\nfor the paper's own 1D Gaussian MLE with `σ = 2` (`H = Γ = 1/σ² = 1/4`), the true\nasymptotic variance is `H⁻¹ Γ H⁻¹ = σ² = 4`, whereas the paper's formula\n`(Hᵀ)⁻¹ Γ H` yields `1/4 ≠ 4`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem erratum_e001_scalar_covariance_mismatch : have H := Matrix.of fun x x_1 => 1 / 4;\nhave Γ := Matrix.of fun x x_1 => 1 / 4;\nQatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.sandwichCov H Γ 0 0 = 4 ∧\n  Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.paperCovFormula H Γ 0 0 = 1 / 4 ∧\n    Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.paperCovFormula H Γ ≠\n      Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.sandwichCov H Γ",
+    "statement_sha256": "9191016b9629d5571e6e4eeb3d33cf7952e872a740027ff8cbe899196bf25876"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.erratum_e002_estimating_form_blowup_on_mps_manifold": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Erratum `e002` (part 1 — Corollary 1 boundary blow-up on `M̃`, PDF p. 25)**:\nalong the smooth full-rank `χ = 2` MPS curve `bellCurve t ∈ M̃` (`|t| < π/2`),\nthe `Z`-basis outcome `(I⊗I, 01)` has probability `(1/4) sin² t` vanishing at `t = 0`,\nand its estimating-form component `- (d/dt) log p(t) = -2 cos t / sin t` diverges to\n`∞` as `t → 0⁺`, refuting differentiability of `ω((U, b), [ψ])` on `M̃` and Fact 2's\n`y log y → 0` justification.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem erratum_e002_estimating_form_blowup_on_mps_manifold : (∀ t ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2),\n    Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.isFullRankMPS2\n      (Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.bellCurve t)) ∧\n  ‖Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.bellCurve 0 1‖ ^ 2 = 0 ∧\n    (∀ t ∈ Set.Ioo 0 (Real.pi / 2),\n        HasDerivAt (fun s => -Real.log (1 / 4 * ‖Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.bellCurve s 1‖ ^ 2))\n          (-2 * Real.cos t / Real.sin t) t) ∧\n      ∀ (M : ℝ), ∃ t ∈ Set.Ioo 0 (Real.pi / 2), |-2 * Real.cos t / Real.sin t| > M",
+    "statement_sha256": "3f8acb11ebdf6e5cedf65c705817e6908ee13866e279a0e70eb5b5af3dda8718"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.erratum_e002_fact2_spurious_cardinality_factor": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Erratum `e002` (part 2 — Fact 2 Eq. (B40) spurious `1/|S|` factor, PDF p. 24)**:\nEq. (B40) inserts `1/|S|` into `E_{x ~ P_θ}[ω(x, θ)]` and asserts `(1/|S|) ∑_{x ∈ S} P_θ[x] = 1`,\nwhich is false for every finite sample space with `|S| ≥ 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem erratum_e002_fact2_spurious_cardinality_factor : ∀ {S : Type u_1} [inst : Fintype S],\n  2 ≤ Fintype.card S → ∀ (P : S → ℝ), ∑ x, P x = 1 → 1 / ↑(Fintype.card S) * ∑ x, P x ≠ 1",
+    "statement_sha256": "ef53342d136e4f71ac1ad3591b273a7bca5a4836602627503501341b70472820"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.erratum_e003_eq_B47_B49_log_shift": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Erratum `e003` (part 4 — `log |U|` shift between Eq. (B47) and Eq. (B49))**:\nfor `|U| ≥ 2`, adding `/|U|` inside `log` in Eq. (B49) increases the population NLL\nby `log |U| > 0` relative to the limit of Eq. (B47).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem erratum_e003_eq_B47_B49_log_shift : ∀ {S : Type u_1} [inst : Fintype S] (Ucard : ℕ),\n  2 ≤ Ucard →\n    ∀ (p q : S → ℝ),\n      ∑ x, p x = 1 →\n        (∀ (x : S), 0 < q x) →\n          -∑ x, p x * Real.log (q x / ↑Ucard) = -∑ x, p x * Real.log (q x) + Real.log ↑Ucard ∧ 0 < Real.log ↑Ucard",
+    "statement_sha256": "0a0fcd6bb2ec94a8fc2b94e037e20ec9fe66970d2c3fb1d34c3abf0bc4ac6148"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.erratum_e003_no_nll_minimizer_on_full_rank_mps": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Erratum `e003` (part 1 — Non-existence of finite-`N` NLL minimizers on `M̃`, PDF p. 26)**:\nfor `n = 2, χ = 2`, the full-rank MPS manifold `M̃` excludes product states (Schmidt rank 1),\nsuch as `|00⟩ = (I⊗I)† |00⟩`. Thus for `N = 1` sample `(I⊗I, 00)` (and for any `N ≥ 1` on the\npositive-probability constant-sample event), `-log |⟨00|ψ⟩|²` has infimum `0` on `M̃` yet is\nstrictly positive on every `ψ ∈ M̃`, so NO minimizer exists in `M̃`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem erratum_e003_no_nll_minimizer_on_full_rank_mps : (∀ (ψ : Fin 4 → ℂ), Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.isFullRankMPS2 ψ → ‖ψ 0‖ ^ 2 < 1) ∧\n  (∀ (ψ : Fin 4 → ℂ),\n      Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.isFullRankMPS2 ψ → ψ 0 ≠ 0 → 0 < -Real.log (‖ψ 0‖ ^ 2)) ∧\n    (∀ (ε : ℝ),\n        0 < ε →\n          ∃ ψ, Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.isFullRankMPS2 ψ ∧ ψ 0 ≠ 0 ∧ -Real.log (‖ψ 0‖ ^ 2) < ε) ∧\n      ¬∃ ψ,\n          Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.isFullRankMPS2 ψ ∧\n            ψ 0 ≠ 0 ∧\n              ∀ (φ : Fin 4 → ℂ),\n                Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.isFullRankMPS2 φ →\n                  φ 0 ≠ 0 → -Real.log (‖ψ 0‖ ^ 2) ≤ -Real.log (‖φ 0‖ ^ 2)",
+    "statement_sha256": "e3764041726fea4afd53d3c0560d3dd330f580d18a2f4c73e755daab98cc0287"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.erratum_e003_no_stationary_point_on_full_rank_mps": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Erratum `e003` (part 2 — Non-existence of stationary points `ω = 0` on `M̃`)**:\nat EVERY `ψ ∈ M̃` with `ψ 0 ≠ 0`, moving along the smooth unit-norm curve in `M̃`\ntoward `|00⟩` strictly decreases `-log |⟨00|ψ⟩|²` with nonzero directional derivative\n`-2 √(1 - |ψ₀|²) / |ψ₀| < 0`, refuting `∑_{i=1}^N ω((U_i, b_i), [ψ̂^(N)]) = 0` in Proposition 1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007",
+          "c008"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem erratum_e003_no_stationary_point_on_full_rank_mps : ∀ (ψ : Fin 4 → ℂ),\n  Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.isFullRankMPS2 ψ →\n    ψ 0 ≠ 0 →\n      have r := ‖ψ 0‖;\n      ∃ γ,\n        γ 0 = ψ ∧\n          (∀ (t : ℝ), Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq (γ t) = 1) ∧\n            HasDerivAt (fun t => -Real.log (‖γ t 0‖ ^ 2)) (-2 * √(1 - r ^ 2) / r) 0 ∧ -2 * √(1 - r ^ 2) / r < 0",
+    "statement_sha256": "ae9e1ad5d21b0287e6457522a01f665192aea5244b794c8ed8bbcf8708ad4f79"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.erratum_e003_xz_not_complete_on_complex_states": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Erratum `e003` (part 3 — `U_XZ` is NOT tomographically complete on complex pure states)**:\nthe 1-qubit states `|+i⟩ = (|0⟩ + i|1⟩)/√2` and `|-i⟩ = (|0⟩ - i|1⟩)/√2` have distinct\ndensity matrices `|+i⟩⟨+i| ≠ |-i⟩⟨-i|`, yet identical `Z`- and `X`-basis probabilities `1/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem erratum_e003_xz_not_complete_on_complex_states : have ψp := fun b => if b = true then Complex.I / ↑√2 else 1 / ↑√2;\nhave ψm := fun b => if b = true then -Complex.I / ↑√2 else 1 / ↑√2;\nψp false * star (ψp true) ≠ ψm false * star (ψm true) ∧\n  ∀ (a b : Bool),\n    ‖∑ x, ↑(Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzGate a b x) * ψp x‖ ^ 2 =\n      ‖∑ x, ↑(Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzGate a b x) * ψm x‖ ^ 2",
+    "statement_sha256": "56045f4fca28a4c9fb95350afae2ad7d66658179fe91300f0d7e02a6d90bdac8"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.erratum_e004_complex_ghz_fisher_info_pauli": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Erratum `e004` (part 1 — Exponentially small random-Pauli Fisher information for\n`n`-qubit complex GHZ, `χ_max = 2`)**: `ghzPauliFisher n = 4 * (2 / 3)^n` for every `n ≥ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem erratum_e004_complex_ghz_fisher_info_pauli : ∀ {n : ℕ}, 1 ≤ n → Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.ghzPauliFisher n = 4 * (2 / 3) ^ n",
+    "statement_sha256": "e94a36d9a98110e8bb99f98b6e85cac675d61632323aeaf59424e1e951f1fac7"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.erratum_e004_complex_ghz_fisher_info_xz": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Erratum `e004` (part 2 — Exponentially small random-XZ Fisher information for\n`n`-qubit complex GHZ, `χ_max = 2`)**: `ghzXZFisher n = 4 * (1 / 2)^n` for every `n ≥ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem erratum_e004_complex_ghz_fisher_info_xz : ∀ {n : ℕ}, 1 ≤ n → Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.ghzXZFisher n = 4 * (1 / 2) ^ n",
+    "statement_sha256": "a581fc3d88f569d221fc500d5e53c79cee023ffffcab23edfa8f33f46501725c"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.erratum_e004_exponential_covariance_lower_bound": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Erratum `e004` (part 3 — Exponential lower bound on `Tr(g Σ)` / `‖g Σ‖_∞`, PDF pp. 27–29)**:\nfor any symmetric positive-definite Fisher information matrix `I` on a `g`-orthonormal chart\nwhose first direction matches the `n`-qubit complex GHZ phase curve (`I 0 0 = 4 (2/3)^n`),\nthe asymptotic covariance satisfies `(I⁻¹) 0 0 ≥ (1/4) (3/2)^n`, which outgrows `C · n · χ_max²`\n(at `χ_max = 2`) for every `n`-independent constant `C > 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem erratum_e004_exponential_covariance_lower_bound : ∀ {r : ℕ} (hr : 1 ≤ r) (n : ℕ),\n  1 ≤ n →\n    ∀ (I : Matrix (Fin r) (Fin r) ℝ),\n      I.transpose = I →\n        IsUnit I.det →\n          (∀ (w : Fin r → ℝ), 0 ≤ w ⬝ᵥ I.mulVec w) →\n            I ⟨0, ⋯⟩ ⟨0, ⋯⟩ = Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.ghzPauliFisher n →\n              1 / 4 * (3 / 2) ^ n ≤ I⁻¹ ⟨0, ⋯⟩ ⟨0, ⋯⟩ ∧\n                ∀ (C : ℝ), 0 < C → ∃ m, 1 ≤ m ∧ C * ↑m * 2 ^ 2 < 1 / 4 * (3 / 2) ^ m",
+    "statement_sha256": "032798eb5e16ce48ce10075a0f019332279f0861c6ac245e393f12c16c36d25b"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq_eq_perp": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "Nonnegativity and orthogonal-projection form of the Fubini–Study squared speed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem fubiniStudyNormSq_eq_perp : ∀ {d : ℕ} (ψ v : Fin d → ℂ),\n  Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq ψ = 1 →\n    Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq ψ v =\n      Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq fun i =>\n        v i - Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner ψ v * ψ i",
+    "statement_sha256": "8290e7f85a6fff325ae3004b1bf273eb793c847f868a90a9294facf0eb9ea4a8"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq_eq_sub": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "Explicit formula `⟨v | v⟩_g = ‖v‖² - |⟨ψ|v⟩|²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem fubiniStudyNormSq_eq_sub : ∀ {d : ℕ} (ψ v : Fin d → ℂ),\n  Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq ψ v =\n    Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq v -\n      ‖Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner ψ v‖ ^ 2",
+    "statement_sha256": "0f2e40f6c89077cc8e00c89c500987592b820ded1cb87fec0e5d28f23afa0e05"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq_gauge_inv": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "Gauge invariance of the Fubini–Study metric under `|v⟩ ↦ |v⟩ + α |ψ⟩` (Def. 10–11).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem fubiniStudyNormSq_gauge_inv : ∀ {d : ℕ} (ψ v : Fin d → ℂ) (α : ℂ),\n  Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq ψ = 1 →\n    (Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq ψ fun i => v i + α * ψ i) =\n      Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq ψ v",
+    "statement_sha256": "2a21a565b667a324f924d4233f5db8e90285ca315e077608dc02ae5ce751da5d"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "theorem fubiniStudyNormSq_nonneg : ∀ {d : ℕ} (ψ v : Fin d → ℂ),\n  Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq ψ = 1 →\n    0 ≤ Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq ψ v",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem fubiniStudyNormSq_nonneg : ∀ {d : ℕ} (ψ v : Fin d → ℂ),\n  Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq ψ = 1 →\n    0 ≤ Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq ψ v",
+    "statement_sha256": "414c82097a87368e76ce889f30ce993c224e9518615f0ab190e60537e9b0963d"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudy_dist_le_curve_length": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**First-principles Fubini–Study variational bound (Appendix B.3 Lemma 1 & Def. 12)**:\nfor any `C¹` unit-norm curve `γ : [0, 1] → ℂ^d`, the Fubini–Study angle between its\nendpoints is bounded above by its Fubini–Study arc length\n`arccos |⟨γ(0) | γ(1)⟩| ≤ ∫₀¹ √⟨γ'(t) | γ'(t)⟩_g dt`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem fubiniStudy_dist_le_curve_length : ∀ {d : ℕ} (γ γ' : ℝ → Fin d → ℂ),\n  (∀ t ∈ Set.Icc 0 1, Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq (γ t) = 1) →\n    (∀ t ∈ Set.Icc 0 1, ∀ (i : Fin d), HasDerivAt (fun s => γ s i) (γ' t i) t) →\n      ContinuousOn (fun t => √(Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq (γ t) (γ' t)))\n          (Set.Icc 0 1) →\n        Real.arccos ‖Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner (γ 0) (γ 1)‖ ≤\n          ∫ (t : ℝ) in 0..1, √(Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq (γ t) (γ' t))",
+    "statement_sha256": "f96237b8be0a166bf027cf8c5f2ee0c9b2ec6cb5ca4264058926dc8f0f4ee1a2"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.ghzBasisFisher_eq": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "Single-basis Fisher information of `ghzPhase n` for `n ≥ 1`:\nequals `0` if any site is measured in `Z` (`a i = 0`), and equals `4` if every site is\nmeasured in `X` or `Y` (`∀ i, a i ≠ 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem ghzBasisFisher_eq : ∀ {n : ℕ},\n  1 ≤ n →\n    ∀ (a : Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.PauliBasis n),\n      Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.ghzBasisFisher n a = if ∀ (i : Fin n), a i ≠ 0 then 4 else 0",
+    "statement_sha256": "8cae230ff52a4f5891cc4e6c175d986338affd8c58c2d00786381da22e9a8824"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.ghzPhase_fubiniStudy_speed_eq_one": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "For `n ≥ 1`, `ghzPhase n 0` is unit-norm and `ghzPhaseDeriv n` has unit Fubini–Study speed `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem ghzPhase_fubiniStudy_speed_eq_one : ∀ {n : ℕ},\n  1 ≤ n →\n    ∑ b, ‖Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.ghzPhase n 0 b‖ ^ 2 = 1 ∧\n      (∑ b,\n              star (Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.ghzPhaseDeriv n b) *\n                Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.ghzPhaseDeriv n b -\n            (∑ b,\n                star (Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.ghzPhaseDeriv n b) *\n                  Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.ghzPhase n 0 b) *\n              ∑ b,\n                star (Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.ghzPhase n 0 b) *\n                  Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.ghzPhaseDeriv n b).re =\n        1",
+    "statement_sha256": "1def66e15537905d2fcf82c296fa02dd5170d36b328ebf38c4cf4b6532865ba7"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.gibbs_cross_entropy_unique_minimizer": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Gibbs' inequality / unique population minimizer (Appendix B.6 Footnote 6 & Eq. (B50))**:\nfor probability distributions `p, q` on a finite space `S` with `∀ x, 0 < q x`,\nthe cross-entropy `H(p, q) = -∑ p_x log q_x` satisfies `H(p, p) ≤ H(p, q)`, with\nequality iff `p = q`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem gibbs_cross_entropy_unique_minimizer : ∀ {S : Type u_1} [inst : Fintype S] (p q : S → ℝ),\n  (∀ (x : S), 0 ≤ p x) →\n    ∑ x, p x = 1 →\n      (∀ (x : S), 0 < q x) →\n        ∑ x, q x = 1 →\n          -∑ x, p x * Real.log (p x) ≤ -∑ x, p x * Real.log (q x) ∧\n            (-∑ x, p x * Real.log (p x) = -∑ x, p x * Real.log (q x) ↔ ∀ (x : S), p x = q x)",
+    "statement_sha256": "7cb10d6133af6ffa09b0f78f27b1efa77285248953b8a9514ce265e90db1d7d7"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.lemma4_infidelity_le_const_speed": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Appendix B.6, Lemma 4 + Fact 1 (Eq. (B58))**:\nfor a constant-speed geodesic (`⟨γ̇(t)|γ̇(t)⟩_g = c` for all `t ∈ [0, 1]`),\n`1 - |⟨γ(0) | γ(1)⟩| ≤ √c`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem lemma4_infidelity_le_const_speed : ∀ {d : ℕ} (γ γ' : ℝ → Fin d → ℂ) (c : ℝ),\n  (∀ t ∈ Set.Icc 0 1, Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq (γ t) = 1) →\n    (∀ t ∈ Set.Icc 0 1, ∀ (i : Fin d), HasDerivAt (fun s => γ s i) (γ' t i) t) →\n      (∀ t ∈ Set.Icc 0 1, Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq (γ t) (γ' t) = c) →\n        1 - ‖Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner (γ 0) (γ 1)‖ ≤ √c",
+    "statement_sha256": "e2f81a37a58c2522d77c8d619d30624e53b4bd7db46aa8889e11233b1d367f56"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.lemma4_infidelity_le_curve_length": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Appendix B.6, Lemma 4 (Eqs. (B52), (B54))**:\nthe infidelity `1 - |⟨γ(0) | γ(1)⟩|` between the endpoints of any `C¹` unit-norm\ncurve `γ : [0, 1] → ℂ^d` is bounded above by its Fubini–Study curve length.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem lemma4_infidelity_le_curve_length : ∀ {d : ℕ} (γ γ' : ℝ → Fin d → ℂ),\n  (∀ t ∈ Set.Icc 0 1, Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq (γ t) = 1) →\n    (∀ t ∈ Set.Icc 0 1, ∀ (i : Fin d), HasDerivAt (fun s => γ s i) (γ' t i) t) →\n      ContinuousOn (fun t => √(Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq (γ t) (γ' t)))\n          (Set.Icc 0 1) →\n        1 - ‖Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner (γ 0) (γ 1)‖ ≤\n          ∫ (t : ℝ) in 0..1, √(Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq (γ t) (γ' t))",
+    "statement_sha256": "ec763719ca873079f6cfce37e0b5ba89921da22ad64bdb212a128c1db9ce8d97"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.lemma4_infidelity_le_half_sq_curve_length": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Sharpened quadratic Lemma 4**: using `1 - cos d ≤ d² / 2` instead of `1 - cos d ≤ d`,\nthe infidelity is bounded by half the *squared* curve length (giving `O(1/N)` scaling\nfor asymptotically normal estimators rather than `O(1/√N)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem lemma4_infidelity_le_half_sq_curve_length : ∀ {d : ℕ} (γ γ' : ℝ → Fin d → ℂ),\n  (∀ t ∈ Set.Icc 0 1, Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq (γ t) = 1) →\n    (∀ t ∈ Set.Icc 0 1, ∀ (i : Fin d), HasDerivAt (fun s => γ s i) (γ' t i) t) →\n      ContinuousOn (fun t => √(Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq (γ t) (γ' t)))\n          (Set.Icc 0 1) →\n        1 - ‖Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner (γ 0) (γ 1)‖ ≤\n          1 / 2 *\n            (∫ (t : ℝ) in 0..1, √(Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.fubiniStudyNormSq (γ t) (γ' t))) ^ 2",
+    "statement_sha256": "31c0490f942e6b8e0de34d23dc4d5f8cea34574b75564a05f474dec49f1ef62b"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.mps_parameter_count_bound": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Theorem 2 / Appendix B.6 resource bound (`c004` `resource`)**:\nfor an `n`-qubit MPS with physical dimension `2` and virtual bond dimensions `χ_i ≤ χ_max`,\nthe complex tensor parameter count satisfies `∑_{i=0}^{n-1} 2 χ_i χ_{i+1} ≤ 2 n χ_max²`\n(hence real projective manifold dimension `dim_ℝ(M̃) ≤ 4 n χ_max² = O(n χ_max²)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem mps_parameter_count_bound : ∀ {n : ℕ} (χ : Fin (n + 1) → ℕ) (χ_max : ℕ),\n  (∀ (i : Fin (n + 1)), χ i ≤ χ_max) →\n    ∑ i, 2 * χ i.castSucc * χ i.succ ≤ 2 * n * χ_max ^ 2 ∧ 2 * ∑ i, 2 * χ i.castSucc * χ i.succ ≤ 4 * n * χ_max ^ 2",
+    "statement_sha256": "31b7d79a9062b936434850a4715a631cfbdb349b15bfc5f897cf7194883e33d7"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.norm_cInner_le_one": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "Cauchy–Schwarz inequality `‖⟨ψ | φ⟩‖ ≤ 1` for unit vectors `ψ, φ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem norm_cInner_le_one : ∀ {d : ℕ} (ψ φ : Fin d → ℂ),\n  Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq ψ = 1 →\n    Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq φ = 1 →\n      ‖Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner ψ φ‖ ≤ 1",
+    "statement_sha256": "27fc88902c43b0288c46ba8806b49510a4a5bf313edb1f4dd406c37bb0bd92c1"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.norm_cInner_sq_le": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "General Cauchy–Schwarz inequality `‖⟨v | w⟩‖² ≤ ‖v‖² ‖w‖²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem norm_cInner_sq_le : ∀ {d : ℕ} (v w : Fin d → ℂ),\n  ‖Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner v w‖ ^ 2 ≤\n    Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq v * Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq w",
+    "statement_sha256": "0d72830721c78e50e48b2bdb43645d09c2e5e75e04a9211fcd4b1562ca2e7299"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.one_sub_cos_le_half_sq": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "Elementary trigonometric bound `1 - cos θ ≤ θ² / 2` for all `θ : ℝ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem one_sub_cos_le_half_sq : ∀ (θ : ℝ), 1 - Real.cos θ ≤ θ ^ 2 / 2",
+    "statement_sha256": "4bf649e5c958ab07ecd314e5733b9e7335a515dc79b1d3a691da80927e879bb3"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.one_sub_le_arccos": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "Infidelity–angle bound used in Lemma 4 Eq. (B53): `1 - x ≤ arccos x` for `x ∈ [0, 1]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem one_sub_le_arccos : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 → 1 - x ≤ Real.arccos x",
+    "statement_sha256": "d3e410e26647aa852670294a80936f669e5a83d6ce38dabd32564507c3a453aa"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.one_sub_le_half_arccos_sq": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "Sharper infidelity–angle bound: `1 - x ≤ (arccos x)² / 2` for `x ∈ [0, 1]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem one_sub_le_half_arccos_sq : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 → 1 - x ≤ Real.arccos x ^ 2 / 2",
+    "statement_sha256": "a5db7cd0f71b78ea23b170bb1e20269ebffe6e8602dd3a434cfaa7ff11f996dd"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.pd_matrix_inv_quad_ge": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "Elementary positive-definite inverse diagonal bound:\nfor any symmetric invertible positive-definite real matrix `I` and vector `v`,\n`(v ⬝ᵥ v)² ≤ (v ⬝ᵥ I v) * (v ⬝ᵥ I⁻¹ v)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem pd_matrix_inv_quad_ge : ∀ {r : ℕ} (I : Matrix (Fin r) (Fin r) ℝ),\n  I.transpose = I →\n    IsUnit I.det →\n      (∀ (w : Fin r → ℝ), 0 ≤ w ⬝ᵥ I.mulVec w) → ∀ (v : Fin r → ℝ), (v ⬝ᵥ v) ^ 2 ≤ v ⬝ᵥ I.mulVec v * v ⬝ᵥ I⁻¹.mulVec v",
+    "statement_sha256": "5bd9b8ff2768cd8454e107d33391395514604a306803185a8074302ed06e8672"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.projective_born_prob_scale_invariant": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "Ray-invariant projective probability `|⟨u|ψ⟩|² / ‖ψ‖²` is unchanged under nonzero\ncomplex rescaling `|ψ⟩ ↦ c |ψ⟩` (needed to make Corollary 1 well-defined on projective rays).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem projective_born_prob_scale_invariant : ∀ {d : ℕ} (u ψ : Fin d → ℂ) (c : ℂ),\n  c ≠ 0 →\n    (‖Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner u fun i => c * ψ i‖ ^ 2 /\n        Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq fun i => c * ψ i) =\n      ‖Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cInner u ψ‖ ^ 2 /\n        Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.cNormSq ψ",
+    "statement_sha256": "e8cfe61135add7d3012a63c87b751db17411a890979cc4eff1a39a9730d679cf"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_corollary2_linearized_covariance": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Repaired Corollary 2 (`c006` — Linearized covariance & trace expectation identity)**:\nfor a finite-sample score vector `Z : ι → Fin r → ℝ` with probability weights `w` and\ncovariance `Γ_{a,b} = ∑_k w_k Z_{k,a} Z_{k,b}`, the linearized parameter deviation\n`Δ_k = -H⁻¹ Z_k` has exact covariance `Σ = H⁻¹ Γ (Hᵀ)⁻¹` and expected metric norm\n`∑_k w_k (Δ_kᵀ g Δ_k) = Tr(g Σ)` (Eqs. (B64)–(B66) with the corrected `Σ`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c006"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem repaired_corollary2_linearized_covariance : ∀ {r : ℕ} {ι : Type u_1} [inst : Fintype ι] (H g : Matrix (Fin r) (Fin r) ℝ) (w : ι → ℝ) (Z : ι → Fin r → ℝ),\n  have Γ := Matrix.of fun a b => ∑ k, w k * (Z k a * Z k b);\n  have Δ := fun k => -H⁻¹.mulVec (Z k);\n  (∀ (a b : Fin r), ∑ k, w k * (Δ k a * Δ k b) = Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.sandwichCov H Γ a b) ∧\n    ∑ k, w k * Δ k ⬝ᵥ g.mulVec (Δ k) = (g * Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.sandwichCov H Γ).trace",
+    "statement_sha256": "f2abf4d2718e5a507d2095edc47867c596af18da028052f2c7368a2c683a02bc"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_fact2_score_expectation_zero": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Repaired Fact 2 & Corollary 1 (`c007`)**:\non the strictly positive-probability locus (`∀ x, P 0 x > 0`), the negative log-likelihood\ndirectional derivative `ω(x) = -(d/dt)|_{t=0} log P_t(x)` is well-defined and satisfies\nthe exact score identity `∑_x P_0(x) ω(x) = 0` (without any spurious `1/|S|` factor).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem repaired_fact2_score_expectation_zero : ∀ {S : Type u_1} [inst : Fintype S] (P : ℝ → S → ℝ) (P' : S → ℝ),\n  (∀ (t : ℝ), ∑ x, P t x = 1) →\n    (∀ (x : S), 0 < P 0 x) →\n      (∀ (x : S), HasDerivAt (fun t => P t x) (P' x) 0) →\n        (∀ (x : S), HasDerivAt (fun t => -Real.log (P t x)) (-(P' x / P 0 x)) 0) ∧ ∑ x, P 0 x * -(P' x / P 0 x) = 0",
+    "statement_sha256": "fad4fc186ef98cb6f78bdd96abdc879407454a3687440566896815b9da71e71f"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_proposition1_compact_mle_consistency": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Repaired Proposition 1 (`c008` — Compact-domain M-estimator existence & consistency)**:\non any compact subset `K` of a metric space where a continuous population NLL `L` has a\nunique global minimizer `θ₀ ∈ K`:\n1. Every continuous empirical loss `L_N` attains a global minimizer `θ̂_N ∈ K`.\n2. Any sequence of empirical minimizers `θ̂_N ∈ K` converges in probability to `θ₀`\n   whenever `sup_{θ ∈ K} |L_N(ω, θ) - L(θ)| →^p 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem repaired_proposition1_compact_mle_consistency : ∀ {Θ : Type u_1} {Ω : Type u_2} [inst : MetricSpace Θ] [inst_1 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n  (K : Set Θ),\n  IsCompact K →\n    ∀ θ₀ ∈ K,\n      ∀ (L : Θ → ℝ),\n        ContinuousOn L K →\n          (∀ θ ∈ K, θ ≠ θ₀ → L θ₀ < L θ) →\n            ∀ (LN : ℕ → Ω → Θ → ℝ) (θhat : ℕ → Ω → Θ),\n              (∀ (N : ℕ) (ω : Ω), θhat N ω ∈ K) →\n                (∀ (N : ℕ) (ω : Ω), ∀ θ ∈ K, LN N ω (θhat N ω) ≤ LN N ω θ) →\n                  (∀ (ε : ℝ),\n                      0 < ε → Filter.Tendsto (fun N => μ {ω | ∃ θ ∈ K, |LN N ω θ - L θ| ≥ ε}) Filter.atTop (nhds 0)) →\n                    (∀ (f : Θ → ℝ), ContinuousOn f K → ∃ θ ∈ K, IsMinOn f K θ) ∧\n                      ∀ (δ : ℝ), 0 < δ → Filter.Tendsto (fun N => μ {ω | dist (θhat N ω) θ₀ ≥ δ}) Filter.atTop (nhds 0)",
+    "statement_sha256": "d5bf7cea4672b4df67b06d31f8c2a985a403d6bc32e916edb4a760121f29aabf"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_sandwich_covariance_properties": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Repaired Corollary 2 / Lemma 3 (`c006` — Sandwich covariance structural properties)**:\nthe true sandwich covariance `Σ = H⁻¹ Γ (Hᵀ)⁻¹` is symmetric (when `Γ` is symmetric),\npositive semidefinite (when `Γ` is PSD), invariant under rescaling `(H, Γ) ↦ (c H, c² Γ)`,\nand collapses to `H⁻¹` under Bartlett's Fisher-information identity `Γ = H = Hᵀ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem repaired_sandwich_covariance_properties : ∀ {r : ℕ} (H Γ : Matrix (Fin r) (Fin r) ℝ),\n  IsUnit H.det →\n    (Γ.transpose = Γ →\n        (Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.sandwichCov H Γ).transpose =\n          Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.sandwichCov H Γ) ∧\n      ((∀ (v : Fin r → ℝ), 0 ≤ v ⬝ᵥ Γ.mulVec v) →\n          ∀ (v : Fin r → ℝ), 0 ≤ v ⬝ᵥ (Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.sandwichCov H Γ).mulVec v) ∧\n        (∀ (c : ℝ),\n            c ≠ 0 →\n              Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.sandwichCov (c • H) (c ^ 2 • Γ) =\n                Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.sandwichCov H Γ) ∧\n          (H.transpose = H → Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.sandwichCov H H = H⁻¹)",
+    "statement_sha256": "87cb60f9e46a70eae19266b359bbbdf90962b65d567d034b6582ad6e30c1a25d"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_theorem2_asymptotic_infidelity_bounds": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Repaired & Sharpened Theorem 2 (`c004` — Asymptotic probability bounds with explicit\n`Tr(g Σ)` and fixed `η = δ / 2`)**:\nsuppose `T = Tr(g Σ) > 0` and for `ε = 2 T / δ` the finite-`N` tail probability\n`P_tail N ε = P[N Δ_Nᵀ g Δ_N ≥ ε]` converges to `P_inf ≤ T / ε = δ / 2`.\nThen for every `δ ∈ (0, 1]`, there exists `N₀` such that for all `N ≥ N₀`:\n1. `1 - P_tail N (2 T / δ) ≥ 1 - δ` (repairing the `η → 0` vs fixed `N₀` slip),\n2. Under the Lemma 4 linear bound `infid ≤ √(Δ_Nᵀ g Δ_N)`, the event\n   `Δ_Nᵀ g Δ_N < 2 T / (N δ)` implies `infid ≤ √(2 T / (N δ))` (`N^{-1/2}` rate),\n3. Under the sharpened quadratic Lemma 4 bound `infid ≤ (1/2) (Δ_Nᵀ g Δ_N)`, the same\n   event implies `infid ≤ T / (N δ)` (sharpened `N^{-1}` rate).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem repaired_theorem2_asymptotic_infidelity_bounds : ∀ (T δ : ℝ),\n  0 < T →\n    0 < δ →\n      ∀ (P_tail : ℕ → ℝ),\n        ∀ P_inf ≤ T / (2 * T / δ),\n          Filter.Tendsto P_tail Filter.atTop (nhds P_inf) →\n            ∃ N₀,\n              ∀ (N : ℕ),\n                N₀ ≤ N →\n                  1 - δ ≤ 1 - P_tail N ∧\n                    ∀ (q infid : ℝ),\n                      0 < ↑N →\n                        q ≤ 2 * T / (↑N * δ) →\n                          (infid ≤ √q → infid ≤ √(2 * T / (↑N * δ))) ∧ (infid ≤ q / 2 → infid ≤ T / (↑N * δ))",
+    "statement_sha256": "0e5377804a2523d148a3dd0763fff2d1f69060ef25c30e7b7c2fde838e4bc5e2"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_theorem2_markov_bound": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Repaired Theorem 2 (`c004` — Markov bound for finite-expectation quadratic form,\nEqs. (B63)–(B67))**: for a finite probability space with weights `w`, nonnegative metric\nquadratic form `Q(k) = Δ_kᵀ g Δ_k` of expectation `T = Tr(g Σ)`, and any `ε > 0`,\n`P[Q ≥ ε] ≤ T / ε`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem repaired_theorem2_markov_bound : ∀ {ι : Type u_1} [inst : Fintype ι] (w : ι → ℝ),\n  (∀ (k : ι), 0 ≤ w k) →\n    ∀ (Q : ι → ℝ),\n      (∀ (k : ι), 0 ≤ Q k) →\n        ∀ (T : ℝ), ∑ k, w k * Q k = T → ∀ {ε : ℝ}, 0 < ε → (∑ k, if Q k ≥ ε then w k else 0) ≤ T / ε",
+    "statement_sha256": "54681583b70653d1d57662af1d19fe5118ad8da9d9e829e3424ba525c4c9971c"
+  },
+  "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_theorem2_real_full_support_fisher_eq_4_gFS": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/ManifoldMLEAndBounds.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds",
+    "note": "**Repaired Theorem 2 (`c004` — Real full-support regime achieves `I = 4 g` with\n`n`-independent constant `1/4`)**:\nfor any `n`-qubit real unit vector `ϕ`, any random-XZ basis `a : XZBasis n` with strictly\nnonzero rotated amplitudes `∀ b, xzAmp a ϕ b ≠ 0`, and any real tangent vector `v`, the\nclassical Fisher information of basis `a` along `v` equals `4 * realNormSq v` (exact\nquantum Fisher information `4 g_FS(v, v)` whenever `v ⊥ ϕ`), so `Tr(g Σ) = r / 4 = O(n χ_max²)`\nwith NO exponential factor in `n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem repaired_theorem2_real_full_support_fisher_eq_4_gFS : ∀ {n : ℕ} (a : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.XZBasis n)\n  (ϕ v : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n → ℝ),\n  (∀ (b : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n),\n      Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzAmp a ϕ b ≠ 0) →\n    ∑ b,\n        (2 * Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzAmp a ϕ b *\n              Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzAmp a v b) ^\n            2 /\n          Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzAmp a ϕ b ^ 2 =\n      4 * Qatlib.Papers.TensorXZ25.RandomXZCompleteness.realNormSq v",
+    "statement_sha256": "4e15535e2a5c86b32cb99feadfc3ed8ad0c95c77622c15a142abf4442c91fb64"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.card_xzBasis": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Cardinality of the random-XZ unitary ensemble `|U_XZ| = 2^n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem card_xzBasis : ∀ (n : ℕ), Fintype.card (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.XZBasis n) = 2 ^ n",
+    "statement_sha256": "6e54be5bd90f1b08ab778a6150399f287d3d420eab767f3752c5bd2798862bb4"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.eq_b0_or_b1_of_min_hamming": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Key support lemma (Eq. (D4) of Appendix D.2): if `(b₀, b₁)` minimizes Hamming distance among\nall pairs with `b₀ 0 = false`, `b₁ 0 = true`, `ψ b₀ ≠ 0`, `ψ b₁ ≠ 0`, then any bitstring `x`\nwith `ψ x ≠ 0` that matches `b₀` and `b₁` on all coordinates where `b₀ i = b₁ i` must equal\neither `b₀` or `b₁`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem eq_b0_or_b1_of_min_hamming : ∀ {n : ℕ} (ψ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring (n + 1) → ℝ)\n  (b₀ b₁ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring (n + 1)),\n  b₀ 0 = false →\n    b₁ 0 = true →\n      ψ b₀ ≠ 0 →\n        ψ b₁ ≠ 0 →\n          (∀ (u v : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring (n + 1)),\n              u 0 = false →\n                v 0 = true →\n                  ψ u ≠ 0 →\n                    ψ v ≠ 0 →\n                      Qatlib.Papers.TensorXZ25.RandomXZCompleteness.hammingDist b₀ b₁ ≤\n                        Qatlib.Papers.TensorXZ25.RandomXZCompleteness.hammingDist u v) →\n            ∀ (x : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring (n + 1)),\n              ψ x ≠ 0 → (∀ (i : Fin n), b₀ i.succ = b₁ i.succ → x i.succ = b₀ i.succ) → x = b₀ ∨ x = b₁",
+    "statement_sha256": "8514415e897890ba1f59bafe8a3e12fa0e142d2cfbb6707b929ac7b7687140cf"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.erratum_e006_d1_expectation_half_factor": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Erratum `e006` (Appendix D.2, PDF p. 39, `d(b₀, b₁) = 1` prose):\nthe prose states `⟨ψ|O|ψ⟩ = |c_{b₀} + c_{b₁}|²`, omitting the factor `1/2` from\n`O_k = |+⟩⟨+|`. On the 1-qubit state `|+⟩ = (|0⟩ + |1⟩)/√2` (`d(0, 1) = 1`),\n`⟨+|O|+⟩ = 1 = (1/2) (c_0 + c_1)² ≠ 2 = (c_0 + c_1)²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem erratum_e006_d1_expectation_half_factor : have ψ := fun x => 1 / √2;\nhave b₀ := fun x => false;\nhave b₁ := fun x => true;\nQatlib.Papers.TensorXZ25.RandomXZCompleteness.hammingDist b₀ b₁ = 1 ∧\n  Qatlib.Papers.TensorXZ25.RandomXZCompleteness.obsExpectation b₀ b₁ ψ = 1 ∧\n    Qatlib.Papers.TensorXZ25.RandomXZCompleteness.obsExpectation b₀ b₁ ψ = 1 / 2 * (ψ b₀ + ψ b₁) ^ 2 ∧\n      Qatlib.Papers.TensorXZ25.RandomXZCompleteness.obsExpectation b₀ b₁ ψ ≠ (ψ b₀ + ψ b₁) ^ 2",
+    "statement_sha256": "1f62adf740e526bbf1619f3e8fe8225b379f14bbbf2893bead768852181c9f4d"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.lemma5_real_xz_unique_up_to_sign": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "**Appendix D.2, Lemma 5 (full `n`-qubit induction)**:\nfor every `n : ℕ` and any two `n`-qubit real state vectors `c, d : Bitstring n → ℝ`,\nidentical random-XZ measurement probabilities determine the vector up to a global sign.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem lemma5_real_xz_unique_up_to_sign : ∀ (n : ℕ) (c d : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n → ℝ),\n  (∀ (a : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.XZBasis n)\n      (b : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n),\n      Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzProb a c b =\n        Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzProb a d b) →\n    c = d ∨ c = -d",
+    "statement_sha256": "0e44978356631b331309d3d820fcf56df856d1c8e712eed90b5eabe75ef95c70"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.obsExpectation_dist_gt_one": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Exact Appendix D.2 expectation value when `d(b₀, b₁) > 1` for a minimum-Hamming pair:\n`⟨ψ | O | ψ⟩ = ψ b₀ * ψ b₁`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem obsExpectation_dist_gt_one : ∀ {n : ℕ} (ψ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring (n + 1) → ℝ)\n  (b₀ b₁ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring (n + 1)),\n  b₀ 0 = false →\n    b₁ 0 = true →\n      ψ b₀ ≠ 0 →\n        ψ b₁ ≠ 0 →\n          (∀ (u v : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring (n + 1)),\n              u 0 = false →\n                v 0 = true →\n                  ψ u ≠ 0 →\n                    ψ v ≠ 0 →\n                      Qatlib.Papers.TensorXZ25.RandomXZCompleteness.hammingDist b₀ b₁ ≤\n                        Qatlib.Papers.TensorXZ25.RandomXZCompleteness.hammingDist u v) →\n            (∃ j, b₀ j.succ ≠ b₁ j.succ) →\n              Qatlib.Papers.TensorXZ25.RandomXZCompleteness.obsExpectation b₀ b₁ ψ = ψ b₀ * ψ b₁",
+    "statement_sha256": "8b1e5bfcdc6f828b07420d0f80568e06cae1fcd792bc2b69cff250345d6febdb"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.obsExpectation_dist_one": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Exact Appendix D.2 expectation value when `d(b₀, b₁) = 1`:\n`⟨ψ | O | ψ⟩ = (1/2) (ψ b₀ + ψ b₁)²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem obsExpectation_dist_one : ∀ {n : ℕ} (ψ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring (n + 1) → ℝ)\n  (b₀ b₁ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring (n + 1)),\n  b₀ 0 = false →\n    b₁ 0 = true →\n      (∀ (i : Fin n), b₀ i.succ = b₁ i.succ) →\n        Qatlib.Papers.TensorXZ25.RandomXZCompleteness.obsExpectation b₀ b₁ ψ = 1 / 2 * (ψ b₀ + ψ b₁) ^ 2",
+    "statement_sha256": "f941b299ccf31df3a91d8715e561ead329a67773c0b0d9f9c4f832ed214de22c"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.obsExpectation_eq_sum": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Exact matrix-element expansion of the Appendix D.2 observable `O` (Eq. (D3)):\n`⟨ψ | O | ψ⟩ = (1/2) ∑_{x,y} [∀ i ≠ 0, (b₀ i = b₁ i → x i = b₀ i ∧ y i = b₀ i) ∧\n(b₀ i ≠ b₁ i → x i ≠ y i)] ψ x ψ y`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem obsExpectation_eq_sum : ∀ {n : ℕ} (b₀ b₁ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring (n + 1))\n  (ψ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring (n + 1) → ℝ),\n  Qatlib.Papers.TensorXZ25.RandomXZCompleteness.obsExpectation b₀ b₁ ψ =\n    1 / 2 *\n      ∑ x,\n        ∑ y,\n          (∏ i,\n              if b₀ i.succ = b₁ i.succ then if x i.succ = b₀ i.succ ∧ y i.succ = b₀ i.succ then 1 else 0\n              else if x i.succ ≠ y i.succ then 1 else 0) *\n            (ψ x * ψ y)",
+    "statement_sha256": "a42fb9062968949d74cf518c8722d7dbb836dd31db5439adb4e8e2896e97eba8"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.realOuterProd_eq_iff": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Equality of real pure-state density matrices `|ψ⟩⟨ψ| = |ϕ⟩⟨ϕ|` is equivalent to\nequality of state vectors up to a global sign.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem realOuterProd_eq_iff : ∀ {n : ℕ} (ψ ϕ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n → ℝ),\n  Qatlib.Papers.TensorXZ25.RandomXZCompleteness.realOuterProd ψ =\n      Qatlib.Papers.TensorXZ25.RandomXZCompleteness.realOuterProd ϕ ↔\n    ψ = ϕ ∨ ψ = -ϕ",
+    "statement_sha256": "bba4258e672f462d336a43bc5d39fbb63e1d83de8b7d7ac3280c7110054b51da"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.theorem1_joint_dist_identifies_real_pure_state": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Equivalent characterization of Theorem 1 via joint random-XZ distributions:\ntwo real pure states define the same density matrix iff their joint random-XZ\nsampling distributions `D[(U_a, b), ·]` coincide.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem theorem1_joint_dist_identifies_real_pure_state : ∀ {n : ℕ} (ψ ϕ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n → ℝ),\n  Qatlib.Papers.TensorXZ25.RandomXZCompleteness.realOuterProd ψ =\n      Qatlib.Papers.TensorXZ25.RandomXZCompleteness.realOuterProd ϕ ↔\n    ∀ (a : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.XZBasis n)\n      (b : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n),\n      Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzJointProb ψ a b =\n        Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzJointProb ϕ a b",
+    "statement_sha256": "63dcb516f252ce458ff0bd64316752eef7e1b9864b86259f247e46c6618fd0cd"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.theorem1_random_xz_tomographically_complete": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "**Section III / Appendix D.2, Theorem 1 (Tomographic completeness of random-XZ\nmeasurements on real pure states)**: for any two distinct `n`-qubit real pure states\n`|ψ⟩⟨ψ| ≠ |ϕ⟩⟨ϕ|`, there exist a basis choice `a ∈ {Z, X}^n` and an outcome bitstring `b`\nwhose Born-rule outcome probabilities differ (`xzProb a ψ b ≠ xzProb a ϕ b`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem theorem1_random_xz_tomographically_complete : ∀ {n : ℕ} (ψ ϕ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n → ℝ),\n  Qatlib.Papers.TensorXZ25.RandomXZCompleteness.realOuterProd ψ ≠\n      Qatlib.Papers.TensorXZ25.RandomXZCompleteness.realOuterProd ϕ →\n    ∃ a b,\n      Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzProb a ψ b ≠\n        Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzProb a ϕ b",
+    "statement_sha256": "f07579f823a5f8ac5d5fcf11e421473e322a359c3c36875ce8991fd5dab03fec"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzAmp_allZ": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Measuring all qubits in the `Z` basis yields the computational-basis amplitudes directly.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem xzAmp_allZ : ∀ {n : ℕ} (ψ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n → ℝ)\n  (b : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n),\n  Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzAmp (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.allZBasis n) ψ b =\n    ψ b",
+    "statement_sha256": "d24430297816b375ecb19ddc9da541408d002eeb0bc540c3b8bada0a317ad1d6"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzAmp_cons_Z": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Measuring qubit `0` in the `Z` basis and the remaining `n` qubits in basis `a'`\nyields the `n`-qubit XZ amplitude of the post-selected slice `sliceZero ψ bit`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem xzAmp_cons_Z : ∀ {n : ℕ} (a' : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.XZBasis n)\n  (ψ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring (n + 1) → ℝ) (bit : Bool)\n  (b' : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n),\n  Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzAmp (Fin.cons false a') ψ (Fin.cons bit b') =\n    Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzAmp a'\n      (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.sliceZero ψ bit) b'",
+    "statement_sha256": "9a7a2c3da4f462e2dafaa0717d860a7f879609a6d56513f66e6fa319741509aa"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzGateMatrix_transpose_mul_self": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Matrix orthogonality `(U_a)ᵀ U_a = I` for each single-qubit `Z`/`X` gate.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem xzGateMatrix_transpose_mul_self : ∀ (a : Bool),\n  (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzGateMatrix a).transpose *\n      Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzGateMatrix a =\n    1",
+    "statement_sha256": "362370debbd5f37eaec769e765e99fe06e2d8fdef352b5f812a4f2e8a60748a0"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzGate_orthog": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Single-qubit orthogonality of the `Z` and `X` rotation gates: `∑_b U_{b,x} U_{b,y} = δ_{x,y}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem xzGate_orthog : ∀ (a x y : Bool),\n  ∑ b,\n      Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzGate a b x *\n        Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzGate a b y =\n    if x = y then 1 else 0",
+    "statement_sha256": "73828cc72b3e7cc4a8683050f9c2301d7cd59040cab5785c770f77205f4d11cd"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzGate_symm": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Single-qubit symmetry of `xzGate a`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem xzGate_symm : ∀ (a out inp : Bool),\n  Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzGate a out inp =\n    Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzGate a inp out",
+    "statement_sha256": "aa65762243a5bc01c9e7cc45b8cf254b66c9dd96f85ee33204d800647dc7142d"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzJointProb_sum_eq_one": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "The joint distribution `D[(U_a, b), ψ] = 2^{-n} |⟨b | U_a | ψ⟩|²` is normalized\nfor every unit-norm real pure state `ψ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c008"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem xzJointProb_sum_eq_one : ∀ {n : ℕ} (ψ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n → ℝ),\n  Qatlib.Papers.TensorXZ25.RandomXZCompleteness.realNormSq ψ = 1 →\n    ∑ a, ∑ b, Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzJointProb ψ a b = 1",
+    "statement_sha256": "d97ce1089880532c71e2d2a109195b73b91bcab81d494d272a954dcf4dfdd3a8"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzProb_allZ": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Measuring all qubits in the `Z` basis recovers all squared amplitudes `c_b²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem xzProb_allZ : ∀ {n : ℕ} (ψ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n → ℝ)\n  (b : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n),\n  Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzProb (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.allZBasis n) ψ b =\n    ψ b ^ 2",
+    "statement_sha256": "0bda9d95fb5138b729b9c18f770564c2c0f9ec274155ec972f71e5c3452dec60"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzProb_cons_Z": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Measuring qubit `0` in `Z` yields the exact XZ outcome probabilities of each `n`-qubit slice.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem xzProb_cons_Z : ∀ {n : ℕ} (a' : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.XZBasis n)\n  (ψ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring (n + 1) → ℝ) (bit : Bool)\n  (b' : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n),\n  Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzProb (Fin.cons false a') ψ (Fin.cons bit b') =\n    Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzProb a'\n      (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.sliceZero ψ bit) b'",
+    "statement_sha256": "be624554278c2b3b67be4c05403c1911dc8943cc9168887631dcfca245c01233"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzProb_sum_eq_norm_sq": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "Probability conservation of the `n`-qubit random-XZ measurement circuit:\nfor every basis choice `a`, `∑_b |⟨b | U_a | ψ⟩|² = ∑_x ψ_x²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c004"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem xzProb_sum_eq_norm_sq : ∀ {n : ℕ} (a : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.XZBasis n)\n  (ψ : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n → ℝ),\n  ∑ b, Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzProb a ψ b =\n    Qatlib.Papers.TensorXZ25.RandomXZCompleteness.realNormSq ψ",
+    "statement_sha256": "5dd913f4a8e7f8b9418086b7105865267f29e5c0b85df3b6768b21b29dc42169"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzProd_orthog": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZCompleteness.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness",
+    "note": "`n`-qubit single-qubit product orthogonality:\n`∑_b (∏_i U_{b_i, x_i}) (∏_i U_{b_i, y_i}) = δ_{x, y}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem xzProd_orthog : ∀ {n : ℕ} (a : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.XZBasis n)\n  (x y : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n),\n  ∑ b,\n      (∏ i, Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzGate (a i) (b i) (x i)) *\n        ∏ i, Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzGate (a i) (b i) (y i) =\n    if x = y then 1 else 0",
+    "statement_sha256": "9e204f065cb3b3e5030a5731733b23898f4fbfeeac0d38559cd3337b69195934"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1Pinv_xzProj1_eq_snapshot1": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Appendix C.1 Eq. (C3) & Appendix C.2 Eq. (C13): applying the single-qubit Moore–Penrose\npseudoinverse `M_XZ^{-1(1)}` to a single-qubit XZ measurement projector yields\n`2 U_a† |b⟩⟨b| U_a - I / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem channelXZ1Pinv_xzProj1_eq_snapshot1 : ∀ (a b : Bool),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1Pinv\n      (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.xzProj1 a b) =\n    Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.snapshot1 a b",
+    "statement_sha256": "fd732b2c77540712e67265a5532dc8b550a9495ecb76bc371a7231dc95aa5441"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1_eq_C11": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Appendix C.2 Eq. (C11): explicit closed form of the single-site random-XZ channel\n`M_XZ^{(1)}(B) = (1/4) (Tr(BX) X + Tr(BZ) Z) + (1/2) Tr(B) I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem channelXZ1_eq_C11 : ∀ (B : Matrix Bool Bool ℂ),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1 B =\n    (1 / 4) •\n        ((B *\n                Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat\n                  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.X).trace •\n            Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat\n              Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.X +\n          (B *\n                Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat\n                  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.Z).trace •\n            Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat\n              Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.Z) +\n      (1 / 2) •\n        B.trace •\n          Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat\n            Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.I",
+    "statement_sha256": "9f2c7cbcff4b427665100ea34cdd32da385ed28d46eef08e92de5293cf9d3da3"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1_pauli": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Single-qubit random-XZ channel eigenvalue equation:\n`M_XZ^{(1)}(σ_p) = λ_p σ_p` with `λ_I = 1`, `λ_X = λ_Z = 1/2`, `λ_Y = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem channelXZ1_pauli : ∀ (p : Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1\n      (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat p) =\n    (match p with\n      | Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.I => 1\n      | Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.X => 1 / 2\n      | Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.Y => 0\n      | Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.Z => 1 / 2) •\n      Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat p",
+    "statement_sha256": "78540e524c3dbe1a2ec3d2a601b33a4867a121b2acac96a7c38b8871d0fa02bf"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1_pinv_identities": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Single-qubit Moore–Penrose pseudoinverse identities:\n`M_XZ^{(1)} ∘ M_XZ^{-1(1)} = projXZ1` and `M_XZ^{-1(1)} ∘ M_XZ^{(1)} = projXZ1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem channelXZ1_pinv_identities : ∀ (B : Matrix Bool Bool ℂ),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1\n        (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1Pinv B) =\n      Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.projXZ1 B ∧\n    Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1Pinv\n          (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1 B) =\n        Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.projXZ1 B ∧\n      Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1\n            (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1Pinv\n              (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1 B)) =\n          Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1 B ∧\n        Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1Pinv\n            (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1\n              (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1Pinv B)) =\n          Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1Pinv B",
+    "statement_sha256": "bb6c78e8d89079da6293d7d4cef887fc53ef2bffba52083163d597e63b0f8bfb"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ_add": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "The random-XZ measurement channel `channelXZ` acts linearly on matrices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem channelXZ_add : ∀ {n : ℕ}\n  (A B :\n    Matrix (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n)\n      (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n) ℂ),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ (A + B) =\n    Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ A +\n      Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ B",
+    "statement_sha256": "2640bce20e9ab655db7ec7b8ca7331efc6b69de5f7ed72916b36ca5a78034433"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ_pinv_eq_projXZ": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "`channelXZPinv` is the exact Moore–Penrose pseudoinverse of `channelXZ` with\n`channelXZ ∘ channelXZPinv = projXZ` and `channelXZPinv ∘ channelXZ = projXZ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem channelXZ_pinv_eq_projXZ : ∀ {n : ℕ}\n  (A :\n    Matrix (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n)\n      (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n) ℂ),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ\n        (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZPinv A) =\n      Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.projXZ A ∧\n    Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZPinv\n        (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ A) =\n      Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.projXZ A",
+    "statement_sha256": "58169d0e77e20f14d9e0fb4b15e16369b8006a0c0ad4a867a32c1656401225c7"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ_smul": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "theorem channelXZ_smul : ∀ {n : ℕ} (c : ℂ)\n  (A :\n    Matrix (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n)\n      (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n) ℂ),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ (c • A) =\n    c • Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ A",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem channelXZ_smul : ∀ {n : ℕ} (c : ℂ)\n  (A :\n    Matrix (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n)\n      (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n) ℂ),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ (c • A) =\n    c • Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ A",
+    "statement_sha256": "4d8002ce53b62402804f5ae4506454ed9852ae0497cd08b33516f9f62629f609"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ_sum": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "theorem channelXZ_sum : ∀ {n : ℕ} {ι : Type u_1} (s : Finset ι)\n  (f :\n    ι →\n      Matrix (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n)\n        (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n) ℂ),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ (∑ i ∈ s, f i) =\n    ∑ i ∈ s, Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ (f i)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem channelXZ_sum : ∀ {n : ℕ} {ι : Type u_1} (s : Finset ι)\n  (f :\n    ι →\n      Matrix (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n)\n        (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n) ℂ),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ (∑ i ∈ s, f i) =\n    ∑ i ∈ s, Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ (f i)",
+    "statement_sha256": "249d0821fd3aaadc11eccff8134cdd040fcd7aaaa6247b733adbf5ada9aa4c39"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.corollary3_non_xz_invisible": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Non-XZ Pauli strings (`P ∉ Pauli_{I,X,Z}(n)`) are completely invisible to random-XZ\nmeasurements: `M_XZ(σ_P) = 0` and every snapshot expectation `Tr(U_a†|b⟩⟨b|U_a σ_P) = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010",
+          "c011"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem corollary3_non_xz_invisible : ∀ {n : ℕ} (P : Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.PauliStr n),\n  ¬Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.isXZPauli P →\n    Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ\n          (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nPauliMat P) =\n        0 ∧\n      ∀ (a : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.XZBasis n)\n        (b : Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n),\n        (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nXZProj a b *\n              Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nPauliMat P).trace =\n          0",
+    "statement_sha256": "b9c660993fbd1703ffb0f8c46f31529d488787444728a4e1c08680a5394bbefe"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.corollary3_shadow_second_moment_hs_normalized": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "**Appendix C.2, Corollary 3 (repaired for Hilbert–Schmidt normalized Pauli strings)**:\nfor `P = σ_P / 2^{n/2}` (`Tr(P P†) = 1`) with `P ∈ Pauli_{I,X,Z}(n)`, the exact\nrandom-XZ shadow norm squared is `2^{k(P)} / 2^n = 2^{k(P) - n}` (not `2^{k(P)}`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem corollary3_shadow_second_moment_hs_normalized : ∀ {n : ℕ}\n  (ρ :\n    Matrix (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n)\n      (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n) ℂ),\n  ρ.trace.re = 1 →\n    ∀ (P : Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.PauliStr n),\n      Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.isXZPauli P →\n        Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.shadowSecondMoment ρ\n            (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat P) =\n          2 ^ Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliWeight P / 2 ^ n",
+    "statement_sha256": "f95b493c5cca5720abcccceae9bf1f721a6b6074362a27478006f756e0e23b0b"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.corollary3_shadow_second_moment_unnormalized": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "**Appendix C.2, Corollary 3 (repaired for unnormalized Pauli strings)**:\nfor every `P ∈ Pauli_{I,X,Z}(n)` and every unit-trace state `ρ` (`(Tr ρ).re = 1`),\nthe exact random-XZ classical shadow second moment of the unnormalized Pauli string\n`σ_P` (`σ_P² = I`) is state-independently equal to `2^{k(P)}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem corollary3_shadow_second_moment_unnormalized : ∀ {n : ℕ}\n  (ρ :\n    Matrix (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n)\n      (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n) ℂ),\n  ρ.trace.re = 1 →\n    ∀ (P : Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.PauliStr n),\n      Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.isXZPauli P →\n        Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.shadowSecondMoment ρ\n            (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nPauliMat P) =\n          2 ^ Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliWeight P",
+    "statement_sha256": "4f32c62a410703fe3732b8e2234e4615e00ecf4bdf32df44b6ab6122ace29b01"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.corollary4_invisible_space_iff": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "**Appendix C.2, Corollary 4 (Invisible space = kernel of `M_XZ` = span of `Y`-strings)**.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem corollary4_invisible_space_iff : ∀ {n : ℕ}\n  (A :\n    Matrix (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n)\n      (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n) ℂ),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ A = 0 ↔\n    A ∈ Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.invisibleSpace n",
+    "statement_sha256": "b8e14da855e72516c5ec6aaf08521c683ec369784710c165fe0b0100b065e48f"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.corollary4_visible_invisible_decomposition": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "**Appendix C.1 Eq. (C2) & Corollary 4**: every operator decomposes orthogonally into\n`VisibleSpace(U_XZ) ⊕ InvisibleSpace(U_XZ)` with `Tr(V * W) = 0` for all visible `V` and\ninvisible `W`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem corollary4_visible_invisible_decomposition : ∀ {n : ℕ}\n  (A :\n    Matrix (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n)\n      (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n) ℂ),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.projXZ A ∈\n      Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.visibleSpace n ∧\n    A - Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.projXZ A ∈\n        Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.invisibleSpace n ∧\n      (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.projXZ A *\n            (A - Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.projXZ A)).trace =\n        0",
+    "statement_sha256": "09beef43dc2842e24a539828870684b89273eb8dd5e0a24b70329795a2706d3f"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.corollary4_visible_space_iff": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "**Appendix C.2, Corollary 4 (Visible space = image of `M_XZ` = span of `Pauli_{I,X,Z}(n)`)**:\nan operator `A` lies in the image of `M_XZ` iff `A ∈ VisibleSpace(U_XZ)` iff `projXZ A = A`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem corollary4_visible_space_iff : ∀ {n : ℕ}\n  (A :\n    Matrix (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n)\n      (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n) ℂ),\n  (∃ B, Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ B = A) ↔\n    A ∈ Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.visibleSpace n",
+    "statement_sha256": "706d6330b59c827a9836981c5e2efc3cce94ba42508238ffa53d3dee4e5982b7"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.erratum_e005_hs_normalized_shadow_norm_counterexample": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "**Erratum `e005` (Appendix C.2, Corollary 3, Eq. (C9), PDF p. 35)**:\nCorollary 3 explicitly requires Hilbert–Schmidt normalization `Tr(P P†) = 1` yet claims\n`‖P‖²_shadow = 2^{k(P)}`. Already for `n = 1` and `P = X / √2` (`Tr(P P†) = 1`, `k(P) = 1`),\nthe exact shadow second moment is `1 = 2^{1 - 1}` for every unit-trace state `ρ`, contradicting\nEq. (C9)'s value `2^1 = 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem erratum_e005_hs_normalized_shadow_norm_counterexample : ∀\n  (ρ :\n    Matrix (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring 1)\n      (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring 1) ℂ),\n  ρ.trace.re = 1 →\n    have P := fun x => Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.X;\n    Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.isXZPauli P ∧\n      Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliWeight P = 1 ∧\n        (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat P *\n                (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat P).conjTranspose).trace =\n            1 ∧\n          Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.shadowSecondMoment ρ\n                (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat P) =\n              1 ∧\n            Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.shadowSecondMoment ρ\n                (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat P) ≠\n              2 ^ Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliWeight P",
+    "statement_sha256": "26c569455b8742ded285f84279a04524849ba4e67040e55094c546f4b0cdc46b"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat_conjTranspose": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "`n`-qubit normalized Pauli matrices are Hermitian.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem nNormPauliMat_conjTranspose : ∀ {n : ℕ} (P : Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.PauliStr n),\n  (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat P).conjTranspose =\n    Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat P",
+    "statement_sha256": "103a78f6d79f162b768fd54ba5c1e9d626c4c3f56ad10c1ed3a6575b0b34ee76"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat_eq_smul": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Relation between Hilbert–Schmidt normalized and unnormalized `n`-qubit Pauli matrices:\n`nNormPauliMat P = (1 / (√2)^n) • nPauliMat P`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem nNormPauliMat_eq_smul : ∀ {n : ℕ} (P : Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.PauliStr n),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat P =\n    (1 / ↑√2 ^ n) • Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nPauliMat P",
+    "statement_sha256": "b84d48ee3c2ccdf23379701463ad554652cae161f62b1d17578085a78ebe6bd7"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat_trace_mul": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Exact Hilbert–Schmidt orthonormality of `n`-qubit normalized Pauli strings:\n`Tr(P Q) = δ_{P, Q}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem nNormPauliMat_trace_mul : ∀ {n : ℕ} (P Q : Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.PauliStr n),\n  (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat P *\n        Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat Q).trace =\n    if P = Q then 1 else 0",
+    "statement_sha256": "69ab658de4fc15a3dccea316cc4f97cd0f882b5ac35a8e082711032482c889be"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nPauli_expansion": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Completeness of the `n`-qubit Hilbert–Schmidt normalized Pauli basis:\nevery `2^n × 2^n` complex matrix expands as `A = ∑_P Tr(A P) P`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem nPauli_expansion : ∀ {n : ℕ}\n  (A :\n    Matrix (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n)\n      (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n) ℂ),\n  A =\n    ∑ P,\n      (A * Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat P).trace •\n        Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat P",
+    "statement_sha256": "b23c09b6afafc7c3e0bf16cd3e4267f7bdddb15656e919a47e0b9af677fc74b7"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.normPauli1_trace_mul": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Single-qubit normalized Pauli Hilbert–Schmidt orthonormality: `Tr(P_p P_q) = δ_{p,q}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem normPauli1_trace_mul : ∀ (p q : Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1),\n  (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.normPauli1 p *\n        Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.normPauli1 q).trace =\n    if p = q then 1 else 0",
+    "statement_sha256": "a62b1c934072f4d27263ae3e547ef3b0c74bc1bcb3e9bab06835c7daa594c32d"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauli1_expansion": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Single-qubit normalized Pauli completeness: every `2 × 2` complex matrix expands in `normPauli1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem pauli1_expansion : ∀ (B : Matrix Bool Bool ℂ),\n  B =\n    ∑ p,\n      (B * Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.normPauli1 p).trace •\n        Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.normPauli1 p",
+    "statement_sha256": "680283171980f434d9293d29354b7e2d7e3b555f0b754bd46d50a5360d180bef"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat_conjTranspose": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Every single-qubit Pauli matrix is Hermitian.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem pauliMat_conjTranspose : ∀ (p : Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1),\n  (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat p).conjTranspose =\n    Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat p",
+    "statement_sha256": "d650c0054bb5b5b71cc05d7f56bcdaee10c8871da98bd8cbb4efccb342736270"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat_trace_mul": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Single-qubit Pauli Hilbert–Schmidt orthogonality: `Tr(σ_p σ_q) = 2 δ_{p,q}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem pauliMat_trace_mul : ∀ (p q : Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1),\n  (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat p *\n        Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat q).trace =\n    if p = q then 2 else 0",
+    "statement_sha256": "d4d0da982d8b12b4e1da53eff9502a06ad4f892847a4bd23bce1c702d8ac076c"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.proposition2_channelXZ_eigen": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "**Appendix C.2, Proposition 2 (normalized Pauli eigenoperators)**:\n`M_XZ(P) = (2^{-k(P)} if P ∈ Pauli_{I,X,Z}(n) else 0) • P` for Hilbert–Schmidt normalized `P`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem proposition2_channelXZ_eigen : ∀ {n : ℕ} (P : Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.PauliStr n),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ\n      (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat P) =\n    (if Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.isXZPauli P then\n        1 / 2 ^ Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliWeight P\n      else 0) •\n      Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat P",
+    "statement_sha256": "61315520f37d1078d04d792609c76bdc4f2b6ec0ea136edeada7393d13c02b27"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.proposition2_channelXZ_eigen_unnormalized": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "**Appendix C.2, Proposition 2 (eigenoperators and eigenvalues of `M_XZ`)**:\nevery `n`-qubit Pauli string `σ_P` is an eigenoperator of `M_XZ` with eigenvalue\n`2^{-k(P)}` if `P ∈ Pauli_{I,X,Z}(n)` and `0` if `P` contains any `Y`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem proposition2_channelXZ_eigen_unnormalized : ∀ {n : ℕ} (P : Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.PauliStr n),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ\n      (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nPauliMat P) =\n    (if Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.isXZPauli P then\n        1 / 2 ^ Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliWeight P\n      else 0) •\n      Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nPauliMat P",
+    "statement_sha256": "7c8d8c8dbbcd1a706acfd4db775260362a6f3ee4882331d7a3ccd5e9a4af3f19"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.proposition2_channelXZ_spectral": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "**Appendix C.2, Proposition 2, Eq. (C6)**:\nexact spectral expansion of the `n`-qubit random-XZ measurement channel:\n`M_XZ(A) = ∑_{P ∈ Pauli_{I,X,Z}(n)} 2^{-k(P)} Tr(A P) P`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem proposition2_channelXZ_spectral : ∀ {n : ℕ}\n  (A :\n    Matrix (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n)\n      (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n) ℂ),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ A =\n    ∑ P,\n      (if Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.isXZPauli P then\n          1 / 2 ^ Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliWeight P *\n            (A * Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat P).trace\n        else 0) •\n        Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nNormPauliMat P",
+    "statement_sha256": "2b242cd1ff6245ef99c3bd2286fb56d38c041f60a576bfeed232739b404a3072"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.proposition2_snapshot_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "**Appendix C.1 Eq. (C3) & Appendix C.2 Eq. (C10)**:\nin expectation over random-XZ measurements on a state `ρ`, the single-shot classical shadow\n`ρ̂₁(a, b) = ⊗_i (2 U^{a_i†} |b_i⟩⟨b_i| U^{a_i} - I/2)` unbiasedly recovers the\nprojected density matrix `ρ_XZ = ∑_{P ∈ Pauli_{I,X,Z}(n)} Tr(ρ P) P`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009",
+          "c011"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem proposition2_snapshot_unbiased : ∀ {n : ℕ}\n  (ρ :\n    Matrix (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n)\n      (Qatlib.Papers.TensorXZ25.RandomXZCompleteness.Bitstring n) ℂ),\n  (1 / 2 ^ n) •\n      ∑ a,\n        ∑ b,\n          (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nXZProj a b * ρ).trace •\n            Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.nSnapshot a b =\n    Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.projXZ ρ",
+    "statement_sha256": "a0b5c53386fbe98383aa74c651441c47f4489854edf0b9879c52c4ebb478c80d"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.snapshot1_trace_pauli": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Single-qubit trace `Tr((2 U_a† |b⟩⟨b| U_a - I/2) * σ_p)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem snapshot1_trace_pauli : ∀ (a b : Bool) (p : Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1),\n  (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.snapshot1 a b *\n        Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat p).trace =\n    match p with\n    | Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.I => 1\n    | Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.X => if a = true then if b = true then -2 else 2 else 0\n    | Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.Y => 0\n    | Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.Z => if a = true then 0 else if b = true then -2 else 2",
+    "statement_sha256": "8fa96852c7638d9f2ed1cd574f3528d83ce5c302c2c1bc920b0329b48c0a1b36"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.trace_kronMat_mul": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Trace of the product of two `n`-qubit tensor-product matrices factorizes over sites.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem trace_kronMat_mul : ∀ {n : ℕ} (M N : Fin n → Matrix Bool Bool ℂ),\n  (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.kronMat M *\n        Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.kronMat N).trace =\n    ∏ i, (M i * N i).trace",
+    "statement_sha256": "9ca34e6412ba11b747db2903d83c549c718778a2ee97196e8f586ca48fd04a1a"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.xzProj1_eq_pauli": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Single-qubit projector expansion in `{I, X, Z}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009",
+          "c011"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem xzProj1_eq_pauli : ∀ (a b : Bool),\n  Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.xzProj1 a b =\n    (1 / 2) •\n      (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.I +\n        (if b = true then -1 else 1) •\n          if a = true then\n            Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat\n              Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.X\n          else\n            Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat\n              Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.Z)",
+    "statement_sha256": "6bd4a9eacd6fe4787fee231183fb3a3f24b0a803704bd66d7f0f9f1e01301a3d"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.xzProj1_sum_eq_one": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Single-qubit projectors form a resolution of the identity for each basis `a ∈ {Z, X}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009",
+          "c011"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem xzProj1_sum_eq_one : ∀ (a : Bool),\n  ∑ b, Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.xzProj1 a b =\n    Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.I",
+    "statement_sha256": "3c579a507a99d88f592d4bdfe6b97340bcd4429393e0562d53e067fc5ea9b71c"
+  },
+  "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.xzProj1_trace_pauli": {
+    "file": "QatlibClassicalShadows/Papers/TensorXZ25/RandomXZShadowChannel.lean",
+    "module": "QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel",
+    "note": "Trace of the product of two single-qubit projectors and Pauli matrices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "TensorXZ25"
+      }
+    ],
+    "statement": "theorem xzProj1_trace_pauli : ∀ (a b : Bool) (p : Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1),\n  (Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.xzProj1 a b *\n        Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.pauliMat p).trace =\n    match p with\n    | Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.I => 1\n    | Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.X => if a = true then if b = true then -1 else 1 else 0\n    | Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.Y => 0\n    | Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.Pauli1.Z => if a = true then 0 else if b = true then -1 else 1",
+    "statement_sha256": "e3fab3956a442f60eda645f90a8aaf19c7a9d7b80c6f3906f844fe7ae2ea80b7"
+  },
   "Qatlib.Papers.TensorXZ25.RealTomography.one_qubit_xz_unique_up_to_sign": {
     "file": "QatlibClassicalShadows/Papers/TensorXZ25/RealTomography.lean",
     "module": "QatlibClassicalShadows.Papers.TensorXZ25.RealTomography",
@@ -67160,8 +68677,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem chebyshev_observed_certificate_eq427 : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ},\n  2 ≤ dA →\n    2 ≤ dB →\n      ∀ (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥(Matrix.unitaryGroup (Fin dA) ℂ))\n        (uB : G → ↥(Matrix.unitaryGroup (Fin dB) ℂ)),\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.HasLocalHaar3rdMoments μU uA uB →\n          ∀ {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ}\n            (hsep : Qatlib.Foundations.PPTMatrix.OperatorCones.IsSeparable ρ) (hTr : ρ.trace = 1) {NU : ℕ},\n            1 ≤ NU →\n              ∀ {τ δ : ℝ},\n                0 < τ →\n                  0 < δ →\n                    15 / (2 * δ * τ ^ 2) ≤ 3 * ↑NU →\n                      have law :=\n                        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU\n                          uA uB ⋯ hTr NU 3;\n                      (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                            QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE\n                                (↑dA) (↑dB)\n                                (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst\n                                  NU 3 W) ≤\n                              -τ) ≤\n                          2 / 5 * δ ∧\n                        (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                            QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE\n                                (↑dA) (↑dB)\n                                (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst\n                                  NU 3 W) ≤\n                              -τ) ≤\n                          δ",
-    "statement_sha256": "b22b8af2d8e6c1f44624f7fdb40987d319f60bb5f0adb03d463c55408c522f24"
+    "statement": "theorem chebyshev_observed_certificate_eq427 : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ},\n  2 ≤ dA →\n    2 ≤ dB →\n      ∀ (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥𝐔[Fin dA]) (uB : G → ↥𝐔[Fin dB]),\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.HasLocalHaar3rdMoments μU uA uB →\n          ∀ {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ}\n            (hsep : Qatlib.Foundations.PPTMatrix.OperatorCones.IsSeparable ρ) (hTr : ρ.trace = 1) {NU : ℕ},\n            1 ≤ NU →\n              ∀ {τ δ : ℝ},\n                0 < τ →\n                  0 < δ →\n                    15 / (2 * δ * τ ^ 2) ≤ 3 * ↑NU →\n                      have law :=\n                        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU\n                          uA uB ⋯ hTr NU 3;\n                      (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                            QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE\n                                (↑dA) (↑dB)\n                                (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst\n                                  NU 3 W) ≤\n                              -τ) ≤\n                          2 / 5 * δ ∧\n                        (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                            QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE\n                                (↑dA) (↑dB)\n                                (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst\n                                  NU 3 W) ≤\n                              -τ) ≤\n                          δ",
+    "statement_sha256": "8dd27086037473ebf977ca2f244dbb1738dee753295f628317b7ba2e70ddf9a3"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.chebyshev_sample_complexity_eq426": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/FiniteSampleCertification.lean",
@@ -67176,8 +68693,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem chebyshev_sample_complexity_eq426 : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ},\n  2 ≤ dA →\n    2 ≤ dB →\n      ∀ (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥(Matrix.unitaryGroup (Fin dA) ℂ))\n        (uB : G → ↥(Matrix.unitaryGroup (Fin dB) ℂ)) {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ}\n        (hρ : ρ.PosSemidef) (hTr : ρ.trace = 1) {NU : ℕ},\n        1 ≤ NU →\n          ∀ {ε δ : ℝ},\n            0 < ε →\n              0 < δ →\n                15 / (ε ^ 2 * δ) ≤ 3 * ↑NU →\n                  have law :=\n                    QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU uA uB\n                      hρ hTr NU 3;\n                  have Y :=\n                    QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU\n                      uA uB ρ;\n                  (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                      ε ≤\n                        |QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE (↑dA)\n                              (↑dB)\n                              (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst\n                                NU 3 W) -\n                            QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE\n                              (↑dA) (↑dB) Y|) ≤\n                    δ",
-    "statement_sha256": "823770e99e61dd7201a8f40412d2ffb2a23e38ac827a690716223c2c2424b6c1"
+    "statement": "theorem chebyshev_sample_complexity_eq426 : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ},\n  2 ≤ dA →\n    2 ≤ dB →\n      ∀ (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥𝐔[Fin dA]) (uB : G → ↥𝐔[Fin dB])\n        {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef) (hTr : ρ.trace = 1) {NU : ℕ},\n        1 ≤ NU →\n          ∀ {ε δ : ℝ},\n            0 < ε →\n              0 < δ →\n                15 / (ε ^ 2 * δ) ≤ 3 * ↑NU →\n                  have law :=\n                    QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU uA uB\n                      hρ hTr NU 3;\n                  have Y :=\n                    QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU\n                      uA uB ρ;\n                  (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                      ε ≤\n                        |QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE (↑dA)\n                              (↑dB)\n                              (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst\n                                NU 3 W) -\n                            QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE\n                              (↑dA) (↑dB) Y|) ≤\n                    δ",
+    "statement_sha256": "d994f136c4322e0b6a527f10db6904ff0d60070b0dd12756dd6a983165cf0bc7"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.erratum_e002_eq429_asymptotic_and_ppt_comparison_refutation": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/FiniteSampleCertification.lean",
@@ -67304,8 +68821,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem globalEst_chebyshev_l2 : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ}\n  (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥(Matrix.unitaryGroup (Fin dA) ℂ))\n  (uB : G → ↥(Matrix.unitaryGroup (Fin dB) ℂ)) {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef)\n  (hTr : ρ.trace = 1) {NU NS : ℕ},\n  1 ≤ NU →\n    3 ≤ NS →\n      ∀ {ε : ℝ},\n        0 < ε →\n          have law :=\n            QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU uA uB hρ hTr\n              NU NS;\n          have Y :=\n            QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU uA uB ρ;\n          (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                ε ≤\n                  QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10\n                    (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W -\n                      Y)) ≤\n              1 / (↑NU * ε ^ 2) ∧\n            (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                ε ≤\n                  QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10\n                    (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W -\n                      Y)) ≤\n              5 / (↑NU * ε ^ 2)",
-    "statement_sha256": "9de2ac615da9057d2f7efe47b2fa19a2e61dda16e4331ad9623c174ef448cf65"
+    "statement": "theorem globalEst_chebyshev_l2 : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ}\n  (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥𝐔[Fin dA]) (uB : G → ↥𝐔[Fin dB])\n  {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef) (hTr : ρ.trace = 1) {NU NS : ℕ},\n  1 ≤ NU →\n    3 ≤ NS →\n      ∀ {ε : ℝ},\n        0 < ε →\n          have law :=\n            QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU uA uB hρ hTr\n              NU NS;\n          have Y :=\n            QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU uA uB ρ;\n          (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                ε ≤\n                  QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10\n                    (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W -\n                      Y)) ≤\n              1 / (↑NU * ε ^ 2) ∧\n            (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                ε ≤\n                  QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10\n                    (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W -\n                      Y)) ≤\n              5 / (↑NU * ε ^ 2)",
+    "statement_sha256": "2d62603f9dc47328b59979a27146f8af4046eca1e10fa7b7461127c3b106d9b6"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_err_bounded_diff": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/FiniteSampleCertification.lean",
@@ -67336,8 +68853,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem globalEst_expect_l2_le_inv_sqrt : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ}\n  (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥(Matrix.unitaryGroup (Fin dA) ℂ))\n  (uB : G → ↥(Matrix.unitaryGroup (Fin dB) ℂ)) {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef)\n  (hTr : ρ.trace = 1) {NU NS : ℕ},\n  1 ≤ NU →\n    3 ≤ NS →\n      have law :=\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU uA uB hρ hTr NU\n          NS;\n      have Y :=\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU uA uB ρ;\n      (law.expect fun W =>\n          QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10\n            (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W - Y)) ≤\n        1 / √↑NU",
-    "statement_sha256": "ae487e6371810a2720999a266d40832ab1b6246dbe61baa2d6ad0d40f678d897"
+    "statement": "theorem globalEst_expect_l2_le_inv_sqrt : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ}\n  (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥𝐔[Fin dA]) (uB : G → ↥𝐔[Fin dB])\n  {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef) (hTr : ρ.trace = 1) {NU NS : ℕ},\n  1 ≤ NU →\n    3 ≤ NS →\n      have law :=\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU uA uB hρ hTr NU\n          NS;\n      have Y :=\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU uA uB ρ;\n      (law.expect fun W =>\n          QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10\n            (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W - Y)) ≤\n        1 / √↑NU",
+    "statement_sha256": "6822b96a66c7b9689a5c4ef52eaab51e1652bf8a547d7a67cf17fac143c50ba4"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_mcdiarmid_tail": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/FiniteSampleCertification.lean",
@@ -67352,8 +68869,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem globalEst_mcdiarmid_tail : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ}\n  (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥(Matrix.unitaryGroup (Fin dA) ℂ))\n  (uB : G → ↥(Matrix.unitaryGroup (Fin dB) ℂ)) {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef)\n  (hTr : ρ.trace = 1) {NU NS : ℕ},\n  1 ≤ NU →\n    3 ≤ NS →\n      have law :=\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU uA uB hρ hTr NU\n          NS;\n      have Y :=\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU uA uB ρ;\n      have F := fun W =>\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10\n          (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W - Y);\n      (∀ (t : ℝ),\n          0 < t →\n            (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                law.expect F + t ≤ F W) ≤\n              Real.exp (-↑NU * t ^ 2)) ∧\n        ∀ (ε : ℝ),\n          1 / √↑NU < ε →\n            (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W => ε ≤ F W) ≤\n              Real.exp (-↑NU * (ε - 1 / √↑NU) ^ 2)",
-    "statement_sha256": "14556d83d12430a73da6c1aab397cf5c5fa5fe9dcd202e3c372908254959ef36"
+    "statement": "theorem globalEst_mcdiarmid_tail : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ}\n  (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥𝐔[Fin dA]) (uB : G → ↥𝐔[Fin dB])\n  {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef) (hTr : ρ.trace = 1) {NU NS : ℕ},\n  1 ≤ NU →\n    3 ≤ NS →\n      have law :=\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU uA uB hρ hTr NU\n          NS;\n      have Y :=\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU uA uB ρ;\n      have F := fun W =>\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10\n          (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W - Y);\n      (∀ (t : ℝ),\n          0 < t →\n            (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                law.expect F + t ≤ F W) ≤\n              Real.exp (-↑NU * t ^ 2)) ∧\n        ∀ (ε : ℝ),\n          1 / √↑NU < ε →\n            (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W => ε ≤ F W) ≤\n              Real.exp (-↑NU * (ε - 1 / √↑NU) ^ 2)",
+    "statement_sha256": "add52bb304865d11963b99c2a348193bc2b7cb18d004f0b6188cafe36a202679"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.globalEst_mse_bounds": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/FiniteSampleCertification.lean",
@@ -67368,8 +68885,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem globalEst_mse_bounds : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ}\n  (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥(Matrix.unitaryGroup (Fin dA) ℂ))\n  (uB : G → ↥(Matrix.unitaryGroup (Fin dB) ℂ)) {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef)\n  (hTr : ρ.trace = 1) {NU NS : ℕ},\n  1 ≤ NU →\n    3 ≤ NS →\n      have law :=\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU uA uB hρ hTr NU\n          NS;\n      have Y :=\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU uA uB ρ;\n      ((law.expect fun W =>\n            QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10\n                (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W - Y) ^\n              2) =\n          ∑ μ,\n            law.variance fun W =>\n              QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W μ) ∧\n        (law.expect fun W =>\n              QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10\n                  (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W -\n                    Y) ^\n                2) ≤\n            (↑NU)⁻¹ ∧\n          (law.expect fun W =>\n              QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10\n                  (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W -\n                    Y) ^\n                2) ≤\n            5 / ↑NU",
-    "statement_sha256": "d3d9a0745af62c162a10353dec0d2a2e78df5a40fc348e324ce00d6dd12303a4"
+    "statement": "theorem globalEst_mse_bounds : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ}\n  (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥𝐔[Fin dA]) (uB : G → ↥𝐔[Fin dB])\n  {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef) (hTr : ρ.trace = 1) {NU NS : ℕ},\n  1 ≤ NU →\n    3 ≤ NS →\n      have law :=\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU uA uB hρ hTr NU\n          NS;\n      have Y :=\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU uA uB ρ;\n      ((law.expect fun W =>\n            QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10\n                (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W - Y) ^\n              2) =\n          ∑ μ,\n            law.variance fun W =>\n              QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W μ) ∧\n        (law.expect fun W =>\n              QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10\n                  (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W -\n                    Y) ^\n                2) ≤\n            (↑NU)⁻¹ ∧\n          (law.expect fun W =>\n              QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.l2Norm10\n                  (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W -\n                    Y) ^\n                2) ≤\n            5 / ↑NU",
+    "statement_sha256": "a78ffea5033bcce4519122bd245263e9720ed65c8922f34b33e13552f24e6f2d"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.hsNorm4_nonneg": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/FiniteSampleCertification.lean",
@@ -67520,8 +69037,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem law_of_total_variance_singleSetting : ∀ {G : Type} [inst : Fintype G] {dA dB : ℕ} (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (uA : G → ↥(Matrix.unitaryGroup (Fin dA) ℂ)) (uB : G → ↥(Matrix.unitaryGroup (Fin dB) ℂ))\n  {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef) (hTr : ρ.trace = 1) {NS : ℕ},\n  3 ≤ NS →\n    ∀ (μ : Fin 10),\n      ((QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.singleSettingLaw μU uA uB hρ hTr\n              NS).variance\n          fun w => QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst NS w.2 μ) =\n        (μU.variance fun g =>\n            QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.condClassProb (uA g) (uB g) ρ\n              μ) +\n          μU.expect fun g =>\n            (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.iidLaw\n                  (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localOutcomeDist\n                    (uA g) (uB g) hρ hTr)\n                  NS).variance\n              fun shots =>\n              QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst NS shots μ",
-    "statement_sha256": "1bc69e90cd6543606822c2d0cd9c405c46127f85df516aff194f33c56cf85b9c"
+    "statement": "theorem law_of_total_variance_singleSetting : ∀ {G : Type} [inst : Fintype G] {dA dB : ℕ} (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (uA : G → ↥𝐔[Fin dA]) (uB : G → ↥𝐔[Fin dB]) {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef)\n  (hTr : ρ.trace = 1) {NS : ℕ},\n  3 ≤ NS →\n    ∀ (μ : Fin 10),\n      ((QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.singleSettingLaw μU uA uB hρ hTr\n              NS).variance\n          fun w => QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst NS w.2 μ) =\n        (μU.variance fun g =>\n            QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.condClassProb (uA g) (uB g) ρ\n              μ) +\n          μU.expect fun g =>\n            (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.iidLaw\n                  (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localOutcomeDist\n                    (uA g) (uB g) hρ hTr)\n                  NS).variance\n              fun shots =>\n              QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst NS shots μ",
+    "statement_sha256": "8ffedab9ec38e404c9e0306e84b36580422718afbbe7d7629606c5d66c159557"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.lipConstA_ge_entry99": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/FiniteSampleCertification.lean",
@@ -67602,8 +69119,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem mcdiarmid_observed_certificate_eq431 : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ},\n  2 ≤ dA →\n    2 ≤ dB →\n      ∀ (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥(Matrix.unitaryGroup (Fin dA) ℂ))\n        (uB : G → ↥(Matrix.unitaryGroup (Fin dB) ℂ)),\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.HasLocalHaar3rdMoments μU uA uB →\n          ∀ {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ}\n            (hsep : Qatlib.Foundations.PPTMatrix.OperatorCones.IsSeparable ρ) (hTr : ρ.trace = 1) {NU : ℕ},\n            1 ≤ NU →\n              ∀ {τ δ : ℝ},\n                0 < τ →\n                  0 < δ →\n                    δ < 1 →\n                      3 / τ ^ 2 * (1 + √(Real.log (1 / δ))) ^ 2 ≤ 3 * ↑NU →\n                        have law :=\n                          QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU\n                            uA uB ⋯ hTr NU 3;\n                        (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                            QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE\n                                (↑dA) (↑dB)\n                                (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst\n                                  NU 3 W) ≤\n                              -τ) ≤\n                          δ",
-    "statement_sha256": "3136b7048ac7f91b740476ce811d75efb24ed7cf394e2369b4bfb1f04b744bd8"
+    "statement": "theorem mcdiarmid_observed_certificate_eq431 : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ},\n  2 ≤ dA →\n    2 ≤ dB →\n      ∀ (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥𝐔[Fin dA]) (uB : G → ↥𝐔[Fin dB]),\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.HasLocalHaar3rdMoments μU uA uB →\n          ∀ {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ}\n            (hsep : Qatlib.Foundations.PPTMatrix.OperatorCones.IsSeparable ρ) (hTr : ρ.trace = 1) {NU : ℕ},\n            1 ≤ NU →\n              ∀ {τ δ : ℝ},\n                0 < τ →\n                  0 < δ →\n                    δ < 1 →\n                      3 / τ ^ 2 * (1 + √(Real.log (1 / δ))) ^ 2 ≤ 3 * ↑NU →\n                        have law :=\n                          QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU\n                            uA uB ⋯ hTr NU 3;\n                        (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                            QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE\n                                (↑dA) (↑dB)\n                                (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst\n                                  NU 3 W) ≤\n                              -τ) ≤\n                          δ",
+    "statement_sha256": "8acae7f415531b5c654b3815c03d3c3aa2967dbf8ba58a1e89cadca63d9ef6fd"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.mcdiarmid_sample_complexity_eq430": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/FiniteSampleCertification.lean",
@@ -67618,8 +69135,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem mcdiarmid_sample_complexity_eq430 : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ},\n  2 ≤ dA →\n    2 ≤ dB →\n      ∀ (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥(Matrix.unitaryGroup (Fin dA) ℂ))\n        (uB : G → ↥(Matrix.unitaryGroup (Fin dB) ℂ)) {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ}\n        (hρ : ρ.PosSemidef) (hTr : ρ.trace = 1) {NU : ℕ},\n        1 ≤ NU →\n          ∀ {ε δ : ℝ},\n            0 < ε →\n              0 < δ →\n                δ < 1 →\n                  3 / ε ^ 2 * (1 + √(Real.log (1 / δ))) ^ 2 ≤ 3 * ↑NU →\n                    have law :=\n                      QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU uA\n                        uB hρ hTr NU 3;\n                    have Y :=\n                      QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb\n                        μU uA uB ρ;\n                    (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                        ε ≤\n                          |QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE\n                                (↑dA) (↑dB)\n                                (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst\n                                  NU 3 W) -\n                              QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE\n                                (↑dA) (↑dB) Y|) ≤\n                      δ",
-    "statement_sha256": "76e8679d6be30daa717f05877ee40ed99c34512420c2d14150d89fdc36aa8a05"
+    "statement": "theorem mcdiarmid_sample_complexity_eq430 : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ},\n  2 ≤ dA →\n    2 ≤ dB →\n      ∀ (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥𝐔[Fin dA]) (uB : G → ↥𝐔[Fin dB])\n        {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef) (hTr : ρ.trace = 1) {NU : ℕ},\n        1 ≤ NU →\n          ∀ {ε δ : ℝ},\n            0 < ε →\n              0 < δ →\n                δ < 1 →\n                  3 / ε ^ 2 * (1 + √(Real.log (1 / δ))) ^ 2 ≤ 3 * ↑NU →\n                    have law :=\n                      QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU uA\n                        uB hρ hTr NU 3;\n                    have Y :=\n                      QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb\n                        μU uA uB ρ;\n                    (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.eventProb law fun W =>\n                        ε ≤\n                          |QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE\n                                (↑dA) (↑dB)\n                                (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst\n                                  NU 3 W) -\n                              QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE\n                                (↑dA) (↑dB) Y|) ≤\n                      δ",
+    "statement_sha256": "206747aaf02afadd3fde7c210f30719cf371cf46b0ce2d5f2fa119558223107a"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.minEig4_mul_norm_sq_le": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/FiniteSampleCertification.lean",
@@ -67695,8 +69212,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem normCertificateE_eq_on_haar : ∀ {G : Type} [inst : Fintype G] {dA dB : ℕ},\n  2 ≤ dA →\n    2 ≤ dB →\n      ∀ {μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G} {uA : G → ↥(Matrix.unitaryGroup (Fin dA) ℂ)}\n        {uB : G → ↥(Matrix.unitaryGroup (Fin dB) ℂ)},\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.HasLocalHaar3rdMoments μU uA uB →\n          ∀ {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ},\n            ρ.PosSemidef →\n              ρ.trace = 1 →\n                have Y :=\n                  QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU uA\n                    uB ρ;\n                QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.reconMatrixA (↑dA) (↑dB) Y =\n                    Qatlib.Papers.ThirdOrderEnt26.MomentWitness.symMomentMatrixA ρ ∧\n                  QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.reconMatrixB (↑dA) (↑dB) Y =\n                      (Qatlib.Papers.ThirdOrderEnt26.MomentWitness.symMomentMatrixB ρ).submatrix\n                        ⇑QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.swap12\n                        ⇑QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.swap12 ∧\n                    (Qatlib.Foundations.PPTMatrix.OperatorCones.IsSeparable ρ →\n                        0 ≤\n                          QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE (↑dA)\n                            (↑dB) Y) ∧\n                      (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE (↑dA)\n                            (↑dB) Y <\n                          0 →\n                        ¬Qatlib.Foundations.PPTMatrix.OperatorCones.IsSeparable ρ)",
-    "statement_sha256": "bd137ff054228edcf463798abbb43b40f5cb03be2667ee4d0a83b956d79f5539"
+    "statement": "theorem normCertificateE_eq_on_haar : ∀ {G : Type} [inst : Fintype G] {dA dB : ℕ},\n  2 ≤ dA →\n    2 ≤ dB →\n      ∀ {μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G} {uA : G → ↥𝐔[Fin dA]} {uB : G → ↥𝐔[Fin dB]},\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.HasLocalHaar3rdMoments μU uA uB →\n          ∀ {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ},\n            ρ.PosSemidef →\n              ρ.trace = 1 →\n                have Y :=\n                  QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU uA\n                    uB ρ;\n                QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.reconMatrixA (↑dA) (↑dB) Y =\n                    Qatlib.Papers.ThirdOrderEnt26.MomentWitness.symMomentMatrixA ρ ∧\n                  QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.reconMatrixB (↑dA) (↑dB) Y =\n                      (Qatlib.Papers.ThirdOrderEnt26.MomentWitness.symMomentMatrixB ρ).submatrix\n                        ⇑QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.swap12\n                        ⇑QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.swap12 ∧\n                    (Qatlib.Foundations.PPTMatrix.OperatorCones.IsSeparable ρ →\n                        0 ≤\n                          QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE (↑dA)\n                            (↑dB) Y) ∧\n                      (QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE (↑dA)\n                            (↑dB) Y <\n                          0 →\n                        ¬Qatlib.Foundations.PPTMatrix.OperatorCones.IsSeparable ρ)",
+    "statement_sha256": "0200110772df4cf11949a9021e3ea6351110744132b6940c19c6f0e8d015de10"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification.normCertificateE_lipschitz": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/FiniteSampleCertification.lean",
@@ -68229,8 +69746,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem condClassProb_in_simplex : ∀ {dA dB : ℕ} (uA : ↥(Matrix.unitaryGroup (Fin dA) ℂ)) (uB : ↥(Matrix.unitaryGroup (Fin dB) ℂ))\n  {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ},\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      (∀ (μ : Fin 10),\n          0 ≤ QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.condClassProb uA uB ρ μ) ∧\n        ∑ μ, QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.condClassProb uA uB ρ μ = 1",
-    "statement_sha256": "1703321d40006b952bc169c374d60a5a889c636307a391f1b43806218a922a18"
+    "statement": "theorem condClassProb_in_simplex : ∀ {dA dB : ℕ} (uA : ↥𝐔[Fin dA]) (uB : ↥𝐔[Fin dB]) {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ},\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      (∀ (μ : Fin 10),\n          0 ≤ QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.condClassProb uA uB ρ μ) ∧\n        ∑ μ, QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.condClassProb uA uB ρ μ = 1",
+    "statement_sha256": "8351f5cad11379b1ed78a739fd99bc6dac13fdb6a4a05184551bad29a3df896d"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.cubic_moment_x9_local_obstruction": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/LocalWeingartenAndReconstruction.lean",
@@ -68985,8 +70502,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem globalEst_unbiased : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ}\n  (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥(Matrix.unitaryGroup (Fin dA) ℂ))\n  (uB : G → ↥(Matrix.unitaryGroup (Fin dB) ℂ)) {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef)\n  (hTr : ρ.trace = 1) {NU NS : ℕ},\n  1 ≤ NU →\n    3 ≤ NS →\n      ∀ (μ : Fin 10),\n        ((QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU uA uB hρ hTr NU\n                NS).expect\n            fun W =>\n            QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W μ) =\n          QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU uA uB ρ μ",
-    "statement_sha256": "c86c25ec858c68980233e00a25c9a31bd664fba72c88de2d9a3d4dc651b41b1f"
+    "statement": "theorem globalEst_unbiased : ∀ {G : Type} [inst : Fintype G] [inst_1 : DecidableEq G] {dA dB : ℕ}\n  (μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G) (uA : G → ↥𝐔[Fin dA]) (uB : G → ↥𝐔[Fin dB])\n  {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef) (hTr : ρ.trace = 1) {NU NS : ℕ},\n  1 ≤ NU →\n    3 ≤ NS →\n      ∀ (μ : Fin 10),\n        ((QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalExpLaw μU uA uB hρ hTr NU\n                NS).expect\n            fun W =>\n            QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.globalEst NU NS W μ) =\n          QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU uA uB ρ μ",
+    "statement_sha256": "e0ab2399a812bc3596211660b9fb4822dcfc706bdba0c5b062b8e3e837c943b2"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.iidLaw_expect_triple": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/LocalWeingartenAndReconstruction.lean",
@@ -69031,8 +70548,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem localBornProb_nonneg : ∀ {dA dB : ℕ} (uA : ↥(Matrix.unitaryGroup (Fin dA) ℂ)) (uB : ↥(Matrix.unitaryGroup (Fin dB) ℂ))\n  {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ},\n  ρ.PosSemidef →\n    ∀ (i : Fin dA × Fin dB),\n      0 ≤ QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localBornProb uA uB ρ i",
-    "statement_sha256": "037a8673fbe87f62a797f4978b3d3b9b390fe925ddb927336e638162bc692388"
+    "statement": "theorem localBornProb_nonneg : ∀ {dA dB : ℕ} (uA : ↥𝐔[Fin dA]) (uB : ↥𝐔[Fin dB]) {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ},\n  ρ.PosSemidef →\n    ∀ (i : Fin dA × Fin dB),\n      0 ≤ QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localBornProb uA uB ρ i",
+    "statement_sha256": "fadde2deaee926b36db9b3647a82ffa198192a7123a8fdf2b2bf4f280dae2b78"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localBornProb_sum_one": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/LocalWeingartenAndReconstruction.lean",
@@ -69047,8 +70564,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem localBornProb_sum_one : ∀ {dA dB : ℕ} (uA : ↥(Matrix.unitaryGroup (Fin dA) ℂ)) (uB : ↥(Matrix.unitaryGroup (Fin dB) ℂ))\n  {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ},\n  ρ.trace = 1 →\n    ∑ i, QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localBornProb uA uB ρ i = 1",
-    "statement_sha256": "7a581bcf7b169293c485a33b88bf8a65ef0c61bdcc00951325e1f87dec80d83b"
+    "statement": "theorem localBornProb_sum_one : ∀ {dA dB : ℕ} (uA : ↥𝐔[Fin dA]) (uB : ↥𝐔[Fin dB]) {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ},\n  ρ.trace = 1 →\n    ∑ i, QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localBornProb uA uB ρ i = 1",
+    "statement_sha256": "855d0d73fc00f1aaa3de8a3d0939476bd45fbc3b648a8de26c3a7553237c4d32"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localUnitary_unitary": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/LocalWeingartenAndReconstruction.lean",
@@ -69063,8 +70580,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem localUnitary_unitary : ∀ {dA dB : ℕ} (uA : ↥(Matrix.unitaryGroup (Fin dA) ℂ)) (uB : ↥(Matrix.unitaryGroup (Fin dB) ℂ)),\n  (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localUnitary uA uB).conjTranspose *\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localUnitary uA uB =\n      1 ∧\n    QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localUnitary uA uB *\n        (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localUnitary uA\n            uB).conjTranspose =\n      1",
-    "statement_sha256": "09579a55c574cc87e2dfd758d317858c357d5078e4996303afcd2e872c8700a7"
+    "statement": "theorem localUnitary_unitary : ∀ {dA dB : ℕ} (uA : ↥𝐔[Fin dA]) (uB : ↥𝐔[Fin dB]),\n  (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localUnitary uA uB).conjTranspose *\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localUnitary uA uB =\n      1 ∧\n    QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localUnitary uA uB *\n        (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localUnitary uA\n            uB).conjTranspose =\n      1",
+    "statement_sha256": "7a27b5cb1b322279ba4706a9c01ff0410821b5e141a96973978a2cf3813e0144"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.local_third_order_reconstruction": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/LocalWeingartenAndReconstruction.lean",
@@ -69081,8 +70598,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem local_third_order_reconstruction : ∀ {G : Type} [inst : Fintype G] {dA dB : ℕ},\n  1 ≤ dA →\n    1 ≤ dB →\n      ∀ {μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G} {uA : G → ↥(Matrix.unitaryGroup (Fin dA) ℂ)}\n        {uB : G → ↥(Matrix.unitaryGroup (Fin dB) ℂ)},\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.HasLocalHaar3rdMoments μU uA uB →\n          ∀ {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ},\n            ρ.PosSemidef →\n              ρ.trace = 1 →\n                have Y :=\n                  QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU uA\n                    uB ρ;\n                (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.W_inv ↑dA ↑dB).mulVec\n                      Y =\n                    QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fullInvVec ρ ∧\n                  (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.L_Kinv ↑dA ↑dB).mulVec\n                        Y =\n                      QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.invVec ρ ∧\n                    QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.svec4\n                          (Qatlib.Papers.ThirdOrderEnt26.MomentWitness.symMomentMatrixA ρ) =\n                        (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.B_map_A ↑dA\n                                ↑dB).mulVec\n                            Y +\n                          QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.bVecA ↑dB ∧\n                      QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.svec4\n                            ((Qatlib.Papers.ThirdOrderEnt26.MomentWitness.symMomentMatrixB ρ).submatrix\n                              ⇑QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.swap12\n                              ⇑QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.swap12) =\n                          (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.B_map_B ↑dA\n                                  ↑dB).mulVec\n                              Y +\n                            QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.bVecB ↑dA ∧\n                        (3 ≤ dA →\n                          3 ≤ dB →\n                            Y =\n                              (Matrix.diagonal fun r =>\n                                    ↑(QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.trueClassCard\n                                        dA dB r)).mulVec\n                                ((QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.M_true\n                                      ↑dA ↑dB).mulVec\n                                  (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fullInvVec\n                                    ρ)))",
-    "statement_sha256": "d0410592af890da1d826cebfb9baf6e26e4c53de30660218893d2246ddaf70b0"
+    "statement": "theorem local_third_order_reconstruction : ∀ {G : Type} [inst : Fintype G] {dA dB : ℕ},\n  1 ≤ dA →\n    1 ≤ dB →\n      ∀ {μU : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G} {uA : G → ↥𝐔[Fin dA]} {uB : G → ↥𝐔[Fin dB]},\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.HasLocalHaar3rdMoments μU uA uB →\n          ∀ {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ},\n            ρ.PosSemidef →\n              ρ.trace = 1 →\n                have Y :=\n                  QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.ensembleClassProb μU uA\n                    uB ρ;\n                (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.W_inv ↑dA ↑dB).mulVec\n                      Y =\n                    QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fullInvVec ρ ∧\n                  (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.L_Kinv ↑dA ↑dB).mulVec\n                        Y =\n                      QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.invVec ρ ∧\n                    QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.svec4\n                          (Qatlib.Papers.ThirdOrderEnt26.MomentWitness.symMomentMatrixA ρ) =\n                        (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.B_map_A ↑dA\n                                ↑dB).mulVec\n                            Y +\n                          QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.bVecA ↑dB ∧\n                      QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.svec4\n                            ((Qatlib.Papers.ThirdOrderEnt26.MomentWitness.symMomentMatrixB ρ).submatrix\n                              ⇑QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.swap12\n                              ⇑QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.swap12) =\n                          (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.B_map_B ↑dA\n                                  ↑dB).mulVec\n                              Y +\n                            QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.bVecB ↑dA ∧\n                        (3 ≤ dA →\n                          3 ≤ dB →\n                            Y =\n                              (Matrix.diagonal fun r =>\n                                    ↑(QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.trueClassCard\n                                        dA dB r)).mulVec\n                                ((QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.M_true\n                                      ↑dA ↑dB).mulVec\n                                  (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.fullInvVec\n                                    ρ)))",
+    "statement_sha256": "b605e72bc417d927720d5e79517872646ee514ba8817213580cd937eb1a7b289"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.minEig4_nonneg_iff_posSemidef": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/LocalWeingartenAndReconstruction.lean",
@@ -69164,8 +70681,8 @@
         "paper_id": "ThirdOrderEnt26"
       }
     ],
-    "statement": "theorem settingEst_cond_unbiased : ∀ {dA dB NS : ℕ},\n  3 ≤ NS →\n    ∀ (uA : ↥(Matrix.unitaryGroup (Fin dA) ℂ)) (uB : ↥(Matrix.unitaryGroup (Fin dB) ℂ))\n      {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef) (hTr : ρ.trace = 1) (μ : Fin 10),\n      ((QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.iidLaw\n              (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localOutcomeDist uA uB hρ\n                hTr)\n              NS).expect\n          fun shots =>\n          QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst NS shots μ) =\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.condClassProb uA uB ρ μ",
-    "statement_sha256": "2a0d45d1bd06f9b8f158341e8093dd9250d17708c4e14232805f1a63b0c52f74"
+    "statement": "theorem settingEst_cond_unbiased : ∀ {dA dB NS : ℕ},\n  3 ≤ NS →\n    ∀ (uA : ↥𝐔[Fin dA]) (uB : ↥𝐔[Fin dB]) {ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ} (hρ : ρ.PosSemidef)\n      (hTr : ρ.trace = 1) (μ : Fin 10),\n      ((QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.iidLaw\n              (QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.localOutcomeDist uA uB hρ\n                hTr)\n              NS).expect\n          fun shots =>\n          QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst NS shots μ) =\n        QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.condClassProb uA uB ρ μ",
+    "statement_sha256": "3e330c23724fb65029f2847be8676bec9e27150965bb56de55bdd8375ddc0fbf"
   },
   "QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction.settingEst_in_simplex": {
     "file": "QatlibClassicalShadows/Papers/ThirdOrderEnt26/LocalWeingartenAndReconstruction.lean",

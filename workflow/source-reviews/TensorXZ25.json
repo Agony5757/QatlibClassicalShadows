@@ -1,0 +1,409 @@
+{
+  "paper_id": "TensorXZ25",
+  "source_sha256": "417fb6df3a1e62b95a4760bec3bcafe34fb90a3596c63ac45144e332c5d5f1e7",
+  "library_commit": "c7ce0bb6a0cf1817574bae42a4210c0497b6a3f4",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Appendix D.2 Lemma 5 base case, PDF p. 38: one-qubit computational amplitudes and X correlator determine the two real amplitudes up to one global sign": [
+        "c001"
+      ],
+      "Sec. III Theorem 1 and Appendix D.1, PDF pp. 3 and 37–39: random-XZ outcome statistics are tomographically complete on real pure states": [
+        "c002"
+      ],
+      "Appendix D.2 Lemma 5, PDF pp. 38–39: full inductive reconstruction of every real pure state vector up to a global sign, including zero-amplitude slices": [
+        "c003"
+      ],
+      "Theorem 2, PDF p. 15 and pp. 27–29: probabilistic MLE infidelity scaling and MPS parameter resource count": [
+        "c004"
+      ],
+      "Appendix B.6 Lemma 4 and Eq. (B58), PDF pp. 27–28: infidelity bounded by Fubini–Study curve length and constant-speed length": [
+        "c005"
+      ],
+      "Appendix B.5 Lemma 3 and Appendix B.6 Corollary 2, PDF pp. 25–26: asymptotic normality and covariance of the MLE velocity components": [
+        "c006"
+      ],
+      "Appendix B.5 Fact 2 and Corollary 1, PDF pp. 24–26: differentiable negative log-likelihood estimating form on the projective MPS manifold": [
+        "c007"
+      ],
+      "Appendix B.6 Proposition 1, PDF p. 26: existence, first-order condition, and consistency of the MLE on the projective MPS manifold": [
+        "c008"
+      ],
+      "Appendix C.2 Proposition 2, PDF pp. 34–35: random-XZ measurement channel Pauli spectrum": [
+        "c009"
+      ],
+      "Appendix C.2 Corollary 3, PDF p. 35: random-XZ shadow norm and non-XZ invisibility": [
+        "c010"
+      ],
+      "Appendix C.2 Corollary 4 and Eqs. (C10)–(C13), PDF pp. 35–36: visible space, projected state, and pseudoinverse snapshot formula": [
+        "c011"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Rechecked Lemma 5's k=1 base case against the transferred declarations. Equal squares and the amplitude product cover both nonzero and zero-amplitude branches; no extra unit-norm hypothesis is needed for the algebraic statement.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Reconstructed Theorem 1 from the Born-rule definitions: single-qubit I/H rotations are orthogonal, all-Z outcomes give amplitude squares, and full Lemma 5 gives equality of real density matrices exactly when vectors agree up to sign. The joint 2^(-n)-weighted distribution is normalized on unit-norm states. The theorem is restricted to real pure states; the separate complex-state counterexample is assigned to c008, whose MPS consistency proof incorrectly reuses real completeness.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Checked the induction, minimum-Hamming pair, and d=1/d>1 branches. Zero slices are handled explicitly. Confirmed e006: the d=1 prose omits the 1/2 in |+><+|; Lean proves expectation=(c0+c1)^2/2 and the |+> counterexample 1 != 2, while also proving the full uniqueness statement with the corrected formula.",
+        "errata": [
+          "e006"
+        ]
+      },
+      "c004": {
+        "test": "Recomputed the Fisher dependence of Theorem 2. Confirmed e004: exact complex-GHZ Fisher information is 4(2/3)^n for random Pauli and 4·2^(-n) for random XZ, forcing an exponential inverse-Fisher entry that defeats every n-independent O(n chi_max^2) covariance bound. Delivered explicit-trace Markov/asymptotic repairs, a sharpened quadratic curve bound, exact real full-support Fisher identity, and the O(n chi_max^2) parameter count.",
+        "errata": [
+          "e004"
+        ]
+      },
+      "c005": {
+        "test": "Rebuilt Lemma 4 from the Fubini–Study metric rather than assuming the geodesic formula: Cauchy–Schwarz, overlap derivative bound, a positive regularization, and a limit prove arccos|inner| <= curve length. The original linear infidelity bound, constant-speed Eq. (B58), and a sharper quadratic bound follow.",
+        "errata": []
+      },
+      "c006": {
+        "test": "Checked covariance algebra and scalar/2x2 instances. Confirmed e001: (H^dagger)^(-1) Gamma H gives 1/4 instead of 4 in the paper's scalar Gaussian example, fails score-scale invariance, and can be non-symmetric. The repaired sandwich covariance and exact finite-population linearized covariance/trace identity are proved; the full measure-theoretic CLT is outside the delivered boundary.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c007": {
+        "test": "Tested zero-probability points and expectation normalization. Confirmed e002: a smooth full-rank chi=2 MPS curve has p(t)=(1/4)sin^2(t), logarithmic score -2 cos(t)/sin(t), and unbounded blow-up; Fact 2 also has a spurious 1/|S|. Proved the repaired score derivative and zero expectation on the strictly positive locus, with projective scale invariance.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c008": {
+        "test": "Checked finite-N existence, stationarity, population cross-entropy, and the real/complex completeness boundary. Confirmed e003: full-rank chi=2 MPS approaches but does not attain a product-record NLL infimum, no stationary minimizer exists on that open manifold, |+i>/|-i> defeat complex XZ completeness, and Eq. (B49) shifts Eq. (B47) by log |U|. Proved Gibbs uniqueness and a compact-domain consistency repair under an explicit uniform law.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c009": {
+        "test": "Expanded arbitrary matrices in the normalized Pauli basis and factorized all finite tensor sums. Proved eigenvalue 2^(-k(P)) on I/X/Z strings, zero on every Y-containing string, the spectral form Eq. (C6), and unbiased recovery of the projected operator by the tensor-product snapshots.",
+        "errata": []
+      },
+      "c010": {
+        "test": "Computed the exact second moment rather than identifying it with an eigenvalue reciprocal without tracking normalization. Confirmed e005: normalized X/sqrt(2) has second moment 1, not the printed 2. Proved the general normalized value 2^(k(P))/2^n, the unnormalized value 2^(k(P)), and invisibility of every Y-containing string.",
+        "errata": [
+          "e005"
+        ]
+      },
+      "c011": {
+        "test": "Proved image=span{I,X,Z}, kernel=span of Y-containing Paulis, an orthogonal visible/invisible decomposition, both pseudoinverse identities, and the exact single-site and n-qubit snapshot formulas. No fatal defect was found in Corollary 4 itself.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "All eleven source claims: random-XZ real-pure-state tomography, full inductive Lemma 5, Fubini–Study geometry, MLE estimating/consistency/normality/infidelity results, and the Appendix C channel, shadow norm, and visible-space results.",
+      "boundary": "c001, c002, c005, c009, and c011 are proved in full. c003, c004, c006, c007, c008, and c010 are substantial because confirmed source defects e001–e006 prevent credit for the original statements; each has separately compiled counterexample evidence and repaired positive mathematics. The repairs do not claim the false open-manifold existence theorem, the false covariance formula, the n-uniform Theorem 2 rate, or the normalized shadow norm in Eq. (C9).",
+      "claims": {
+        "c001": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.SourceStatements.one_qubit_xz_unique_up_to_sign_exact": {
+              "coverage": "full",
+              "note": "Exact versioned one-qubit base case, including zero amplitudes."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.theorem1_random_xz_tomographically_complete": {
+              "coverage": "full",
+              "note": "Full real-pure-state Theorem 1: distinct real density matrices have a distinguishing XZ outcome."
+            },
+            "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.theorem1_joint_dist_identifies_real_pure_state": {
+              "coverage": "full",
+              "note": "Equivalent joint-distribution form of real XZ tomographic completeness."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.lemma5_real_xz_unique_up_to_sign": {
+              "coverage": "full",
+              "note": "Full n-qubit induction with explicit zero-slice and minimum-Hamming-pair handling."
+            },
+            "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.obsExpectation_dist_one": {
+              "coverage": "equivalent",
+              "note": "Corrected d=1 observable formula with the missing factor 1/2 restored (e006)."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_theorem2_asymptotic_infidelity_bounds": {
+              "coverage": "equivalent",
+              "note": "Repaired explicit-Tr(g Sigma) asymptotic infidelity bounds, with N^(-1/2) and sharpened N^(-1) forms (e004)."
+            },
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_theorem2_real_full_support_fisher_eq_4_gFS": {
+              "coverage": "full",
+              "note": "Exact real full-support random-XZ Fisher identity I=4g, giving parameter-linear trace scaling in that regime."
+            },
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.mps_parameter_count_bound": {
+              "coverage": "full",
+              "note": "Exact O(n chi_max^2) MPS parameter-count bound."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.lemma4_infidelity_le_curve_length": {
+              "coverage": "full",
+              "note": "Lemma 4 proved for every differentiable unit-norm curve with continuous Fubini–Study speed."
+            },
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.lemma4_infidelity_le_const_speed": {
+              "coverage": "full",
+              "note": "Exact constant-speed Eq. (B58) consequence."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_sandwich_covariance_properties": {
+              "coverage": "equivalent",
+              "note": "Corrected covariance H^(-1) Gamma (H^T)^(-1), with symmetry, PSD, scale-invariance, and Fisher properties (e001)."
+            },
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_corollary2_linearized_covariance": {
+              "coverage": "equivalent",
+              "note": "Exact linearized covariance and expected metric trace identity; full distributional CLT remains outside the boundary."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_fact2_score_expectation_zero": {
+              "coverage": "equivalent",
+              "note": "Repaired positive-locus score derivative and zero-expectation identity without the spurious cardinality factor (e002)."
+            },
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.projective_born_prob_scale_invariant": {
+              "coverage": "full",
+              "note": "Born probabilities are well-defined on projective rays under nonzero complex rescaling."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_proposition1_compact_mle_consistency": {
+              "coverage": "generalization",
+              "note": "Compact-domain existence and consistency repair with explicit uniform-law hypothesis (e003)."
+            },
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.gibbs_cross_entropy_unique_minimizer": {
+              "coverage": "full",
+              "note": "Exact Gibbs cross-entropy minimizer and equality characterization."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.proposition2_channelXZ_eigen": {
+              "coverage": "full",
+              "note": "Exact normalized-Pauli eigenvalues for every n-qubit string."
+            },
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.proposition2_channelXZ_spectral": {
+              "coverage": "full",
+              "note": "Full Eq. (C6) spectral expansion on arbitrary matrices."
+            },
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.proposition2_snapshot_unbiased": {
+              "coverage": "full",
+              "note": "Exact tensor-product snapshot expectation equal to the projected operator."
+            }
+          }
+        },
+        "c010": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.corollary3_shadow_second_moment_hs_normalized": {
+              "coverage": "equivalent",
+              "note": "Corrected normalized shadow second moment 2^(k(P))/2^n (e005)."
+            },
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.corollary3_shadow_second_moment_unnormalized": {
+              "coverage": "full",
+              "note": "Exact unnormalized formula 2^(k(P)) for every unit-trace state."
+            },
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.corollary3_non_xz_invisible": {
+              "coverage": "full",
+              "note": "Every Y-containing string has zero channel and zero measurement expectations."
+            }
+          }
+        },
+        "c011": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.corollary4_visible_space_iff": {
+              "coverage": "full",
+              "note": "Image of the random-XZ channel equals the I/X/Z Pauli span."
+            },
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.corollary4_visible_invisible_decomposition": {
+              "coverage": "full",
+              "note": "Exact visible/invisible orthogonal decomposition."
+            },
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ_pinv_eq_projXZ": {
+              "coverage": "full",
+              "note": "Both Moore–Penrose pseudoinverse projection identities."
+            },
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1Pinv_xzProj1_eq_snapshot1": {
+              "coverage": "full",
+              "note": "Single-site pseudoinverse produces the stated classical-shadow snapshot."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "MLE consistency and asymptotic covariance, together with the large-N probabilistic infidelity/resource scaling in c004, c006, and c008.",
+      "boundary": "All three applicable claims are substantial rather than full: the source covariance and n-uniform rate are refuted, and open-manifold existence fails. Delivered repairs cover exact covariance algebra and linearization, compact-domain consistency, explicit-trace asymptotic tail bounds, and exact real full-support Fisher scaling. A full measure-theoretic CLT and the original open-manifold theorem are not claimed.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_theorem2_asymptotic_infidelity_bounds": {
+              "coverage": "equivalent",
+              "note": "Explicit-trace large-N tail repair with both standard and sharpened rates (e004)."
+            },
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_theorem2_real_full_support_fisher_eq_4_gFS": {
+              "coverage": "full",
+              "note": "Exact real full-support Fisher information and parameter-linear trace scaling."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_sandwich_covariance_properties": {
+              "coverage": "equivalent",
+              "note": "Corrected asymptotic sandwich covariance and its structural properties (e001)."
+            },
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_corollary2_linearized_covariance": {
+              "coverage": "equivalent",
+              "note": "Exact linearized covariance/trace identity; distributional convergence remains outside the boundary."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_proposition1_compact_mle_consistency": {
+              "coverage": "generalization",
+              "note": "Consistency in probability on compact domains under explicit uniform convergence (e003)."
+            },
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.gibbs_cross_entropy_unique_minimizer": {
+              "coverage": "full",
+              "note": "Exact population cross-entropy minimizer used by the consistency argument."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "Gate-level random-XZ measurement model, its normalized Born distribution, measurement-channel spectrum, and visible-space/pseudoinverse realization in c002, c009, and c011.",
+      "boundary": "All three applicable claims are fully formalized for arbitrary finite n using explicit I/H single-qubit gates, outcome bitstrings, tensor-product projectors, exact Born probabilities, Pauli channels, and pseudoinverse snapshots. Numerical circuit experiments and hardware calibration are outside the source theorem targets.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.theorem1_random_xz_tomographically_complete": {
+              "coverage": "full",
+              "note": "Explicit I/H circuit outcomes implement full real-pure-state XZ tomography."
+            },
+            "Qatlib.Papers.TensorXZ25.RandomXZCompleteness.xzJointProb_sum_eq_one": {
+              "coverage": "full",
+              "note": "Uniform basis choice and Born outcomes form a normalized joint sampling distribution."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.proposition2_channelXZ_eigen": {
+              "coverage": "full",
+              "note": "Circuit-defined tensor-projector channel has the claimed Pauli spectrum."
+            },
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.proposition2_channelXZ_spectral": {
+              "coverage": "full",
+              "note": "Exact Eq. (C6) channel formula on arbitrary inputs."
+            }
+          }
+        },
+        "c011": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.corollary4_visible_space_iff": {
+              "coverage": "full",
+              "note": "Measurement-channel image is exactly the visible I/X/Z operator space."
+            },
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.channelXZ1Pinv_xzProj1_eq_snapshot1": {
+              "coverage": "full",
+              "note": "Pseudoinverse of circuit projectors gives the explicit snapshot operator."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Theorem 2's sample/parameter scaling and Corollary 3's shadow-norm resource bound in c004 and c010.",
+      "boundary": "Both applicable claims are substantial: e004 refutes the uniform linear-in-n covariance resource claim and e005 refutes the normalized Eq. (C9). Delivered resource statements use explicit Tr(g Sigma), exact real full-support Fisher scaling, an O(n chi_max^2) parameter count, and the corrected 2^(k(P))/2^n normalized second moment. A separate Bernstein implementation and numerical 48-qubit budgets remain outside the theoretical claims.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.repaired_theorem2_asymptotic_infidelity_bounds": {
+              "coverage": "equivalent",
+              "note": "Repaired explicit-trace large-N error/confidence accounting (e004)."
+            },
+            "Qatlib.Papers.TensorXZ25.ManifoldMLEAndBounds.mps_parameter_count_bound": {
+              "coverage": "full",
+              "note": "Exact parameter budget 2n chi_max^2 complex tensor parameters and 4n chi_max^2 real projective dimension bound."
+            }
+          }
+        },
+        "c010": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.corollary3_shadow_second_moment_hs_normalized": {
+              "coverage": "equivalent",
+              "note": "Corrected normalized resource moment 2^(k(P))/2^n (e005)."
+            },
+            "Qatlib.Papers.TensorXZ25.RandomXZShadowChannel.corollary3_shadow_second_moment_unnormalized": {
+              "coverage": "full",
+              "note": "Exact unnormalized resource moment 2^(k(P))."
+            }
+          }
+        }
+      }
+    }
+  }
+}
