@@ -357,6 +357,9 @@ public import QatlibClassicalShadows.Papers.StateAuxShad25.BellReadout
 public import QatlibClassicalShadows.Papers.SymAdjShadow24.RoutedShadows
 public import QatlibClassicalShadows.Papers.SymAdjShadow24.SymmetryRatio
 public import QatlibClassicalShadows.Papers.TNShadow23.SourceStatements
+public import QatlibClassicalShadows.Papers.TensorXZ25.ManifoldMLEAndBounds
+public import QatlibClassicalShadows.Papers.TensorXZ25.RandomXZCompleteness
+public import QatlibClassicalShadows.Papers.TensorXZ25.RandomXZShadowChannel
 public import QatlibClassicalShadows.Papers.TensorXZ25.RealTomography
 public import QatlibClassicalShadows.Papers.TensorXZ25.SourceStatements
 public import QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds
