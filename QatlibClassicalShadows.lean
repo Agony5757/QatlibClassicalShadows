@@ -1,7 +1,10 @@
 module
 
+public import QatlibClassicalShadows.Papers.AdaptiveFCS25.PoissonAndAsymptotics
+public import QatlibClassicalShadows.Papers.AdaptiveFCS25.ShadowChannelAndTwirl
 public import QatlibClassicalShadows.Papers.AdaptiveFCS25.SlrwSpectrum
 public import QatlibClassicalShadows.Papers.AdaptiveFCS25.SourceStatements
+public import QatlibClassicalShadows.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit
 public import QatlibClassicalShadows.Papers.AllPairsShad23.PairSector
 public import QatlibClassicalShadows.Papers.AnalogShadows23.AncillaReadout
 public import QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns
