@@ -310,6 +310,8 @@ public import QatlibClassicalShadows.Papers.ShadowTomoAar18.Applications
 public import QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalMean
 public import QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds
 public import QatlibClassicalShadows.Papers.ShadowTomoAar18.GentleSearch
+public import QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning
+public import QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound
 public import QatlibClassicalShadows.Papers.ShadowTomog26.EnergyEstimate.ActualPauli
 public import QatlibClassicalShadows.Papers.ShadowTomog26.EnergyEstimate.AllocationInequality
 public import QatlibClassicalShadows.Papers.ShadowTomog26.EnergyEstimate.BornMedianConfidence
