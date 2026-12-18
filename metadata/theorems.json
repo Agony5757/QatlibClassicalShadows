@@ -31029,6 +31029,1633 @@
     "statement": "theorem unitary_mem_unitaryGroup : ∀ {D : ℕ} (U : Qatlib.Foundations.PureStateMath.Operator D), Matrix.conjTranspose U * U = 1 → U ∈ 𝐔[Fin D]",
     "statement_sha256": "f4c92782188661ee14c39feb6620633f2e6e13555e84e1e84476d4de67cfee88"
   },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.clifford1_eq_A3_A4": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Concrete, assumption-free 24-element single-qubit Clifford witness for both Appendix A.1\nEq. (A3) (`Φ(Õ) = 𝕊`) and Eq. (A4) (`Ψ(Õ) = 𝕋`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem clifford1_eq_A3_A4 : QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op\n      QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.diagQubitKernel =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp (Fin 2) ∧\n  QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op\n      QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.diagQubitKernel =\n    QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.equalSymbolOp 2",
+    "statement_sha256": "d251cdd5e6b2db133087be4685d237b3818cd4a67316faf7d29b4dca7dd8842b"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.conj_isotropic_eq_partialTranspose": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Single-unitary partial-transpose conjugation identity underlying Appendix A.1 Eq. (A2):\n`(U† ⊗ (U*)†) O (U ⊗ U*) = [(U† ⊗ U†) O^{T₂} (U ⊗ U)]^{T₂}` for any matrix `U` and operator `O`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem conj_isotropic_eq_partialTranspose : ∀ {d : ℕ} (U : Qatlib.Foundations.PureStateMath.Operator d) (O : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ),\n  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.conjTranspose U)\n          (Matrix.conjTranspose (Qatlib.Papers.ElbenTopo19.MainResults.conjugateSetting U)) *\n        O *\n      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U (Qatlib.Papers.ElbenTopo19.MainResults.conjugateSetting U) =\n    Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose\n      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.conjTranspose U) (Matrix.conjTranspose U) *\n          Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose O *\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U U)",
+    "statement_sha256": "7c512b0a12ce60e38393cfca34cd37961f80d832d3b3527ab9a41487b517bdea"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.conjugatePairTwirl_eq_isotropicTwirl_diag": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Exact bridge to the preserved upstream `ConjugateTwirl.conjugatePairTwirl`:\n`conjugatePairTwirl μ U = isotropicTwirl μ U (diagLocalKernelOp d)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem conjugatePairTwirl_eq_isotropicTwirl_diag : ∀ {S : Type} [inst : Fintype S] {d : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : S → Qatlib.Foundations.PureStateMath.Operator d),\n  Qatlib.Papers.ElbenTopo19.MainResults.conjugatePairTwirl μ U =\n    QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl μ U\n      (QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp d)",
+    "statement_sha256": "e67839c3305c4af731b3c8267bc9929ea287dc50db29d27c72aba88d58d911f8"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.conjugatePairTwirl_of_unitary2Design": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Driving preserved `ConjugateTwirl.conjugate_pair_twirl_eq_partial_transpose` directly from\n`IsUnitary2Design`, discharging its `HasProjectiveMoment` finite-moment obligation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem conjugatePairTwirl_of_unitary2Design : ∀ {S : Type} [inst : Fintype S] {d : ℕ},\n  2 ≤ d →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n      (U : S → Qatlib.Foundations.PureStateMath.Operator d),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        Qatlib.Papers.ElbenTopo19.MainResults.conjugatePairTwirl μ U =\n          Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose\n            (Qatlib.Foundations.PureStateMath.permMatrix Prod.swap)",
+    "statement_sha256": "2d334ccb62d45987b44e0d81e9cdbaeb65bfeee60f4e9786a7d8c731f2b9ef67"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.diagQubitKernel_eq_diagLocalKernelOp": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "`Õ` coincides with the `d = 2` diagonal local swap kernel (`2` on matches, `-1` on mismatches).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem diagQubitKernel_eq_diagLocalKernelOp : QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.diagQubitKernel =\n  QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp 2",
+    "statement_sha256": "7aca8b29637960494e26c9ba5951277af05f4f0e7a36b564ca88a0d47632ac3d"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.equalSymbolOp_eq_sum": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Explicit outer-product expansion `𝕋 = ∑_{s, s'} |s, s⟩⟨s', s'|` of Appendix A.1 Eq. (A4).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem equalSymbolOp_eq_sum : ∀ (d : ℕ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.equalSymbolOp d =\n    ∑ s, ∑ s', Matrix.of fun x y => if x = (s, s) ∧ y = (s', s') then 1 else 0",
+    "statement_sha256": "51a4e8c6326fbf624d0ac472bfbff0637f1a7ccc70f340ef59badfafcab1583e"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl_2design": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Whole-observable isotropic twirling channel for any finite unitary 2-design `(μ, U)` and any\noperator `O` on `Fin d × Fin d` (Appendix A.1 Eq. (A2) composed with Eq. (A1)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem isotropicTwirl_2design : ∀ {S : Type} [inst : Fintype S] {d : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : S → Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (O : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ),\n      QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl μ U O =\n        Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose\n          (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.haarTwirl2\n            (Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose O))",
+    "statement_sha256": "8806401e8cf01276d0f92a7a24d5a11eaf061f41c11fb95bc8b7c2cdb99d36fe"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl_diagLocalKernelOp_eq_equalSymbolOp": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "General-dimension (`d ≥ 2`) Appendix A.1 Eq. (A4): under any finite unitary 2-design `(μ, U)`,\n`Ψ(diagLocalKernelOp d) = 𝕊^{T₂} = 𝕋`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem isotropicTwirl_diagLocalKernelOp_eq_equalSymbolOp : ∀ {S : Type} [inst : Fintype S] {d : ℕ},\n  2 ≤ d →\n    ∀ (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n      (U : S → Qatlib.Foundations.PureStateMath.Operator d),\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n        QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl μ U\n            (QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp d) =\n          QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.equalSymbolOp d",
+    "statement_sha256": "25deeba5364e2fd3cb068b456744dd817abe05f711db96d4ec27556278798984"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl_diagQubitKernel_eq_equalSymbolOp": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Appendix A.1 Eq. (A4) for qubits: under any single-qubit unitary 2-design `(μ, U)`,\n`Ψ(Õ) = 𝕊^{T₂} = 𝕋`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem isotropicTwirl_diagQubitKernel_eq_equalSymbolOp : ∀ {S : Type} [inst : Fintype S] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : S → Qatlib.Foundations.PureStateMath.Operator 2),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl μ U\n        QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.diagQubitKernel =\n      QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.equalSymbolOp 2",
+    "statement_sha256": "b4cacc7c1c3233b3d8011028022e2b971afde8b283e6c1fc0a423beedf37828f"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl_eq_partialTranspose_backTwirl2": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Appendix A.1 Eq. (A2): for any finite ensemble `(μ, U)` and any two-qudit operator `O`,\nthe isotropic twirling channel equals the second partial transpose of the unitary twirl of `O^{T₂}`:\n`Ψ(O) = [Φ(O^{T₂})]^{T₂}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem isotropicTwirl_eq_partialTranspose_backTwirl2 : ∀ {S : Type} [inst : Fintype S] {d : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : S → Qatlib.Foundations.PureStateMath.Operator d) (O : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl μ U O =\n    Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose\n      (QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2 μ U\n        (Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose O))",
+    "statement_sha256": "acf46c8cc8cb2e33f34f9b38ff742ddf8a7a08ef849e24b0de694e77691e8eba"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.mixedLocalTwirl2_tensor_factorizes": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "General site-by-site tensor factorization for any independent local mixed two-copy twirling\nchannel `mixedLocalTwirl2` acting on a tensor product of two-copy site operators\n`productTwoCopy O` (Appendices A.3, B.1, B.2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005",
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem mixedLocalTwirl2_tensor_factorizes : ∀ {I S : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype S] {d : ℕ}\n  (μ : I → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U₁ U₂ : I → S → Qatlib.Foundations.PureStateMath.Operator d) (O : I → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.mixedLocalTwirl2 μ U₁ U₂\n      (QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.productTwoCopy O) =\n    QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.productTwoCopy fun i =>\n      QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.siteTwoCopyTwirl (μ i) (U₁ i) (U₂ i) (O i)",
+    "statement_sha256": "b7614773579e85ccc870f976cf23b3c470e0f0b7c9190b93053d72579cc3f5f4"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_add": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Second partial transpose commutes with addition.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem partialTranspose_add : ∀ {d e : ℕ} (A B : Matrix (Fin d × Fin e) (Fin d × Fin e) ℂ),\n  Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose (A + B) =\n    Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose A +\n      Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose B",
+    "statement_sha256": "1e45a2756dcf502ee6b56cac0a1ef183324dcdf7860b53f4a066af5000a3c836"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_diagLocalKernelOp": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Diagonal computational-basis kernels are invariant under second partial transpose `T₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem partialTranspose_diagLocalKernelOp : ∀ (d : ℕ),\n  Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose\n      (QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp d) =\n    QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp d",
+    "statement_sha256": "ed1559272c9e47cd5276d12e0534527bbbda9e4da5c179d8ffef6fac42ae9b22"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_involutive": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Second partial transpose `T₂` is an involution.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem partialTranspose_involutive : ∀ {d e : ℕ} (A : Matrix (Fin d × Fin e) (Fin d × Fin e) ℂ),\n  Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose (Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose A) =\n    A",
+    "statement_sha256": "5df8ce99606fbbdbcb2f7845cf48ac99b58621eaa21c1c16b3fb104824be1e29"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_kron": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Second partial transpose acts on Kronecker products as `A ⊗ Bᵀ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem partialTranspose_kron : ∀ {d e : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d) (B : Qatlib.Foundations.PureStateMath.Operator e),\n  Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B) =\n    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A (Matrix.transpose B)",
+    "statement_sha256": "474ead13b6f510499b1957067bc9ff9a90595fc8866f567032af821ee3cef2e5"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_smul": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Second partial transpose commutes with scalar multiplication.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem partialTranspose_smul : ∀ {d e : ℕ} (c : ℂ) (A : Matrix (Fin d × Fin e) (Fin d × Fin e) ℂ),\n  Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose (c • A) =\n    c • Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose A",
+    "statement_sha256": "622c122fdbcdacd81d7688f0b644590236479f8cf515ab9fed4d67165c9c752e"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_sum": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Second partial transpose commutes with sums.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem partialTranspose_sum : ∀ {ι : Type u_1} {d e : ℕ} (s : Finset ι) (f : ι → Matrix (Fin d × Fin e) (Fin d × Fin e) ℂ),\n  Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose (∑ i ∈ s, f i) =\n    ∑ i ∈ s, Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose (f i)",
+    "statement_sha256": "e44fb164768ac9069056ab86ce680f2327053164732bbd9ef7f97fedcb4220ba"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_swapOp_eq_equalSymbolOp": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Matrix-entry identity `𝕊^{T₂} = 𝕋` of Appendix A.1 Eq. (A4).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem partialTranspose_swapOp_eq_equalSymbolOp : ∀ (d : ℕ),\n  Qatlib.Concepts.FiniteLocc.LOCCProgram.PartialTranspose\n      (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp (Fin d)) =\n    QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.equalSymbolOp d",
+    "statement_sha256": "8fd7db6a3a61ec89d8cea845fbd7d0c9361c6bace53369440239ee20290e3d61"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX_herm": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "theorem pauliX_herm : Matrix.conjTranspose QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX =\n  QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem pauliX_herm : Matrix.conjTranspose QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX =\n  QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX",
+    "statement_sha256": "a1009fe010260ced67472d717551b9006a64de836b173b5af5f1376b9c68868c"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX_mem_unitaryGroup": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "theorem pauliX_mem_unitaryGroup : QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX ∈ 𝐔[Fin 2]",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem pauliX_mem_unitaryGroup : QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX ∈ 𝐔[Fin 2]",
+    "statement_sha256": "d87ddc9398fa7e7d0c2c83babe8d5de1c42b82d5bc3e882b3022147d94b32688"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX_sq": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "theorem pauliX_sq : QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX *\n    QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX =\n  1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem pauliX_sq : QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX *\n    QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX =\n  1",
+    "statement_sha256": "3bef5a151ca9fc086787350efa7160c53509ebd5cc14d220e9ed02820e50c6f1"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY_herm": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "theorem pauliY_herm : Matrix.conjTranspose QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY =\n  QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem pauliY_herm : Matrix.conjTranspose QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY =\n  QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY",
+    "statement_sha256": "3835c0c228911816cc505f1c05abc31309879ccaecf9d7951e9382511ea960aa"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY_mem_unitaryGroup": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "theorem pauliY_mem_unitaryGroup : QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY ∈ 𝐔[Fin 2]",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem pauliY_mem_unitaryGroup : QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY ∈ 𝐔[Fin 2]",
+    "statement_sha256": "5501c88b030afde0b78bfbd6afcbfc9c2804d68c1ae879899308ab2b9f2db5dc"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY_sq": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "theorem pauliY_sq : QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY *\n    QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY =\n  1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem pauliY_sq : QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY *\n    QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY =\n  1",
+    "statement_sha256": "684d7d492d500ad041ac6144aca8ff5b31ad1aa74f45d5e147f9de9374376dfb"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY_transpose": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Key time-reversal transpose identity: `σ_yᵀ = -σ_y` (causing the `(-1)^n` factors on\n`(u_T ρ u_T†)^{T₁} = u_T ρ^{T₁} u_T†` to cancel identically for every `n`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem pauliY_transpose : Matrix.transpose QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY =\n  -QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY",
+    "statement_sha256": "1d72dc5e196ab264cd5a3a1635dc3f0f8d02ba6d4c22eae54b3c15983662a904"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ_eq_sum_projectors": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "`pauliZ` is diagonal in the computational basis with diagonal entries `pauliZSign s`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem pauliZ_eq_sum_projectors : QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ =\n  ∑ s,\n    ↑(QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZSign s) •\n      Qatlib.Foundations.InstrumentCore.Measurement.Projector {s}",
+    "statement_sha256": "5ad1fbfef151010940520650cea5d8a64b8db96b8697f2cdb9bf1d1f60552cb0"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ_herm": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "theorem pauliZ_herm : Matrix.conjTranspose QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ =\n  QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem pauliZ_herm : Matrix.conjTranspose QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ =\n  QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ",
+    "statement_sha256": "56aca10b66fc00881ebc20b55db386df955c33b4dd679e862807f4422e5f6435"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ_kron_pauliZ_eq_diag": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "The two-copy operator `σ_z ⊗ σ_z` equals the diagonal signed readout operator\n`∑_{s, s'} ⟨s|σ_z|s⟩ ⟨s'|σ_z|s'⟩ |s⟩⟨s| ⊗ |s'⟩⟨s'|` of Appendix B (p. 7).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem pauliZ_kron_pauliZ_eq_diag : Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ\n    QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ =\n  ∑ s,\n    ∑ s',\n      (↑(QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZSign s) *\n          ↑(QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZSign s')) •\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Qatlib.Foundations.InstrumentCore.Measurement.Projector {s})\n          (Qatlib.Foundations.InstrumentCore.Measurement.Projector {s'})",
+    "statement_sha256": "cc59288ba4d6ef39c9dfaa6586a7f313baec65cb273097b38bea9280c048fc70"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ_mem_unitaryGroup": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "theorem pauliZ_mem_unitaryGroup : QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ ∈ 𝐔[Fin 2]",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem pauliZ_mem_unitaryGroup : QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ ∈ 𝐔[Fin 2]",
+    "statement_sha256": "4465762735cefb7e82b2c8637a7e79ee00a445b4e82f24ec8a58122e94bfb4f9"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ_sq": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "theorem pauliZ_sq : QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ *\n    QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ =\n  1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem pauliZ_sq : QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ *\n    QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ =\n  1",
+    "statement_sha256": "080187aa5eb3ce3444de7f65959d0068348ea87ad0eb5db98743810fb63d7d81"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.siteTwoCopyTwirl_one": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Identity-setting site twirl leaves any two-copy site operator invariant.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem siteTwoCopyTwirl_one : ∀ {S : Type} [inst : Fintype S] {d : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (O : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.siteTwoCopyTwirl μ (fun x => 1) (fun x => 1) O = O",
+    "statement_sha256": "6b60e1ee76332a0b1f408e2767f9c726cd61f56d079217eee129f0d885c03cb8"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.twirl_diagQubitKernel_eq_swap": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Appendix A.1 Eq. (A3): under any single-qubit unitary 2-design `(μ, U)`, `Φ(Õ) = 𝕊`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem twirl_diagQubitKernel_eq_swap : ∀ {S : Type} [inst : Fintype S] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : S → Qatlib.Foundations.PureStateMath.Operator 2),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2 μ U\n        QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.diagQubitKernel =\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp (Fin 2)",
+    "statement_sha256": "a7c583952e154970ac9fe47ba88697a999d38474422451628aceed8d9acf8015"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.unitary2Design_backTwirl2_qubit": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Exact qubit (`d = 2`) unitary 2-fold twirling channel formula of Appendix A.1 Eq. (A1):\n`Φ(O) = (1/3) (Tr[O] - (1/2) Tr[𝕊 O]) 1 + (1/3) (Tr[𝕊 O] - (1/2) Tr[O]) 𝕊`,\nvalid for any finite unitary 2-design `(μ, U)` on `Fin 2` and any two-qubit operator `O`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem unitary2Design_backTwirl2_qubit : ∀ {S : Type} [inst : Fintype S] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : S → Qatlib.Foundations.PureStateMath.Operator 2),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ (O : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n      QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.backTwirl2 μ U O =\n        (1 / 3 * (O.trace - 1 / 2 * (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp (Fin 2) * O).trace)) •\n            1 +\n          (1 / 3 *\n              ((QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp (Fin 2) * O).trace - 1 / 2 * O.trace)) •\n            QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp (Fin 2)",
+    "statement_sha256": "986e0c99c2b41ee2a736aa0798de200232ba36a6a62b325c7768bf2903c28b60"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.unitary2Design_conjugateSetting": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Entrywise complex conjugation preserves `IsUnitary2Design`: if `(μ, U)` is a unitary 2-design\non `Fin d`, then so is `(μ, fun s => conjugateSetting (U s))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c005",
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem unitary2Design_conjugateSetting : ∀ {S : Type} [inst : Fintype S] {d : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : S → Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ fun s =>\n      Qatlib.Papers.ElbenTopo19.MainResults.conjugateSetting (U s)",
+    "statement_sha256": "24e945ac833f4cd193b748cea7fce1ea42e3fd1777f04f6ff4365d579fbd75f5"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.unitary2Design_rightMul": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/IsotropicTwirl.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl",
+    "note": "Right multiplication by a fixed unitary preserves `IsUnitary2Design`: if `(μ, U)` is a unitary\n2-design on `Fin d` and `V` is unitary, then `(μ, fun s => U s * V)` is a unitary 2-design.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c004",
+          "c005",
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem unitary2Design_rightMul : ∀ {S : Type} [inst : Fintype S] {d : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : S → Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ U →\n    ∀ V ∈ 𝐔[Fin d], QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design μ fun s => U s * V",
+    "statement_sha256": "fc8e755379f6a5fb4b42c76ece08d3ed2cdb851530f8a557a6cf21c7a585e3bb"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy_conj": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "General two-block conjugation identity for `blockTwoCopy`: conjugating `blockTwoCopy A B` by\n`(U₁ ⊗ V₁) ⊗ (U₂ ⊗ V₂)` acts independently on each block.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem blockTwoCopy_conj : ∀ {H₁ H₂ : Type} [inst : Fintype H₁] [inst_1 : Fintype H₂] (U₁ U₂ : Matrix H₁ H₁ ℂ) (V₁ V₂ : Matrix H₂ H₂ ℂ)\n  (A : Matrix (H₁ × H₁) (H₁ × H₁) ℂ) (B : Matrix (H₂ × H₂) (H₂ × H₂) ℂ),\n  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U₁ V₁).conjTranspose\n          (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U₂ V₂).conjTranspose *\n        QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy A B *\n      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U₁ V₁)\n        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U₂ V₂) =\n    QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy\n      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U₁.conjTranspose U₂.conjTranspose * A *\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U₁ U₂)\n      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) V₁.conjTranspose V₂.conjTranspose * B *\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) V₁ V₂)",
+    "statement_sha256": "1ecba1a6e685aa12a6220625d7a524869a4825ff3f622d3e2cbec3a0fdac8263"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy_smul_left": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "theorem blockTwoCopy_smul_left : ∀ {H₁ H₂ : Type} (c : ℂ) (A : Matrix (H₁ × H₁) (H₁ × H₁) ℂ) (B : Matrix (H₂ × H₂) (H₂ × H₂) ℂ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy (c • A) B =\n    c • QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy A B",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem blockTwoCopy_smul_left : ∀ {H₁ H₂ : Type} (c : ℂ) (A : Matrix (H₁ × H₁) (H₁ × H₁) ℂ) (B : Matrix (H₂ × H₂) (H₂ × H₂) ℂ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy (c • A) B =\n    c • QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy A B",
+    "statement_sha256": "8ab2fee7659ec4e3e3248cc81ab01f199eee0cb65eec53c01725e5e83877d114"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy_smul_right": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "theorem blockTwoCopy_smul_right : ∀ {H₁ H₂ : Type} (c : ℂ) (A : Matrix (H₁ × H₁) (H₁ × H₁) ℂ) (B : Matrix (H₂ × H₂) (H₂ × H₂) ℂ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy A (c • B) =\n    c • QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy A B",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem blockTwoCopy_smul_right : ∀ {H₁ H₂ : Type} (c : ℂ) (A : Matrix (H₁ × H₁) (H₁ × H₁) ℂ) (B : Matrix (H₂ × H₂) (H₂ × H₂) ℂ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy A (c • B) =\n    c • QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy A B",
+    "statement_sha256": "145ba45a104b68afa7008dc54b49a5106a413f69ad688edfa93442742b051e55"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy_sum_left": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Linear expansion of `blockTwoCopy` over sums on either side.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem blockTwoCopy_sum_left : ∀ {ι H₁ H₂ : Type} (s : Finset ι) (A : ι → Matrix (H₁ × H₁) (H₁ × H₁) ℂ) (B : Matrix (H₂ × H₂) (H₂ × H₂) ℂ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy (∑ i ∈ s, A i) B =\n    ∑ i ∈ s, QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy (A i) B",
+    "statement_sha256": "3bf01d14f96ab60d9fc61feeebdabe8e18511dbec668832293cc36888500d418"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy_sum_right": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "theorem blockTwoCopy_sum_right : ∀ {ι H₁ H₂ : Type} (s : Finset ι) (A : Matrix (H₁ × H₁) (H₁ × H₁) ℂ) (B : ι → Matrix (H₂ × H₂) (H₂ × H₂) ℂ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy A (∑ i ∈ s, B i) =\n    ∑ i ∈ s, QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy A (B i)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem blockTwoCopy_sum_right : ∀ {ι H₁ H₂ : Type} (s : Finset ι) (A : Matrix (H₁ × H₁) (H₁ × H₁) ℂ) (B : ι → Matrix (H₂ × H₂) (H₂ × H₂) ℂ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy A (∑ i ∈ s, B i) =\n    ∑ i ∈ s, QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy A (B i)",
+    "statement_sha256": "83bc8b205be4b887f497475c59896a918bd388f71114f112f40db666cf365005"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy_twirl_factorizes": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Independent two-block twirl factorization: averaging over independent settings `(u, v)` with\nweights `w₁ u * w₂ v` factorizes `blockTwoCopy` into the `blockTwoCopy` of the two block twirls.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem blockTwoCopy_twirl_factorizes : ∀ {H₁ H₂ S₁ S₂ : Type} [inst : Fintype H₁] [inst_1 : Fintype H₂] [inst_2 : Fintype S₁] [inst_3 : Fintype S₂]\n  (w₁ : S₁ → ℂ) (w₂ : S₂ → ℂ) (U₁ U₂ : S₁ → Matrix H₁ H₁ ℂ) (V₁ V₂ : S₂ → Matrix H₂ H₂ ℂ)\n  (A : Matrix (H₁ × H₁) (H₁ × H₁) ℂ) (B : Matrix (H₂ × H₂) (H₂ × H₂) ℂ),\n  ∑ uv,\n      (w₁ uv.1 * w₂ uv.2) •\n        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (U₁ uv.1) (V₁ uv.2)).conjTranspose\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (U₂ uv.1) (V₂ uv.2)).conjTranspose *\n            QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy A B *\n          Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (U₁ uv.1) (V₁ uv.2))\n            (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (U₂ uv.1) (V₂ uv.2))) =\n    QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy\n      (∑ u,\n        w₁ u •\n          (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (U₁ u).conjTranspose (U₂ u).conjTranspose * A *\n            Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (U₁ u) (U₂ u)))\n      (∑ v,\n        w₂ v •\n          (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (V₁ v).conjTranspose (V₂ v).conjTranspose * B *\n            Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (V₁ v) (V₂ v)))",
+    "statement_sha256": "8fcd675202efc7b04085b94da79dd1d271d7dd426fb705322b3e1bf04f15704a"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_d2_invariant_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Concrete, assumption-free 24-element single-qubit Clifford instantiation of the `D₂` protocol\n(Appendix B.1 Eqs. (B2)–(B3), `c004`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem clifford1_d2_invariant_unbiased : ∀ {n₁ n₂ n₃ : ℕ}\n  (ρ :\n    Matrix (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.ThreeInterval n₁ n₂ n₃)\n      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.ThreeInterval n₁ n₂ n₃) ℂ),\n  ∑ u,\n      ((∏ i, ↑(QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist.prob (u.1 i))) *\n          ∏ k, ↑(QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist.prob (u.2 k))) *\n        ∑ s,\n          ∑ s',\n            ↑(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.threeIntervalWeight s s') *\n                (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2Arm1 n₂\n                        (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op)\n                        (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op) u *\n                      ρ *\n                    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2Arm1 n₂\n                        (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op)\n                        (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op) u).conjTranspose)\n                  s s *\n              (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2Arm2 n₂\n                      (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op)\n                      (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op) u *\n                    ρ *\n                  (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2Arm2 n₂\n                      (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op)\n                      (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op) u).conjTranspose)\n                s' s' =\n    QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZD2 ρ",
+    "statement_sha256": "6aa75876a335b7e61ba0493fa5fb20ecde65cb0c894abc789e7cabc5b5816f5d"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_kleinBottle_invariant_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Concrete, assumption-free 24-element single-qubit Clifford instantiation of the Klein-bottle\nprotocol (Appendix B.2 Eqs. (B5)–(B6), `c005`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem clifford1_kleinBottle_invariant_unbiased : ∀ {n₁ n₂ n₃ : ℕ}\n  (ρ :\n    Matrix (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.ThreeInterval n₁ n₂ n₃)\n      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.ThreeInterval n₁ n₂ n₃) ℂ),\n  ∑ u,\n      ((∏ i, ↑(QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist.prob (u.1 i))) *\n          ∏ k, ↑(QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist.prob (u.2 k))) *\n        ∑ s,\n          ∑ s',\n            ↑(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.threeIntervalWeight s s') *\n                (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kbArm1 n₂\n                        (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op)\n                        (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op) u *\n                      ρ *\n                    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kbArm1 n₂\n                        (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op)\n                        (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op) u).conjTranspose)\n                  s s *\n              (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kbArm2 n₂\n                      (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op)\n                      (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op) u *\n                    ρ *\n                  (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kbArm2 n₂\n                      (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op)\n                      (fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op) u).conjTranspose)\n                s' s' =\n    QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZKB ρ",
+    "statement_sha256": "5789e96eecd2003394ee623637d320a1d55a43f01d605ad72909fc20f75c4cd6"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_partial_reflection_born_expect": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Concrete, assumption-free 24-element single-qubit Clifford instantiation of Eq. (3) (`c001`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem clifford1_partial_reflection_born_expect : ∀ {n D : ℕ} (e : Fin D ≃ (Fin (2 * n) → Fin 2)) (ρ : Qatlib.Foundations.PureStateMath.Operator D)\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  ((Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw fun x =>\n          QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist).expect\n      fun u =>\n      (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw\n            (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionRegUnitary e fun x =>\n              QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op)\n            ⋯ ρ hρ u).expect\n        fun b => QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionWeight (e b)) =\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZR\n        (Matrix.submatrix ρ ⇑e.symm ⇑e.symm)).re",
+    "statement_sha256": "11c7c5df1a3f165a514acae2e043d6e2832a96ab302ccebcd28dd37247cd9bc6"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_partial_timeReversal_born_expect": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Concrete, assumption-free 24-element single-qubit Clifford instantiation of Eq. (6) (`c003`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem clifford1_partial_timeReversal_born_expect : ∀ {n D : ℕ} (e : Fin D ≃ (Fin n → Fin 2) × (Fin n → Fin 2)) (ρ : Qatlib.Foundations.PureStateMath.Operator D)\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  let U₁ := fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op;\n  let U₂ := fun x => QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Op;\n  let V1 := fun u =>\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm1 U₁ U₂ u).submatrix ⇑e ⇑e;\n  let V2 := fun u =>\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm2 U₁ U₂ u).submatrix ⇑e ⇑e;\n  have hV1 := ⋯;\n  have hV2 := ⋯;\n  ((Qatlib.Concepts.MonteCarloMean.FinDistBounds.sharedSettingPair\n          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.prodFinDist\n            (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw fun x =>\n              QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist)\n            (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw fun x =>\n              QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.clifford1Dist))\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw V1 hV1 ρ hρ)\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw V2 hV2 ρ hρ)).expect\n      fun t =>\n      QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.bipartiteHammingWeight (e t.2.1) (e t.2.2)) =\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZT\n        (Matrix.submatrix ρ ⇑e.symm ⇑e.symm)).re",
+    "statement_sha256": "ec91c20c0b985dfbc8b53d1fc5c7ca574a4dc4981c624ca3241b96b4219c5624"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2_invariant_born_expect": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Operational `sharedSettingPair` Born-law form of Appendix B.1 Eqs. (B2)–(B3) (`c004`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem d2_invariant_born_expect : ∀ {S : Type} [inst : Fintype S] [inst_1 : DecidableEq S] {n₁ n₂ n₃ D : ℕ}\n  (e : Fin D ≃ QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.ThreeInterval n₁ n₂ n₃)\n  (μ₁ : Fin n₁ → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (μ₃ : Fin n₃ → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U₁ : Fin n₁ → S → Qatlib.Foundations.PureStateMath.Operator 2)\n  (U₃ : Fin n₃ → S → Qatlib.Foundations.PureStateMath.Operator 2)\n  (h1 : ∀ (i : Fin n₁), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₁ i) (U₁ i))\n  (h3 : ∀ (k : Fin n₃), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₃ k) (U₃ k))\n  (ρ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  let V1 := fun u =>\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2Arm1 n₂ U₁ U₃ u).submatrix ⇑e ⇑e;\n  let V2 := fun u =>\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2Arm2 n₂ U₁ U₃ u).submatrix ⇑e ⇑e;\n  have hV1 := ⋯;\n  have hV2 := ⋯;\n  ((Qatlib.Concepts.MonteCarloMean.FinDistBounds.sharedSettingPair\n          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.prodFinDist\n            (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw μ₁)\n            (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw μ₃))\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw V1 hV1 ρ hρ)\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw V2 hV2 ρ hρ)).expect\n      fun t =>\n      QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.threeIntervalWeight (e t.2.1) (e t.2.2)) =\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZD2\n        (Matrix.submatrix ρ ⇑e.symm ⇑e.symm)).re",
+    "statement_sha256": "634cd2244cb89c4fd0f4a48666706188d3756aec3f1e07738e7f34c3f377a5f3"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2_invariant_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Appendix B.1 Eqs. (B2)–(B3) (`c004`, general interval sizes `(n₁, n₂, n₃)`):\nmatching independent local unitary 2-designs on `I₁` and `I₃` with `σ_x` inserted on `I₁` in arm 1\nand identity signed `σ_z` readout on `I₂` unbiasedly estimates `Z_{D₂}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem d2_invariant_unbiased : ∀ {S : Type} [inst : Fintype S] {n₁ n₂ n₃ : ℕ} (μ₁ : Fin n₁ → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (μ₃ : Fin n₃ → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U₁ : Fin n₁ → S → Qatlib.Foundations.PureStateMath.Operator 2)\n  (U₃ : Fin n₃ → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (i : Fin n₁), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₁ i) (U₁ i)) →\n    (∀ (k : Fin n₃), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₃ k) (U₃ k)) →\n      ∀\n        (ρ :\n          Matrix (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.ThreeInterval n₁ n₂ n₃)\n            (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.ThreeInterval n₁ n₂ n₃) ℂ),\n        ∑ u,\n            ((∏ i, ↑((μ₁ i).prob (u.1 i))) * ∏ k, ↑((μ₃ k).prob (u.2 k))) *\n              ∑ s,\n                ∑ s',\n                  ↑(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.threeIntervalWeight s s') *\n                      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2Arm1 n₂ U₁ U₃ u * ρ *\n                          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2Arm1 n₂ U₁ U₃\n                              u).conjTranspose)\n                        s s *\n                    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2Arm2 n₂ U₁ U₃ u * ρ *\n                        (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2Arm2 n₂ U₁ U₃\n                            u).conjTranspose)\n                      s' s' =\n          QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZD2 ρ",
+    "statement_sha256": "736b185cc2c653cccf4a248e0454b4e73dc2fe761ca18ed664d0e19ab8862b32"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2_invariant_unbiased_equal": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Printed `n₁ = n₃ = n` (`2^{2n}`) specialization of Appendix B.1 Eqs. (B2)–(B3) (`c004`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem d2_invariant_unbiased_equal : ∀ {S : Type} [inst : Fintype S] {n n₂ : ℕ} (μ₁ μ₃ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U₁ U₃ : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (i : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₁ i) (U₁ i)) →\n    (∀ (k : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₃ k) (U₃ k)) →\n      ∀\n        (ρ :\n          Matrix (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.ThreeInterval n n₂ n)\n            (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.ThreeInterval n n₂ n) ℂ),\n        ∑ u,\n            ((∏ i, ↑((μ₁ i).prob (u.1 i))) * ∏ k, ↑((μ₃ k).prob (u.2 k))) *\n              ∑ s,\n                ∑ s',\n                  2 ^ (2 * n) *\n                            (-2) ^\n                              (-(↑(Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount s.1 s'.1) +\n                                  ↑(Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount s.2.2\n                                      s'.2.2))) *\n                          ↑(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pauliZStringSign s.2.1) *\n                        ↑(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pauliZStringSign s'.2.1) *\n                      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2Arm1 n₂ U₁ U₃ u * ρ *\n                          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2Arm1 n₂ U₁ U₃\n                              u).conjTranspose)\n                        s s *\n                    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2Arm2 n₂ U₁ U₃ u * ρ *\n                        (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2Arm2 n₂ U₁ U₃\n                            u).conjTranspose)\n                      s' s' =\n          QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZD2 ρ",
+    "statement_sha256": "8c112f530d09f35c72c04273667bb4c45edabace7d8e29ad70a405100a2e76fe"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.hamming_reflect_eq_two_mul_pairMismatches": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Exact Hamming-distance identity (p. 3, `c001`): the Hamming distance `D[s, R_I(s)]` on `2n`\nqubits equals twice the number of disagreeing reflected pairs.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem hamming_reflect_eq_two_mul_pairMismatches : ∀ {n : ℕ} (s : Fin (2 * n) → Fin 2),\n  Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount s\n      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectBitstring s) =\n    2 * QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pairMismatches s",
+    "statement_sha256": "09b5e9de60499976ecbfc14e84a8dea02d5ff6028df3e69bb89c9eacefd8c130"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kleinBottle_invariant_born_expect": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Operational `sharedSettingPair` Born-law form of Appendix B.2 Eqs. (B5)–(B6) (`c005`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem kleinBottle_invariant_born_expect : ∀ {S : Type} [inst : Fintype S] [inst_1 : DecidableEq S] {n₁ n₂ n₃ D : ℕ}\n  (e : Fin D ≃ QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.ThreeInterval n₁ n₂ n₃)\n  (μ₁ : Fin n₁ → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (μ₃ : Fin n₃ → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U₁ : Fin n₁ → S → Qatlib.Foundations.PureStateMath.Operator 2)\n  (U₃ : Fin n₃ → S → Qatlib.Foundations.PureStateMath.Operator 2)\n  (h1 : ∀ (i : Fin n₁), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₁ i) (U₁ i))\n  (h3 : ∀ (k : Fin n₃), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₃ k) (U₃ k))\n  (ρ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  let V1 := fun u =>\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kbArm1 n₂ U₁ U₃ u).submatrix ⇑e ⇑e;\n  let V2 := fun u =>\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kbArm2 n₂ U₁ U₃ u).submatrix ⇑e ⇑e;\n  have hV1 := ⋯;\n  have hV2 := ⋯;\n  ((Qatlib.Concepts.MonteCarloMean.FinDistBounds.sharedSettingPair\n          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.prodFinDist\n            (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw μ₁)\n            (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw μ₃))\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw V1 hV1 ρ hρ)\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw V2 hV2 ρ hρ)).expect\n      fun t =>\n      QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.threeIntervalWeight (e t.2.1) (e t.2.2)) =\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZKB\n        (Matrix.submatrix ρ ⇑e.symm ⇑e.symm)).re",
+    "statement_sha256": "d768c7597497532c609f2d996d7a46ebe7ecdc98773e221e32dfc885552bcb11"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kleinBottle_invariant_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Appendix B.2 Eqs. (B5)–(B6) (`c005`, general interval sizes `(n₁, n₂, n₃)`):\napplying `U_i σ_y` vs. `U_i*` on `I₁`, identity signed `σ_z` readout on `I₂`, and matched `U_k` on\n`I₃` unbiasedly estimates the Klein-bottle invariant `Z_KB`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem kleinBottle_invariant_unbiased : ∀ {S : Type} [inst : Fintype S] {n₁ n₂ n₃ : ℕ} (μ₁ : Fin n₁ → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (μ₃ : Fin n₃ → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U₁ : Fin n₁ → S → Qatlib.Foundations.PureStateMath.Operator 2)\n  (U₃ : Fin n₃ → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (i : Fin n₁), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₁ i) (U₁ i)) →\n    (∀ (k : Fin n₃), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₃ k) (U₃ k)) →\n      ∀\n        (ρ :\n          Matrix (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.ThreeInterval n₁ n₂ n₃)\n            (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.ThreeInterval n₁ n₂ n₃) ℂ),\n        ∑ u,\n            ((∏ i, ↑((μ₁ i).prob (u.1 i))) * ∏ k, ↑((μ₃ k).prob (u.2 k))) *\n              ∑ s,\n                ∑ s',\n                  ↑(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.threeIntervalWeight s s') *\n                      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kbArm1 n₂ U₁ U₃ u * ρ *\n                          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kbArm1 n₂ U₁ U₃\n                              u).conjTranspose)\n                        s s *\n                    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kbArm2 n₂ U₁ U₃ u * ρ *\n                        (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kbArm2 n₂ U₁ U₃\n                            u).conjTranspose)\n                      s' s' =\n          QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZKB ρ",
+    "statement_sha256": "a0e839b5ef3fe38fa935f9d4e7da56bdea08db50ecc1a6009659199ebe64a138"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kleinBottle_invariant_unbiased_equal": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Printed `n₁ = n₃ = n` (`2^{2n}`) specialization of Appendix B.2 Eqs. (B5)–(B6) (`c005`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem kleinBottle_invariant_unbiased_equal : ∀ {S : Type} [inst : Fintype S] {n n₂ : ℕ} (μ₁ μ₃ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U₁ U₃ : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (i : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₁ i) (U₁ i)) →\n    (∀ (k : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₃ k) (U₃ k)) →\n      ∀\n        (ρ :\n          Matrix (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.ThreeInterval n n₂ n)\n            (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.ThreeInterval n n₂ n) ℂ),\n        ∑ u,\n            ((∏ i, ↑((μ₁ i).prob (u.1 i))) * ∏ k, ↑((μ₃ k).prob (u.2 k))) *\n              ∑ s,\n                ∑ s',\n                  2 ^ (2 * n) *\n                            (-2) ^\n                              (-(↑(Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount s.1 s'.1) +\n                                  ↑(Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount s.2.2\n                                      s'.2.2))) *\n                          ↑(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pauliZStringSign s.2.1) *\n                        ↑(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pauliZStringSign s'.2.1) *\n                      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kbArm1 n₂ U₁ U₃ u * ρ *\n                          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kbArm1 n₂ U₁ U₃\n                              u).conjTranspose)\n                        s s *\n                    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kbArm2 n₂ U₁ U₃ u * ρ *\n                        (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kbArm2 n₂ U₁ U₃\n                            u).conjTranspose)\n                      s' s' =\n          QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZKB ρ",
+    "statement_sha256": "6e2bbe2a2a4287ad432bf0aba4dc864d7f2ca171925b5226bdc94f2e1d6f8323"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.local_qubit_purity_trace": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "General `n`-qubit local 2-design purity identity (Eq. (4), complex trace form): for any\n`n`-qubit operator `σ` and independent local unitary 2-designs `(μ, U)`,\n`∑_u μ(u) ∑_{s, s'} 2^n (-2)^{-D(s, s')} P_u(s) P_u(s') = Tr(σ²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem local_qubit_purity_trace : ∀ {S : Type} [inst : Fintype S] {n : ℕ} (μ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (k : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ k) (U k)) →\n    ∀ (σ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ),\n      ∑ u,\n          (∏ k, ↑((μ k).prob (u k))) *\n            ∑ s,\n              ∑ s',\n                2 ^ n * (-2) ^ (-↑(Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount s s')) *\n                    ((Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun k => U k (u k)) * σ *\n                        (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun k =>\n                            U k (u k)).conjTranspose)\n                      s s *\n                  ((Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun k => U k (u k)) * σ *\n                      (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun k =>\n                          U k (u k)).conjTranspose)\n                    s' s' =\n        (σ * σ).trace",
+    "statement_sha256": "fb78b6298b147f2f6e64b6cd521d616c29848976a936446d18b7182ec713b5f5"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.marginal_left_born_eq": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "General marginalization of a product-unitary Born probability onto the left half `H₁` traces\nout `H₂` whenever the right-half factor `V` is unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem marginal_left_born_eq : ∀ {H₁ H₂ : Type} [inst : Fintype H₁] [inst_1 : Fintype H₂] [inst_2 : DecidableEq H₂] (U : Matrix H₁ H₁ ℂ)\n  (V : Matrix H₂ H₂ ℂ),\n  V.conjTranspose * V = 1 →\n    ∀ (ρ : Matrix (H₁ × H₂) (H₁ × H₂) ℂ) (s₁ : H₁),\n      ∑ s₂,\n          (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U V * ρ *\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U V).conjTranspose)\n            (s₁, s₂) (s₁, s₂) =\n        ((U * Matrix.of fun a b => ∑ c, ρ (a, c) (b, c)) * U.conjTranspose) s₁ s₁",
+    "statement_sha256": "89d6fecb962c103d7827435de28e56522a585c9f5bc66e85ae61d5466a0ac016"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.marginal_right_born_eq": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "General marginalization of a product-unitary Born probability onto the right half `H₂` traces\nout `H₁` whenever the left-half factor `U` is unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem marginal_right_born_eq : ∀ {H₁ H₂ : Type} [inst : Fintype H₁] [inst_1 : Fintype H₂] [inst_2 : DecidableEq H₁] (U : Matrix H₁ H₁ ℂ),\n  U.conjTranspose * U = 1 →\n    ∀ (V : Matrix H₂ H₂ ℂ) (ρ : Matrix (H₁ × H₂) (H₁ × H₂) ℂ) (s₂ : H₂),\n      ∑ s₁,\n          (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U V * ρ *\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U V).conjTranspose)\n            (s₁, s₂) (s₁, s₂) =\n        ((V * Matrix.of fun a b => ∑ c, ρ (c, a) (c, b)) * V.conjTranspose) s₂ s₂",
+    "statement_sha256": "000b53cc6e8b934bcd833798b203d162aae8e35d5d068c49dde84cdb9e420365"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.normalizedZR_eq_div_sqrt": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "theorem normalizedZR_eq_div_sqrt : ∀ {n : ℕ} (ρ : Matrix (Fin (2 * n) → Fin 2) (Fin (2 * n) → Fin 2) ℂ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.normalizedZR ρ =\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZR ρ).re /\n      √(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.meanHalfPurity ρ)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem normalizedZR_eq_div_sqrt : ∀ {n : ℕ} (ρ : Matrix (Fin (2 * n) → Fin 2) (Fin (2 * n) → Fin 2) ℂ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.normalizedZR ρ =\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZR ρ).re /\n      √(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.meanHalfPurity ρ)",
+    "statement_sha256": "264787e55d70f2fff031923b44105ed5dea59618d6aa0b76ae7d07c2d247e413"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pairOfIdx_left": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "theorem pairOfIdx_left : ∀ {n : ℕ} (k : Fin n),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pairOfIdx\n      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pairLeftIdx k) =\n    k",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem pairOfIdx_left : ∀ {n : ℕ} (k : Fin n),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pairOfIdx\n      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pairLeftIdx k) =\n    k",
+    "statement_sha256": "38f62c96ec671e2edd922e1767bc77ba4e9fe87d6d412ece54de371e84398e23"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pairOfIdx_right": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "theorem pairOfIdx_right : ∀ {n : ℕ} (k : Fin n),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pairOfIdx\n      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pairRightIdx k) =\n    k",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem pairOfIdx_right : ∀ {n : ℕ} (k : Fin n),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pairOfIdx\n      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pairRightIdx k) =\n    k",
+    "statement_sha256": "6dbc16b01d964606f7776c63e07dc140ebbbc1b99cfe61a7fac2e73541b23cb4"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partialTransposeI1_conj_uT": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Key sign-cancellation identity behind Appendix A.3 Eq. (A8):\n`((u_T ⊗ 1) ρ (u_T† ⊗ 1))^{T₁} = (u_T ⊗ 1) ρ^{T₁} (u_T† ⊗ 1)` for every `n`, since the two\n`(-1)^n` factors from `u_Tᵀ = (-1)^n u_T` multiply to `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem partialTransposeI1_conj_uT : ∀ {n : ℕ} {H₂ : Type} [inst : Fintype H₂] [inst_1 : DecidableEq H₂]\n  (ρ : Matrix ((Fin n → Fin 2) × H₂) ((Fin n → Fin 2) × H₂) ℂ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partialTransposeI1\n      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT n)\n            1 *\n          ρ *\n        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n            (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT n) 1).conjTranspose) =\n    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT n)\n          1 *\n        QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partialTransposeI1 ρ *\n      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT n)\n          1).conjTranspose",
+    "statement_sha256": "d671377c6138fc4f5ddbdcc2709e8b35b4512c083e4b2956641e553f1ddf0b41"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_reflection_born_expect": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Main Text Eq. (3) (`c001`, operational Born-law form): sampling one independent local 2-design\nunitary per reflected pair and measuring a single copy of `ρ` in the computational basis gives\nexact expectation `Re Z_R` for the one-shot weight `2^n (-2)^{-D(s, R(s))/2}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem partial_reflection_born_expect : ∀ {S : Type} [inst : Fintype S] [inst_1 : DecidableEq S] {n D : ℕ} (e : Fin D ≃ (Fin (2 * n) → Fin 2))\n  (μ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2)\n  (h2 : ∀ (k : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ k) (U k))\n  (ρ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  ((Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw μ).expect fun u =>\n      (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw\n            (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionRegUnitary e U) ⋯ ρ hρ u).expect\n        fun b => QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionWeight (e b)) =\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZR\n        (Matrix.submatrix ρ ⇑e.symm ⇑e.symm)).re",
+    "statement_sha256": "192088c47b50c5ed46f993d748b908febb64204a9b24e5146763cf2fedce7740"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_reflection_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Main Text Eq. (3) (`c001`, algebraic form): for any operator `ρ` on `2n` qubits and any\nindependent local unitary 2-designs `(μ_k, U_k)` applied symmetrically across reflected pairs,\nthe one-shot weighted average of computational-basis probabilities equals `Z_R = Tr[ρ R_I]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem partial_reflection_unbiased : ∀ {S : Type} [inst : Fintype S] {n : ℕ} (μ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (k : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ k) (U k)) →\n    ∀ (ρ : Matrix (Fin (2 * n) → Fin 2) (Fin (2 * n) → Fin 2) ℂ),\n      ∑ u,\n          (∏ k, ↑((μ k).prob (u k))) *\n            ∑ s,\n              ↑(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionWeight s) *\n                (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U u * ρ *\n                    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U\n                        u).conjTranspose)\n                  s s =\n        QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZR ρ",
+    "statement_sha256": "9328540e936641d23587580a888e8a3ac597161578d5d9fbfa5cc041355f79b9"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_timeReversal_born_expect": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Operational `sharedSettingPair` Born-law form of Eq. (6) (`c003`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem partial_timeReversal_born_expect : ∀ {S : Type} [inst : Fintype S] [inst_1 : DecidableEq S] {n D : ℕ} (e : Fin D ≃ (Fin n → Fin 2) × (Fin n → Fin 2))\n  (μ₁ μ₂ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U₁ U₂ : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2)\n  (h1 : ∀ (i : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₁ i) (U₁ i))\n  (h2 : ∀ (j : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₂ j) (U₂ j))\n  (ρ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  let V1 := fun u =>\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm1 U₁ U₂ u).submatrix ⇑e ⇑e;\n  let V2 := fun u =>\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm2 U₁ U₂ u).submatrix ⇑e ⇑e;\n  have hV1 := ⋯;\n  have hV2 := ⋯;\n  ((Qatlib.Concepts.MonteCarloMean.FinDistBounds.sharedSettingPair\n          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.prodFinDist\n            (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw μ₁)\n            (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw μ₂))\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw V1 hV1 ρ hρ)\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw V2 hV2 ρ hρ)).expect\n      fun t =>\n      QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.bipartiteHammingWeight (e t.2.1) (e t.2.2)) =\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZT\n        (Matrix.submatrix ρ ⇑e.symm ⇑e.symm)).re",
+    "statement_sha256": "b7725f7636d69e2585a6dd3f8020071f9b18cf2c31f28545fa5e9f4aa9f81a32"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_timeReversal_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Main Text Eq. (6) & Appendix A.3 Eqs. (A6)–(A8) (`c003`, algebraic form): under independent\nlocal unitary 2-designs on `I₁` and `I₂`, the cross-correlation of Experiment 1 (`U_i σ_y ⊗ U_j`)\nand Experiment 2 (`U_i* ⊗ U_j`) weighted by `2^{2n} (-2)^{-D(s, s')}` equals `Z_T = Tr[ρ u_T ρ^{T₁} u_T†]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem partial_timeReversal_unbiased : ∀ {S : Type} [inst : Fintype S] {n : ℕ} (μ₁ μ₂ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U₁ U₂ : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (i : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₁ i) (U₁ i)) →\n    (∀ (j : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₂ j) (U₂ j)) →\n      ∀ (ρ : Matrix ((Fin n → Fin 2) × (Fin n → Fin 2)) ((Fin n → Fin 2) × (Fin n → Fin 2)) ℂ),\n        ∑ u,\n            ((∏ i, ↑((μ₁ i).prob (u.1 i))) * ∏ j, ↑((μ₂ j).prob (u.2 j))) *\n              ∑ s,\n                ∑ s',\n                  ↑(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.bipartiteHammingWeight s s') *\n                      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm1 U₁ U₂ u * ρ *\n                          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm1 U₁ U₂\n                              u).conjTranspose)\n                        s s *\n                    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm2 U₁ U₂ u * ρ *\n                        (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm2 U₁ U₂\n                            u).conjTranspose)\n                      s' s' =\n          QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.invariantZT ρ",
+    "statement_sha256": "b4d55dadc1d5713924fc04e5493886a4bcdf5947158adb01f25c8a0ad55797f6"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productOperator_conjTranspose": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Adjoint of a `productOperator` is the `productOperator` of adjoints.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002",
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem productOperator_conjTranspose : ∀ {I : Type} [inst : Fintype I] {d : ℕ} (A : I → Qatlib.Foundations.PureStateMath.Operator d),\n  (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator A).conjTranspose =\n    Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun i => Matrix.conjTranspose (A i)",
+    "statement_sha256": "69f373c31c3e9ca67d392743817ffae2b4641b06b0370899e77819910a21d386"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productOperator_mul": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Multiplying two `productOperator` matrices acts sitewise.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem productOperator_mul : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {d : ℕ}\n  (A B : I → Qatlib.Foundations.PureStateMath.Operator d),\n  Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator A *\n      Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator B =\n    Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun i => A i * B i",
+    "statement_sha256": "ae2e31739642a382c0f2ca7492014c5a46b06cca96613b9ad51d921443d108a6"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productOperator_one": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Identity `productOperator` equals `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002",
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem productOperator_one : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] {d : ℕ},\n  (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun x => 1) = 1",
+    "statement_sha256": "fafaa3c1d855f9ef8b0a126f5b68527b812f873226c0dfef70d46f92d79e11a6"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productOperator_transpose": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Transpose of a `productOperator` is the `productOperator` of transposes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem productOperator_transpose : ∀ {I : Type} [inst : Fintype I] {d : ℕ} (A : I → Qatlib.Foundations.PureStateMath.Operator d),\n  (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator A).transpose =\n    Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun i => Matrix.transpose (A i)",
+    "statement_sha256": "b55eb539cd6e3a23e30e6b718c46ab567c6d2c1fb344fd9f2038bb2122897162"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productOperator_unitary": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Tensor product of local unitaries is unitary on `I → Fin d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002",
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem productOperator_unitary : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {d : ℕ} (A : I → Qatlib.Foundations.PureStateMath.Operator d),\n  (∀ (i : I), A i ∈ 𝐔[Fin d]) →\n    Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator A *\n          (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator A).conjTranspose =\n        1 ∧\n      (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator A).conjTranspose *\n          Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator A =\n        1",
+    "statement_sha256": "66de23cb24ac6e789ec2e0d9dc65408ed40928bb44ebffa588d516c6292f855c"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productTwoCopy_diagLocalKernelOp_entry": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Diagonal computational-basis matrix on `I → Fin d` for the Hamming weight\n`d^|I| · (-d)^{-mismatchCount s s'}` (two-copy operator `productTwoCopy (diagLocalKernelOp d)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem productTwoCopy_diagLocalKernelOp_entry : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] {d : ℕ},\n  0 < d →\n    ∀ (x₁ x₂ y₁ y₂ : I → Fin d),\n      QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.productTwoCopy\n          (fun x => QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.diagLocalKernelOp d) (x₁, x₂)\n          (y₁, y₂) =\n        if x₁ = y₁ ∧ x₂ = y₂ then\n          ↑d ^ Fintype.card I * (-↑d) ^ (-↑(Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount x₁ x₂))\n        else 0",
+    "statement_sha256": "c7d6d0dafc3a3b20ec5311b3321baec37c3654a7dacce1cc775c03254140a737"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productTwoCopy_equalSymbolOp_entry": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Equal-symbol operator `productTwoCopy (fun _ : I => equalSymbolOp d)` equals the multi-site\nunnormalized equal-symbol projector `|x, x⟩⟨y, y|` on `I → Fin d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005",
+          "c009"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem productTwoCopy_equalSymbolOp_entry : ∀ {I : Type} [inst : Fintype I] {d : ℕ} (x₁ x₂ y₁ y₂ : I → Fin d),\n  QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.productTwoCopy\n      (fun x => QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.equalSymbolOp d) (x₁, x₂) (y₁, y₂) =\n    if x₁ = x₂ ∧ y₁ = y₂ then 1 else 0",
+    "statement_sha256": "fcbcab1488f2b1f79d10a8b1c69b0dc8a24c46cd862bc71a8681e13abe274633"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productTwoCopy_swapOp_eq": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Multi-site swap operator `productTwoCopy (fun _ : I => swapOp (Fin d))` equals\n`swapOp (I → Fin d)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem productTwoCopy_swapOp_eq : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] {d : ℕ},\n  (QatlibClassicalShadows.Papers.ElbenRandMeas19.UnitaryDesignsAndTwirls.productTwoCopy fun x =>\n      QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp (Fin d)) =\n    QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp (I → Fin d)",
+    "statement_sha256": "bbdbb505812dfa54569ff0b9d04bfd3f92ac4b381f012a8482ea1118b8f3f3b8"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectIdx_involutive": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "theorem reflectIdx_involutive : ∀ {n : ℕ} (i : Fin (2 * n)),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectIdx\n      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectIdx i) =\n    i",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem reflectIdx_involutive : ∀ {n : ℕ} (i : Fin (2 * n)),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectIdx\n      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectIdx i) =\n    i",
+    "statement_sha256": "ea89d24e5810f95e48bdf93c1c986fd1c1f2d9152c5ca6f1cb2a555feb2c2b00"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionRegUnitary_valid": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "theorem reflectionRegUnitary_valid : ∀ {S : Type} {n D : ℕ} (e : Fin D ≃ (Fin (2 * n) → Fin 2))\n  (U : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (k : Fin n) (s : S), U k s ∈ 𝐔[Fin 2]) →\n    ∀ (u : Fin n → S),\n      QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionRegUnitary e U u ∈ 𝐔[Fin D]",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem reflectionRegUnitary_valid : ∀ {S : Type} {n D : ℕ} (e : Fin D ≃ (Fin (2 * n) → Fin 2))\n  (U : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (k : Fin n) (s : S), U k s ∈ 𝐔[Fin 2]) →\n    ∀ (u : Fin n → S),\n      QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionRegUnitary e U u ∈ 𝐔[Fin D]",
+    "statement_sha256": "93e8fc32b07f5f2dca3fb60856c8df46ab219f307f0d46463a6a5edb98d012bc"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary_halfEquiv": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Splitting `reflectionSiteUnitary` along `halfEquiv n` reveals independent local unitaries\n`U k (u k)` on `I₁` and the reversed independent unitaries `U (n-1-k) (u (n-1-k))` on `I₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem reflectionSiteUnitary_halfEquiv : ∀ {S : Type} {n : ℕ} (U : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2) (u : Fin n → S),\n  (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U u).submatrix\n      ⇑(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n).symm\n      ⇑(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n).symm =\n    Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n      (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun k => U k (u k))\n      (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun k =>\n        U ⟨n - 1 - ↑k, ⋯⟩ (u ⟨n - 1 - ↑k, ⋯⟩))",
+    "statement_sha256": "761a25b1948e4ffcdf2c1dfe251d2c9e44b8177474d12e5a72cfe756756645a1"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionWeight_complex_eq_prod": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Complex factorization of the Eq. (3) weight over reflected pairs (Eq. (A5)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem reflectionWeight_complex_eq_prod : ∀ {n : ℕ} (s : Fin (2 * n) → Fin 2),\n  ↑(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionWeight s) =\n    ∏ k,\n      Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.symbolScore\n        (s (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pairLeftIdx k))\n        (s (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pairRightIdx k))",
+    "statement_sha256": "c86689e06cc2c915429b4529ad641a324fb86ce19eff1f38b6b4cf7d4a78bc04"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I1_prob": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Marginalizing the reflection-protocol Born probabilities to the left half `I₁` yields the exact\nreduced Born probabilities on `ρ_{I₁}` with independent local unitaries `U k (u k)` (p. 3, `c002`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem reflection_marginal_I1_prob : ∀ {S : Type} {n : ℕ} (U : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (k : Fin n) (s : S), U k s ∈ 𝐔[Fin 2]) →\n    ∀ (ρ : Matrix (Fin (2 * n) → Fin 2) (Fin (2 * n) → Fin 2) ℂ) (u : Fin n → S) (s₁ : Fin n → Fin 2),\n      ∑ s₂,\n          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U u * ρ *\n              (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U u).conjTranspose)\n            ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n).symm (s₁, s₂))\n            ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n).symm (s₁, s₂)) =\n        ((Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun k => U k (u k)) *\n              QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reducedLeft ρ *\n            (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun k => U k (u k)).conjTranspose)\n          s₁ s₁",
+    "statement_sha256": "6be6941f8adb27bacd13b665a8b98a76fd61a3dd1fffa5222b90691aa374a095"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I1_purity": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Main Text Eq. (4) for the left half `I₁` (`c002`): using the SAME reflection-protocol records\nmarginalized onto `I₁`, the conditional product of two fresh same-setting outcomes weighted by\n`2^n (-2)^{-D(s₁, s₁')}` averages to `Tr(ρ_{I₁}²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem reflection_marginal_I1_purity : ∀ {S : Type} [inst : Fintype S] {n : ℕ} (μ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (k : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ k) (U k)) →\n    ∀ (ρ : Matrix (Fin (2 * n) → Fin 2) (Fin (2 * n) → Fin 2) ℂ),\n      ∑ u,\n          (∏ k, ↑((μ k).prob (u k))) *\n            ∑ s₁,\n              ∑ s₁',\n                (2 ^ n * (-2) ^ (-↑(Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount s₁ s₁')) *\n                    ∑ s₂,\n                      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U u * ρ *\n                          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U\n                              u).conjTranspose)\n                        ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n).symm (s₁, s₂))\n                        ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n).symm (s₁, s₂))) *\n                  ∑ s₂',\n                    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U u * ρ *\n                        (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U\n                            u).conjTranspose)\n                      ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n).symm (s₁', s₂'))\n                      ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n).symm (s₁', s₂')) =\n        (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reducedLeft ρ *\n            QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reducedLeft ρ).trace",
+    "statement_sha256": "689103584652b4b12825a14f775d40df0e08d72df9e6add2b0bb5cb7c9e89ff7"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I1_purity_expect": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Operational `sharedSettingPair` form of Eq. (4) for the left half `I₁` (`c002`): two fresh\npreparations measured under the same reflection-symmetric setting, scored on their `I₁` marginals,\naverage to `Tr(ρ_{I₁}²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem reflection_marginal_I1_purity_expect : ∀ {S : Type} [inst : Fintype S] [inst_1 : DecidableEq S] {n D : ℕ} (e : Fin D ≃ (Fin (2 * n) → Fin 2))\n  (μ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2)\n  (h2 : ∀ (k : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ k) (U k))\n  (ρ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  have law :=\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw\n      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionRegUnitary e U) ⋯ ρ hρ;\n  ((Qatlib.Concepts.MonteCarloMean.FinDistBounds.sharedSettingPair\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw μ) law law).expect\n      fun t =>\n      2 ^ n *\n        (-2) ^\n          (-↑(Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount\n                ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n) (e t.2.1)).1\n                ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n) (e t.2.2)).1))) =\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reducedLeft (Matrix.submatrix ρ ⇑e.symm ⇑e.symm) *\n          QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reducedLeft\n            (Matrix.submatrix ρ ⇑e.symm ⇑e.symm)).trace.re",
+    "statement_sha256": "27a191eb4739bcd35a872efc87d6baae79bd1b462410bbbec3c99bd29a2fc923"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I2_prob": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Marginalizing the reflection-protocol Born probabilities to the right half `I₂` yields the exact\nreduced Born probabilities on `ρ_{I₂}` with independent local unitaries in reversed order (p. 3, `c002`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem reflection_marginal_I2_prob : ∀ {S : Type} {n : ℕ} (U : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (k : Fin n) (s : S), U k s ∈ 𝐔[Fin 2]) →\n    ∀ (ρ : Matrix (Fin (2 * n) → Fin 2) (Fin (2 * n) → Fin 2) ℂ) (u : Fin n → S) (s₂ : Fin n → Fin 2),\n      ∑ s₁,\n          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U u * ρ *\n              (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U u).conjTranspose)\n            ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n).symm (s₁, s₂))\n            ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n).symm (s₁, s₂)) =\n        ((Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun k =>\n                U ⟨n - 1 - ↑k, ⋯⟩ (u ⟨n - 1 - ↑k, ⋯⟩)) *\n              QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reducedRight ρ *\n            (Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.productOperator fun k =>\n                U ⟨n - 1 - ↑k, ⋯⟩ (u ⟨n - 1 - ↑k, ⋯⟩)).conjTranspose)\n          s₂ s₂",
+    "statement_sha256": "de0a671a60dfbd5ecec36d6d9017b48dff099542099cd8664750946880b1c862"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I2_purity": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Main Text Eq. (4) for the right half `I₂` (`c002`): using the SAME reflection-protocol records\nmarginalized onto `I₂`, the conditional product of two fresh same-setting outcomes weighted by\n`2^n (-2)^{-D(s₂, s₂')}` averages to `Tr(ρ_{I₂}²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem reflection_marginal_I2_purity : ∀ {S : Type} [inst : Fintype S] {n : ℕ} (μ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (k : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ k) (U k)) →\n    ∀ (ρ : Matrix (Fin (2 * n) → Fin 2) (Fin (2 * n) → Fin 2) ℂ),\n      ∑ u,\n          (∏ k, ↑((μ k).prob (u k))) *\n            ∑ s₂,\n              ∑ s₂',\n                (2 ^ n * (-2) ^ (-↑(Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount s₂ s₂')) *\n                    ∑ s₁,\n                      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U u * ρ *\n                          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U\n                              u).conjTranspose)\n                        ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n).symm (s₁, s₂))\n                        ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n).symm (s₁, s₂))) *\n                  ∑ s₁',\n                    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U u * ρ *\n                        (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U\n                            u).conjTranspose)\n                      ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n).symm (s₁', s₂'))\n                      ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n).symm (s₁', s₂')) =\n        (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reducedRight ρ *\n            QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reducedRight ρ).trace",
+    "statement_sha256": "66c980d4173721ae5d774e31adaf013053436b9cd9e23798f481a642263f4245"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I2_purity_expect": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Operational `sharedSettingPair` form of Eq. (4) for the right half `I₂` (`c002`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem reflection_marginal_I2_purity_expect : ∀ {S : Type} [inst : Fintype S] [inst_1 : DecidableEq S] {n D : ℕ} (e : Fin D ≃ (Fin (2 * n) → Fin 2))\n  (μ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2)\n  (h2 : ∀ (k : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ k) (U k))\n  (ρ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  have law :=\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw\n      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionRegUnitary e U) ⋯ ρ hρ;\n  ((Qatlib.Concepts.MonteCarloMean.FinDistBounds.sharedSettingPair\n          (Qatlib.Concepts.MonteCarloMean.FinDistBounds.independentSampleLaw μ) law law).expect\n      fun t =>\n      2 ^ n *\n        (-2) ^\n          (-↑(Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount\n                ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n) (e t.2.1)).2\n                ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.halfEquiv n) (e t.2.2)).2))) =\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reducedRight (Matrix.submatrix ρ ⇑e.symm ⇑e.symm) *\n          QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reducedRight\n            (Matrix.submatrix ρ ⇑e.symm ⇑e.symm)).trace.re",
+    "statement_sha256": "a64d400db4bbb4414089f3571a93efc6efa8fb12eb346e3701a50080a9e316ce"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_twirl_eq_partialReflectionOp": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Appendix A.2 operator identity: twirling the diagonal reflection operator `O_R` under\nreflection-symmetric independent local unitary 2-designs yields the exact partial reflection\noperator `R_I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem reflection_twirl_eq_partialReflectionOp : ∀ {S : Type} [inst : Fintype S] {n : ℕ} (μ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (k : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ k) (U k)) →\n    ∑ u,\n        (∏ k, ↑((μ k).prob (u k))) •\n          ((QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U u).conjTranspose *\n              QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionDiagOp n *\n            QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary U u) =\n      QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partialReflectionOp n",
+    "statement_sha256": "647a9fc0c1cdd9a5e7554d9620f25c36ae772e0f31e3b968a71a36b5bbbd3fa4"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.rotatedBornLaw_prob_eq_diag": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Auxiliary: Born probability of a native-register density operator rotated by `U` equals the\ncomplex diagonal entry `(U ρ U†) b b` (via `rotatedBornLaw`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002",
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem rotatedBornLaw_prob_eq_diag : ∀ {S : Type} {D : ℕ} (U : S → Qatlib.Foundations.PureStateMath.Operator D) (hU : ∀ (s : S), U s ∈ 𝐔[Fin D])\n  (ρ : Qatlib.Foundations.PureStateMath.Operator D) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (s : S)\n  (b : Fin D),\n  ↑((Qatlib.Concepts.MonteCarloMean.FinDistBounds.rotatedBornLaw U hU ρ hρ s).prob b) =\n    (U s * ρ * Matrix.conjTranspose (U s)) b b",
+    "statement_sha256": "0a6480040e04cc14d269da99207878edeb4129b86562a02922b9b35475bdf7c9"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.submatrix_rotated_diag": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Auxiliary: transport a rotated diagonal entry along a basis equivalence `e : Fin D ≃ H`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002",
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem submatrix_rotated_diag : ∀ {H : Type} [inst : Fintype H] {D : ℕ} (e : Fin D ≃ H) (U : Matrix H H ℂ)\n  (ρ : Qatlib.Foundations.PureStateMath.Operator D) (b : Fin D),\n  (U.submatrix ⇑e ⇑e * ρ * (U.submatrix ⇑e ⇑e).conjTranspose) b b =\n    (U * Matrix.submatrix ρ ⇑e.symm ⇑e.symm * U.conjTranspose) (e b) (e b)",
+    "statement_sha256": "f72b00a5caef44e1050f34b934e618a61a5171e144dac47a45cf9e5e1b843f1d"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.submatrix_unitary": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Auxiliary: conjugation of `U.submatrix e e` preserves unitarity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002",
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem submatrix_unitary : ∀ {H : Type} [inst : Fintype H] [inst_1 : DecidableEq H] {D : ℕ} (e : Fin D ≃ H) (U : Matrix H H ℂ),\n  U * U.conjTranspose = 1 → U.submatrix ⇑e ⇑e ∈ 𝐔[Fin D]",
+    "statement_sha256": "5fe4effb86eb537b405aa949e5224b70d6b1734300ca42f896164f1ebb382742"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversal_arm1_marginal_I1_purity": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Marginalizing time-reversal Experiment 1 (`U_i σ_y` on `I₁`, `U_j` on `I₂`) to `I₁` also yields\nindependent local 2-design settings whose Hamming correlation recovers `Tr(ρ_{I₁}²)` (`c002`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem timeReversal_arm1_marginal_I1_purity : ∀ {S : Type} [inst : Fintype S] {n : ℕ} (μ₁ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U₁ U₂ : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (i : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₁ i) (U₁ i)) →\n    (∀ (j : Fin n) (s : S), U₂ j s ∈ 𝐔[Fin 2]) →\n      ∀ (ρ : Matrix ((Fin n → Fin 2) × (Fin n → Fin 2)) ((Fin n → Fin 2) × (Fin n → Fin 2)) ℂ) (u₂ : Fin n → S),\n        have ρI1 := Matrix.of fun a b => ∑ c, ρ (a, c) (b, c);\n        ∑ u₁,\n            (∏ i, ↑((μ₁ i).prob (u₁ i))) *\n              ∑ s₁,\n                ∑ s₁',\n                  (2 ^ n * (-2) ^ (-↑(Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount s₁ s₁')) *\n                      ∑ s₂,\n                        (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm1 U₁ U₂\n                                (u₁, u₂) *\n                              ρ *\n                            (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm1 U₁ U₂\n                                (u₁, u₂)).conjTranspose)\n                          (s₁, s₂) (s₁, s₂)) *\n                    ∑ s₂',\n                      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm1 U₁ U₂ (u₁, u₂) *\n                            ρ *\n                          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm1 U₁ U₂\n                              (u₁, u₂)).conjTranspose)\n                        (s₁', s₂') (s₁', s₂') =\n          (ρI1 * ρI1).trace",
+    "statement_sha256": "255aac0b3aa6a2a43d9cd14761060b8b628b94d890117d4be05a2626e991dda0"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversal_arm2_marginal_I1_purity": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Marginalizing time-reversal Experiment 2 (`U_i*` on `I₁`, `U_j` on `I₂`) to `I₁` yields\nindependent local 2-design settings `U_i*` whose Hamming correlation recovers `Tr(ρ_{I₁}²)` (`c002`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem timeReversal_arm2_marginal_I1_purity : ∀ {S : Type} [inst : Fintype S] {n : ℕ} (μ₁ : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist S)\n  (U₁ U₂ : Fin n → S → Qatlib.Foundations.PureStateMath.Operator 2),\n  (∀ (i : Fin n), QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.IsUnitary2Design (μ₁ i) (U₁ i)) →\n    (∀ (j : Fin n) (s : S), U₂ j s ∈ 𝐔[Fin 2]) →\n      ∀ (ρ : Matrix ((Fin n → Fin 2) × (Fin n → Fin 2)) ((Fin n → Fin 2) × (Fin n → Fin 2)) ℂ) (u₂ : Fin n → S),\n        have ρI1 := Matrix.of fun a b => ∑ c, ρ (a, c) (b, c);\n        ∑ u₁,\n            (∏ i, ↑((μ₁ i).prob (u₁ i))) *\n              ∑ s₁,\n                ∑ s₁',\n                  (2 ^ n * (-2) ^ (-↑(Qatlib.Papers.ElbenRandMeas19.MainResults.LocalKernel.mismatchCount s₁ s₁')) *\n                      ∑ s₂,\n                        (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm2 U₁ U₂\n                                (u₁, u₂) *\n                              ρ *\n                            (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm2 U₁ U₂\n                                (u₁, u₂)).conjTranspose)\n                          (s₁, s₂) (s₁, s₂)) *\n                    ∑ s₂',\n                      (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm2 U₁ U₂ (u₁, u₂) *\n                            ρ *\n                          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversalArm2 U₁ U₂\n                              (u₁, u₂)).conjTranspose)\n                        (s₁', s₂') (s₁', s₂') =\n          (ρI1 * ρI1).trace",
+    "statement_sha256": "b356aae4c3a7ed934cc0ab1e16f2fbd332bf0031c0836babd31ad001920c282c"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.trace_conj_diag_oneCopy": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Auxiliary: one-copy trace of a conjugated diagonal operator `U† Diag(f) U ρ` equals\n`∑ s, f s * (U ρ U†) s s`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem trace_conj_diag_oneCopy : ∀ {H : Type} [inst : Fintype H] [inst_1 : DecidableEq H] (U ρ : Matrix H H ℂ) (f : H → ℂ),\n  (U.conjTranspose * Matrix.diagonal f * U * ρ).trace = ∑ s, f s * (U * ρ * U.conjTranspose) s s",
+    "statement_sha256": "eda321a6438222f921f2f15676c0fdb58467891ba0e4a53ac35ff3f8764e7a48"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.trace_conj_diag_twoCopy": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Auxiliary: trace of a two-copy diagonal operator `D` (diagonal entries `f s s'`, zero off-diagonal)\nconjugated by `U₁ ⊗ U₂` against `ρ ⊗ σ` equals the double sum of Born probabilities weighted by\n`f s s'`. Does not require `[DecidableEq H]` in its signature.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem trace_conj_diag_twoCopy : ∀ {H : Type} [inst : Fintype H] (U₁ U₂ ρ σ : Matrix H H ℂ) (f : H → H → ℂ) (D : Matrix (H × H) (H × H) ℂ),\n  (∀ (s s' : H), D (s, s') (s, s') = f s s') →\n    (∀ (p q : H × H), p ≠ q → D p q = 0) →\n      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U₁.conjTranspose U₂.conjTranspose * D *\n              Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U₁ U₂ *\n            Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ρ σ).trace =\n        ∑ s, ∑ s', f s s' * (U₁ * ρ * U₁.conjTranspose) s s * (U₂ * σ * U₂.conjTranspose) s' s'",
+    "statement_sha256": "9119a0bfeaf5885f7b8ab572090e891bd232e1937ea5573a12ad711b84eafdac"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.trace_equalProj_block_eq_swap_partialTranspose": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Exact trace-contraction bridge between `𝕋_{H₁} ⊠ M` on `A ⊗ B` and `𝕊_{H₁} ⊠ M` on `A^{T₁} ⊗ B`,\nvalid for ANY two-copy operator `M` on `H₂` (unifies Appendix A.3 Eq. (A8) and Appendix B.2 Eq. (B6)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem trace_equalProj_block_eq_swap_partialTranspose : ∀ {H₁ H₂ : Type} [inst : Fintype H₁] [inst_1 : Fintype H₂] [inst_2 : DecidableEq H₁] (M : Matrix (H₂ × H₂) (H₂ × H₂) ℂ)\n  (A B : Matrix (H₁ × H₂) (H₁ × H₂) ℂ),\n  (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy\n          (Matrix.of fun x y => if x.1 = x.2 ∧ y.1 = y.2 then 1 else 0) M *\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B).trace =\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy\n          (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp H₁) M *\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n          (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partialTransposeI1 A) B).trace",
+    "statement_sha256": "af7176c1e3e743676bde15b8fe5833b1a47e5a4a7e6eec63a22079bcbfb204d1"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.trace_equalProj_swap_mul_kron": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Appendix A.3 Eq. (A8) trace contraction: contracting `𝕋_{H₁} ⊠ 𝕊_{H₂}` against `A ⊗ B` yields\n`Tr[A^{T₁} B]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem trace_equalProj_swap_mul_kron : ∀ {H₁ H₂ : Type} [inst : Fintype H₁] [inst_1 : Fintype H₂] [inst_2 : DecidableEq H₁] [inst_3 : DecidableEq H₂]\n  (A B : Matrix (H₁ × H₂) (H₁ × H₂) ℂ),\n  (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy\n          (Matrix.of fun x y => if x.1 = x.2 ∧ y.1 = y.2 then 1 else 0)\n          (QatlibClassicalShadows.Papers.BrickShad23.PauliFrame.swapOp H₂) *\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B).trace =\n    (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partialTransposeI1 A * B).trace",
+    "statement_sha256": "93810898b745e38794dadafb10bc7a06172d8df5b0e81f6f89b76eec74f755c2"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT_herm": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "theorem uT_herm : ∀ (n : ℕ),\n  (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT n).conjTranspose =\n    QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT n",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem uT_herm : ∀ (n : ℕ),\n  (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT n).conjTranspose =\n    QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT n",
+    "statement_sha256": "2f298d0383fd3f36d3607c7119aff7ce91e928e00ed65c86936a1fee808b6120"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT_sq": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "theorem uT_sq : ∀ (n : ℕ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT n *\n      QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT n =\n    1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem uT_sq : ∀ (n : ℕ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT n *\n      QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT n =\n    1",
+    "statement_sha256": "cbd979c932a47ea6db638fdfaa046b3ca8e41c209037cc8c8481be5a69aac333"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT_transpose": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "Transpose of `u_T = ⊗_{i=1}^n σ_y` picks up the global sign `(-1)^n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem uT_transpose : ∀ (n : ℕ),\n  (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT n).transpose =\n    (-1) ^ n • QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT n",
+    "statement_sha256": "883dc20ec27bf7b1dace70c2225a1253d187a24fbdda7bd7b8f1186d9394a4ca"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uX_herm": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "theorem uX_herm : ∀ (n : ℕ),\n  (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uX n).conjTranspose =\n    QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uX n",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem uX_herm : ∀ (n : ℕ),\n  (QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uX n).conjTranspose =\n    QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uX n",
+    "statement_sha256": "f8aaa52f71d027f43f0f1f941fcd641fe78214fe676cbe836424f6eb16072689"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uX_sq": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "theorem uX_sq : ∀ (n : ℕ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uX n *\n      QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uX n =\n    1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem uX_sq : ∀ (n : ℕ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uX n *\n      QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uX n =\n    1",
+    "statement_sha256": "dc8977ece5eab94b1c93a8991857565c60699c952b761d829962ccc048fa2823"
+  },
+  "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uZ_eq_diagonal": {
+    "file": "QatlibClassicalShadows/Papers/ElbenTopo19/TopologicalInvariants.lean",
+    "module": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants",
+    "note": "`uZ n` is diagonal in the computational basis with diagonal entries `pauliZStringSign s`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c005"
+        ],
+        "paper_id": "ElbenTopo19"
+      }
+    ],
+    "statement": "theorem uZ_eq_diagonal : ∀ (n : ℕ),\n  QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uZ n =\n    Matrix.diagonal fun s => ↑(QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pauliZStringSign s)",
+    "statement_sha256": "57c3e678e8aa763c49f76bc2baba9c86a2075b57fc061da687171972d9c976ca"
+  },
   "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule.complex_row_schedule": {
     "file": "QatlibClassicalShadows/Papers/EquatStabSh25/CZSchedule.lean",
     "module": "QatlibClassicalShadows.Papers.EquatStabSh25.CZSchedule",

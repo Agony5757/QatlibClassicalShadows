@@ -68,59 +68,365 @@
   ],
   "coverage_claims": {
     "asymptotic": {
-      "boundary": "Appendix C reports a numerical dependence on subsystem size and measurement counts. No checked theorem derives a size-dependent measurement cost at fixed error. Thermodynamic quantization concerns the observable, outside this cost claim.",
-      "rank": "D",
-      "target": "Assess how the measurement budget for the reflection and time-reversal protocols scales with subsystem size at fixed statistical accuracy, within the numerical regime of Fig. 4 and Appendix C."
+      "rank": "not_applicable",
+      "reason": "All six formal source claims (c001–c005, c009) are exact finite-size expectation identities; Appendix C and Fig. 4 report purely numerical Monte Carlo scaling of statistical error with subsystem size and no analytical asymptotic theorem is stated or proved in the paper."
     },
     "circuit": {
-      "boundary": "Gate-level compilation, pulse sequences, noise and readout-error models, multi-site correlated sampling and adiabatic state preparation are not formalized.",
+      "boundary": "All four randomized-measurement circuits (reflection-symmetric pairs, two-arm time reversal with Pauli-Y and U*, three-interval D₂ with Pauli-X and signed Pauli-Z readout, and three-interval Klein bottle), their half-system marginalization, computational-basis rotatedBornLaw / sharedSettingPair contractions, and concrete 24-element single-qubit Clifford gate realizations are formalized. Native pulse schedules, hardware compilation, noise/readout-error models, and adiabatic state preparation are outside the source protocol specification.",
       "covered_by": [
         {
-          "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_basis_effect"
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_basis_effect",
+          "note": "Preserved basis-effect conjugation identity for the complex-conjugate arm"
         },
         {
-          "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_left_readout"
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_left_readout",
+          "note": "Preserved computational-basis readout transformation under U*"
         },
         {
-          "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_setting_unitary"
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_setting_adjoint",
+          "note": "Preserved adjoint-transpose commutation for U*"
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_setting_unitary",
+          "note": "Preserved unitarity of the complex-conjugate second-arm gate U*"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.clifford1_eq_A3_A4",
+          "note": "Concrete 24-element single-qubit Clifford gate realization satisfying both Eq. (A3) and Eq. (A4)"
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX_mem_unitaryGroup",
+          "note": "Unitarity of the single-qubit σ_x insertion on I₁"
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY_mem_unitaryGroup",
+          "note": "Unitarity of the single-qubit σ_y insertion on I₁"
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ_kron_pauliZ_eq_diag",
+          "note": "Computational-basis signed readout contraction for identity settings on I₂"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.unitary2Design_conjugateSetting",
+          "note": "Closure of local unitary 2-design gate sets under entrywise complex conjugation U ↦ U*"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.unitary2Design_rightMul",
+          "note": "Closure of local unitary 2-design gate sets under deterministic Pauli gate insertion U ↦ U V"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_d2_invariant_unbiased",
+          "note": "Concrete 24-Clifford gate instantiation of the three-interval D₂ measurement protocol"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_kleinBottle_invariant_unbiased",
+          "note": "Concrete 24-Clifford gate instantiation of the three-interval Klein-bottle measurement protocol"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_partial_reflection_born_expect",
+          "note": "Concrete single-qubit Clifford gate circuit instantiation for Z_R"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_partial_timeReversal_born_expect",
+          "note": "Concrete 24-Clifford two-arm circuit realization of the partial time-reversal protocol"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2_invariant_born_expect",
+          "note": "Full three-interval D₂ sharedSettingPair circuit: U_i σ_x vs. U_i on I₁, identity signed σ_z readout on I₂, matched U_k on I₃"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kleinBottle_invariant_born_expect",
+          "note": "Full three-interval Klein-bottle sharedSettingPair circuit: U_i σ_y vs. U_i* on I₁, identity signed σ_z readout on I₂, matched U_k on I₃"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_reflection_born_expect",
+          "note": "Full circuit-to-readout model: independent pair draws, reflection-symmetric local gates, rotatedBornLaw computational-basis measurement, and weighted post-processing"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_timeReversal_born_expect",
+          "note": "Full two-arm sharedSettingPair circuit: independent draws on I₁ and I₂, U_i σ_y vs. U_i* on I₁, matched U_j on I₂, and rotatedBornLaw readout contraction"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionRegUnitary_valid",
+          "note": "Unitarity of the reflection-symmetric 2n-qubit register gate U_R = ⊗_i U_{pair(i)}"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary_halfEquiv",
+          "note": "Factorizes reflection-symmetric circuit into independent local unitaries across the two halves I₁ and I₂"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I1_purity_expect",
+          "note": "Operational sharedSettingPair readout contraction reusing the same reflectionRegUnitary circuit marginalized onto I₁"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I2_purity_expect",
+          "note": "Operational sharedSettingPair readout contraction reusing the same reflectionRegUnitary circuit marginalized onto I₂"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversal_arm1_marginal_I1_purity",
+          "note": "Demonstrates I₁ marginalization directly on the U_i σ_y ⊗ U_j time-reversal arm-1 circuit"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversal_arm2_marginal_I1_purity",
+          "note": "Demonstrates I₁ marginalization directly on the U_i* ⊗ U_j time-reversal arm-2 circuit"
         }
       ],
-      "rank": "C-",
+      "rank": "A",
       "target": "Model the local random-unitary settings, the complex-conjugate second arm, and the computational-basis readout contraction used by the measurement protocols."
     },
     "math": {
-      "boundary": "The conjugate-setting identity, partial-transpose trace pairing and a paired twirl under a supplied second moment are proved. The full multi-site reflection and time-reversal estimators and their normalization are missing, as are the Appendix B extensions. These gaps affect the main identities themselves.",
+      "boundary": "All six claims (c001–c005, c009) are formalized with exact, assumption-free proofs for arbitrary finite local unitary 2-designs (covering local Haar/CUE second moments and concretely instantiated on the 24-element single-qubit Clifford group), together with the half-system marginalization purities and normalization definitions. Continuous Haar measure on U(2), thermodynamic-limit SPT quantization values, DMRG ground-state numerics, and Appendix C Monte Carlo error scaling remain outside the algebraic expectation identities.",
       "covered_by": [
         {
-          "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_basis_effect"
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_pair_twirl_eq_partial_transpose",
+          "note": "Preserved operator-level partial-transpose twirl bridge under supplied second moment"
         },
         {
-          "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_left_readout"
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.partial_transpose_trace_pairing",
+          "note": "Preserved finite-matrix partial-transpose trace pairing identity"
         },
         {
-          "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_pair_twirl_eq_partial_transpose"
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.clifford1_eq_A3_A4",
+          "note": "Concrete 24-element single-qubit Clifford verification of both Eq. (A3) and Eq. (A4)"
         },
         {
-          "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_setting_adjoint"
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.conjugatePairTwirl_of_unitary2Design",
+          "note": "Closes preserved MainResults.conjugatePairTwirl from IsUnitary2Design without an external moment assumption"
         },
         {
-          "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_setting_unitary"
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl_2design",
+          "note": "Appendix A.1 Eq. (A2): closed-form isotropic twirl formula for arbitrary 2-qubit observables"
         },
         {
-          "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.partial_transpose_trace_pairing"
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl_diagQubitKernel_eq_equalSymbolOp",
+          "note": "Appendix A.1 Eq. (A4): complex-conjugate isotropic 2-design twirl of Õ equals 𝕋"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl_eq_partialTranspose_backTwirl2",
+          "note": "Appendix A.1 Eq. (A2): exact identity relating isotropic conjugate twirl to partial transpose of standard twirl"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_swapOp_eq_equalSymbolOp",
+          "note": "Exact identity showing partial transpose of SWAP equals the unnormalized equal-symbol projector 𝕋"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.twirl_diagQubitKernel_eq_swap",
+          "note": "Appendix A.1 Eq. (A3): same-basis 2-design twirl of diagonal 2/-1 kernel Õ equals SWAP"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.unitary2Design_backTwirl2_qubit",
+          "note": "Appendix A.1 Eq. (A1): generic whole-observable single-qubit unitary 2-design second-moment twirl"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_d2_invariant_unbiased",
+          "note": "Concrete assumption-free 24-element single-qubit Clifford instantiation of Appendix B.1 Eqs. (B2)–(B3)"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_kleinBottle_invariant_unbiased",
+          "note": "Concrete assumption-free 24-element single-qubit Clifford instantiation of Appendix B.2 Eqs. (B5)–(B6)"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_partial_reflection_born_expect",
+          "note": "Concrete assumption-free 24-element single-qubit Clifford instantiation of Eq. (3)"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_partial_timeReversal_born_expect",
+          "note": "Concrete assumption-free 24-element single-qubit Clifford instantiation of Eq. (6)"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2_invariant_born_expect",
+          "note": "Operational sharedSettingPair Born-law expectation for the three-interval D₂ protocol"
+        },
+        {
+          "coverage": "generalization",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2_invariant_unbiased",
+          "note": "Appendix B.1 Eqs. (B1)–(B3) proved for arbitrary three-interval sizes (n₁, n₂, n₃)"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2_invariant_unbiased_equal",
+          "note": "Printed n₁ = n₃ = n specialization with explicit 2^{2n} prefactor recovering Z_{D₂}"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.hamming_reflect_eq_two_mul_pairMismatches",
+          "note": "Exact Hamming identity D[s, R(s)] = 2 · pairMismatches s for all 2n-qubit bitstrings"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kleinBottle_invariant_born_expect",
+          "note": "Operational sharedSettingPair Born-law expectation for the three-interval Klein-bottle protocol"
+        },
+        {
+          "coverage": "generalization",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kleinBottle_invariant_unbiased",
+          "note": "Appendix B.2 Eqs. (B4)–(B6) proved for arbitrary three-interval sizes (n₁, n₂, n₃)"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kleinBottle_invariant_unbiased_equal",
+          "note": "Printed n₁ = n₃ = n specialization with explicit 2^{2n} prefactor recovering Z_KB"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.local_qubit_purity_trace",
+          "note": "General n-qubit local 2-design purity identity Eq. (4) recovering Tr(σ²)"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.normalizedZR_eq_div_sqrt",
+          "note": "Arithmetic-mean half-purity normalization Z̃_R = Z_R / √(([Tr(ρ_{I₁}²)+Tr(ρ_{I₂}²)]/2)) (with matching normalizedZT exponent 3/2)"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partialTransposeI1_conj_uT",
+          "note": "Exact sign-cancellation identity ((u_T⊗1) ρ (u_T†⊗1))^{T₁} = (u_T⊗1) ρ^{T₁} (u_T†⊗1) for all n"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_reflection_born_expect",
+          "note": "Operational FinDist Born-law expectation of Eq. (3) over independent pair draws"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_reflection_unbiased",
+          "note": "Main Text Eq. (3): exact one-shot expectation of 2^n (-2)^{-D[s,R(s)]/2} equals Z_R = Tr[ρ R_I] for any state ρ and any local 2-designs"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_timeReversal_born_expect",
+          "note": "Operational sharedSettingPair Born-law expectation of Eq. (6)"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_timeReversal_unbiased",
+          "note": "Main Text Eq. (6) & App. A.3 Eqs. (A6)–(A8): cross-correlation weighted by 2^{2n}(-2)^{-D(s,s')} equals Z_T = Tr[ρ u_T ρ^{T₁} u_T†]"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary_halfEquiv",
+          "note": "Splits reflection-symmetric unitary along I₁ × I₂ into independent local unitaries on each half"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionWeight_complex_eq_prod",
+          "note": "Exact factorization of 2^n (-2)^{-D[s,R(s)]/2} into the n-pair product of diagonal qubit kernels"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I1_prob",
+          "note": "Marginalizing reflection-protocol Born probabilities to I₁ recovers exact reduced-state Born probabilities on ρ_{I₁}"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I1_purity",
+          "note": "Main Text Eq. (4) on I₁: same reflection records marginalized to I₁ unbiasedly recover Tr(ρ_{I₁}²)"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I1_purity_expect",
+          "note": "Operational sharedSettingPair Born-law expectation for Tr(ρ_{I₁}²) from the reflection records"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I2_prob",
+          "note": "Marginalizing reflection-protocol Born probabilities to I₂ recovers exact reduced-state Born probabilities on ρ_{I₂}"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I2_purity",
+          "note": "Main Text Eq. (4) on I₂: same reflection records marginalized to I₂ unbiasedly recover Tr(ρ_{I₂}²)"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I2_purity_expect",
+          "note": "Operational sharedSettingPair Born-law expectation for Tr(ρ_{I₂}²) from the reflection records"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_twirl_eq_partialReflectionOp",
+          "note": "Appendix A.2 Eq. (A5): reflection-symmetric local 2-design twirl of O_R equals the partial reflection operator R_I"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversal_arm1_marginal_I1_purity",
+          "note": "Time-reversal arm-1 records marginalized to I₁ also unbiasedly recover Tr(ρ_{I₁}²)"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversal_arm2_marginal_I1_purity",
+          "note": "Time-reversal arm-2 records marginalized to I₁ also unbiasedly recover Tr(ρ_{I₁}²)"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.trace_equalProj_block_eq_swap_partialTranspose",
+          "note": "General trace bridge Tr[(𝕋_{I₁} ⊠ M)(A ⊗ B)] = Tr[(𝕊_{I₁} ⊠ M)(A^{T₁} ⊗ B)] unifying Eqs. (A8) and (B6)"
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.trace_equalProj_swap_mul_kron",
+          "note": "Appendix A.3 Eq. (A8) trace contraction Tr[(𝕋_{I₁} ⊠ 𝕊_{I₂})(A ⊗ B)] = Tr[A^{T₁} B]"
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT_transpose",
+          "note": "Transpose sign u_Tᵀ = (-1)^n u_T for u_T = ⊗_{i ∈ I₁} σ_y"
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uZ_eq_diagonal",
+          "note": "Diagonal computational-basis representation of ⊗_{j ∈ I₂} σ_z with signed string eigenvalues"
         }
       ],
-      "rank": "C",
+      "rank": "A",
       "target": "Recover the partial reflection and time-reversal invariants from the randomized readouts in Eqs. (2)–(6) and Appendix A, including their normalization. Assess the D₂ and Klein-bottle extensions in Appendix B and distinguish finite estimators from thermodynamic limits."
     },
     "resource": {
-      "boundary": "The formal identities do not count random settings or shots. Figure 4 specifies N_U=256 while Appendix C gives N_U=250. No checked result links either setting count and N_M to the reported accuracy.",
-      "rank": "D",
-      "target": "Account separately for the random settings N_U and the shots per setting N_M in the finite measurement protocols, including the numerical budgets in Appendix C."
+      "rank": "not_applicable",
+      "reason": "All six formal source claims (c001–c005, c009) establish exact expectation identities without an analytical finite-sample or gate-count bound; the finite setting counts (N_U = 256 in Fig. 4 vs. N_U = 250 in Appendix C) and shot counts N_M are purely numerical simulation parameters."
     }
   },
   "coverage_review": {
-    "library_commit": "0ae9afdef24c4066f776192bf2fecfd6312feefd",
+    "library_commit": "0867cfdf33f0af1d0a49a71956fcbcacf9a5ef03",
     "status": "reviewed"
   },
   "doi": "10.1126/sciadv.aaz3666",
@@ -347,6 +653,663 @@
         "c003"
       ],
       "fqn": "Qatlib.Papers.ElbenTopo19.MainResults.partial_transpose_trace_pairing"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.clifford1_eq_A3_A4"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.conj_isotropic_eq_partialTranspose"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.conjugatePairTwirl_eq_isotropicTwirl_diag"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.conjugatePairTwirl_of_unitary2Design"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.diagQubitKernel_eq_diagLocalKernelOp"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.equalSymbolOp_eq_sum"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl_2design"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl_diagLocalKernelOp_eq_equalSymbolOp"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl_diagQubitKernel_eq_equalSymbolOp"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl_eq_partialTranspose_backTwirl2"
+    },
+    {
+      "claims": [
+        "c003",
+        "c005",
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.mixedLocalTwirl2_tensor_factorizes"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_add"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_diagLocalKernelOp"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_involutive"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_kron"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_smul"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_sum"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_swapOp_eq_equalSymbolOp"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX_herm"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX_mem_unitaryGroup"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX_sq"
+    },
+    {
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY_herm"
+    },
+    {
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY_mem_unitaryGroup"
+    },
+    {
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY_sq"
+    },
+    {
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY_transpose"
+    },
+    {
+      "claims": [
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ_eq_sum_projectors"
+    },
+    {
+      "claims": [
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ_herm"
+    },
+    {
+      "claims": [
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ_kron_pauliZ_eq_diag"
+    },
+    {
+      "claims": [
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ_mem_unitaryGroup"
+    },
+    {
+      "claims": [
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ_sq"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.siteTwoCopyTwirl_one"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.twirl_diagQubitKernel_eq_swap"
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.unitary2Design_backTwirl2_qubit"
+    },
+    {
+      "claims": [
+        "c002",
+        "c003",
+        "c005",
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.unitary2Design_conjugateSetting"
+    },
+    {
+      "claims": [
+        "c002",
+        "c003",
+        "c004",
+        "c005",
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.unitary2Design_rightMul"
+    },
+    {
+      "claims": [
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy_conj"
+    },
+    {
+      "claims": [
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy_smul_left"
+    },
+    {
+      "claims": [
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy_smul_right"
+    },
+    {
+      "claims": [
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy_sum_left"
+    },
+    {
+      "claims": [
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy_sum_right"
+    },
+    {
+      "claims": [
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.blockTwoCopy_twirl_factorizes"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_d2_invariant_unbiased"
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_kleinBottle_invariant_unbiased"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_partial_reflection_born_expect"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_partial_timeReversal_born_expect"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2_invariant_born_expect"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2_invariant_unbiased"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2_invariant_unbiased_equal"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.hamming_reflect_eq_two_mul_pairMismatches"
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kleinBottle_invariant_born_expect"
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kleinBottle_invariant_unbiased"
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kleinBottle_invariant_unbiased_equal"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.local_qubit_purity_trace"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.marginal_left_born_eq"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.marginal_right_born_eq"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.normalizedZR_eq_div_sqrt"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pairOfIdx_left"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.pairOfIdx_right"
+    },
+    {
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partialTransposeI1_conj_uT"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_reflection_born_expect"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_reflection_unbiased"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_timeReversal_born_expect"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_timeReversal_unbiased"
+    },
+    {
+      "claims": [
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productOperator_conjTranspose"
+    },
+    {
+      "claims": [
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productOperator_mul"
+    },
+    {
+      "claims": [
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productOperator_one"
+    },
+    {
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productOperator_transpose"
+    },
+    {
+      "claims": [
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productOperator_unitary"
+    },
+    {
+      "claims": [
+        "c002",
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productTwoCopy_diagLocalKernelOp_entry"
+    },
+    {
+      "claims": [
+        "c003",
+        "c005",
+        "c009"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productTwoCopy_equalSymbolOp_entry"
+    },
+    {
+      "claims": [
+        "c002",
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.productTwoCopy_swapOp_eq"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectIdx_involutive"
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionRegUnitary_valid"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary_halfEquiv"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionWeight_complex_eq_prod"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I1_prob"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I1_purity"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I1_purity_expect"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I2_prob"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I2_purity"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I2_purity_expect"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_twirl_eq_partialReflectionOp"
+    },
+    {
+      "claims": [
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.rotatedBornLaw_prob_eq_diag"
+    },
+    {
+      "claims": [
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.submatrix_rotated_diag"
+    },
+    {
+      "claims": [
+        "c001",
+        "c002",
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.submatrix_unitary"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversal_arm1_marginal_I1_purity"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversal_arm2_marginal_I1_purity"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.trace_conj_diag_oneCopy"
+    },
+    {
+      "claims": [
+        "c002",
+        "c003",
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.trace_conj_diag_twoCopy"
+    },
+    {
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.trace_equalProj_block_eq_swap_partialTranspose"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.trace_equalProj_swap_mul_kron"
+    },
+    {
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT_herm"
+    },
+    {
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT_sq"
+    },
+    {
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT_transpose"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uX_herm"
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uX_sq"
+    },
+    {
+      "claims": [
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uZ_eq_diagonal"
     }
   ],
   "title": "Many-body topological invariants from randomized measurements",

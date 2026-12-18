@@ -1,0 +1,416 @@
+{
+  "paper_id": "ElbenTopo19",
+  "source_sha256": "f4427ad73945d7a7a8b2be9948e264e786b44897a57fd73f802ef0892929ec39",
+  "library_commit": "0867cfdf33f0af1d0a49a71956fcbcacf9a5ef03",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "pp. 2–3 Eqs. (2)–(3), Fig. 1b,d & App. A.2 Eq. (A5)：部分反射不变量 Z_R 的对称局域随机测量单次无偏估计": [
+        "c001"
+      ],
+      "pp. 2–3 Eq. (4) & App. A.1 p. 5：同批记录半区边缘化提取约化纯度 Tr(ρ_{I₁}²)、Tr(ρ_{I₂}²) 与 Z̃_R/Z̃_T 归一化": [
+        "c002"
+      ],
+      "pp. 3–4 Eqs. (5)–(6), Fig. 2a,b & App. A.3 Eqs. (A6)–(A8)：部分时间反演不变量 Z_T 的复共轭双臂随机测量协议": [
+        "c003"
+      ],
+      "App. B.1 pp. 6–7 Eqs. (B1)–(B3), Fig. 3a,b：三区间 D₂ 拓扑不变量随机测量协议": [
+        "c004"
+      ],
+      "App. B.2 p. 7 Eqs. (B4)–(B6), Fig. 3c,d：三区间 Klein 瓶拓扑不变量随机测量协议": [
+        "c005"
+      ],
+      "App. A.1 p. 5 Eqs. (A1)–(A4) & p. 6 Eq. (A7)：单比特二阶酉设计与复共轭各向同性 twirl 将对角核映射至 SWAP 与等符号投影 𝕋": [
+        "c009"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "逐行核对正文 pp. 2–3 Eqs. (2)–(3) 与附录 A.2 Eq. (A5)：验证反射对称局域酉门 U_i = U_{2n+1-i} 在每对反射位点上构成两份拷贝，D[s, R(s)] = 2·pairMismatches(s)（hamming_reflect_eq_two_mul_pairMismatches），权重 2^n(-2)^{-D[s,R(s)]/2} 精确分解为对角单比特核 Õ 的 n 组张量积（reflectionWeight_complex_eq_prod），经任意局域酉 2-设计平均后给出精确反射置换算符 R_I（reflection_twirl_eq_partialReflectionOp），从而给出代数与操作 Born 律无偏性（partial_reflection_unbiased、partial_reflection_born_expect）及 24 元单比特 Clifford 零假设实例化（clifford1_partial_reflection_born_expect）。所有理论命题无误。",
+        "errata": []
+      },
+      "c002": {
+        "test": "逐行核对正文 pp. 2–3 Eq. (4) 与附录 A.1 p. 5：验证同一批反射对称协议记录按 halfEquiv 边缘化到左半区 I₁ 或右半区 I₂ 时，另一半区的局域酉门通过 U†U = 1 精确迹出（marginal_left_born_eq、marginal_right_born_eq、reflection_marginal_I1_prob、reflection_marginal_I2_prob），在目标半区诱导独立局域酉 2-设计（右半区为逆序重排），从而同一批记录上两份独立样本的 2^n(-2)^{-D(s,s')} 交叉关联期望分别精确等于 Tr(ρ_{I₁}²) 与 Tr(ρ_{I₂}²)（reflection_marginal_I1_purity/_expect、reflection_marginal_I2_purity/_expect）；时间反演双臂记录在 I₁ 上的边缘化同样恢复 Tr(ρ_{I₁}²)（timeReversal_arm1/2_marginal_I1_purity）；归一化因子 ([Tr(ρ_{I₁}²)+Tr(ρ_{I₂}²)]/2)^{1/2} 与 ^{3/2} 精确定义（meanHalfPurity、normalizedZR、normalizedZR_eq_div_sqrt、normalizedZT）。（注：p. 4 Fig. 2c 图注误印 Z̃_R 实指 Z̃_T，属纯排版瑕疵，不影响理论命题。）",
+        "errata": []
+      },
+      "c003": {
+        "test": "逐行核对正文 pp. 3–4 Eqs. (5)–(6) 与附录 A.3 Eqs. (A6)–(A8)：验证 u_T = ⊗_{i∈I₁} σ_i^y 满足 u_T† = u_T、u_T² = 1、u_Tᵀ = (-1)^n u_T（uT_herm、uT_sq、uT_transpose），从而两个 (-1)^n 符号精确抵消，给出关键恒等式 ((u_T⊗1)ρ(u_T†⊗1))^{T₁} = (u_T⊗1)ρ^{T₁}(u_T†⊗1)（partialTransposeI1_conj_uT）；利用 I₁ 复共轭 twirl 得 𝕋_{I₁} 与 I₂ 匹配 twirl 得 𝕊_{I₂} 及精确迹收缩 Tr[(𝕋_{I₁}⊠𝕊_{I₂})(A⊗B)] = Tr(A^{T₁}B)（trace_equalProj_swap_mul_kron），证明 Eq. (6) 代数与操作 sharedSettingPair Born 律无偏估计 Z_T（partial_timeReversal_unbiased、partial_timeReversal_born_expect）及 24 元 Clifford 实例化（clifford1_partial_timeReversal_born_expect）。全部推导无误。",
+        "errata": []
+      },
+      "c004": {
+        "test": "逐行核对附录 B.1 pp. 6–7 Eqs. (B1)–(B3)：验证 I₁ 臂 1 插入 σ_x 等价于将态共轭为 ρ̆_I，I₂ 恒等电路配合计算基带符号 σ_z 读出精确实现 uZ ⊗ uZ 对角算符（uZ_eq_diagonal），I₁ 与 I₃ 的独立局域酉 2-设计平均将三区间对角核精确映射为 𝕊_{I₁} ⊠ (Z_{I₂}⊗Z_{I₂}) ⊠ 𝕊_{I₃}，对任意区间尺寸 (n₁, n₂, n₃) 证明无偏性（d2_invariant_unbiased），并特化到印本 n₁ = n₃ = n 的 2^{2n} 形式（d2_invariant_unbiased_equal）、操作 sharedSettingPair Born 律（d2_invariant_born_expect）及 24 元 Clifford 实例化（clifford1_d2_invariant_unbiased）。（注：p. 7 文字偶有 I₁ ∪ U₃ 误印实指 I₁ ∪ I₃，属纯排版瑕疵。）",
+        "errata": []
+      },
+      "c005": {
+        "test": "逐行核对附录 B.2 p. 7 Eqs. (B4)–(B6)：验证将 D₂ 协议 I₁ 替换为 U_i σ_y / U_i* 后，经 I₁ 复共轭各向同性 twirl 与 I₃ 匹配 twirl 得 𝕋_{I₁} ⊠ (Z_{I₂}⊗Z_{I₂}) ⊠ 𝕊_{I₃}，再经一般迹桥恒等式（trace_equalProj_block_eq_swap_partialTranspose）与符号抵消恒等式（partialTransposeI1_conj_uT），在任意 (n₁, n₂, n₃) 下精确还原 Z_KB = Tr[𝕊_{I₁}ℤ_{I₂}𝕊_{I₃}((u_T ρ^{T₁} u_T†)⊗ρ)]（kleinBottle_invariant_unbiased、kleinBottle_invariant_unbiased_equal、kleinBottle_invariant_born_expect、clifford1_kleinBottle_invariant_unbiased），Eq. (B6) 与 Eq. (B4) 恒等无误。",
+        "errata": []
+      },
+      "c009": {
+        "test": "逐行核对附录 A.1 p. 5 Eqs. (A1)–(A4) 与 p. 6 Eq. (A7)：对任意单比特酉 2-设计完整证明一般两拷贝算符 twirl 公式 Eq. (A1)（unitary2Design_backTwirl2_qubit）、复共轭各向同性 twirl 与部分转置的精确等价关系及闭式 Eq. (A2)（isotropicTwirl_eq_partialTranspose_backTwirl2、isotropicTwirl_2design）、SWAP 部分转置等于等符号投影 𝕋（partialTranspose_swapOp_eq_equalSymbolOp），以及对角核 Õ = 2 ∑_s |s,s⟩⟨s,s| − ∑_{s≠s'} |s,s'⟩⟨s,s'| 在匹配 twirl 下给出 SWAP（Eq. (A3), twirl_diagQubitKernel_eq_swap）与在复共轭各向同性 twirl 下给出 𝕋（Eq. (A4), isotropicTwirl_diagQubitKernel_eq_equalSymbolOp），并对接保留的 MainResults.conjugatePairTwirl 接口（conjugatePairTwirl_of_unitary2Design）及 24 元单比特 Clifford 零假设实例（clifford1_eq_A3_A4）。全部命题无误。",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Recover the partial reflection and time-reversal invariants from the randomized readouts in Eqs. (2)–(6) and Appendix A, including their normalization. Assess the D₂ and Klein-bottle extensions in Appendix B and distinguish finite estimators from thermodynamic limits.",
+      "boundary": "All six claims (c001–c005, c009) are formalized with exact, assumption-free proofs for arbitrary finite local unitary 2-designs (covering local Haar/CUE second moments and concretely instantiated on the 24-element single-qubit Clifford group), together with the half-system marginalization purities and normalization definitions. Continuous Haar measure on U(2), thermodynamic-limit SPT quantization values, DMRG ground-state numerics, and Appendix C Monte Carlo error scaling remain outside the algebraic expectation identities.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.hamming_reflect_eq_two_mul_pairMismatches": {
+              "coverage": "full",
+              "note": "Exact Hamming identity D[s, R(s)] = 2 · pairMismatches s for all 2n-qubit bitstrings"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionWeight_complex_eq_prod": {
+              "coverage": "full",
+              "note": "Exact factorization of 2^n (-2)^{-D[s,R(s)]/2} into the n-pair product of diagonal qubit kernels"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_twirl_eq_partialReflectionOp": {
+              "coverage": "full",
+              "note": "Appendix A.2 Eq. (A5): reflection-symmetric local 2-design twirl of O_R equals the partial reflection operator R_I"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_reflection_unbiased": {
+              "coverage": "full",
+              "note": "Main Text Eq. (3): exact one-shot expectation of 2^n (-2)^{-D[s,R(s)]/2} equals Z_R = Tr[ρ R_I] for any state ρ and any local 2-designs"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_reflection_born_expect": {
+              "coverage": "full",
+              "note": "Operational FinDist Born-law expectation of Eq. (3) over independent pair draws"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_partial_reflection_born_expect": {
+              "coverage": "full",
+              "note": "Concrete assumption-free 24-element single-qubit Clifford instantiation of Eq. (3)"
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary_halfEquiv": {
+              "coverage": "full",
+              "note": "Splits reflection-symmetric unitary along I₁ × I₂ into independent local unitaries on each half"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I1_prob": {
+              "coverage": "full",
+              "note": "Marginalizing reflection-protocol Born probabilities to I₁ recovers exact reduced-state Born probabilities on ρ_{I₁}"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I2_prob": {
+              "coverage": "full",
+              "note": "Marginalizing reflection-protocol Born probabilities to I₂ recovers exact reduced-state Born probabilities on ρ_{I₂}"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.local_qubit_purity_trace": {
+              "coverage": "full",
+              "note": "General n-qubit local 2-design purity identity Eq. (4) recovering Tr(σ²)"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I1_purity": {
+              "coverage": "full",
+              "note": "Main Text Eq. (4) on I₁: same reflection records marginalized to I₁ unbiasedly recover Tr(ρ_{I₁}²)"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I2_purity": {
+              "coverage": "full",
+              "note": "Main Text Eq. (4) on I₂: same reflection records marginalized to I₂ unbiasedly recover Tr(ρ_{I₂}²)"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I1_purity_expect": {
+              "coverage": "full",
+              "note": "Operational sharedSettingPair Born-law expectation for Tr(ρ_{I₁}²) from the reflection records"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I2_purity_expect": {
+              "coverage": "full",
+              "note": "Operational sharedSettingPair Born-law expectation for Tr(ρ_{I₂}²) from the reflection records"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversal_arm1_marginal_I1_purity": {
+              "coverage": "full",
+              "note": "Time-reversal arm-1 records marginalized to I₁ also unbiasedly recover Tr(ρ_{I₁}²)"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversal_arm2_marginal_I1_purity": {
+              "coverage": "full",
+              "note": "Time-reversal arm-2 records marginalized to I₁ also unbiasedly recover Tr(ρ_{I₁}²)"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.normalizedZR_eq_div_sqrt": {
+              "coverage": "full",
+              "note": "Arithmetic-mean half-purity normalization Z̃_R = Z_R / √(([Tr(ρ_{I₁}²)+Tr(ρ_{I₂}²)]/2)) (with matching normalizedZT exponent 3/2)"
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.ElbenTopo19.MainResults.partial_transpose_trace_pairing": {
+              "coverage": "partial_support",
+              "note": "Preserved finite-matrix partial-transpose trace pairing identity"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uT_transpose": {
+              "coverage": "partial_support",
+              "note": "Transpose sign u_Tᵀ = (-1)^n u_T for u_T = ⊗_{i ∈ I₁} σ_y"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partialTransposeI1_conj_uT": {
+              "coverage": "full",
+              "note": "Exact sign-cancellation identity ((u_T⊗1) ρ (u_T†⊗1))^{T₁} = (u_T⊗1) ρ^{T₁} (u_T†⊗1) for all n"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.trace_equalProj_swap_mul_kron": {
+              "coverage": "full",
+              "note": "Appendix A.3 Eq. (A8) trace contraction Tr[(𝕋_{I₁} ⊠ 𝕊_{I₂})(A ⊗ B)] = Tr[A^{T₁} B]"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_timeReversal_unbiased": {
+              "coverage": "full",
+              "note": "Main Text Eq. (6) & App. A.3 Eqs. (A6)–(A8): cross-correlation weighted by 2^{2n}(-2)^{-D(s,s')} equals Z_T = Tr[ρ u_T ρ^{T₁} u_T†]"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_timeReversal_born_expect": {
+              "coverage": "full",
+              "note": "Operational sharedSettingPair Born-law expectation of Eq. (6)"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_partial_timeReversal_born_expect": {
+              "coverage": "full",
+              "note": "Concrete assumption-free 24-element single-qubit Clifford instantiation of Eq. (6)"
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.uZ_eq_diagonal": {
+              "coverage": "partial_support",
+              "note": "Diagonal computational-basis representation of ⊗_{j ∈ I₂} σ_z with signed string eigenvalues"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2_invariant_unbiased": {
+              "coverage": "generalization",
+              "note": "Appendix B.1 Eqs. (B1)–(B3) proved for arbitrary three-interval sizes (n₁, n₂, n₃)"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2_invariant_unbiased_equal": {
+              "coverage": "full",
+              "note": "Printed n₁ = n₃ = n specialization with explicit 2^{2n} prefactor recovering Z_{D₂}"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2_invariant_born_expect": {
+              "coverage": "full",
+              "note": "Operational sharedSettingPair Born-law expectation for the three-interval D₂ protocol"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_d2_invariant_unbiased": {
+              "coverage": "full",
+              "note": "Concrete assumption-free 24-element single-qubit Clifford instantiation of Appendix B.1 Eqs. (B2)–(B3)"
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.trace_equalProj_block_eq_swap_partialTranspose": {
+              "coverage": "full",
+              "note": "General trace bridge Tr[(𝕋_{I₁} ⊠ M)(A ⊗ B)] = Tr[(𝕊_{I₁} ⊠ M)(A^{T₁} ⊗ B)] unifying Eqs. (A8) and (B6)"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kleinBottle_invariant_unbiased": {
+              "coverage": "generalization",
+              "note": "Appendix B.2 Eqs. (B4)–(B6) proved for arbitrary three-interval sizes (n₁, n₂, n₃)"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kleinBottle_invariant_unbiased_equal": {
+              "coverage": "full",
+              "note": "Printed n₁ = n₃ = n specialization with explicit 2^{2n} prefactor recovering Z_KB"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kleinBottle_invariant_born_expect": {
+              "coverage": "full",
+              "note": "Operational sharedSettingPair Born-law expectation for the three-interval Klein-bottle protocol"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_kleinBottle_invariant_unbiased": {
+              "coverage": "full",
+              "note": "Concrete assumption-free 24-element single-qubit Clifford instantiation of Appendix B.2 Eqs. (B5)–(B6)"
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_pair_twirl_eq_partial_transpose": {
+              "coverage": "partial_support",
+              "note": "Preserved operator-level partial-transpose twirl bridge under supplied second moment"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.unitary2Design_backTwirl2_qubit": {
+              "coverage": "full",
+              "note": "Appendix A.1 Eq. (A1): generic whole-observable single-qubit unitary 2-design second-moment twirl"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl_eq_partialTranspose_backTwirl2": {
+              "coverage": "full",
+              "note": "Appendix A.1 Eq. (A2): exact identity relating isotropic conjugate twirl to partial transpose of standard twirl"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl_2design": {
+              "coverage": "full",
+              "note": "Appendix A.1 Eq. (A2): closed-form isotropic twirl formula for arbitrary 2-qubit observables"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.partialTranspose_swapOp_eq_equalSymbolOp": {
+              "coverage": "full",
+              "note": "Exact identity showing partial transpose of SWAP equals the unnormalized equal-symbol projector 𝕋"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.twirl_diagQubitKernel_eq_swap": {
+              "coverage": "full",
+              "note": "Appendix A.1 Eq. (A3): same-basis 2-design twirl of diagonal 2/-1 kernel Õ equals SWAP"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.isotropicTwirl_diagQubitKernel_eq_equalSymbolOp": {
+              "coverage": "full",
+              "note": "Appendix A.1 Eq. (A4): complex-conjugate isotropic 2-design twirl of Õ equals 𝕋"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.conjugatePairTwirl_of_unitary2Design": {
+              "coverage": "full",
+              "note": "Closes preserved MainResults.conjugatePairTwirl from IsUnitary2Design without an external moment assumption"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.clifford1_eq_A3_A4": {
+              "coverage": "full",
+              "note": "Concrete 24-element single-qubit Clifford verification of both Eq. (A3) and Eq. (A4)"
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "All six formal source claims (c001–c005, c009) are exact finite-size expectation identities; Appendix C and Fig. 4 report purely numerical Monte Carlo scaling of statistical error with subsystem size and no analytical asymptotic theorem is stated or proved in the paper."
+    },
+    "circuit": {
+      "target": "Model the local random-unitary settings, the complex-conjugate second arm, and the computational-basis readout contraction used by the measurement protocols.",
+      "boundary": "All four randomized-measurement circuits (reflection-symmetric pairs, two-arm time reversal with Pauli-Y and U*, three-interval D₂ with Pauli-X and signed Pauli-Z readout, and three-interval Klein bottle), their half-system marginalization, computational-basis rotatedBornLaw / sharedSettingPair contractions, and concrete 24-element single-qubit Clifford gate realizations are formalized. Native pulse schedules, hardware compilation, noise/readout-error models, and adiabatic state preparation are outside the source protocol specification.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionRegUnitary_valid": {
+              "coverage": "full",
+              "note": "Unitarity of the reflection-symmetric 2n-qubit register gate U_R = ⊗_i U_{pair(i)}"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_reflection_born_expect": {
+              "coverage": "full",
+              "note": "Full circuit-to-readout model: independent pair draws, reflection-symmetric local gates, rotatedBornLaw computational-basis measurement, and weighted post-processing"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_partial_reflection_born_expect": {
+              "coverage": "full",
+              "note": "Concrete single-qubit Clifford gate circuit instantiation for Z_R"
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflectionSiteUnitary_halfEquiv": {
+              "coverage": "full",
+              "note": "Factorizes reflection-symmetric circuit into independent local unitaries across the two halves I₁ and I₂"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I1_purity_expect": {
+              "coverage": "full",
+              "note": "Operational sharedSettingPair readout contraction reusing the same reflectionRegUnitary circuit marginalized onto I₁"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.reflection_marginal_I2_purity_expect": {
+              "coverage": "full",
+              "note": "Operational sharedSettingPair readout contraction reusing the same reflectionRegUnitary circuit marginalized onto I₂"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversal_arm1_marginal_I1_purity": {
+              "coverage": "full",
+              "note": "Demonstrates I₁ marginalization directly on the U_i σ_y ⊗ U_j time-reversal arm-1 circuit"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.timeReversal_arm2_marginal_I1_purity": {
+              "coverage": "full",
+              "note": "Demonstrates I₁ marginalization directly on the U_i* ⊗ U_j time-reversal arm-2 circuit"
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_setting_unitary": {
+              "coverage": "partial_support",
+              "note": "Preserved unitarity of the complex-conjugate second-arm gate U*"
+            },
+            "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_left_readout": {
+              "coverage": "partial_support",
+              "note": "Preserved computational-basis readout transformation under U*"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.partial_timeReversal_born_expect": {
+              "coverage": "full",
+              "note": "Full two-arm sharedSettingPair circuit: independent draws on I₁ and I₂, U_i σ_y vs. U_i* on I₁, matched U_j on I₂, and rotatedBornLaw readout contraction"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_partial_timeReversal_born_expect": {
+              "coverage": "full",
+              "note": "Concrete 24-Clifford two-arm circuit realization of the partial time-reversal protocol"
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliX_mem_unitaryGroup": {
+              "coverage": "partial_support",
+              "note": "Unitarity of the single-qubit σ_x insertion on I₁"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliZ_kron_pauliZ_eq_diag": {
+              "coverage": "partial_support",
+              "note": "Computational-basis signed readout contraction for identity settings on I₂"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.d2_invariant_born_expect": {
+              "coverage": "full",
+              "note": "Full three-interval D₂ sharedSettingPair circuit: U_i σ_x vs. U_i on I₁, identity signed σ_z readout on I₂, matched U_k on I₃"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_d2_invariant_unbiased": {
+              "coverage": "full",
+              "note": "Concrete 24-Clifford gate instantiation of the three-interval D₂ measurement protocol"
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.pauliY_mem_unitaryGroup": {
+              "coverage": "partial_support",
+              "note": "Unitarity of the single-qubit σ_y insertion on I₁"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.kleinBottle_invariant_born_expect": {
+              "coverage": "full",
+              "note": "Full three-interval Klein-bottle sharedSettingPair circuit: U_i σ_y vs. U_i* on I₁, identity signed σ_z readout on I₂, matched U_k on I₃"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.TopologicalInvariants.clifford1_kleinBottle_invariant_unbiased": {
+              "coverage": "full",
+              "note": "Concrete 24-Clifford gate instantiation of the three-interval Klein-bottle measurement protocol"
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_basis_effect": {
+              "coverage": "partial_support",
+              "note": "Preserved basis-effect conjugation identity for the complex-conjugate arm"
+            },
+            "Qatlib.Papers.ElbenTopo19.MainResults.conjugate_setting_adjoint": {
+              "coverage": "partial_support",
+              "note": "Preserved adjoint-transpose commutation for U*"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.unitary2Design_conjugateSetting": {
+              "coverage": "full",
+              "note": "Closure of local unitary 2-design gate sets under entrywise complex conjugation U ↦ U*"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.unitary2Design_rightMul": {
+              "coverage": "full",
+              "note": "Closure of local unitary 2-design gate sets under deterministic Pauli gate insertion U ↦ U V"
+            },
+            "QatlibClassicalShadows.Papers.ElbenTopo19.IsotropicTwirl.clifford1_eq_A3_A4": {
+              "coverage": "full",
+              "note": "Concrete 24-element single-qubit Clifford gate realization satisfying both Eq. (A3) and Eq. (A4)"
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "claims": {},
+      "reason": "All six formal source claims (c001–c005, c009) establish exact expectation identities without an analytical finite-sample or gate-count bound; the finite setting counts (N_U = 256 in Fig. 4 vs. N_U = 250 in Appendix C) and shot counts N_M are purely numerical simulation parameters."
+    }
+  }
+}
