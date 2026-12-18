@@ -1,0 +1,395 @@
+{
+  "paper_id": "AnalogShadows23",
+  "source_sha256": "6dea489b78e5f2b70a9e1311c832d8d1e49f3ba65e9fd19c293796bd7f15aa95",
+  "library_commit": "9135003f8dcab409864f5da8e80931345c4617d7",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Main Text pp. 1–4 Eqs. (1)–(5), Fig. 1(a,c); Supplemental Material pp. 16–18 Eqs. (S29)–(S34): pure-ancilla single-unitary computational-basis rank-one POVM, normalized tomographic ensemble and maximally-mixed weights (preserving all 15 transferred AncillaReadout/TomographicEnsemble/FirstMoment/SourceTargets bindings), weighted frame operator F̃†F = d_S E^{(2)}, informational-completeness invertibility, canonical unbiased frame-inverse score, universal 2-design inverse (d_S+1)F̃_m - I, and optimality minimizing averaged input second moment among all linear unbiased duals": [
+        "c001"
+      ],
+      "Main Text p. 3; Supplemental Material pp. 8–14 Theorem 1, Lemma 1, Eqs. (S1)–(S24): Haar-random fixed joint unitary emergent projective k-design concentration via right-system covariance, exact Lipschitz bound for tomographic moment entries, Low [48] Lévy concentration interface, qubit ancilla count scaling N_A = O(k N_S + log(1/ε) + log(1/δ)), and solvable nonintegrable dual-unitary brickwork folded-gate replica contraction and unique Haar infinite-ancilla limit (preserving confirmed Erratum e001 on p. 8 before Eq. (S2))": [
+        "c002"
+      ],
+      "Main Text pp. 4–5 Eq. (6), Fig. 1(b); Supplemental Material pp. 18–22 Theorem 2, Eqs. (S35)–(S49): exact centered linear shadow variance and matched-Clifford 3-design equivalence, repaired raw-second-moment identity ∑ F_m ⊗ F̃_m^{⊗2} = d_S E^{(3)}, single-block and arbitrary multi-block product 3-design supported-observable variance bounds (3^{|T|} ∏ d_j, (2+√2)^{|T|}, 6^{|T|}), and repaired approximate 2-design systematic bias bound 2 d_S (d_S+1) Δ^{(2)} ‖O‖_∞ (with confirmed Errata e002 and e003)": [
+        "c003"
+      ],
+      "Main Text pp. 3–5 Figs. 2–3; Supplemental Material pp. 14–17 Eqs. (S25)–(S29), Figs. S3–S4: recorded mixtures of predetermined joint unitaries averaging tomographic k-moments and frame operators convexly (with trace-distance contraction), and charge-preserving unitaries with fixed-charge ancilla decomposing the measurement channel into orthogonal charge blocks inverted separately under block-diagonal 2-design frames plus U(1) ancilla sector separation": [
+        "c004"
+      ],
+      "Main Text pp. 4–5; Supplemental Material pp. 22–23 Eqs. (S50)–(S53): distinct-record M-shot U-statistic unbiasedness for arbitrary ℓ-copy replicated linear functionals including cyclic-shift Rényi power sums Tr(ρ^ℓ), finite-M Hoeffding variance decomposition with Filter.Tendsto asymptotic convergence M Var(Û_M) → ℓ² Var(g_1), and repaired Eq. (S53) leading variance via d_S E^{(3)} with explicit centering (with confirmed Erratum e002)": [
+        "c005"
+      ],
+      "Main Text pp. 4–5 Eq. (6) and Classical computations; Supplemental Material pp. 19–21 Theorem 2, Eqs. (S41)–(S49): matched 3-design dimension-independent simultaneous median-of-means repetition complexity at matched M, constant-size block 1/M times support-block-factor variance scaling independent of total system size, and exponential-vs.-constant-block classical post-processing dimension separation": [
+        "c006"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Checked Main Text pp. 1–4 Eqs. (1)–(5), Fig. 1(a,c) and SM pp. 16–18 Eqs. (S29)–(S34) line by line: verified exact bridge from preserved AncillaReadout/TomographicEnsemble/FirstMoment/SourceTargets into ancillaFinitePOVM, trace-normalized effects normEffect (avoiding e001's √q_m slip), weighted frame operator weightedFrameOp = F̃†F = F†F̃ = (1/d_S) canonFrame = d_S E^{(2)} (secondTomographicMoment_eq_weightedFrameOp), exact informational-completeness equivalence weightedFrameOp_injective_iff_ic, self-adjointness and unitality of weightedFrameInv, unbiased linear reconstruction optimalDualVec_reconstruct_and_unbiased, universal 2-design closed form weighted2Design_frameOp_and_inv, and strict optimality minimizing averaged input second moment among all unbiased duals (optimalDualVec_minimizes_avg_second_moment). No mathematical defect found in c001.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Checked Main Text p. 3 and SM pp. 8–14 Theorem 1, Lemma 1, Eqs. (S1)–(S24) line by line: (1) preserved confirmed Erratum e001 (SM p. 8 before Eq. (S2): dividing by √q_m gives trace d_S ≠ 1 for d_S > 1, witnessed by Qatlib.Papers.AnalogShadows23.weight_scaled_trace; our proofs normalize by Tr(F_m) = d_S q_m); (2) proved exact right-system unitary covariance rightSystemAct_moment_covariance and unitary k-design expectation averaged_moment_eq_haar_of_unitary_design, contraction-norm bounds contraction_outcome_norm_bounds, exact k-tensor Lipschitz bound entryTensorTerm_lipschitz and full matrix-entry Lipschitz bound tomographicMomentOp_entry_lipschitz, trace-norm entry bound traceNormHerm_le_sum_entry_norm, full Theorem 1 emergent k-design concentration theorem1_emergent_k_design_concentration (under explicit LowLevyLaw interface for Low [48] / Ledoux [47]) and qubit ancilla scaling theorem1_qubit_ancilla_scaling; (3) proved dual-unitary gate existence (phaseSwapGate_isDualUnitary), exact folded-gate replica contractions in both spacetime directions (foldedGate_replica_contraction, dualUnitary_both_directions_replica_contraction), solvable measurement contraction solvable_measurement_replica_contraction, generalized moment bridge generalizedMomentOp_zero_eq_tomographicMoment, and unique Haar replica limit dualUnitary_replica_limit_uniquely_haar (with Claeys–Lamacraft [33] transfer-matrix dominance packaged explicitly); (4) noted harmless algebraic slips in SM Eqs. (S5), (S14), (S16), (S17) (missing 1/d_S, factor 2, square on (2k-1), and inverted prose '<' vs. '≥' before Eq. (S17)) — all repaired cleanly in Lean with no harm to Theorem 1's scaling.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "Checked Main Text pp. 4–5 Eq. (6) and SM pp. 18–22 Theorem 2, Eqs. (S35)–(S49) line by line: (1) confirmed Erratum e002 via three Lean counterexamples: Eq. (6) and Eq. (S40) omit -⟨O⟩² centering (erratum_e002_eq6_uncentered_identity_refutation for O = I giving 0 ≠ 1/M; erratum_e002_eqS40_traceless_equality_refutation for traceless O = Z on qubitMUBPOVM with ρ = |0⟩⟨0| giving 2 ≠ 3), and Eqs. (S43)–(S45) omit factor d_S = ∏ d_j when writing E^{(3)} for ∑ F_m ⊗ F̃_m^{⊗2} = d_S E^{(3)} (erratum_e002_eqS43_S53_missing_dim_factor_refutation for O = Z, ρ = |+⟩⟨+| giving 3 ≠ 3/2); (2) confirmed Erratum e003 via erratum_e003_bias_bound_p4_refutation: Main Text p. 4 systematic bias bound (d_S+1) Δ^{(2)} ‖O‖_∞ misses factor d_S (and 2), refuted on explicit unitary zxAncillaUnitary ∈ U(4) with Δ^{(2)} = 1/6, ρ = |+i⟩⟨+i|, O = Y where actual bias 1 > 1/2; (3) proved all repaired positive theorems: rawSecondMoment_eq_dim_mul_thirdMoment, repaired_eq6_exact_variance_and_eqS40_3design, weighted3Design_allHermitian_second_moment_le, weighted3Design_complex_second_moment_le, blockPOVM_unbiased, productPOVM_second_moment_step, blockProduct3Design_variance_bounds, and repaired_bias_bound_universal_2design; (4) noted harmless SM typos: Eqs. (S46b)–(S46f) & (S47) swap (1 2) and (2 3) leaving singular values and Tr(R_2† R_2) = 41/24 invariant (verified in smEqS47Matrix_frobenius_sq_at_qubit), and Eq. (S48) prints p ≤ 1 for p ≥ 1.",
+        "errata": [
+          "e002",
+          "e003"
+        ]
+      },
+      "c004": {
+        "test": "Checked Main Text pp. 3–5 Figs. 2–3 and SM pp. 14–17 Eqs. (S25)–(S29), Figs. S3–S4 line by line: (1) proved recorded unitary-mixture POVM Born probabilities, normalized effects, exact convex averaging of all k-th tomographic moments (mixedAncillaPOVM_moment_eq_convex) and frame operators (mixedAncillaPOVM_frameOp_eq_convex), and trace-distance convexity (convex_mixture_distance_le); (2) proved for any charge-preserving unitary and fixed-charge ancilla that every compressed readout effect is supported strictly inside the single outcome charge sector (chargePreserving_compressedReadout_sector), effects in sector q sum to Π_q (chargePreserving_sector_completeness), the visible weighted frame operator decouples orthogonally across charge blocks with exact Eq. (S28) block-by-block inverse on charge-diagonal observables (chargePreserving_block_decoupling_and_eqS28_inv), and U(1) qubit ancilla sectors exhibit the exact N_A + 1 vs. 2^{N_A} separation (u1_ancilla_charge_sector_separation); (3) noted harmless SM Eq. (S26) omission of 1/d_S and noted that Figs. 2–3 / S3–S4 Ising/XXZ plots are numerical benchmarks.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Checked Main Text pp. 4–5 and SM pp. 22–23 Eqs. (S50)–(S53) line by line: (1) confirmed Erratum e002 applies to SM Eq. (S53), which inherits the missing d_S factor in E^{(3)} (witnessed by erratum_e002_eqS43_S53_missing_dim_factor_refutation); (2) proved distinct-record M-shot tape expectation iidTapeLaw_expect_comp_inj, cyclic-shift trace identity Tr(S_ℓ ρ^{⊗ℓ}) = Tr(ρ^ℓ) for Rényi power sums (trace_cyclicShiftOp_eq_trace_pow), exact unbiasedness of distinct-record U-statistics for arbitrary ℓ-copy linear functionals (uStat_nonlinear_unbiased), full finite-M Hoeffding variance decomposition with exact O(1/M) leading term ℓ² Var(g_1)/M, explicit O(1/M²) remainder, and Filter.Tendsto convergence M Var(Û_M) → ℓ² Var(g_1) (uStat_hoeffding_variance_and_eqS53_repaired), and repaired Eq. (S53) expressing the leading first-projection variance via d_S E^{(3)} with explicit centering (uStat_eqS53_leading_variance_repaired).",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c006": {
+        "test": "Checked Main Text pp. 4–5 Eq. (6) & Classical computations and SM pp. 19–21 Theorem 2, Eqs. (S41)–(S49): proved matched 3-design identical single-shot variance and dimension-independent shared-record median-of-means simultaneous sample complexity at matched repetition count M (repaired_eq6_exact_variance_and_eqS40_3design, analog_shadow_sample_complexity_and_resource_ledger), constant-size block 1/M times support-block-factor variance scaling independent of ambient system size (blockProduct3Design_variance_bounds), and exponential 2^{N_S+N_A} → ∞ vs. constant-block 2^b/2^{N_S} → 0 classical frame-inversion separation (analog_shadow_sample_complexity_and_resource_ledger). Concrete bounded-duration TEBD/MPS bond-dimension truncation runtime bounds discussed qualitatively on pp. 4–5 remain outside the formalization.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Establish the tomographic POVM, design formation and frame inversion, unbiased reconstruction and its variance, including block observables, mixtures, charge sectors, and replicated U-statistic estimators.",
+      "boundary": "All five mathematical claims (c001–c005) are formalized and audited in Lean 4 using only propext, Classical.choice, and Quot.sound, preserving all 15 transferred bindings and confirmed Erratum e001 untouched. Claims c001 (ancilla rank-one POVM, weighted frame inverse, unbiasedness, averaged-input-variance optimality, and 2-design inverse) and c004 (recorded unitary mixtures and charge-preserving block decoupling/inversion) are proved in full (A). Claims c002, c003, and c005 are graded substantial (B): confirmed Erratum e001 affects c002 (together with explicit LowLevyLaw [48] and Claeys–Lamacraft [33] external hypotheses in Theorem 1 and dual-unitary infinite-ancilla asymptotics); confirmed Errata e002 and e003 affect c003 (Eq. (6)/(S40) uncentered variance, Eqs. (S43)–(S45) missing d_S factor, and p. 4 bias bound missing d_S), paired with exact repaired centered variance, block-product, and bias theorems; and confirmed Erratum e002 affects c005 (Eq. (S53) missing d_S factor), paired with exact U-statistic unbiasedness, finite-M Hoeffding decomposition, and repaired Eq. (S53) leading variance.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.AnalogShadows23.ancilla_readout_born": {
+              "coverage": "full",
+              "note": "Preserved: joint computational-basis Born probability equals system readout probability."
+            },
+            "Qatlib.Papers.AnalogShadows23.compressed_readout_positive": {
+              "coverage": "full",
+              "note": "Preserved: positivity of each compressed readout effect F_m."
+            },
+            "Qatlib.Papers.AnalogShadows23.compressed_readout_sum": {
+              "coverage": "full",
+              "note": "Preserved: completeness ∑_m F_m = I."
+            },
+            "Qatlib.Papers.AnalogShadows23.compressed_readout_rank": {
+              "coverage": "full",
+              "note": "Preserved: rank at most one for each compressed readout effect."
+            },
+            "Qatlib.Papers.AnalogShadows23.tomographic_weight_sum": {
+              "coverage": "full",
+              "note": "Preserved: maximally-mixed tomographic weights q_m sum to 1."
+            },
+            "Qatlib.Papers.AnalogShadows23.first_moment_eq": {
+              "coverage": "full",
+              "note": "Preserved: first tomographic moment equals I/d_S."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect_trace_eq_one": {
+              "coverage": "full",
+              "note": "Trace-normalized pure-state effect F̃_m = F_m / Tr(F_m) has unit trace for every nonzero effect."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp_eq_FtildeAdj_F": {
+              "coverage": "full",
+              "note": "SM Eqs. (S31)–(S32): weighted frame operator equals F̃†F = F†F̃."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp_injective_iff_ic": {
+              "coverage": "full",
+              "note": "SM §III: weighted frame operator is invertible iff the POVM is informationally complete."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec_reconstruct_and_unbiased": {
+              "coverage": "full",
+              "note": "Main Text Eq. (4) & SM Eq. (S33): canonical weighted frame-inverse dual reconstructs O and is unbiased for every state ρ."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec_minimizes_avg_second_moment": {
+              "coverage": "full",
+              "note": "SM Eq. (S34): canonical weighted frame-inverse dual uniquely minimizes maximally-mixed averaged input variance among all linear unbiased duals."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weighted2Design_frameOp_and_inv": {
+              "coverage": "full",
+              "note": "Main Text Eq. (5): exact weighted 2-design frame operator (X + Tr(X)I)/(d_S(d_S+1)) and universal inverse (d_S+1)O - Tr(O)I."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.secondTomographicMoment_eq_weightedFrameOp": {
+              "coverage": "full",
+              "note": "Main Text Eqs. (2)–(3): exact equivalence between second tomographic moment E^{(2)} and weighted frame operator."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.rightSystemAct_moment_covariance": {
+              "coverage": "full",
+              "note": "SM Eqs. (S3)–(S4): exact right-system unitary covariance E^{(k)}(U(V⊗I)) = (V†)^{⊗k} E^{(k)}(U) V^{⊗k}."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.averaged_moment_eq_haar_of_unitary_design": {
+              "coverage": "full",
+              "note": "SM Lemma 1 / Eq. (S4): unitary k-design expectation of E^{(k)}(U) equals the Haar projective k-design moment."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.contraction_outcome_norm_bounds": {
+              "coverage": "full",
+              "note": "SM Eqs. (S6)–(S10): exact Hilbert–Schmidt contraction bounds for outcome readout vectors."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.tomographicMomentOp_entry_lipschitz": {
+              "coverage": "equivalent",
+              "note": "Repaired SM Eqs. (S5)–(S14): exact entrywise Hilbert–Schmidt Lipschitz bound for tomographicMomentOp (fixing missing 1/d_S and factor-2 slips)."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.theorem1_emergent_k_design_concentration": {
+              "coverage": "restricted",
+              "note": "Main Text Theorem 1 & SM Eqs. (S1)–(S17): emergent projective k-design concentration under explicit LowLevyLaw measure-concentration interface [47, 48]."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.phaseSwapGate_isDualUnitary": {
+              "coverage": "full",
+              "note": "SM §II: concrete parametric family of dual-unitary two-qudit gates."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.foldedGate_replica_contraction": {
+              "coverage": "full",
+              "note": "SM Eqs. (S18)–(S22): exact folded-gate replica contraction onto permutation states for arbitrary local dimension q and replica order l."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.dualUnitary_both_directions_replica_contraction": {
+              "coverage": "full",
+              "note": "SM Eqs. (S20)–(S22): simultaneous temporal and spatial replica contraction for every dual-unitary gate."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.solvable_measurement_replica_contraction": {
+              "coverage": "full",
+              "note": "SM Eq. (S23): exact contraction of solvable projective Bell-pair measurements on folded replica space."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.dualUnitary_replica_limit_uniquely_haar": {
+              "coverage": "restricted",
+              "note": "Main Text p. 3 & SM Eq. (S24): unique Haar k-design limit of dual-unitary brickwork circuits once transfer-matrix fixed points reduce to permutation states [33]."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.rawSecondMoment_eq_dim_mul_thirdMoment": {
+              "coverage": "equivalent",
+              "note": "Repaired SM Eq. (S43) (fixing e002 missing d_S): exact identity rawSecondMoment = d_S · Tr((ρ ⊗ Õ^{⊗2}) E^{(3)})."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.optimalShadowOp_eq_weightedDual_of_2design": {
+              "coverage": "full",
+              "note": "Main Text Eq. (5): canonical optimal shadow operator coincides with universal weighted 2-design dual."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.repaired_eq6_exact_variance_and_eqS40_3design": {
+              "coverage": "equivalent",
+              "note": "Repaired Main Text Eq. (6) & SM Eq. (S40) (fixing e002): exact centered variance Var_M = (rawSecondMoment - ⟨O⟩²)/M matching Clifford 3-design ensembles."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.weighted3Design_allHermitian_second_moment_le": {
+              "coverage": "full",
+              "note": "SM Theorem 2 single-block bound: exact 3d ‖O‖_∞², qubit (2+√2) ‖O‖_∞², and qutrit 6 ‖O‖_∞² second-moment bounds for all Hermitian observables."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.weighted3Design_complex_second_moment_le": {
+              "coverage": "full",
+              "note": "SM Eqs. (S46)–(S49) complex single-block second-moment bound for general (non-Hermitian) operators."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.blockPOVM_unbiased": {
+              "coverage": "full",
+              "note": "SM §V: exact unbiasedness of tensor-product block shadow POVMs."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.productPOVM_second_moment_step": {
+              "coverage": "full",
+              "note": "SM Eqs. (S44)–(S48): inductive block-tensor variance contraction step."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.blockProduct3Design_variance_bounds": {
+              "coverage": "equivalent",
+              "note": "Repaired Theorem 2 & SM Eqs. (S42)–(S49) (fixing e002 missing ∏ d_j): exact multi-block product 3-design variance bounds (3^{|T|} ∏ d_j, (2+√2)^{|T|}, 6^{|T|}) ‖O‖_∞²."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.smEqS47Matrix_frobenius_sq_at_qubit": {
+              "coverage": "full",
+              "note": "SM Eq. (S47): exact verification of Tr(R_2† R_2) = 41/24 at d = 2 confirming invariance under the printed (1 2)/(2 3) swap."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.repaired_bias_bound_universal_2design": {
+              "coverage": "equivalent",
+              "note": "Repaired Main Text p. 4 systematic bias bound (fixing e003): |𝔼_m θ̂_O - ⟨O⟩| ≤ 2 d_S (d_S + 1) Δ^{(2)} ‖O‖_∞."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.mixedAncillaPOVM_born_prob": {
+              "coverage": "full",
+              "note": "SM Eq. (S25): recorded predetermined unitary mixture yields convexly weighted joint Born probabilities."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.mixedAncillaPOVM_moment_eq_convex": {
+              "coverage": "full",
+              "note": "SM Eq. (S25): exact convex averaging of k-th tomographic moments across predetermined unitary choices."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.mixedAncillaPOVM_frameOp_eq_convex": {
+              "coverage": "full",
+              "note": "SM §III: exact convex averaging of weighted frame operators across recorded unitary mixtures."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.convex_mixture_distance_le": {
+              "coverage": "full",
+              "note": "SM §III: convexity upper bound on approximation error of mixed tomographic ensembles."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.chargePreserving_compressedReadout_sector": {
+              "coverage": "full",
+              "note": "SM Eq. (S26): every compressed readout effect of a charge-preserving unitary with fixed-charge ancilla lies strictly in a single system charge sector."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.chargePreserving_sector_completeness": {
+              "coverage": "full",
+              "note": "SM Eq. (S27): sector-resolved POVM completeness ∑_{m ∈ sector q} F_m = Π_q."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.chargePreserving_block_decoupling_and_eqS28_inv": {
+              "coverage": "full",
+              "note": "SM Eqs. (S27)–(S29): exact orthogonal block decoupling of the visible channel and separate block-by-block frame inversion on charge-diagonal observables."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.u1_ancilla_charge_sector_separation": {
+              "coverage": "full",
+              "note": "SM §III: exact N_A + 1 charge-sector count vs. 2^{N_A} ancilla dimension separation for U(1) symmetry."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.trace_cyclicShiftOp_eq_trace_pow": {
+              "coverage": "full",
+              "note": "Main Text p. 5 & SM §VI: exact cyclic-shift identity Tr(S_ℓ ρ^{⊗ℓ}) = Tr(ρ^ℓ) for Rényi-ℓ power sums."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.uStat_nonlinear_unbiased": {
+              "coverage": "full",
+              "note": "SM Eqs. (S50)–(S51): exact unbiasedness of distinct-record M-shot U-statistics for arbitrary ℓ-copy linear functionals."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.uStat_hoeffding_variance_and_eqS53_repaired": {
+              "coverage": "equivalent",
+              "note": "SM Eq. (S52) & repaired Eq. (S53): exact finite-M Hoeffding variance decomposition, O(1/M²) remainder bound, and Filter.Tendsto asymptotic limit M Var(Û_M) → ℓ² Var(g_1)."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.uStat_eqS53_leading_variance_repaired": {
+              "coverage": "equivalent",
+              "note": "Repaired SM Eq. (S53) (fixing e002 missing d_S and centering): exact leading first-projection variance expressed via d_S E^{(3)} with explicit centering."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Compare repetition complexity at matched third moments, support-block variance scaling for constant-size blocks, and classical post-processing dimension separation (pp. 4–5 and Supplement, Theorem 2).",
+      "boundary": "Claim c006 is graded substantial (B): matched 3-design dimension-independent simultaneous median-of-means repetition scaling, exact 1/M times support-block-factor variance scaling independent of ambient system size (blockProduct3Design_variance_bounds), and Filter.Tendsto asymptotic separation between global 2^{N_S+N_A} → ∞ and constant-block 2^b / 2^{N_S} → 0 classical frame construction (analog_shadow_sample_complexity_and_resource_ledger) are proved in Lean 4. Concrete bounded-duration TEBD/MPS bond-dimension truncation runtime bounds discussed qualitatively on Main Text pp. 4–5 ('Classical computations') remain outside the formalization.",
+      "claims": {
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.repaired_eq6_exact_variance_and_eqS40_3design": {
+              "coverage": "equivalent",
+              "note": "Main Text Eq. (6): exact 1/M repetition variance matching Clifford 3-design shadows at identical M."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.blockProduct3Design_variance_bounds": {
+              "coverage": "equivalent",
+              "note": "Theorem 2 & SM Eqs. (S42)–(S49): support-block-only variance scaling (3^{|T|} ∏ d_j, (2+√2)^{|T|}, 6^{|T|}) independent of total system size."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.analog_shadow_sample_complexity_and_resource_ledger": {
+              "coverage": "full",
+              "note": "Main Text pp. 4–5: dimension-independent simultaneous median-of-means sample guarantee and Filter.Tendsto 2^{N_S+N_A} → ∞ vs. 2^b / 2^{N_S} → 0 classical post-processing separation."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "Circuit realization of the measurement: pure initialized ancillas, a single fixed joint unitary (or recorded unitary mixture / charge-preserving unitary), and full computational-basis readout reproduce the rank-one POVM, joint Born probabilities, convexly averaged moments, and charge-block decomposition.",
+      "boundary": "Both circuit claims (c001, c004) are proved in full (A): pure-ancilla isometric embedding, fixed joint unitary computational-basis readout reproducing Eq. (1)'s rank-one POVM and Born probabilities (preserved AncillaReadout/TomographicEnsemble plus ancillaFinitePOVM), recorded predetermined unitary mixtures (mixedAncillaPOVM), and charge-preserving unitaries with fixed-charge ancilla decomposing into separately inverted charge sectors (chargePreserving_compressedReadout_sector, chargePreserving_block_decoupling_and_eqS28_inv). Continuous-time Hamiltonian quench numerics (tilted-field Ising / XXZ in Figs. 2–3, S3–S4) enter abstractly as fixed joint unitaries U ∈ U(d_S d_A), matching the exact hypothesis of c001 and c004.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.AnalogShadows23.ancilla_readout_born": {
+              "coverage": "full",
+              "note": "Preserved: joint computational-basis Born probability after the unitary equals the system readout measure."
+            },
+            "Qatlib.Papers.AnalogShadows23.ancilla_embedding_gram": {
+              "coverage": "full",
+              "note": "Preserved: pure ancilla preparation gives an isometric embedding."
+            },
+            "Qatlib.Papers.AnalogShadows23.compressed_readout_outer": {
+              "coverage": "full",
+              "note": "Preserved: compressed readout factors as an outer product of outcome and readout vectors."
+            },
+            "Qatlib.Papers.AnalogShadows23.tomographic_weight_born": {
+              "coverage": "full",
+              "note": "Preserved: weights are the Born probabilities of the evolved maximally-mixed reference state."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM_effectVector_eq": {
+              "coverage": "full",
+              "note": "Main Text Eq. (1): ancilla-readout unitary circuit instantiates a genuine FinitePOVM."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.mixedAncillaPOVM_born_prob": {
+              "coverage": "full",
+              "note": "SM Eq. (S25): recorded choice among predetermined joint unitaries reproduces the mixed-setting Born distribution."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.mixedAncillaPOVM_moment_eq_convex": {
+              "coverage": "full",
+              "note": "SM Eq. (S25): recorded unitary mixtures average all tomographic moments with their setting probabilities."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.chargePreserving_compressedReadout_sector": {
+              "coverage": "full",
+              "note": "SM Eq. (S26): charge-preserving unitary with fixed-charge ancilla restricts each computational readout effect to a known system charge block."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.chargePreserving_block_decoupling_and_eqS28_inv": {
+              "coverage": "full",
+              "note": "SM Eqs. (S27)–(S29): visible measurement channel decomposes orthogonally across charge blocks with separate block-frame inversion."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Account for the ancilla-qubit requirement in Theorem 1 / Eq. (S1), the number M of experimental repetitions at matched accuracy in Eq. (6), the block-dependent sample budget in Eq. (S42), and classical block post-processing scaling.",
+      "boundary": "Both resource claims (c002, c006) are graded substantial (B): Theorem 1's ancilla-dimension threshold d_A and qubit count scaling N_A = O(k N_S + log(1/ε) + log(1/δ)) are proved in theorem1_emergent_k_design_concentration and theorem1_qubit_ancilla_scaling (under explicit LowLevyLaw interface [48], with confirmed Erratum e001 on c002); dimension-independent simultaneous median-of-means repetition budgets at matched 3-design variance, support-block-only variance scaling for constant-size blocks, and global 2^{N_S+N_A} vs. constant-block 2^b classical post-processing separation are proved in blockProduct3Design_variance_bounds and analog_shadow_sample_complexity_and_resource_ledger, while concrete MPS/TEBD bond-dimension runtime bounds on pp. 4–5 remain outside theorem scope.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.theorem1_emergent_k_design_concentration": {
+              "coverage": "restricted",
+              "note": "SM Eq. (S1) & Theorem 1: explicit ancilla Hilbert-space dimension d_A guarantee for ε-approximate emergent k-design with failure probability ≤ δ."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.theorem1_qubit_ancilla_scaling": {
+              "coverage": "restricted",
+              "note": "Main Text Theorem 1 & SM Eq. (S1): explicit ancilla-qubit budget N_A = O(k N_S + log(1/ε) + log(1/δ))."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.weighted3Design_allHermitian_second_moment_le": {
+              "coverage": "full",
+              "note": "Main Text Eq. (6) & SM Theorem 2: explicit 3d, 2+√2 (qubit), and 6 (qutrit) per-block variance constants."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.blockProduct3Design_variance_bounds": {
+              "coverage": "equivalent",
+              "note": "SM Eq. (S42): support-block sample-variance budget scaling only with support blocks |T|, independent of total system size."
+            },
+            "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.analog_shadow_sample_complexity_and_resource_ledger": {
+              "coverage": "full",
+              "note": "Main Text pp. 4–5: explicit simultaneous median-of-means repetition budget medianShotBudget |Z| (3B) ε δ and classical 2^{N_S+N_A} vs. 2^b block inversion ledger."
+            }
+          }
+        }
+      }
+    }
+  }
+}

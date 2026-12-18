@@ -25619,6 +25619,1823 @@
     "statement": "theorem swap_pair : ∀ {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ),\n  (Qatlib.Papers.StateHSP24.MainResults.swapOp d * Qatlib.Foundations.PureStateMath.TensorGate A B).trace =\n    (A * B).trace",
     "statement_sha256": "1dd9f3f1b5de1aff8de5bd98b3a10a9f7eb914ec3a644210ef20ad2252effbf8"
   },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.LowLevyLaw.levy_tail": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "theorem levy_tail : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {cL : ℝ}\n  (self : QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.LowLevyLaw α cL) (f : ↥𝐔[α] → ℝ) (η t : ℝ),\n  0 < η →\n    0 < t →\n      (∀ (U1 U2 : ↥𝐔[α]),\n          |f U1 - f U2| ≤ η * QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.hsDist ↑U1 ↑U2) →\n        (self.prob fun U => t ≤ |f U - self.mean f|) ≤ 2 * Real.exp (-↑(Fintype.card α) * t ^ 2 / (cL * η ^ 2))",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem levy_tail : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {cL : ℝ}\n  (self : QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.LowLevyLaw α cL) (f : ↥𝐔[α] → ℝ) (η t : ℝ),\n  0 < η →\n    0 < t →\n      (∀ (U1 U2 : ↥𝐔[α]),\n          |f U1 - f U2| ≤ η * QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.hsDist ↑U1 ↑U2) →\n        (self.prob fun U => t ≤ |f U - self.mean f|) ≤ 2 * Real.exp (-↑(Fintype.card α) * t ^ 2 / (cL * η ^ 2))",
+    "statement_sha256": "9e8f39968419c0a50a3f61101eb0af0f2ccab792a95a0d38891f2034f17fc734"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.LowLevyLaw.prob_mono": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "theorem prob_mono : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {cL : ℝ}\n  (self : QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.LowLevyLaw α cL) {P Q : ↥𝐔[α] → Prop},\n  (∀ (U : ↥𝐔[α]), P U → Q U) → self.prob P ≤ self.prob Q",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem prob_mono : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {cL : ℝ}\n  (self : QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.LowLevyLaw α cL) {P Q : ↥𝐔[α] → Prop},\n  (∀ (U : ↥𝐔[α]), P U → Q U) → self.prob P ≤ self.prob Q",
+    "statement_sha256": "9869e68aa50fcebc542471e2f9e7fdc9f6b33a7972403f7e9b3309cb3f927e11"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.LowLevyLaw.prob_union_finset": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "theorem prob_union_finset : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {cL : ℝ}\n  (self : QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.LowLevyLaw α cL) {ι : Type} (s : Finset ι)\n  (P : ι → ↥𝐔[α] → Prop), (self.prob fun U => ∃ i ∈ s, P i U) ≤ ∑ i ∈ s, self.prob (P i)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem prob_union_finset : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {cL : ℝ}\n  (self : QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.LowLevyLaw α cL) {ι : Type} (s : Finset ι)\n  (P : ι → ↥𝐔[α] → Prop), (self.prob fun U => ∃ i ∈ s, P i U) ≤ ∑ i ∈ s, self.prob (P i)",
+    "statement_sha256": "e8b94994114d7d6f745612a7899bc2021ef752bce3c36e1baf6aa56320a3eb5e"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.abs_vecNorm_sub_le": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "theorem abs_vecNorm_sub_le : ∀ {d : ℕ} (u w : Fin d → ℂ),\n  |QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm u -\n        QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm w| ≤\n    QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm (u - w)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem abs_vecNorm_sub_le : ∀ {d : ℕ} (u w : Fin d → ℂ),\n  |QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm u -\n        QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm w| ≤\n    QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm (u - w)",
+    "statement_sha256": "25dc22fe64e2cc9370e7fcc7e4f6637585669e082d01b4eb9e486a54dcf17891"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.averaged_moment_eq_haar_of_unitary_design": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "**SM Eq. (S2) Exact Unitary-Design Averaging**:\nFor ANY fixed joint unitary `U ∈ U(d_S × d_A)` and ANY finite probability ensemble `(G, p, V)` of\nsystem unitaries `V_g ∈ U(d_S)` forming a projective `k`-design twirl\n`∑_g p_g (V_gᴴ)^{⊗k} (|ψ⟩⟨ψ|)^{⊗k} V_g^{⊗k} = E^{(k)}_target` on every unit ket `|ψ⟩ ∈ ℂ^{d_S}`,\nthe ensemble average `∑_g p_g E^{(k)}[U (V_g ⊗ I_A)]` equals `E^{(k)}_target` IDENTICALLY!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem averaged_moment_eq_haar_of_unitary_design : ∀ {G : Type} [inst : Fintype G] {dS dA : ℕ} (hd : 1 ≤ dS) (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist G)\n  (V : G → ↥𝐔[Fin dS]) (U : ↥𝐔[Fin dS × Fin dA]) (seed : Fin dA) (k : ℕ)\n  (Etarget : Matrix (Fin k → Fin dS) (Fin k → Fin dS) ℂ),\n  (∀ (ψ : Fin dS → ℂ),\n      ∑ s, Complex.normSq (ψ s) = 1 →\n        ∑ g,\n            ↑(p.prob g) •\n              (QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.tensorPowOp (↑(V g)).conjTranspose k *\n                  QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.tensorPowOp\n                    (Matrix.vecMulVec (star ψ) ψ) k *\n                QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.tensorPowOp (↑(V g)) k) =\n          Etarget) →\n    ∑ g,\n        ↑(p.prob g) •\n          QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp\n            (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hd\n              (QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.rightSystemAct U (V g)) seed)\n            k =\n      Etarget",
+    "statement_sha256": "af432e6c469a1cbc78d35189fac6679c8299794b4887668c6e2916203f0b2954"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.contraction_outcome_norm_bounds": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "**SM Eq. (S11) Contraction Inequality & Exact Unitary Norm Conservation**:\nFor ANY matrix `X` on `Fin dS × Fin dA`, let `v_m(X) s = (X * ancillaEmbedding seed) m s`.\n1. If `X` is a contraction (`∀ v, ∑_x |X v|_x² ≤ ∑_x |v|_x²`), then `∑_m ‖v_m(X)‖₂² ≤ d_S`;\n2. If `X ∈ U(Fin dS × Fin dA)`, then `∑_m ‖v_m(X)‖₂² = d_S` identically;\n3. For ALL `U_1, U_2`, `∑_m ‖v_m(U_1) - v_m(U_2)‖₂² ≤ ∑_{x, y} |U_1 x y - U_2 x y|² = ‖U_1 - U_2‖_HS²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem contraction_outcome_norm_bounds : ∀ {dS dA : ℕ} (seed : Fin dA),\n  (∀ (X : Matrix (Fin dS × Fin dA) (Fin dS × Fin dA) ℂ),\n      (∀ (w : Fin dS × Fin dA → ℂ), ∑ x, Complex.normSq (X.mulVec w x) ≤ ∑ x, Complex.normSq (w x)) →\n        (∑ m,\n            QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNormSq fun s =>\n              (X * Qatlib.Papers.AnalogShadows23.ancillaEmbedding seed) m s) ≤\n          ↑dS) ∧\n    (∀ (U : ↥𝐔[Fin dS × Fin dA]),\n        ∑ m,\n            QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNormSq\n              (Qatlib.Papers.AnalogShadows23.outcomeVector U seed m) =\n          ↑dS) ∧\n      ∀ (U1 U2 : Matrix (Fin dS × Fin dA) (Fin dS × Fin dA) ℂ),\n        ∑ m,\n            QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNormSq\n              ((fun s => (U1 * Qatlib.Papers.AnalogShadows23.ancillaEmbedding seed) m s) - fun s =>\n                (U2 * Qatlib.Papers.AnalogShadows23.ancillaEmbedding seed) m s) ≤\n          ∑ x, ∑ y, Complex.normSq ((U1 - U2) x y)",
+    "statement_sha256": "2d8b39a65f62bc18dc61347cb6a648e8178cc9a3e722b8d0340b455be203abd3"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.dualUnitary_both_directions_replica_contraction": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "Dual-unitary corollary: BOTH `u` AND `dualGate u` satisfy the exact `l`-replica Eq. (S22)\npermutation contraction!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem dualUnitary_both_directions_replica_contraction : ∀ {q l : ℕ} (u : Matrix (Fin q × Fin q) (Fin q × Fin q) ℂ),\n  QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.IsDualUnitaryGate u →\n    ∀ (π : Equiv.Perm (Fin l)) (out1 out2 : (Fin l → Fin q) × (Fin l → Fin q)),\n      QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.foldedGateApply u\n            (fun in1 in2 =>\n              QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.replicaKet π in1.1 in1.2 *\n                QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.replicaKet π in2.1 in2.2)\n            out1 out2 =\n          QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.replicaKet π out1.1 out1.2 *\n            QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.replicaKet π out2.1 out2.2 ∧\n        QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.foldedGateApply\n            (QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.dualGate u)\n            (fun in1 in2 =>\n              QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.replicaKet π in1.1 in1.2 *\n                QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.replicaKet π in2.1 in2.2)\n            out1 out2 =\n          QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.replicaKet π out1.1 out1.2 *\n            QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.replicaKet π out2.1 out2.2",
+    "statement_sha256": "0891ea929bb40caab9572b463e1c6b5e3fdffff79a79cee2fead12b5be9865c7"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.dualUnitary_replica_limit_uniquely_haar": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "**SM Eq. (S24) Dual-Unitary Light-Cone Transfer-Matrix Reduction & Exact Replica-Limit Recovery**:\nWhen a brickwork dual-unitary circuit of depth `t ≥ N_S` (so the light cone sweeps the entire\nsystem `S`, reducing `E^{(n, k)}` to the boundary transfer matrix power `T^{N_A}` via\n`dualUnitary_both_directions_replica_contraction` and `solvable_measurement_replica_contraction`)\nobeys the Claeys–Lamacraft [33] Eq. (S21) solvable-boundary projection in the `N_A → ∞` limit —\ni.e., `E^{(0, k)}_∞ = c · ∑_{π ∈ S_k} P_π` is proportional to the symmetric projector —\ntrace normalization `Tr[E^{(0, k)}_∞] = 1` uniquely fixes the constant `c = 1 / (d_S (d_S + 1) ⋯ (d_S + k - 1))`,\nrecovering `E^{(0, k)}_∞ = haarKDesignMoment dS k` EXACTLY (and for `k = 1, 2` matching\n`I / d_S` and `haarSecondMoment dS` identically)!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem dualUnitary_replica_limit_uniquely_haar : ∀ {dS k : ℕ},\n  1 ≤ dS →\n    ∀ (c : ℂ) (E_inf : Matrix (Fin k → Fin dS) (Fin k → Fin dS) ℂ),\n      E_inf = c • ∑ π, QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.permMatrix π →\n        ∑ π, (QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.permMatrix π).trace =\n            ↑(dS.ascFactorial k) →\n          E_inf.trace = 1 →\n            E_inf = QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.haarKDesignMoment dS k",
+    "statement_sha256": "8087f634eaec32e813e25be0bf9fa04e61d4c05dbe54276ec227ccfd3e0d6340"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.entryTensorTerm_lipschitz": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "**Singularity-Free Algebraic Vector Lipschitz Lemma (repairing SM Eqs. (S5)–(S14))**:\nFor EVERY `dS, k : ℕ`, EVERY multi-indices `i, j : Fin k → Fin dS`, and EVERY pair of vectors\n`u, w ∈ ℂ^{d_S}` (with NO singularity at `u = 0` or `w = 0`!):\n`‖entryTensorTerm i j u - entryTensorTerm i j w‖ ≤ (2 * k + 1) * (vecNorm u + vecNorm w) * vecNorm (u - w)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem entryTensorTerm_lipschitz : ∀ {dS k : ℕ} (i j : Fin k → Fin dS) (u w : Fin dS → ℂ),\n  ‖QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.entryTensorTerm i j u -\n        QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.entryTensorTerm i j w‖ ≤\n    (2 * ↑k + 1) *\n        (QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm u +\n          QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm w) *\n      QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm (u - w)",
+    "statement_sha256": "d8efb93204b531fd00ff495be05986ab8a96942270b11374f9cb487c64975820"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.foldedGate_replica_contraction": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "**SM Eq. (S22) Exact `l`-Replica Folded Contraction for Unitary & Dual-Unitary Gates**:\n1. For EVERY unitary gate `u` (`u uᴴ = I`) and EVERY permutation `π ∈ S_l`:\n   `foldedGateApply u (fun in1 in2 => replicaKet π in1.1 in1.2 * replicaKet π in2.1 in2.2) out1 out2 = replicaKet π out1.1 out1.2 * replicaKet π out2.1 out2.2`.\n2. For EVERY dual-unitary gate `u` (`IsDualUnitaryGate u`), the exact same `l`-replica identity\n   holds for BOTH `u` (time direction) AND `dualGate u` (spatial direction)!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem foldedGate_replica_contraction : ∀ {q l : ℕ} (u : Matrix (Fin q × Fin q) (Fin q × Fin q) ℂ),\n  u * u.conjTranspose = 1 →\n    ∀ (π : Equiv.Perm (Fin l)) (out1 out2 : (Fin l → Fin q) × (Fin l → Fin q)),\n      QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.foldedGateApply u\n          (fun in1 in2 =>\n            QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.replicaKet π in1.1 in1.2 *\n              QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.replicaKet π in2.1 in2.2)\n          out1 out2 =\n        QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.replicaKet π out1.1 out1.2 *\n          QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.replicaKet π out2.1 out2.2",
+    "statement_sha256": "124e831588539d30ca9e6c66c0ae557f91640444235790015aaa3b14871bff51"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.generalizedMomentOp_zero_eq_tomographicMoment": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "theorem generalizedMomentOp_zero_eq_tomographicMoment : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (k : ℕ),\n  QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.generalizedMomentOp E 0 k =\n    QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp E k",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem generalizedMomentOp_zero_eq_tomographicMoment : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (k : ℕ),\n  QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.generalizedMomentOp E 0 k =\n    QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp E k",
+    "statement_sha256": "e715da0cd8605dd8673fc058af5ec9d888f79eeb46647116828fc7d691c1761e"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.norm_entry_le_vecNorm": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "theorem norm_entry_le_vecNorm : ∀ {d : ℕ} (v : Fin d → ℂ) (s : Fin d),\n  ‖v s‖ ≤ QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm v",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem norm_entry_le_vecNorm : ∀ {d : ℕ} (v : Fin d → ℂ) (s : Fin d),\n  ‖v s‖ ≤ QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm v",
+    "statement_sha256": "7cb1533917043aeb1deb4d13caba5892aff51f4e2c5a8e0fd1bcf8dcb6165117"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.permMatrix_trace_sum_one_and_two": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "Explicit verification of the rising-factorial trace identity `∑_{π ∈ S_k} Tr(P_π) = (d_S)^{(k)}`\nfor `k = 1` (`d_S`) and `k = 2` (`d_S (d_S + 1)`), confirming `haarKDesignMoment dS 2` reproduces\n`haarSecondMoment dS`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem permMatrix_trace_sum_one_and_two : ∀ (dS : ℕ),\n  ∑ π, (QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.permMatrix π).trace = ↑(dS.ascFactorial 1) ∧\n    ∑ π, (QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.permMatrix π).trace = ↑(dS.ascFactorial 2)",
+    "statement_sha256": "c2e37143751a7698a1d771e1081c7592b57fd14de0e97caff2c6c45eaa86db93"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.phaseSwapGate_isDualUnitary": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "theorem phaseSwapGate_isDualUnitary : ∀ {q : ℕ} (φ : Fin q → Fin q → ℝ),\n  QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.IsDualUnitaryGate\n    (QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.phaseSwapGate φ)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem phaseSwapGate_isDualUnitary : ∀ {q : ℕ} (φ : Fin q → Fin q → ℝ),\n  QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.IsDualUnitaryGate\n    (QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.phaseSwapGate φ)",
+    "statement_sha256": "5af2f16e616156f87b0ff79e53e779f52a56545a7187da29b6e0d3495fa6e031"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.rightSystemAct_moment_covariance": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "**SM Eq. (S2) Gauge Covariance**: Under `U ↦ U (V ⊗ I_A)`:\n1. Each compressed readout conjugates as `F_m(U(V ⊗ I_A)) = Vᴴ F_m(U) V`;\n2. Every tomographic weight `q_m = Tr[F_m] / d_S` is strictly `V`-invariant;\n3. The `k`-th tomographic moment transforms covariantly as\n   `E^{(k)}[U(V ⊗ I_A)] = (Vᴴ)^{⊗k} E^{(k)}[U] V^{⊗k}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem rightSystemAct_moment_covariance : ∀ {dS dA : ℕ} (hd : 1 ≤ dS) (U : ↥𝐔[Fin dS × Fin dA]) (V : ↥𝐔[Fin dS]) (seed : Fin dA),\n  (∀ (m : Fin dS × Fin dA),\n      Qatlib.Papers.AnalogShadows23.compressedReadout\n          (QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.rightSystemAct U V) seed m =\n        (↑V).conjTranspose * Qatlib.Papers.AnalogShadows23.compressedReadout U seed m * ↑V) ∧\n    (∀ (m : Fin dS × Fin dA),\n        Qatlib.Papers.AnalogShadows23.tomographicWeight\n            (QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.rightSystemAct U V) seed m =\n          Qatlib.Papers.AnalogShadows23.tomographicWeight U seed m) ∧\n      ∀ (k : ℕ),\n        QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp\n            (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hd\n              (QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.rightSystemAct U V) seed)\n            k =\n          QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.tensorPowOp (↑V).conjTranspose k *\n              QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp\n                (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hd U seed) k *\n            QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.tensorPowOp (↑V) k",
+    "statement_sha256": "32709d30b75fb8670b1181d31fc183e8018faed3989bb7aef601e49027ed06e8"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.solvable_measurement_replica_contraction": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "**SM Eq. (S23) Solvable Projective Measurement Condition on `l` Replicas**:\nA measurement basis `|ψ_m⟩` on a pair of `q`-dimensional sites (`m ∈ Fin (q * q)`) represented as\nmatrices `M_m : Matrix (Fin q) (Fin q) ℂ` (`⟨i, j | ψ_m⟩ = (M_m)_{i, j} / √q`) is solvable if each\n`M_m` is unitary (`M_m M_mᴴ = I_q`). Contracting `|ψ_m⟩⟨ψ_m|^{⊗l}` with `|π⟩⟩` on the first site\nreproduces `(1 / q^l) |π⟩⟩` on the second site (and summing over `q²` outcomes scales by `q^{2 - l}`\nor `q^{1 - l}` per site, matching Eq. (S23)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem solvable_measurement_replica_contraction : ∀ {q l : ℕ},\n  1 ≤ q →\n    ∀ (M : Matrix (Fin q) (Fin q) ℂ),\n      M * M.conjTranspose = 1 →\n        ∀ (π : Equiv.Perm (Fin l)) (a b : Fin l → Fin q),\n          ∑ x,\n              ∑ y,\n                (∏ r, M (a r) (x r) / ↑√↑q * star (M (b r) (y r) / ↑√↑q)) *\n                  QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.replicaKet π x y =\n            ↑(1 / ↑q) ^ l * QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.replicaKet π a b",
+    "statement_sha256": "865c8d98b7d88c7f6a85beeb2a893126814d7c46ece377218357e75cf4b189b3"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.tensorPowOp_mul": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "theorem tensorPowOp_mul : ∀ {dS : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator dS) (k : ℕ),\n  QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.tensorPowOp (A * B) k =\n    QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.tensorPowOp A k *\n      QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.tensorPowOp B k",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem tensorPowOp_mul : ∀ {dS : ℕ} (A B : Qatlib.Foundations.PureStateMath.Operator dS) (k : ℕ),\n  QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.tensorPowOp (A * B) k =\n    QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.tensorPowOp A k *\n      QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.tensorPowOp B k",
+    "statement_sha256": "b375a1f8ffe256abcf7dd23565b83fad00007edcfe77096cd6773212842fc512"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.theorem1_emergent_k_design_concentration": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "**Theorem 1 (SM Eqs. (S1), (S4), (S15)–(S17), repaired)**:\nGiven any Haar-unitary concentration law `L : LowLevyLaw (Fin dS × Fin dA) cL` (with `cL > 0`,\ne.g. `cL = 9 π³` from Low [48] / SM Eq. (S4)), any `k : ℕ`, `1 ≤ dS`, `1 ≤ dA`, `0 < ε`, `0 < δ`,\nand target Hermitian `k`-th moment `Etarget` matching the componentwise Haar expectations:\n1. **Repaired Eq. (S16) Tail Bound (restoring the squared Lipschitz constant `η²`)**:\n   `ℙ[Δ^{(k)}[U] ≥ ε] ≤ 4 d_S^{2k} exp(-d_S² d_A ε² / (2 c_L (2k + 1)² d_S^{4k}))`;\n2. **Exact Finite-`N_A` Threshold (repairing the inverted inequality before Eq. (S17))**:\n   Whenever `d_A ≥ (2 c_L (2k + 1)² d_S^{4k - 2} / ε²) · log(4 d_S^{2k} / δ)`, we have\n   `ℙ[Δ^{(k)}[U] ≥ ε] ≤ δ`;\n3. **Logarithmic `N_A` Scaling (Theorem 1 Eq. (S1))**:\n   Setting `d_S = 2^{N_S}`, `d_A = 2^{N_A}`, the sufficient ancilla count scales linearly in\n   `k N_S` and logarithmically in `1 / ε` and `log(1 / δ)`:\n   `N_A ≥ (4k - 2) N_S + 2 log₂(1/ε) + log₂(2 c_L (2k + 1)² log(4 · 2^{2k N_S} / δ))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem theorem1_emergent_k_design_concentration : ∀ {dS dA k : ℕ} (hdS : 1 ≤ dS),\n  1 ≤ dA →\n    ∀ {cL : ℝ},\n      0 < cL →\n        ∀ (L : QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.LowLevyLaw (Fin dS × Fin dA) cL)\n          (seed : Fin dA) (Etarget : HermitianMat (Fin k → Fin dS) ℂ),\n          (∀ (i j : Fin k → Fin dS),\n              (L.mean fun U =>\n                  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp\n                      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hdS U\n                        seed)\n                      k i j).re) =\n                (↑Etarget i j).re) →\n            (∀ (i j : Fin k → Fin dS),\n                (L.mean fun U =>\n                    (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp\n                        (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hdS U\n                          seed)\n                        k i j).im) =\n                  (↑Etarget i j).im) →\n              ∀ {ε δ : ℝ},\n                0 < ε →\n                  0 < δ →\n                    have Δk := fun U =>\n                      1 / 2 *\n                        QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.traceNormHerm\n                          ⟨QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp\n                                (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM\n                                  hdS U seed)\n                                k -\n                              ↑Etarget,\n                            ⋯⟩;\n                    (L.prob fun U => ε ≤ Δk U) ≤\n                        4 * ↑dS ^ (2 * k) *\n                          Real.exp (-(↑dS ^ 2 * ↑dA * ε ^ 2) / (2 * cL * (2 * ↑k + 1) ^ 2 * ↑dS ^ (4 * k))) ∧\n                      (2 * cL * (2 * ↑k + 1) ^ 2 * ↑dS ^ (4 * k) / (↑dS ^ 2 * ε ^ 2) *\n                            Real.log (4 * ↑dS ^ (2 * k) / δ) ≤\n                          ↑dA →\n                        (L.prob fun U => ε ≤ Δk U) ≤ δ)",
+    "statement_sha256": "33c5c9526627e9fd684737f6f26248eaea7f78f7fe08ec49185bb60363fc7811"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.theorem1_qubit_ancilla_scaling": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "**Theorem 1 Eq. (S1) Qubit Ancilla-Count Scaling (`N_A = Ω(k N_S + log(1/ε) + log log(1/δ))`)**:\nSpecializing `theorem1_emergent_k_design_concentration` to `N_S` system qubits (`d_S = 2^{N_S}`)\nand `N_A` ancilla qubits (`d_A = 2^{N_A}`), for any `0 < ε` and `0 < δ ≤ 1`, any ancilla count\n`N_A` obeying the linear-in-`k N_S`, logarithmic-in-`1/ε`, and doubly-logarithmic-in-`1/δ` bound\n`Real.log ((2 * cL * (2 * k + 1)^2 / ε^2) * Real.log (4 * 2^{2 k N_S} / δ)) / Real.log 2 + (4 * k - 2) * N_S ≤ N_A`\nguarantees `ℙ[Δ^{(k)}[U] ≥ ε] ≤ δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem theorem1_qubit_ancilla_scaling : ∀ {NS NA k : ℕ},\n  1 ≤ k →\n    ∀ {cL : ℝ},\n      0 < cL →\n        ∀\n          (L :\n            QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.LowLevyLaw (Fin (2 ^ NS) × Fin (2 ^ NA))\n              cL)\n          (seed : Fin (2 ^ NA)) (Etarget : HermitianMat (Fin k → Fin (2 ^ NS)) ℂ),\n          (∀ (i j : Fin k → Fin (2 ^ NS)),\n              (L.mean fun U =>\n                  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp\n                      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM ⋯ U seed)\n                      k i j).re) =\n                (↑Etarget i j).re) →\n            (∀ (i j : Fin k → Fin (2 ^ NS)),\n                (L.mean fun U =>\n                    (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp\n                        (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM ⋯ U\n                          seed)\n                        k i j).im) =\n                  (↑Etarget i j).im) →\n              ∀ {ε δ : ℝ},\n                0 < ε →\n                  0 < δ →\n                    δ ≤ 1 →\n                      Real.log (2 * cL * (2 * ↑k + 1) ^ 2 / ε ^ 2 * Real.log (4 * (2 ^ NS) ^ (2 * k) / δ)) /\n                              Real.log 2 +\n                            ↑(4 * k - 2) * ↑NS ≤\n                          ↑NA →\n                        have Δk := fun U =>\n                          1 / 2 *\n                            QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.traceNormHerm\n                              ⟨QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp\n                                    (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM\n                                      ⋯ U seed)\n                                    k -\n                                  ↑Etarget,\n                                ⋯⟩;\n                        (L.prob fun U => ε ≤ Δk U) ≤ δ",
+    "statement_sha256": "5e3468d1e30f02c684d5a7ce2c1768c9d4546894b5f5d36eee5b1b4376df9fca"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.tomographicMomentOp_entry_lipschitz": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "**Global Entrywise Frobenius-Lipschitz Bound for `E^{(k)}[U]` (SM Eqs. (S5)–(S14), repaired)**:\nFor EVERY `1 ≤ dS`, `dA`, `seed`, `k : ℕ`, multi-indices `i, j : Fin k → Fin dS`, and EVERY pair\nof joint unitaries `U_1, U_2 ∈ U(Fin dS × Fin dA)`:\n`‖(E^{(k)}[U_1] - E^{(k)}[U_2])_{i, j}‖ ≤ (2 * (2 k + 1) / √d_S) * ‖U_1 - U_2‖_HS`,\nand hence both the real and imaginary parts of `(E^{(k)}[U])_{i, j}` are `η`-Lipschitz with\n`η = 2 * (2 k + 1) / √d_S`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem tomographicMomentOp_entry_lipschitz : ∀ {dS dA : ℕ} (hd : 1 ≤ dS) (seed : Fin dA) (k : ℕ) (i j : Fin k → Fin dS) (U1 U2 : ↥𝐔[Fin dS × Fin dA]),\n  have E1 :=\n    QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp\n      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hd U1 seed) k;\n  have E2 :=\n    QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp\n      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hd U2 seed) k;\n  have η := 2 * (2 * ↑k + 1) / √↑dS;\n  have U1m := ↑U1;\n  have U2m := ↑U2;\n  ‖E1 i j - E2 i j‖ ≤ η * QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.hsDist U1m U2m ∧\n    |(E1 i j).re - (E2 i j).re| ≤\n        η * QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.hsDist U1m U2m ∧\n      |(E1 i j).im - (E2 i j).im| ≤\n        η * QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.hsDist U1m U2m",
+    "statement_sha256": "86e5386cb31494d71cad4234ddc3d4348cb800008c232313efc018ff39cbad5e"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.tomographicMomentOp_isHermitian": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "theorem tomographicMomentOp_isHermitian : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (k : ℕ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp E k).IsHermitian",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem tomographicMomentOp_isHermitian : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (k : ℕ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp E k).IsHermitian",
+    "statement_sha256": "bcb2aec04c09fe6ecd80ab2a34115097063a7ae0390e8c9fa7267fab4e32b3b3"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.traceNormHerm_le_sum_entry_norm": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "**SM Eq. (S15) Entrywise-to-Trace-Norm Inequality**:\nFor EVERY Hermitian matrix `A` on a finite index set `α`,\n`traceNormHerm A = ∑_k |λ_k(A)| ≤ ∑_{i, j} ‖A_{i, j}‖`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem traceNormHerm_le_sum_entry_norm : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (A : HermitianMat α ℂ),\n  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.traceNormHerm A ≤ ∑ i, ∑ j, ‖↑A i j‖",
+    "statement_sha256": "d590b4842100fc6f7f80f5b678e9e6b4d9f52de12e2046ad668e75e9d7169d8c"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNormSq_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "theorem vecNormSq_nonneg : ∀ {d : ℕ} (v : Fin d → ℂ), 0 ≤ QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNormSq v",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem vecNormSq_nonneg : ∀ {d : ℕ} (v : Fin d → ℂ), 0 ≤ QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNormSq v",
+    "statement_sha256": "41c3c3ad287d0d6f7e5ae0b030bba3c99c0f3519692e242832ce2af47ba1d010"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm_add_le": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "theorem vecNorm_add_le : ∀ {d : ℕ} (u w : Fin d → ℂ),\n  QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm (u + w) ≤\n    QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm u +\n      QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm w",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem vecNorm_add_le : ∀ {d : ℕ} (u w : Fin d → ℂ),\n  QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm (u + w) ≤\n    QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm u +\n      QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm w",
+    "statement_sha256": "d9c5c107456d50c2181dd1d893f239fdfc7ca98756c0f995dc5b5c4b996b8ab1"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "theorem vecNorm_nonneg : ∀ {d : ℕ} (v : Fin d → ℂ), 0 ≤ QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm v",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem vecNorm_nonneg : ∀ {d : ℕ} (v : Fin d → ℂ), 0 ≤ QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm v",
+    "statement_sha256": "467db97027a794ed85d84ff2973b0eba00a5e75c55e5dd4826cf122471fbd114"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm_smul": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "theorem vecNorm_smul : ∀ {d : ℕ} (c : ℝ) (v : Fin d → ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm fun s => ↑c * v s) =\n    |c| * QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm v",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem vecNorm_smul : ∀ {d : ℕ} (c : ℝ) (v : Fin d → ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm fun s => ↑c * v s) =\n    |c| * QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm v",
+    "statement_sha256": "49f8ed6dc0006a462cd84fc687cf938d2b27723c8335374e2eef8d5687bd54b6"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm_sq": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/EmergentStateDesigns.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns",
+    "note": "theorem vecNorm_sq : ∀ {d : ℕ} (v : Fin d → ℂ),\n  QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm v ^ 2 =\n    QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNormSq v",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem vecNorm_sq : ∀ {d : ℕ} (v : Fin d → ℂ),\n  QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNorm v ^ 2 =\n    QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns.vecNormSq v",
+    "statement_sha256": "3a0f1eaa9aa44f4cbd8ce27d1c749ccec1b1ca50f7f706cb5deef356cc7c2087"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFactorMat_conjTranspose_mul": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem ancillaFactorMat_conjTranspose_mul : ∀ {dS dA : ℕ} (hd : 1 ≤ dS) (U : ↥𝐔[Fin dS × Fin dA]) (seed : Fin dA) (m : Fin dS × Fin dA),\n  Matrix.conjTranspose\n        (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFactorMat hd U seed m) *\n      QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFactorMat hd U seed m =\n    Qatlib.Papers.AnalogShadows23.compressedReadout U seed m",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem ancillaFactorMat_conjTranspose_mul : ∀ {dS dA : ℕ} (hd : 1 ≤ dS) (U : ↥𝐔[Fin dS × Fin dA]) (seed : Fin dA) (m : Fin dS × Fin dA),\n  Matrix.conjTranspose\n        (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFactorMat hd U seed m) *\n      QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFactorMat hd U seed m =\n    Qatlib.Papers.AnalogShadows23.compressedReadout U seed m",
+    "statement_sha256": "9bcd0c47271b6a45d396e6b8e40e2cce7a6ef313e7a3abc97ea09d88400353b8"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM_effectVector_eq": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem ancillaFinitePOVM_effectVector_eq : ∀ {dS dA : ℕ} (hd : 1 ≤ dS) (U : ↥𝐔[Fin dS × Fin dA]) (seed : Fin dA) (m : Fin dS × Fin dA),\n  Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector\n      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hd U seed) m =\n    Qatlib.Papers.AnalogShadows23.compressedEffect U seed m",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem ancillaFinitePOVM_effectVector_eq : ∀ {dS dA : ℕ} (hd : 1 ≤ dS) (U : ↥𝐔[Fin dS × Fin dA]) (seed : Fin dA) (m : Fin dS × Fin dA),\n  Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector\n      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hd U seed) m =\n    Qatlib.Papers.AnalogShadows23.compressedEffect U seed m",
+    "statement_sha256": "e20750d66089f9aad995f82f3491cb738c2bfac2d65d1dc671d1d215dfc437d2"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM_tomographicWeight_eq": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem ancillaFinitePOVM_tomographicWeight_eq : ∀ {dS dA : ℕ} (hd : 1 ≤ dS) (U : ↥𝐔[Fin dS × Fin dA]) (seed : Fin dA) (m : Fin dS × Fin dA),\n  (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector\n          (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hd U seed) m).trace /\n      ↑dS =\n    Qatlib.Papers.AnalogShadows23.tomographicWeight U seed m",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem ancillaFinitePOVM_tomographicWeight_eq : ∀ {dS dA : ℕ} (hd : 1 ≤ dS) (U : ↥𝐔[Fin dS × Fin dA]) (seed : Fin dA) (m : Fin dS × Fin dA),\n  (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector\n          (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hd U seed) m).trace /\n      ↑dS =\n    Qatlib.Papers.AnalogShadows23.tomographicWeight U seed m",
+    "statement_sha256": "62e793cc5bd276b584b7c932fe43ee0c6d25ee9a853d751f3e485ceff7f2c159"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.avgInputSecondMoment_eq_zero_iff": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem avgInputSecondMoment_eq_zero_iff : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (w : J → ℝ),\n      QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.avgInputSecondMoment E w = 0 ↔\n        ∀ (m : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m).trace → w m = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem avgInputSecondMoment_eq_zero_iff : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (w : J → ℝ),\n      QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.avgInputSecondMoment E w = 0 ↔\n        ∀ (m : J), 0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m).trace → w m = 0",
+    "statement_sha256": "c5020fc30d36d388aafbd7c9da3cbee41e87a1db4a94e434f41045d9f2028749"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.avgInputSecondMoment_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem avgInputSecondMoment_nonneg : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (w : J → ℝ),\n  0 ≤ QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.avgInputSecondMoment E w",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem avgInputSecondMoment_nonneg : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (w : J → ℝ),\n  0 ≤ QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.avgInputSecondMoment E w",
+    "statement_sha256": "ca532afe642900e0a3bcbae30e82b898560a5272e5a54712847ce69ff920b873"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.canonFrame_eq_dim_smul_weightedFrameOp": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "Exact bridge to `GenFrameShad23`'s canonical frame: `canonFrame E = d • weightedFrameOp E`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem canonFrame_eq_dim_smul_weightedFrameOp : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d),\n      QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.canonFrame E =\n        ↑d • QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E",
+    "statement_sha256": "4bfe98049f0eac8f6f9e792780c51f5f1d3ccd8aebb298ef44e2163ff7ef93e2"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.chargePreserving_block_decoupling_and_eqS28_inv": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "**SM Eqs. (S27)–(S28) Block-Diagonal Frame Decoupling and Exact Sector Inversion**:\n1. For any charge-preserving unitary `U`, `weightedFrameOp` maps every charge-diagonal operator\n   to a charge-diagonal operator and decouples completely across sectors (`M(P_q X P_q)` is\n   supported strictly in sector `q`).\n2. The block-diagonal 2-design inverse `M⁻¹ = ⨁_q M_q⁻¹` of Eq. (S28) is an exact two-sided\n   inverse of `M = ⨁_q M_q` on EVERY charge-diagonal operator `O = ∑_q O_q` (including 1D sectors).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem chargePreserving_block_decoupling_and_eqS28_inv : ∀ {dS dA : ℕ} {Q : Type} [inst : Fintype Q] [inst_1 : AddCommGroup Q] [inst_2 : DecidableEq Q] (hd : 1 ≤ dS)\n  (qS : Fin dS → Q) (qA : Fin dA → Q) (U : ↥𝐔[Fin dS × Fin dA]),\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsChargePreserving qS qA U →\n    ∀ (seed : Fin dA),\n      (∀ (q : Q) (X : HermitianMat (Fin dS) ℂ),\n          QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjectOp qS q\n              ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp\n                  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hd U seed))\n                (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjectOp qS q X)) =\n            (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp\n                (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hd U seed))\n              (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjectOp qS q X)) ∧\n        ∀ (X : HermitianMat (Fin dS) ℂ),\n          QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsChargeDiagonal qS X →\n            QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.blockDiagTwoDesignInv qS\n                  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.blockDiagTwoDesignOp qS X) =\n                X ∧\n              QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.blockDiagTwoDesignOp qS\n                  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.blockDiagTwoDesignInv qS X) =\n                X",
+    "statement_sha256": "f789771bed3525616b3495922074339c8522f0329b6e2233c32daba2af84b78b"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.chargePreserving_compressedReadout_sector": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "**SM p. 8 Sector Support of Compressed Effects**: For ANY charge-preserving unitary `U` and\ndefinite-charge ancilla `seed`, each compressed effect `F_m` is supported exclusively inside\ncharge sector `q(m) = q_S(m.1) + q_A(m.2) - q_A(seed)`:\n`P_{q(m)} F_m P_{q(m)} = F_m`, and `P_q F_m P_{q'} = 0` unless `q = q(m) ∧ q' = q(m)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem chargePreserving_compressedReadout_sector : ∀ {dS dA : ℕ} {Q : Type} [inst : AddCommGroup Q] [inst_1 : DecidableEq Q] (qS : Fin dS → Q) (qA : Fin dA → Q)\n  (U : ↥𝐔[Fin dS × Fin dA]),\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsChargePreserving qS qA U →\n    ∀ (seed : Fin dA) (m : Fin dS × Fin dA),\n      QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS\n                (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.outcomeCharge qS qA seed m) *\n              Qatlib.Papers.AnalogShadows23.compressedReadout U seed m *\n            QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS\n              (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.outcomeCharge qS qA seed m) =\n          Qatlib.Papers.AnalogShadows23.compressedReadout U seed m ∧\n        ∀ (q q' : Q),\n          q ≠ QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.outcomeCharge qS qA seed m ∨\n              q' ≠ QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.outcomeCharge qS qA seed m →\n            QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q *\n                  Qatlib.Papers.AnalogShadows23.compressedReadout U seed m *\n                QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q' =\n              0",
+    "statement_sha256": "22a69a06a4fa770657d97d3607ca4252dc94e6e7d86150b57805fd1528ceaaaf"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.chargePreserving_sector_completeness": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "**SM p. 8 Sector Completeness**: Summing `F_m` over all outcomes with `q(m) = q` yields the\nexact charge-sector projector `P_q`, and their tomographic weights sum to `d_q / d_S`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem chargePreserving_sector_completeness : ∀ {dS dA : ℕ} {Q : Type} [inst : AddCommGroup Q] [inst_1 : DecidableEq Q] (qS : Fin dS → Q) (qA : Fin dA → Q)\n  (U : ↥𝐔[Fin dS × Fin dA]),\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsChargePreserving qS qA U →\n    ∀ (seed : Fin dA) (q : Q),\n      ∑ m with QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.outcomeCharge qS qA seed m = q,\n            Qatlib.Papers.AnalogShadows23.compressedReadout U seed m =\n          QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q ∧\n        ∑ m with QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.outcomeCharge qS qA seed m = q,\n            Qatlib.Papers.AnalogShadows23.tomographicWeight U seed m =\n          ↑(QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorDim qS q) / ↑dS",
+    "statement_sha256": "3303cfb893f5cbcae1845466d3ff11515e5f74b5bd50635e17250027b6bfdd73"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.convex_mixture_distance_le": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "**SM p. 7 Triangle-Inequality Contraction**: For ANY seminorm / distance function `dist`\n(such as trace distance `Δ^{(k)} = (1/2)‖·‖_1` or Hilbert–Schmidt norm) obeying subadditivity and\nnonnegative homogeneity, a convex mixture of moments deviates from a target `E_target` by at most\nthe `p`-weighted average of individual deviations.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem convex_mixture_distance_le : ∀ {C : Type} [inst : Fintype C] {V : Type u_1} [inst_1 : AddCommGroup V] [inst_2 : Module ℝ V]\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist C) (E : C → V) (Etarget : V) (N : V → ℝ),\n  N 0 = 0 →\n    (∀ (x y : V), N (x + y) ≤ N x + N y) →\n      (∀ (r : ℝ) (x : V), 0 ≤ r → N (r • x) = r * N x) →\n        N (∑ c, p.prob c • E c - Etarget) ≤ ∑ c, p.prob c * N (E c - Etarget)",
+    "statement_sha256": "d72f77e1beb99196ffc91f337a9e3fd033d4fb4b57d67269687462b7ea80e6b9"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.finitePOVM_effect_eq_zero_of_trace_eq_zero": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "A PSD Hermitian matrix with zero trace is identically zero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem finitePOVM_effect_eq_zero_of_trace_eq_zero : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (m : J),\n  (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m).trace = 0 →\n    Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m = 0",
+    "statement_sha256": "48786b6b66a7a9978ca4ae7442945fbc7a5667f9982faac3deec858162cda005"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.finitePOVM_effect_posSemidef": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "Every effect of a `FinitePOVM` is positive semidefinite.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem finitePOVM_effect_posSemidef : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (m : J),\n  (↑(Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m)).PosSemidef",
+    "statement_sha256": "008a42293f19e2548d3c59b5f10778f3acc5b2d57e763cf4694dcd4356a4feb3"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.finitePOVM_effect_trace_nonneg": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "Every effect of a `FinitePOVM` has nonnegative trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem finitePOVM_effect_trace_nonneg : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (m : J),\n  0 ≤ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m).trace",
+    "statement_sha256": "f98e83b2e146be934fd44bb4ca2363e932a3ee4f51bd70fb52baac079ef0bbd8"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.inner_normEffect_zero_of_trace_zero": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem inner_normEffect_zero_of_trace_zero : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (m : J),\n  (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m).trace = 0 →\n    ∀ (X : HermitianMat (Fin d) ℂ),\n      inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m) X = 0 ∧\n        inner ℝ (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E m) X = 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem inner_normEffect_zero_of_trace_zero : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (m : J),\n  (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m).trace = 0 →\n    ∀ (X : HermitianMat (Fin d) ℂ),\n      inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m) X = 0 ∧\n        inner ℝ (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E m) X = 0",
+    "statement_sha256": "7e3ba9d4f9e5b0b296dad4158a2cfce8c114a2118e0d6b944e5bdf7f5953a053"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.mixedAncillaPOVM_born_prob": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "Exact Born probability law for the recorded-mixture protocol:\n`P(c, m | ρ) = p_c · P(m | ρ, U_c)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem mixedAncillaPOVM_born_prob : ∀ {C : Type} [inst : Fintype C] {dS dA : ℕ} (hd : 1 ≤ dS) (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist C)\n  (U : C → ↥𝐔[Fin dS × Fin dA]) (seed : Fin dA) (ρ : Qatlib.Foundations.PureStateMath.Operator dS)\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (c : C) (m : Fin dS × Fin dA),\n  (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw\n          (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.mixedAncillaPOVM hd p U seed) ρ\n          hρ).prob\n      (c, m) =\n    p.prob c *\n      (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw\n            (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hd (U c) seed) ρ\n            hρ).prob\n        m",
+    "statement_sha256": "33a192ffcbdc311fa906e7fec64d60aecec5531de6cea1b5bdd08a57bff7b515"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.mixedAncillaPOVM_frameOp_eq_convex": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "The weighted frame superoperator of a recorded unitary mixture is the exact convex combination\nof the individual unitary frame superoperators.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem mixedAncillaPOVM_frameOp_eq_convex : ∀ {C : Type} [inst : Fintype C] {dS dA : ℕ} (hd : 1 ≤ dS) (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist C)\n  (U : C → ↥𝐔[Fin dS × Fin dA]) (seed : Fin dA),\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp\n      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.mixedAncillaPOVM hd p U seed) =\n    ∑ c,\n      p.prob c •\n        QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp\n          (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hd (U c) seed)",
+    "statement_sha256": "56ba5688ec2edb01f5012f3cfb18594978a2366d3848e0493528537704ef6785"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.mixedAncillaPOVM_moment_eq_convex": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "**Eq. (S26) Convexity of All `k`-th Tomographic Moments**:\nFor EVERY `k ≥ 1`, the `k`-th tomographic moment of the recorded unitary mixture equals the\n`p`-weighted convex combination `E_full^{(k)} = ∑_c p_c E^{(k)}[F_{·|U_c}]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem mixedAncillaPOVM_moment_eq_convex : ∀ {C : Type} [inst : Fintype C] {dS dA : ℕ} (hd : 1 ≤ dS) (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist C)\n  (U : C → ↥𝐔[Fin dS × Fin dA]) (seed : Fin dA) (k : ℕ),\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp\n      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.mixedAncillaPOVM hd p U seed) k =\n    ∑ c,\n      ↑(p.prob c) •\n        QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.tomographicMomentOp\n          (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hd (U c) seed) k",
+    "statement_sha256": "af2916df5b2618bc08121e1a90f98f4610095d7c5550fe75fe6a4c576bb98d92"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.mixedAncillaPOVM_normEffect": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "Normalized effect of `mixedAncillaPOVM` is independent of `p_c > 0`, equaling the conditional\nnormalized effect for `U_c`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem mixedAncillaPOVM_normEffect : ∀ {C : Type} [inst : Fintype C] {dS dA : ℕ} (hd : 1 ≤ dS) (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist C)\n  (U : C → ↥𝐔[Fin dS × Fin dA]) (seed : Fin dA) (c : C),\n  p.prob c ≠ 0 →\n    ∀ (m : Fin dS × Fin dA),\n      QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect\n          (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.mixedAncillaPOVM hd p U seed) (c, m) =\n        QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect\n          (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM hd (U c) seed) m",
+    "statement_sha256": "fbd5b185e0d101fab605c214e5550c687991d39e8a21aa4e8e8e8e382647b256"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect_trace_eq_one": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem normEffect_trace_eq_one : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (m : J),\n  (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m).trace ≠ 0 →\n    (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E m).trace = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem normEffect_trace_eq_one : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (m : J),\n  (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m).trace ≠ 0 →\n    (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E m).trace = 1",
+    "statement_sha256": "24295174b982d54ebf6d6cbc1e62dd70cc0b28c0392c6e52ff9fc48f8734d6a3"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec_eq_shadow_inner": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem optimalDualVec_eq_shadow_inner : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n  (O : HermitianMat (Fin d) ℂ) (m : J),\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC O m =\n    inner ℝ O (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalShadowOp E hIC m)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem optimalDualVec_eq_shadow_inner : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n  (O : HermitianMat (Fin d) ℂ) (m : J),\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC O m =\n    inner ℝ O (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalShadowOp E hIC m)",
+    "statement_sha256": "29452aa8c614e628f365ef246f3e1b5203b18ded82d90b36ba54de4e7bc1f268"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec_minimizes_avg_second_moment": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "**Eqs. (S32)–(S34) Optimality of the Weighted Inverse Map `G* = M⁻¹ F̃†`**:\nFor EVERY informationally complete POVM `E`, EVERY observable `O`, and EVERY unbiased linear\nestimator `w` (`∑_m w_m F_m = O`):\n1. Exact Pythagorean identity `Δ[w] = Δ[w*] + Δ[w - w*]` (Eqs. (S32)–(S33));\n2. Global optimality `Δ[w*] ≤ Δ[w]`, with equality iff `w` agrees with `w*` on every nonzero effect;\n3. Closed-form global minimum `Δ[w*] = (1 / d_S) ⟪O, M⁻¹(O)⟫` (Eq. (S34)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem optimalDualVec_minimizes_avg_second_moment : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n      (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n      (O : HermitianMat (Fin d) ℂ),\n      QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.avgInputSecondMoment E\n            (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC O) =\n          1 / ↑d *\n            inner ℝ O\n              ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC) O) ∧\n        ∀ (w : J → ℝ),\n          ∑ m, w m • Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m = O →\n            (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.avgInputSecondMoment E w =\n                QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.avgInputSecondMoment E\n                    (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC O) +\n                  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.avgInputSecondMoment E fun m =>\n                    w m -\n                      QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC O m) ∧\n              QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.avgInputSecondMoment E\n                    (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC O) ≤\n                  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.avgInputSecondMoment E w ∧\n                (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.avgInputSecondMoment E w =\n                    QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.avgInputSecondMoment E\n                      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC O) ↔\n                  ∀ (m : J),\n                    0 < (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m).trace →\n                      w m =\n                        QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC O m)",
+    "statement_sha256": "bb27025865f49ef3745c1f7f48436fbf2e40ff2cb12792bd343a6a8399828880"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec_reconstruct_and_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "**Eq. (S31) Dual Frame & Unbiasedness**: `(w*| F = ⟪O|`, i.e., `∑_m w*_m F_m = O`, and for\nEVERY density operator `ρ`, the Born expectation of `w*_m` equals `Tr[O ρ]` and `𝔼[ρ̂_m] = ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem optimalDualVec_reconstruct_and_unbiased : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n  (O : HermitianMat (Fin d) ℂ),\n  ∑ m,\n        QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC O m •\n          Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m =\n      O ∧\n    ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator d) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n      (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).expect\n            (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC O) =\n          inner ℝ O (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) ∧\n        ∑ m,\n            (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).prob m •\n              QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalShadowOp E hIC m =\n          QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ",
+    "statement_sha256": "3416d663fa7e1140d040fd99db84a01767c75b7733b2c017251836afae831f1d"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.secondTomographicMoment_eq_weightedFrameOp": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "**Eq. (S39) Moment–Channel Correspondence**: For ANY `FinitePOVM E` (`1 ≤ d`) and any\nHermitian `A, B`, `⟪A, M(B)⟫ = d · Re Tr[(A ⊗ B) E^{(2)}]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem secondTomographicMoment_eq_weightedFrameOp : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n      (A B : HermitianMat (Fin d) ℂ),\n      inner ℝ A ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) B) =\n        ↑d *\n          (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ↑A ↑B *\n                QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.secondTomographicMoment\n                  E).trace.re",
+    "statement_sha256": "cc068db66bf134fe6bb087e8921a4a5b6341a276fb4d2b16579b3a4d9b4d8ff8"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjHerm_trace": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem sectorProjHerm_trace : ∀ {dS : ℕ} {Q : Type} [inst : DecidableEq Q] (qS : Fin dS → Q) (q : Q),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjHerm qS q).trace =\n    ↑(QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorDim qS q)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem sectorProjHerm_trace : ∀ {dS : ℕ} {Q : Type} [inst : DecidableEq Q] (qS : Fin dS → Q) (q : Q),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjHerm qS q).trace =\n    ↑(QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorDim qS q)",
+    "statement_sha256": "84062fa8ed0d9097c9a57e0f05d73fc8d0c3213f77b4eebe21c076f85e4b21c5"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj_isHermitian": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem sectorProj_isHermitian : ∀ {dS : ℕ} {Q : Type} [inst : DecidableEq Q] (qS : Fin dS → Q) (q : Q),\n  Matrix.IsHermitian (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem sectorProj_isHermitian : ∀ {dS : ℕ} {Q : Type} [inst : DecidableEq Q] (qS : Fin dS → Q) (q : Q),\n  Matrix.IsHermitian (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q)",
+    "statement_sha256": "ff55cad861f0a932cdb8ddc80a51c699cea5ea5ad66b0570a4fb48b0710f8f8e"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj_mul_eq_zero": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem sectorProj_mul_eq_zero : ∀ {dS : ℕ} {Q : Type} [inst : DecidableEq Q] (qS : Fin dS → Q) {q q' : Q},\n  q ≠ q' →\n    QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q *\n        QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q' =\n      0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem sectorProj_mul_eq_zero : ∀ {dS : ℕ} {Q : Type} [inst : DecidableEq Q] (qS : Fin dS → Q) {q q' : Q},\n  q ≠ q' →\n    QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q *\n        QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q' =\n      0",
+    "statement_sha256": "42d0a572a44ef16e376ec7633cd5755bc47b79ce0f193b6e9ec682e0de77b92f"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj_mul_self": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem sectorProj_mul_self : ∀ {dS : ℕ} {Q : Type} [inst : DecidableEq Q] (qS : Fin dS → Q) (q : Q),\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q *\n      QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q =\n    QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem sectorProj_mul_self : ∀ {dS : ℕ} {Q : Type} [inst : DecidableEq Q] (qS : Fin dS → Q) (q : Q),\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q *\n      QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q =\n    QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q",
+    "statement_sha256": "46f61ec97890af28fe3e8caf176595954d4698f97ca1200c411130fc1daa9bb1"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj_sum_eq_one": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem sectorProj_sum_eq_one : ∀ {dS : ℕ} {Q : Type} [inst : Fintype Q] [inst_1 : DecidableEq Q] (qS : Fin dS → Q),\n  ∑ q, QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem sectorProj_sum_eq_one : ∀ {dS : ℕ} {Q : Type} [inst : Fintype Q] [inst_1 : DecidableEq Q] (qS : Fin dS → Q),\n  ∑ q, QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q = 1",
+    "statement_sha256": "f53e938f8b8cd4a678461ca9b32cf062a99f3fdba272685066595ae2b5499a0c"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj_trace": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem sectorProj_trace : ∀ {dS : ℕ} {Q : Type} [inst : DecidableEq Q] (qS : Fin dS → Q) (q : Q),\n  Matrix.trace (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q) =\n    ↑(QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorDim qS q)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem sectorProj_trace : ∀ {dS : ℕ} {Q : Type} [inst : DecidableEq Q] (qS : Fin dS → Q) (q : Q),\n  Matrix.trace (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProj qS q) =\n    ↑(QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorDim qS q)",
+    "statement_sha256": "c256199a580af02148f54782278e88cea39a36299c8456c9f4358215e24de26f"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjectOp_idem_and_orth": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem sectorProjectOp_idem_and_orth : ∀ {dS : ℕ} {Q : Type} [inst : DecidableEq Q] (qS : Fin dS → Q) (q q' : Q) (X : HermitianMat (Fin dS) ℂ),\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjectOp qS q\n      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjectOp qS q' X) =\n    if q = q' then QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjectOp qS q X else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem sectorProjectOp_idem_and_orth : ∀ {dS : ℕ} {Q : Type} [inst : DecidableEq Q] (qS : Fin dS → Q) (q q' : Q) (X : HermitianMat (Fin dS) ℂ),\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjectOp qS q\n      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjectOp qS q' X) =\n    if q = q' then QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjectOp qS q X else 0",
+    "statement_sha256": "bcfe046568e591174002cee6266fb3c2f433280856a74f13ddae2a243828d65a"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjectOp_sectorProj": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem sectorProjectOp_sectorProj : ∀ {dS : ℕ} {Q : Type} [inst : DecidableEq Q] (qS : Fin dS → Q) (q q' : Q),\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjectOp qS q\n      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjHerm qS q') =\n    if q = q' then QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjHerm qS q else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem sectorProjectOp_sectorProj : ∀ {dS : ℕ} {Q : Type} [inst : DecidableEq Q] (qS : Fin dS → Q) (q q' : Q),\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjectOp qS q\n      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjHerm qS q') =\n    if q = q' then QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.sectorProjHerm qS q else 0",
+    "statement_sha256": "cb27e6e49a208e53cc07054eefe84df8ac0570c3e74a6b5184a1a3c52925db70"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.trace_smul_normEffect": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem trace_smul_normEffect : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (m : J),\n  (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m).trace •\n      QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E m =\n    Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem trace_smul_normEffect : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (m : J),\n  (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m).trace •\n      QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E m =\n    Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m",
+    "statement_sha256": "4f1df77a33b8ed3a7040e2bf5b7ca67f12c742b9ffd1f050ee68804ca95e591b"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv_apply": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem twoDesignFrameInv_apply : ∀ (d : ℕ) (O : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d) O =\n    (↑d + 1) • O - O.trace • QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem twoDesignFrameInv_apply : ∀ (d : ℕ) (O : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d) O =\n    (↑d + 1) • O - O.trace • QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d",
+    "statement_sha256": "ffd8f6fc836ff96d15199bd493ceece0021c99209d3933a1086c59249bc7a008"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv_id": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem twoDesignFrameInv_id : ∀ (d : ℕ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d)\n      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) =\n    QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem twoDesignFrameInv_id : ∀ (d : ℕ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d)\n      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) =\n    QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d",
+    "statement_sha256": "ecfde130f8282948fb68a71207f2cd501c82f9fdc8586cf598aa958ffc2629d6"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv_selfAdjoint": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem twoDesignFrameInv_selfAdjoint : ∀ {d : ℕ} (A B : HermitianMat (Fin d) ℂ),\n  inner ℝ ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d) A) B =\n    inner ℝ A ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d) B)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem twoDesignFrameInv_selfAdjoint : ∀ {d : ℕ} (A B : HermitianMat (Fin d) ℂ),\n  inner ℝ ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d) A) B =\n    inner ℝ A ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d) B)",
+    "statement_sha256": "21097e6df343bd9064d0b4a523e04ed15a2df4340de0d73a2491edab93e5ec3a"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameOp_apply": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem twoDesignFrameOp_apply : ∀ (d : ℕ) (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameOp d) X =\n    (1 / (↑d + 1)) • (X + X.trace • QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem twoDesignFrameOp_apply : ∀ (d : ℕ) (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameOp d) X =\n    (1 / (↑d + 1)) • (X + X.trace • QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d)",
+    "statement_sha256": "17538e961042779beb609303ede310a74527b608865be0cc634d0b01e89480d0"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrame_inv_left": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem twoDesignFrame_inv_left : ∀ {d : ℕ} (O : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d)\n      ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameOp d) O) =\n    O",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem twoDesignFrame_inv_left : ∀ {d : ℕ} (O : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d)\n      ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameOp d) O) =\n    O",
+    "statement_sha256": "fc0eeb78b5560113a00703e890b5926573b66f0a79c97bf237d0fb0b2447fb19"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrame_inv_right": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem twoDesignFrame_inv_right : ∀ {d : ℕ} (O : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameOp d)\n      ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d) O) =\n    O",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem twoDesignFrame_inv_right : ∀ {d : ℕ} (O : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameOp d)\n      ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d) O) =\n    O",
+    "statement_sha256": "1f6e564526e5306cea7973bcd14b7ee8f37db3d53c0acfb6ea5eee0172e37585"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.u1_ancilla_charge_sector_separation": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "**SM pp. 8–9 Extremal vs. Non-Extremal `U(1)` Ancilla Charge Sector Size**:\nFor `U(1)` magnetization/Hamming-weight conservation on `N_A` ancilla qubits:\n1. An extremal ancilla (`|0^{⊗N_A}⟩`, charge `0`) has `C(N_A, 0) = 1` compatible ancilla basis\n   state of charge `0`;\n2. A staggered half-filled ancilla (`charge = N_A / 2`) has `C(N_A, N_A / 2) ≥ 2^{N_A} / (N_A + 1)`\n   compatible ancilla states (growing exponentially in `N_A`!).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem u1_ancilla_charge_sector_separation : ∀ (NA : ℕ), NA.choose 0 = 1 ∧ 2 ^ NA / (↑NA + 1) ≤ ↑(NA.choose (NA / 2))",
+    "statement_sha256": "c828b332020b83d3bdbd2a25621c657ef708a11d64a66012a18ad2827b11fd5b"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weighted2Design_frameOp_and_inv": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "**Eq. (5) Universal 2-Design Inversion**: Whenever a rank-1 POVM `(E, R)` forms a weighted\ncomplex projective 2-design (`1 ≤ d`), its weighted frame superoperator equals `twoDesignFrameOp d`,\n`E` is automatically informationally complete, and `M⁻¹(O) = (d + 1) O - Tr[O] I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem weighted2Design_frameOp_and_inv : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n      (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted2Design R →\n        QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E =\n            QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameOp d ∧\n          ∃ (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E),\n            QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC =\n              QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d",
+    "statement_sha256": "3836d9d7d00360daef3736b1117d011a8a23c6f306d66c45d7675df225b7e859"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv_id": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem weightedFrameInv_id : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC)\n      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) =\n    QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem weightedFrameInv_id : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC)\n      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) =\n    QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d",
+    "statement_sha256": "234f3e945788de90232be208720fc908a51e5971ebf7f7d5971aa0bc2c83f463"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv_selfAdjoint": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem weightedFrameInv_selfAdjoint : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n  (X Y : HermitianMat (Fin d) ℂ),\n  inner ℝ ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC) X) Y =\n    inner ℝ X ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC) Y)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem weightedFrameInv_selfAdjoint : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n  (X Y : HermitianMat (Fin d) ℂ),\n  inner ℝ ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC) X) Y =\n    inner ℝ X ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC) Y)",
+    "statement_sha256": "a6781d161f566526faa944ac524544b773ae81c9158663b8a377cf2fa8597770"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp_apply": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem weightedFrameOp_apply : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) X =\n    ∑ m,\n      (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m).trace •\n        inner ℝ (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E m) X •\n          QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E m",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem weightedFrameOp_apply : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) X =\n    ∑ m,\n      (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m).trace •\n        inner ℝ (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E m) X •\n          QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E m",
+    "statement_sha256": "209f7005e606e08c484e2d4730958235fb0fbb5fd2b26f2c9a04af1df9482bd9"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp_eq_FAdj_Ftilde": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem weightedFrameOp_eq_FAdj_Ftilde : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) X =\n    ∑ m,\n      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normPovmChannel E) X m •\n        Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem weightedFrameOp_eq_FAdj_Ftilde : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) X =\n    ∑ m,\n      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normPovmChannel E) X m •\n        Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m",
+    "statement_sha256": "8c66fc915e59b4bee27ad6a32241c20e5d8a6c3b68ac116212bbd9ca831131b7"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp_eq_FtildeAdj_F": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem weightedFrameOp_eq_FtildeAdj_F : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) X =\n    ∑ m,\n      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.povmChannel E) X m •\n        QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E m",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem weightedFrameOp_eq_FtildeAdj_F : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) X =\n    ∑ m,\n      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.povmChannel E) X m •\n        QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E m",
+    "statement_sha256": "33556920750c37fa5264a6ba814b68d67b98b4c2bc13abf80c023c826e4b4f1d"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp_id": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem weightedFrameOp_id : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E)\n      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) =\n    QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem weightedFrameOp_id : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E)\n      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) =\n    QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d",
+    "statement_sha256": "4f405dabad38c1390bdff534f67371d2fe3cfbf55f29f4ee14100daa011523a2"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp_injective_iff_ic": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "**Eq. (4) Informational Completeness Equivalence**: `M` is injective (hence invertible on the\nfinite-dimensional space of Hermitian operators) if and only if `F` is informationally complete.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem weightedFrameOp_injective_iff_ic : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d),\n  Function.Injective ⇑(QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) ↔\n    QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E",
+    "statement_sha256": "823d08d6467376efc0c56547d4ecd1f594d06d7691f814dcef62f29679c27c27"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp_inner_self": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem weightedFrameOp_inner_self : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (X : HermitianMat (Fin d) ℂ),\n  inner ℝ X ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) X) =\n    ∑ m,\n      (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m).trace *\n        inner ℝ (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E m) X ^ 2",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem weightedFrameOp_inner_self : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (X : HermitianMat (Fin d) ℂ),\n  inner ℝ X ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) X) =\n    ∑ m,\n      (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m).trace *\n        inner ℝ (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E m) X ^ 2",
+    "statement_sha256": "732f7692410c0d2077fd6e53ae20dccb8e89722f9a44be0e510b3853c576a2b8"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp_inv_left": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem weightedFrameOp_inv_left : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n  (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC)\n      ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) X) =\n    X",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem weightedFrameOp_inv_left : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n  (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC)\n      ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) X) =\n    X",
+    "statement_sha256": "e11000a7f395fa1ff9f7eaf7df35daab43c5b20baa624ab282d39c388ecd61ee"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp_inv_right": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem weightedFrameOp_inv_right : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n  (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E)\n      ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC) X) =\n    X",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem weightedFrameOp_inv_right : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n  (X : HermitianMat (Fin d) ℂ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E)\n      ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC) X) =\n    X",
+    "statement_sha256": "081310282f57452decb410b57f971426e1da552a384d475c446d6b2805650c6a"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp_psd": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem weightedFrameOp_psd : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (X : HermitianMat (Fin d) ℂ),\n  0 ≤ inner ℝ X ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) X)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem weightedFrameOp_psd : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (X : HermitianMat (Fin d) ℂ),\n  0 ≤ inner ℝ X ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) X)",
+    "statement_sha256": "232564b09a9b7e5e13c4f516766ae1552ba8e840cad26d9f371f02953add7372"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp_selfAdjoint": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/FrameInverseAndSymmetry.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry",
+    "note": "theorem weightedFrameOp_selfAdjoint : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (X Y : HermitianMat (Fin d) ℂ),\n  inner ℝ ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) X) Y =\n    inner ℝ X ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) Y)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem weightedFrameOp_selfAdjoint : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d) (X Y : HermitianMat (Fin d) ℂ),\n  inner ℝ ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) X) Y =\n    inner ℝ X ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameOp E) Y)",
+    "statement_sha256": "1fea64bb264604eb59bef6a95abf8cceb330e80d46ebf93bb37e444cfbf6822b"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockPOVM.dual_reconstruct": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "theorem dual_reconstruct : ∀ {J α : Type} [inst : Fintype J] [inst_1 : Fintype α] [inst_2 : DecidableEq α]\n  (self : QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockPOVM J α) (O : Matrix α α ℂ),\n  O.IsHermitian → ∑ m, ↑(O * self.shadow m).trace.re • self.effect m = O",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem dual_reconstruct : ∀ {J α : Type} [inst : Fintype J] [inst_1 : Fintype α] [inst_2 : DecidableEq α]\n  (self : QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockPOVM J α) (O : Matrix α α ℂ),\n  O.IsHermitian → ∑ m, ↑(O * self.shadow m).trace.re • self.effect m = O",
+    "statement_sha256": "ea16c070afea68af06ae952200417c2af6aee190a66a666c1db4b60d9915a9d6"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockPOVM.effect_psd": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "theorem effect_psd : ∀ {J α : Type} [inst : Fintype J] [inst_1 : Fintype α] [inst_2 : DecidableEq α]\n  (self : QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockPOVM J α) (m : J),\n  (self.effect m).PosSemidef",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem effect_psd : ∀ {J α : Type} [inst : Fintype J] [inst_1 : Fintype α] [inst_2 : DecidableEq α]\n  (self : QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockPOVM J α) (m : J),\n  (self.effect m).PosSemidef",
+    "statement_sha256": "efd566fbd1dc3b64c4508f72b834b859fe79d130b3bd8adc4f7696cc59d0d6f9"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockPOVM.effect_sum": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "theorem effect_sum : ∀ {J α : Type} [inst : Fintype J] [inst_1 : Fintype α] [inst_2 : DecidableEq α]\n  (self : QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockPOVM J α), ∑ m, self.effect m = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem effect_sum : ∀ {J α : Type} [inst : Fintype J] [inst_1 : Fintype α] [inst_2 : DecidableEq α]\n  (self : QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockPOVM J α), ∑ m, self.effect m = 1",
+    "statement_sha256": "8ccdb6601bf43648f54d43d715a93357abe272a2c5b7b20a4cd6a503dbee69b1"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockPOVM.shadow_herm": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "theorem shadow_herm : ∀ {J α : Type} [inst : Fintype J] [inst_1 : Fintype α] [inst_2 : DecidableEq α]\n  (self : QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockPOVM J α) (m : J),\n  (self.shadow m).IsHermitian",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem shadow_herm : ∀ {J α : Type} [inst : Fintype J] [inst_1 : Fintype α] [inst_2 : DecidableEq α]\n  (self : QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockPOVM J α) (m : J),\n  (self.shadow m).IsHermitian",
+    "statement_sha256": "ad347ff60e480985955df932c5e193348da8c21e7cde6abcea6a52051e5ee801"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.analog_shadow_sample_complexity_and_resource_ledger": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "**Sample-Complexity & Classical Post-Processing Resource Ledger (`c006`)**:\n1. **Global matched 3-design**: ONE shared stream of `medianShotBudget |Z| (3 * B) ε δ` shots\n   (independent of system dimension `d_S`) simultaneously estimates all `|Z|` traceless observables\n   with `‖O_z‖² ≤ B` to additive error `ε` with total failure probability `≤ δ`.\n2. **Local product-3-design (`k`-local on `|T|` blocks)**: For any product of weighted 3-designs\n   `F : Block3DesignFamily ds`, the single-shot variance is bounded by `(3^{|T|} ∏ d_j) opNorm²`\n   (or `(2 + √2)^{|T|} opNorm²` for qubit blocks, `6^{|T|} opNorm²` for qutrit blocks), completely\n   independent of any surrounding total system size `N_S ≥ |T|`.\n3. **Classical post-processing separation**:\n   - Exact general-POVM classical frame construction scales exponentially as `2^{N_S + N_A} → ∞`;\n   - Constant-block-size classical inversion costs `O(2^b)` per block while `2^b / 2^{N_S} → 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem analog_shadow_sample_complexity_and_resource_ledger : ∀ {J Z : Type} [inst : Fintype J] [inst_1 : DecidableEq J] [inst_2 : Fintype Z] [DecidableEq Z] [Nonempty Z] {d : ℕ},\n  1 ≤ d →\n    ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n      (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R →\n        ∀ (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n          {ρ : Qatlib.Foundations.PureStateMath.Operator d} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n          (Os : Z → HermitianMat (Fin d) ℂ),\n          (∀ (z : Z), (Os z).trace = 0) →\n            ∀ {B ε δ : ℝ},\n              (∀ (z : Z), ‖Os z‖ ^ 2 ≤ B) →\n                0 < ε →\n                  0 < δ →\n                    ∀ (NA b : ℕ),\n                      have m := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianBlockSize (3 * B) ε;\n                      have r := Qatlib.Papers.ShadowTomog26.EnergyEstimate.medianHalfWidth (Fintype.card Z) δ;\n                      ∑ record with\n                            ∃ z,\n                              ε <\n                                |Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotMedian\n                                      (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec\n                                        E hIC (Os z))\n                                      r m record -\n                                    inner ℝ (Os z)\n                                      (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ\n                                        hρ)|,\n                            (Qatlib.Papers.ShadowTomog26.EnergyEstimate.sharedShotLaw\n                                  (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ)\n                                  r m).prob\n                              record ≤\n                          δ ∧\n                        Filter.Tendsto (fun NS => 2 ^ (NS + NA)) Filter.atTop Filter.atTop ∧\n                          Filter.Tendsto (fun NS => 2 ^ b / 2 ^ NS) Filter.atTop (nhds 0)",
+    "statement_sha256": "74e50016ed8f3c15ab3be0d1c7b9bf9ed86822b731fdace692cb603751f39583"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.blockPOVM_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "Exact unbiasedness of any `BlockPOVM` on any state `ρ` and Hermitian `O`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem blockPOVM_unbiased : ∀ {J α : Type} [inst : Fintype J] [inst_1 : Fintype α] [inst_2 : DecidableEq α]\n  (P : QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockPOVM J α) (ρ O : Matrix α α ℂ),\n  O.IsHermitian → ∑ m, (P.effect m * ρ).trace.re * (O * P.shadow m).trace.re = (O * ρ).trace.re",
+    "statement_sha256": "4228c71110149c83c23a75ed2b2baff41528a0b2858c117f40524f6208ab9b51"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.blockProduct3Design_variance_bounds": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "**Repaired Theorem 2 (SM Eqs. (S42)–(S49))**:\nFor ANY finite list of local blocks `ds` (support size `|T| = ds.length`), ANY product of\nblockwise weighted 3-designs `F : Block3DesignFamily ds`, ANY (possibly entangled!) density state\n`ρ` on `BlockSpace ds`, and ANY Hermitian observable `O` with spectral norm `‖O‖_∞ ≤ opNormO`:\n1. **General blocks (`d_j ≥ 1`)**:\n   `Var(Ô) ≤ S_2(ρ, O) ≤ 3^{|T|} Tr(O²) ≤ (∏_{j ∈ T} (3 d_j)) opNormO²`\n   (and for `M` shots, divide by `M`);\n2. **Qubit blocks (`∀ d ∈ ds, d = 2`)**:\n   `Var(Ô) ≤ S_2(ρ, O) ≤ (1 + √2 / 2)^{|T|} Tr(O²) ≤ (2 + √2)^{|T|} opNormO² < 3.415^{|T|} opNormO² < 3.747^{|T|} opNormO² < 4^{|T|} opNormO²`;\n3. **Qutrit blocks (`∀ d ∈ ds, d = 3`)**:\n   `Var(Ô) ≤ S_2(ρ, O) ≤ 2^{|T|} Tr(O²) ≤ 6^{|T|} opNormO²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c006"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem blockProduct3Design_variance_bounds : ∀ {ds : List ℕ} (F : QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.Block3DesignFamily ds)\n  (ρ O :\n    Matrix (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockSpace ds)\n      (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockSpace ds) ℂ),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      ∀ (hO_herm : O.IsHermitian) {opNormO : ℝ},\n        0 ≤ opNormO →\n          (∀ (k : QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockSpace ds),\n              |hO_herm.eigenvalues k| ≤ opNormO) →\n            have raw :=\n              QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.blockRawSecondMoment F.toBlockPOVM ρ\n                O;\n            have var := raw - (O * ρ).trace.re ^ 2;\n            var ≤ raw ∧\n              raw ≤ 3 ^ ds.length * (O * O).trace.re ∧\n                raw ≤\n                    3 ^ ds.length *\n                        ↑(QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.blockDimProd ds) *\n                      opNormO ^ 2 ∧\n                  ((∀ d ∈ ds, d = 2) →\n                      raw ≤ (1 + √2 / 2) ^ ds.length * (O * O).trace.re ∧\n                        raw ≤ (2 + √2) ^ ds.length * opNormO ^ 2 ∧\n                          raw ≤ 3.415 ^ ds.length * opNormO ^ 2 ∧\n                            raw ≤ 3.747 ^ ds.length * opNormO ^ 2 ∧ raw ≤ 4 ^ ds.length * opNormO ^ 2) ∧\n                    ((∀ d ∈ ds, d = 3) → raw ≤ 2 ^ ds.length * (O * O).trace.re ∧ raw ≤ 6 ^ ds.length * opNormO ^ 2)",
+    "statement_sha256": "57d62c8b543a47bd005402e5d28af7270710cc53fffd8f41e631a17909577874"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.card_blockSpace": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "theorem card_blockSpace : ∀ (ds : List ℕ),\n  Fintype.card (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockSpace ds) =\n    QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.blockDimProd ds",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem card_blockSpace : ∀ (ds : List ℕ),\n  Fintype.card (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockSpace ds) =\n    QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.blockDimProd ds",
+    "statement_sha256": "eaf5ddcfc91a551026707f98b5540881c8fea074a7d2054ca577774317c376ff"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.card_injTuples": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "theorem card_injTuples : ∀ (M ℓ : ℕ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.injTuples M ℓ).card = M.descFactorial ℓ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem card_injTuples : ∀ (M ℓ : ℕ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.injTuples M ℓ).card = M.descFactorial ℓ",
+    "statement_sha256": "87f29ad4f07f8a991539005001ada00625aa63ee1751ce2e97f97a8a959f1f5f"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.erratum_e002_eq6_uncentered_identity_refutation": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "**Confirmed Erratum `e002` (Part 1 — Main Text Eq. (6) uncentered identity)**:\nFor EVERY `d ≥ 1`, EVERY IC-POVM `E`, EVERY density operator `ρ`, EVERY shot count `M ≥ 1`,\nand `O = I`, the true `M`-shot variance is `0`, whereas the printed Eq. (6) expression\n`(1 / M) · rawSecondMoment` equals `1 / M ≠ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem erratum_e002_eq6_uncentered_identity_refutation : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n      (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n      {ρ : Qatlib.Foundations.PureStateMath.Operator d} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n      {M : ℕ},\n      1 ≤ M →\n        1 / ↑M *\n              (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).variance\n                (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC\n                  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d)) =\n            0 ∧\n          1 / ↑M *\n                QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.rawSecondMoment E hIC\n                  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ)\n                  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d) =\n              1 / ↑M ∧\n            1 / ↑M *\n                (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).variance\n                  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC\n                    (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d)) ≠\n              1 / ↑M *\n                QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.rawSecondMoment E hIC\n                  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ)\n                  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.idHerm d)",
+    "statement_sha256": "0a4c99acb5637087e9f15062029932ac40d444f5e5617f72e8adfb151d825791"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.erratum_e002_eqS40_traceless_equality_refutation": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "**Confirmed Erratum `e002` (Part 2 — SM Eq. (S40) traceless `=` without `- ⟨O⟩²`)**:\nFor the qubit 3-design `qubitMUBPOVM`, traceless observable `O = Z`, and `ρ = |0⟩⟨0|`:\n- True single-shot variance equals `2` (for `M` shots: `2 / M`);\n- Printed SM Eq. (S40) RHS `((d+1)/(d+2)) (Tr(O²) + 2 Tr(ρ O²))` equals `3 ≠ 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem erratum_e002_eqS40_traceless_equality_refutation : ∃ (hIC :\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete\n    QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM),\n  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ.trace = 0 ∧\n    (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw\n              QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM\n              QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ket0Proj\n              QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ket0Proj_isDensity).variance\n          (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec\n            QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM hIC\n            QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ) =\n        2 ∧\n      (2 + 1) / (2 + 2) *\n            (‖QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ‖ ^ 2 +\n              2 *\n                (↑QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ *\n                        ↑QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ *\n                      QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ket0Proj).trace.re) =\n          3 ∧\n        (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw\n                QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM\n                QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ket0Proj\n                QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ket0Proj_isDensity).variance\n            (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec\n              QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM hIC\n              QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ) ≠\n          (2 + 1) / (2 + 2) *\n            (‖QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ‖ ^ 2 +\n              2 *\n                (↑QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ *\n                        ↑QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ *\n                      QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ket0Proj).trace.re)",
+    "statement_sha256": "33afe57c4a1d9a23144def46a1c97db3f8eb12f16ed8607bc4d2906322b93efa"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.erratum_e002_eqS43_S53_missing_dim_factor_refutation": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "**Confirmed Erratum `e002` (Part 3 — Missing factor `d_S` in SM Eqs. (S43)–(S45) & Eq. (S53))**:\nFor `qubitMUBPOVM` (`d_S = 2`), traceless `O = Z`, and `ρ = |+⟩⟨+|` (where `⟨Z⟩ = 0` so centering\nvanishes identically!):\n- True single-shot variance equals `3`;\n- Printed SM Eqs. (S43)–(S45) and Eq. (S53) (`ℓ = 1`) expression\n  `Re Tr[(ρ ⊗ M⁻¹[O] ⊗ M⁻¹[O]) E^{(3)}]` (omitting the factor `d_S = 2`) equals `3 / 2 ≠ 3`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem erratum_e002_eqS43_S53_missing_dim_factor_refutation : ∃ (hIC :\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete\n    QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM),\n  inner ℝ QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ\n        (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm\n          QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusProj\n          QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusProj_isDensity) =\n      0 ∧\n    (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw\n              QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM\n              QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusProj\n              QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusProj_isDensity).variance\n          (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec\n            QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM hIC\n            QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ) =\n        3 ∧\n      (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.kron3\n                  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusProj\n                  ↑((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv\n                        QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM hIC)\n                      QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ)\n                  ↑((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv\n                        QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM hIC)\n                      QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ) *\n                QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.thirdTomographicMoment\n                  QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM).trace.re =\n          3 / 2 ∧\n        (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw\n                QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM\n                QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusProj\n                QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusProj_isDensity).variance\n            (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec\n              QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM hIC\n              QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ) ≠\n          (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.kron3\n                  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusProj\n                  ↑((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv\n                        QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM hIC)\n                      QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ)\n                  ↑((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv\n                        QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM hIC)\n                      QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliZ) *\n                QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.thirdTomographicMoment\n                  QatlibClassicalShadows.Papers.GenFrameShad23.CovariantShadowsAndSamples.qubitMUBPOVM).trace.re",
+    "statement_sha256": "a8586a8e6a4f4634a9279c885c2cd6bd8f3933081de1ccf8c295ea25d3def236"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.erratum_e003_bias_bound_p4_refutation": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "**Confirmed Erratum `e003` (Main Text p. 4 systematic bias bound missing factor `d_S`)**:\nFor the realizable 1-ancilla-qubit unitary `zxAncillaUnitary ∈ U(4)` (`d_S = 2, d_A = 2`, `seed = 0`),\nwith `E_ZX = ancillaFinitePOVM (by omega) zxAncillaUnitary 0`, `ρ = |+i⟩⟨+i|`, and `O = Y`\n(`‖Y‖_∞ = 1`):\n1. Exact trace distance `Δ^{(2)} = (1 / 2) ‖E^{(2)} - E^{(2)}_Haar‖_1 = 1 / 6`;\n2. Actual bias `|𝔼_m[w_Haar(m)] - Tr(Y ρ)| = |0 - 1| = 1`;\n3. Printed Main Text p. 4 upper bound `(d_S + 1) Δ^{(2)} ‖Y‖_∞ = 3 · (1/6) · 1 = 1 / 2 < 1` fails\n   by factor `2 = d_S`, while our repaired bound `2 d_S (d_S + 1) Δ^{(2)} ‖Y‖_∞ = 2 ≥ 1` holds!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem erratum_e003_bias_bound_p4_refutation : have E :=\n  QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.ancillaFinitePOVM\n    QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.erratum_e003_bias_bound_p4_refutation._proof_1\n    QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.zxAncillaUnitary 0;\n(∀ (k : Fin 2), |⋯.eigenvalues k| ≤ 1) ∧\n  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.traceDist2 E = 1 / 6 ∧\n    |(Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E\n                  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusIProj\n                  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusIProj_isDensity).expect\n              (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.universal2DesignDualVec E\n                QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliY) -\n            inner ℝ QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliY\n              (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm\n                QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusIProj\n                QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusIProj_isDensity)| =\n        1 ∧\n      (2 + 1) * QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.traceDist2 E * 1 <\n        |(Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E\n                  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusIProj\n                  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusIProj_isDensity).expect\n              (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.universal2DesignDualVec E\n                QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliY) -\n            inner ℝ QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.pauliY\n              (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm\n                QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusIProj\n                QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusIProj_isDensity)|",
+    "statement_sha256": "9c72eb6f5c97dd13cf55f6a6a788a94cef54772b5c45a9e9df6a08799dba8c03"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.haarSecondMoment_isHermitian": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "theorem haarSecondMoment_isHermitian : ∀ (d : ℕ), (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.haarSecondMoment d).IsHermitian",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem haarSecondMoment_isHermitian : ∀ (d : ℕ), (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.haarSecondMoment d).IsHermitian",
+    "statement_sha256": "88b4fdc84e947886786efd04e5fd352b16cecc4bc94a225b030b6b23fbba510d"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.iidTapeLaw_expect_comp_inj": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "Marginalization lemma: under `iidTapeLaw p M`, for ANY injective `idx : Fin ℓ → Fin M`,\n`𝔼_{ω}[φ (ω ∘ idx)] = 𝔼_{τ ∼ p^{⊗ℓ}}[φ τ]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem iidTapeLaw_expect_comp_inj : ∀ {J : Type} [inst : Fintype J] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist J) {M ℓ : ℕ}\n  (idx : Fin ℓ → Fin M),\n  Function.Injective idx →\n    ∀ (φ : (Fin ℓ → J) → ℝ),\n      ((QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.iidTapeLaw p M).expect fun ω =>\n          φ (ω ∘ idx)) =\n        (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.iidTapeLaw p ℓ).expect φ",
+    "statement_sha256": "c7c2620bed11133ef99ecdff345cd53455849bfac04cda98aec9dbad5a985560"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ket0Proj_isDensity": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "theorem ket0Proj_isDensity : Qatlib.Foundations.PureStateMath.IsDensityOperator\n  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ket0Proj",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem ket0Proj_isDensity : Qatlib.Foundations.PureStateMath.IsDensityOperator\n  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ket0Proj",
+    "statement_sha256": "6ea1da53a7b615fa0d29c925920e558aefac4a9ddc68995d641e638f9e561f00"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusIProj_isDensity": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "theorem ketPlusIProj_isDensity : Qatlib.Foundations.PureStateMath.IsDensityOperator\n  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusIProj",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem ketPlusIProj_isDensity : Qatlib.Foundations.PureStateMath.IsDensityOperator\n  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusIProj",
+    "statement_sha256": "debcc9e5c7127a3b66418d948fe3b0145966610065182ac62ed5f33b2204dfbf"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusProj_isDensity": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "theorem ketPlusProj_isDensity : Qatlib.Foundations.PureStateMath.IsDensityOperator\n  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusProj",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem ketPlusProj_isDensity : Qatlib.Foundations.PureStateMath.IsDensityOperator\n  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.ketPlusProj",
+    "statement_sha256": "dcec5e18e49475d249fe377db7f2c98256dcff6d7bdfca082488585e517cc792"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.optimalShadowOp_eq_weightedDual_of_2design": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "Bridge between `optimalShadowOp E hIC` and `GenFrameShad23`'s canonical `weightedDual` for\nrank-1 weighted 2-designs.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem optimalShadowOp_eq_weightedDual_of_2design : ∀ {J : Type} [inst : Fintype J] {d : ℕ} (hd : 1 ≤ d)\n  {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n  (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E)\n  (h2 : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted2Design R)\n  (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E),\n  have htight := ⋯;\n  have hic := ⋯;\n  let p_can := fun i => (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E i).trace / ↑d;\n  have hp := ⋯;\n  ∀ (m : J),\n    QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalShadowOp E hIC m =\n      Qatlib.Papers.GenFrameShad23.MainResults.weightedDual p_can\n        (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E) hp hic m",
+    "statement_sha256": "d91c6ee3d85a06e3f1fb70dde9372d727279d6282022559a53fc946dfad4d568"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.productPOVM_second_moment_step": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "**One-Step Multi-Block Product-POVM Variance Contraction**:\nGiven a single-block weighted 3-design `(E1, R1)` on `Fin d1` with single-block constant `C1 ≥ 0`\n(i.e. `C1 = 3`, or `1 + √2/2` for `d1 = 2`, or `2` for `d1 = 3`) and ANY remaining `BlockPOVM` `P2`\non `β` obeying `blockRawSecondMoment P2 σ H ≤ K2 * (H * H).trace.re` for all density matrices `σ`\nand Hermitian `H` (`K2 ≥ 0`), the product `prodBlockPOVM (singleBlockPOVM hd1 R1 h2) P2` obeys\n`blockRawSecondMoment Pprod ρ O ≤ (C1 * K2) * (O * O).trace.re` for EVERY entangled density\nmatrix `ρ` and EVERY Hermitian observable `O` on `Fin d1 × β`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem productPOVM_second_moment_step : ∀ {J1 J2 β : Type} [inst : Fintype J1] [inst_1 : Fintype J2] [inst_2 : Fintype β] [inst_3 : DecidableEq β] {d1 : ℕ}\n  (hd1 : 1 ≤ d1) {E1 : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J1 d1}\n  (R1 : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E1)\n  (h3 : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R1)\n  (P2 : QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.BlockPOVM J2 β) {C1 K2 : ℝ},\n  0 ≤ C1 →\n    0 ≤ K2 →\n      (∀ (ρ1 : Qatlib.Foundations.PureStateMath.Operator d1)\n          (hρ1 : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ1)\n          (A : Qatlib.Foundations.PureStateMath.Operator d1),\n          ∑ m1,\n              inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E1 m1)\n                  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ1 hρ1) *\n                Complex.normSq\n                  (A *\n                      ↑((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d1)\n                          (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E1\n                            m1))).trace ≤\n            C1 * (Matrix.conjTranspose A * A).trace.re) →\n        (∀ (σ : Matrix β β ℂ),\n            σ.PosSemidef →\n              σ.trace = 1 →\n                ∀ (H : Matrix β β ℂ),\n                  H.IsHermitian →\n                    QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.blockRawSecondMoment P2 σ H ≤\n                      K2 * (H * H).trace.re) →\n          ∀ (ρ O : Matrix (Fin d1 × β) (Fin d1 × β) ℂ),\n            ρ.PosSemidef →\n              ρ.trace = 1 →\n                O.IsHermitian →\n                  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.blockRawSecondMoment\n                      (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.prodBlockPOVM\n                        (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.singleBlockPOVM hd1 R1 ⋯)\n                        P2)\n                      ρ O ≤\n                    C1 * K2 * (O * O).trace.re",
+    "statement_sha256": "6f17e5330f34ad61481356fd6cfd241aec7cf4110651b7c50fd7dc725e0ffaf2"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.rawSecondMoment_eq_dim_mul_thirdMoment": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "Exact identity connecting the raw second moment to `d_S · Re Tr[(ρ ⊗ M⁻¹[O] ⊗ M⁻¹[O]) E^{(3)}]`,\ndisplaying the dimension factor `d_S` omitted in SM Eqs. (S43)–(S45) and (S53).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem rawSecondMoment_eq_dim_mul_thirdMoment : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n      (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n      (ρ O : HermitianMat (Fin d) ℂ),\n      QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.rawSecondMoment E hIC ρ O =\n        ↑d *\n          (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.kron3 ↑ρ\n                  ↑((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC) O)\n                  ↑((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC) O) *\n                QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.thirdTomographicMoment E).trace.re",
+    "statement_sha256": "e707a30b8d6ec5c8cba094efb265637889a8d10af0c85b8b00ac8a5ee2eeeee7"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.repaired_bias_bound_universal_2design": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "**Repaired Systematic Bias Bound (Main Text p. 4, repairing `e003`)**:\nFor EVERY `FinitePOVM J d` (`1 ≤ d`), EVERY density operator `ρ`, and EVERY Hermitian `O` with\nspectral norm `|λ_k(O)| ≤ opNormO`, the exact bias of the universal 2-design estimator obeys\n`|𝔼_m[w_Haar(m)] - Tr[O ρ]| = d (d + 1) |Re Tr[(ρ ⊗ O)(E^{(2)} - E^{(2)}_Haar)]| ≤ 2 d (d + 1) Δ^{(2)} opNormO`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem repaired_bias_bound_universal_2design : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n      {ρ : Qatlib.Foundations.PureStateMath.Operator d} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n      (O : HermitianMat (Fin d) ℂ) {opNormO : ℝ},\n      0 ≤ opNormO →\n        (∀ (k : Fin d), |⋯.eigenvalues k| ≤ opNormO) →\n          |(Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).expect\n                    (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.universal2DesignDualVec E\n                      O) -\n                  inner ℝ O (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ)| =\n              ↑d * (↑d + 1) *\n                |(Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ρ ↑O *\n                        ↑(QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.secondTomographicMomentDiff\n                            E)).trace.re| ∧\n            |(Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).expect\n                    (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.universal2DesignDualVec E\n                      O) -\n                  inner ℝ O (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ)| ≤\n              2 * ↑d * (↑d + 1) * QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.traceDist2 E *\n                opNormO",
+    "statement_sha256": "ff67ba12d29b7870313aecd379eaed8fdaff7bce2fe517335ef4cbefb434bb6b"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.repaired_eq6_exact_variance_and_eqS40_3design": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "**Repaired Eq. (6) & SM Eq. (S40)**:\n1. For EVERY IC-POVM `E`, density state `ρ`, and observable `O`, the exact single-shot variance\n   equals `d_S · Re Tr[(ρ ⊗ M⁻¹[O] ⊗ M⁻¹[O]) E^{(3)}] - ⟪O, ρ⟫²`, and the `M`-shot sample mean\n   has variance `(1 / M)` times this centered quantity.\n2. Whenever `(E, R)` is a weighted complex projective 3-design, the exact variance matches the\n   global Clifford 3-design formula (Eq. (S40) minus `⟪O, ρ⟫²`), and for traceless `O` obeys the\n   dimension-independent bound `Var ≤ Tr(O²) + 2 λ_max(O²) ≤ 3 Tr(O²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c006"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem repaired_eq6_exact_variance_and_eqS40_3design : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n      (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n      {ρ : Qatlib.Foundations.PureStateMath.Operator d} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n      (O : HermitianMat (Fin d) ℂ),\n      (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).variance\n            (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC O) =\n          QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.exactEstimatorVariance E hIC\n            (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) O ∧\n        ∀ (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n          QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R →\n            (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).variance\n                  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC O) =\n                -(O.trace ^ 2 +\n                          2 * O.trace *\n                            inner ℝ O\n                              (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ)) /\n                      (↑d + 2) +\n                    (↑d + 1) / (↑d + 2) * (‖O‖ ^ 2 + 2 * (↑O * ↑O * ρ).trace.re) -\n                  inner ℝ O (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) ^ 2 ∧\n              (O.trace = 0 →\n                (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).variance\n                    (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC O) ≤\n                  3 * ‖O‖ ^ 2)",
+    "statement_sha256": "993af21324bceaa37c5c2f36baf199289904f77df25a60be31dc1d674d190d24"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.secondTomographicMoment_isHermitian": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "theorem secondTomographicMoment_isHermitian : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.secondTomographicMoment E).IsHermitian",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem secondTomographicMoment_isHermitian : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.secondTomographicMoment E).IsHermitian",
+    "statement_sha256": "8b9ebaf3f806983a48d1d331ab2bd4f69806a99c6cdbb30de88fe4d09848e24a"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.smEqS47Matrix_frobenius_sq_at_qubit": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "theorem smEqS47Matrix_frobenius_sq_at_qubit : ∑ i, ∑ j, QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.smEqS47Matrix 2 i j ^ 2 = 41 / 24",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem smEqS47Matrix_frobenius_sq_at_qubit : ∑ i, ∑ j, QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.smEqS47Matrix 2 i j ^ 2 = 41 / 24",
+    "statement_sha256": "5134e30bf0ad1a0e2160615a1918e0bbff815f5b58cda4e497da751cbcb4d0fb"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.symScore_perm_inv": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "theorem symScore_perm_inv : ∀ {J : Type} (ℓ : ℕ) (φ : (Fin ℓ → J) → ℝ) (σ : Equiv.Perm (Fin ℓ)) (τ : Fin ℓ → J),\n  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.symScore ℓ φ (τ ∘ ⇑σ) =\n    QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.symScore ℓ φ τ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem symScore_perm_inv : ∀ {J : Type} (ℓ : ℕ) (φ : (Fin ℓ → J) → ℝ) (σ : Equiv.Perm (Fin ℓ)) (τ : Fin ℓ → J),\n  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.symScore ℓ φ (τ ∘ ⇑σ) =\n    QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.symScore ℓ φ τ",
+    "statement_sha256": "22a0a8991cc0576e5241dc73570c28e829d9263608ac1e4e873a18a3f59320f8"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.traceNormHerm_eq_of_unitary_diag": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "**Unitary Diagonalization Invariance of Trace Norm**: If `W` is ANY unitary matrix such that\n`Wᴴ * M * W = diag(d)`, then `traceNormHerm M = ∑_i |d_i|`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem traceNormHerm_eq_of_unitary_diag : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (M : HermitianMat α ℂ) (W : ↥𝐔[α]) (d : α → ℝ),\n  ((↑W).conjTranspose * ↑M * ↑W = Matrix.diagonal fun i => ↑(d i)) →\n    QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.traceNormHerm M = ∑ i, |d i|",
+    "statement_sha256": "df7c6c6c1526c2f86f69ac911cdb5af7a9cf226f4348e4c57b3ebda47f7f2903"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.trace_cyclicShiftOp_eq_trace_pow": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "theorem trace_cyclicShiftOp_eq_trace_pow : ∀ {d : ℕ} (ρ : Qatlib.Foundations.PureStateMath.Operator d) (ℓ : ℕ) (hℓ : 0 < ℓ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.cyclicShiftOp ℓ hℓ *\n        QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.multiCopyState ρ ℓ).trace =\n    Matrix.trace (ρ ^ ℓ)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem trace_cyclicShiftOp_eq_trace_pow : ∀ {d : ℕ} (ρ : Qatlib.Foundations.PureStateMath.Operator d) (ℓ : ℕ) (hℓ : 0 < ℓ),\n  (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.cyclicShiftOp ℓ hℓ *\n        QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.multiCopyState ρ ℓ).trace =\n    Matrix.trace (ρ ^ ℓ)",
+    "statement_sha256": "0f395206837663f585599fdc06cffcd04519722f16e373fd21a0c8a9831df7ba"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.uStat_eqS53_leading_variance_repaired": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "**Repaired SM Eq. (S53) Leading Variance Identity**:\nGiven an IC-POVM `E`, density operator `ρ`, symmetric `ℓ`-copy score `φ(τ) = Re Tr[Oℓ (⨂_a ρ̂_{τ a})]`,\nand the 1-copy contracted Hermitian operator `O_1` satisfying\n`∀ m, hoeffdingProj1 p ℓ hℓ φ m = optimalDualVec E hIC O_1 m`\n(i.e. `O_1 = Tr_{2..ℓ}[O^{(ℓ)}_sym (I ⊗ ρ^{⊗(ℓ-1)})]`), the Hoeffding leading variance obeys\n`σ_1² = d_S · Re Tr[(ρ ⊗ M⁻¹[O_1] ⊗ M⁻¹[O_1]) E^{(3)}] - ⟪O_1, ρ⟫²`,\nrestoring BOTH the `d_S` factor and the `- ⟨O^{(ℓ)} ρ^{⊗ℓ}⟩²` centering term omitted in Eq. (S53).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem uStat_eqS53_leading_variance_repaired : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n      (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n      {ρ : Qatlib.Foundations.PureStateMath.Operator d} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n      {ℓ : ℕ} (hℓ : 0 < ℓ) (φ : (Fin ℓ → J) → ℝ) (O1 : HermitianMat (Fin d) ℂ),\n      (∀ (m : J),\n          QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.hoeffdingProj1\n              (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ) ℓ hℓ φ m =\n            QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.optimalDualVec E hIC O1 m) →\n        (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ).variance\n            (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.hoeffdingProj1\n              (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ) ℓ hℓ φ) =\n          ↑d *\n              (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.kron3 ρ\n                      ↑((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC)\n                          O1)\n                      ↑((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.weightedFrameInv E hIC)\n                          O1) *\n                    QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.thirdTomographicMoment\n                      E).trace.re -\n            inner ℝ O1 (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) ^ 2",
+    "statement_sha256": "cc015e1dc14e915d24c0c8fc074c938e43f1e21d90620b78539b91c2f1ad7ade"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.uStat_hoeffding_variance_and_eqS53_repaired": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "**SM Eqs. (S52)–(S53) Finite-`M` Hoeffding Variance Decomposition, Asymptotic Limit, and Repaired\nEq. (S53) Leading Variance**:\n1. For EVERY symmetric `φ`, `1 ≤ ℓ`, and `M ≥ 2 ℓ`:\n   `|Var(uStat M ℓ φ) - (ℓ² (M - ℓ)_{ℓ - 1} / (M)_ℓ) * σ_1²| ≤ (ℓ⁴ * 2^ℓ / M²) * σ_ℓ²`,\n   where `σ_1² = Var_{m ∼ p}(hoeffdingProj1 p ℓ hℓ φ m)` and `σ_ℓ² = Var_{τ ∼ p^{⊗ℓ}}(φ τ)`.\n2. **Exact Eq. (S52) Asymptotic Limit**:\n   `Filter.Tendsto (fun M => (M : ℝ) * (iidTapeLaw p M).variance (uStat M ℓ φ)) Filter.atTop (nhds (ℓ² * σ_1²))`.\n3. **Repaired Eq. (S53) Leading Variance Identity**:\n   When `φ(τ) = Re Tr[O^{(ℓ)} (⨂_a ρ̂_{τ a})]` is symmetric and `O_1 = Tr_{2..ℓ}[O^{(ℓ)} (I ⊗ ρ^{⊗(ℓ-1)})]`\n   is Hermitian, `hoeffdingProj1 p ℓ hℓ φ m = optimalDualVec E hIC O_1 m` and therefore\n   `σ_1² = d_S · Re Tr[(ρ ⊗ M⁻¹[O_1] ⊗ M⁻¹[O_1]) E^{(3)}] - (Re Tr[O^{(ℓ)} ρ^{⊗ℓ}])²`\n   (restoring both the `d_S` factor and the `- ⟨O^{(ℓ)} ρ^{⊗ℓ}⟩²` centering term!).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem uStat_hoeffding_variance_and_eqS53_repaired : ∀ {J : Type} [inst : Fintype J] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist J) {ℓ : ℕ} (hℓ : 0 < ℓ)\n  (φ : (Fin ℓ → J) → ℝ),\n  (∀ (σ : Equiv.Perm (Fin ℓ)) (τ : Fin ℓ → J), φ (τ ∘ ⇑σ) = φ τ) →\n    have σ1sq :=\n      p.variance (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.hoeffdingProj1 p ℓ hℓ φ);\n    have σℓsq := (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.iidTapeLaw p ℓ).variance φ;\n    (∀ (M : ℕ),\n        2 * ℓ ≤ M →\n          |(QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.iidTapeLaw p M).variance\n                  (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.uStat M ℓ φ) -\n                ↑ℓ ^ 2 * ↑((M - ℓ).descFactorial (ℓ - 1)) / ↑(M.descFactorial ℓ) * σ1sq| ≤\n            ↑ℓ ^ 4 * 2 ^ ℓ / ↑M ^ 2 * σℓsq) ∧\n      Filter.Tendsto\n        (fun M =>\n          ↑M *\n            (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.iidTapeLaw p M).variance\n              (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.uStat M ℓ φ))\n        Filter.atTop (nhds (↑ℓ ^ 2 * σ1sq))",
+    "statement_sha256": "4b81008fe525e895b5503f72bdeb39474af77c5b0593935f2b1a3f38a8bedc0d"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.uStat_nonlinear_unbiased": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "**SM Eq. (S50) Exact Unbiasedness of Nonlinear `ℓ`-Copy U-Statistics**:\nFor EVERY IC-POVM `E`, density operator `ρ`, `1 ≤ ℓ ≤ M`, and `ℓ`-copy operator `Oℓ`, the\ndistinct-index U-statistic of `φ(τ) = Re Tr[Oℓ (⨂_a ρ̂_{τ a})]` is strictly unbiased for\n`Re Tr[Oℓ ρ^{⊗ℓ}]`, and specializes to `Re Tr[ρ^ℓ]` for `Oℓ = cyclicShiftOp ℓ` (purity at `ℓ = 2`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem uStat_nonlinear_unbiased : ∀ {J : Type} [inst : Fintype J] {d : ℕ}\n  (E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d)\n  (hIC : QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.IsInfoComplete E)\n  {ρ : Qatlib.Foundations.PureStateMath.Operator d} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  {M ℓ : ℕ},\n  ℓ ≤ M →\n    ∀ (Oℓ : Matrix (Fin ℓ → Fin d) (Fin ℓ → Fin d) ℂ),\n      have p := Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw E ρ hρ;\n      have φ := fun τ =>\n        (Oℓ *\n              QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.multiCopyShadowOp E hIC ℓ\n                τ).trace.re;\n      (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.iidTapeLaw p M).expect\n          (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.uStat M ℓ φ) =\n        (Oℓ * QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.multiCopyState ρ ℓ).trace.re",
+    "statement_sha256": "6fb038e44fe79bb67dc18331411ab6a5059fb392a09026d06875d8bf7627cced"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.uStat_symScore_eq": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "**Eq. (S51) Pointwise Symmetrization Invariance**: Replacing `φ` by `symScore ℓ φ` leaves the\nU-statistic strictly unchanged on EVERY sample `ω`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem uStat_symScore_eq : ∀ {J : Type} (M ℓ : ℕ) (φ : (Fin ℓ → J) → ℝ) (ω : Fin M → J),\n  QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.uStat M ℓ\n      (QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.symScore ℓ φ) ω =\n    QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.uStat M ℓ φ ω",
+    "statement_sha256": "a703e4ae17f29ff50f4228165d2b515333666db589001bbc16d1a05fd4d2d512"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.weighted3Design_allHermitian_second_moment_le": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "**Single-Block ALL-Hermitian Second-Moment Bounds (arbitrary trace!)**:\nFor ANY weighted complex projective 3-design `(E, R)` on `Fin d` (`1 ≤ d`), ANY density matrix `ρ`,\nand ANY Hermitian matrix `H` (NOT necessarily traceless!):\n1. General `d ≥ 1`: `S_2(ρ, H) ≤ 3 ‖H‖²`;\n2. Qubit `d = 2`: `S_2(ρ, H) ≤ (1 + √2 / 2) ‖H‖²`;\n3. Qutrit `d = 3`: `S_2(ρ, H) ≤ 2 ‖H‖²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c006"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem weighted3Design_allHermitian_second_moment_le : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n      (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R →\n        ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator d} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n          (H : HermitianMat (Fin d) ℂ),\n          have S2 :=\n            ∑ m,\n              inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m)\n                  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) *\n                inner ℝ ((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d) H)\n                    (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E m) ^\n                  2;\n          S2 ≤ 3 * ‖H‖ ^ 2 ∧ (d = 2 → S2 ≤ (1 + √2 / 2) * ‖H‖ ^ 2) ∧ (d = 3 → S2 ≤ 2 * ‖H‖ ^ 2)",
+    "statement_sha256": "7bf60296cee220b62329587aaec104ee9c80cb7d83db7fbd6562265727da0bf8"
+  },
+  "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats.weighted3Design_complex_second_moment_le": {
+    "file": "QatlibClassicalShadows/Papers/AnalogShadows23/VarianceBlocksAndUStats.lean",
+    "module": "QatlibClassicalShadows.Papers.AnalogShadows23.VarianceBlocksAndUStats",
+    "note": "Complex-matrix extension of the single-block weighted 3-design second-moment bound:\nsplitting any complex matrix `A = H_1 + i H_2` gives `∑_m Tr[F_m ρ] |Tr[A M⁻¹(F̃_m)]|² ≤ C · ‖A‖_HS²`\nwith `C = 3` (general `d ≥ 1`), `C = 1 + √2 / 2` (`d = 2`), and `C = 2` (`d = 3`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AnalogShadows23"
+      }
+    ],
+    "statement": "theorem weighted3Design_complex_second_moment_le : ∀ {J : Type} [inst : Fintype J] {d : ℕ},\n  1 ≤ d →\n    ∀ {E : Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM J d}\n      (R : QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.RankOneDecomp E),\n      QatlibClassicalShadows.Papers.GenFrameShad23.TightFramesAndBounds.IsWeighted3Design R →\n        ∀ {ρ : Qatlib.Foundations.PureStateMath.Operator d} (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n          (A : Qatlib.Foundations.PureStateMath.Operator d),\n          have S2C :=\n            ∑ m,\n              inner ℝ (Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.effectVector E m)\n                  (QatlibClassicalShadows.Papers.GenFrameShad23.FrameOperatorsAndDuals.densityHerm ρ hρ) *\n                Complex.normSq\n                  (A *\n                      ↑((QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.twoDesignFrameInv d)\n                          (QatlibClassicalShadows.Papers.AnalogShadows23.FrameInverseAndSymmetry.normEffect E\n                            m))).trace;\n          have hsA := (Matrix.conjTranspose A * A).trace.re;\n          S2C ≤ 3 * hsA ∧ (d = 2 → S2C ≤ (1 + √2 / 2) * hsA) ∧ (d = 3 → S2C ≤ 2 * hsA)",
+    "statement_sha256": "f19ac6adf2e47415d1ebfcda1f871d6c164e2972e62250139377097966a25bd4"
+  },
   "QatlibClassicalShadows.Papers.BrickShad23.ComparisonThresholds.chainMatrix_trace_eq_openRunProduct_rotate": {
     "file": "QatlibClassicalShadows/Papers/BrickShad23/ComparisonThresholds.lean",
     "module": "QatlibClassicalShadows.Papers.BrickShad23.ComparisonThresholds",
