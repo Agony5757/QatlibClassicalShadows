@@ -356,7 +356,10 @@ public import QatlibClassicalShadows.Papers.SymAdjShadow24.SymmetryRatio
 public import QatlibClassicalShadows.Papers.TNShadow23.SourceStatements
 public import QatlibClassicalShadows.Papers.TensorXZ25.RealTomography
 public import QatlibClassicalShadows.Papers.TensorXZ25.SourceStatements
+public import QatlibClassicalShadows.Papers.ThirdOrderEnt26.BenchmarksAndThresholds
 public import QatlibClassicalShadows.Papers.ThirdOrderEnt26.BipartiteTrace
+public import QatlibClassicalShadows.Papers.ThirdOrderEnt26.FiniteSampleCertification
+public import QatlibClassicalShadows.Papers.ThirdOrderEnt26.LocalWeingartenAndReconstruction
 public import QatlibClassicalShadows.Papers.ThirdOrderEnt26.MomentWitness
 public import QatlibClassicalShadows.Papers.ThirdOrderEnt26.SourceStatements
 public import QatlibClassicalShadows.Papers.ThriftyMagic24.CrossMoment
