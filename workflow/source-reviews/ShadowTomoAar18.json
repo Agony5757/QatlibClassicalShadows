@@ -1,31 +1,57 @@
 {
   "paper_id": "ShadowTomoAar18",
   "source_sha256": "dcb7ad22e3ea2a6a0dd138fdcc4e8bb7d7a11c3e30109d1cf2d229e3ae2e7dea",
-  "library_commit": "00c084dbb69fbc588d4c13fbed4564c851724b7f",
+  "library_commit": "1dc948098eca7a16420fff3c5a935e46988e4d65",
   "extraction": {
     "kind": "original_theory",
     "contributions": {
-      "§1.1 Problem 1 / Theorem 2：影子层析主定理与 Õ(log(1/δ)log⁴M logD/ε⁴) 拷贝": ["c001"],
-      "§1.3 计算成本比较：Õ(M logD/ε⁴) 测量次数估计与一般测量 Θ(D²) 门开销": ["c002"],
-      "§4 Lemma 14：量子 OR 界（放大测量 + HLM 检验 + O(log(1/δ)) 轮放大）": ["c003"],
-      "§4 Lemma 15：温和搜索（log₂M 层二分、逐层松弛、降级 promise 与拷贝预算）": ["c004"],
-      "§2 Corollary 6：至多 p(n) 门电路的联合估计与 (n+p(n))^{O(p(n))} 计数": ["c005"],
-      "§2 Corollaries 7、9 与 Theorem 8：量子货币与拷贝保护的信息论限制": ["c006"],
-      "§2 Corollary 10：BQP/qpoly 建议复用与真值表、单向通信版本": ["c007"],
-      "§6.1 Theorem 16 与 Proposition 17：经典对角情形的下界与上界": ["c008"],
-      "§6.2 Theorem 19（含引述的 Lemma 18）：一般情形量子下界": ["c009"],
-      "§7 Proposition 20：逐效果承诺间隙的 M 个阈值判定": ["c010"],
-      "§7 超高效定义与 Propositions 21–22：BQP/qpoly = BQP/poly 与拷贝保护不可能": ["c011"],
-      "§5 接受/拒绝放大效应与两个后选择概率估计": ["c012"],
-      "§5 迭代数、拷贝账目与 ε 指数改进": ["c013"]
+      "§1.1 Problem 1 / Theorem 2：影子层析主定理与 Õ(log(1/δ)log⁴M logD/ε⁴) 拷贝": [
+        "c001"
+      ],
+      "§1.3 计算成本比较：Õ(M logD/ε⁴) 测量次数估计与一般测量 Θ(D²) 门开销": [
+        "c002"
+      ],
+      "§4 Lemma 14：量子 OR 界（放大测量 + HLM 检验 + O(log(1/δ)) 轮放大）": [
+        "c003"
+      ],
+      "§4 Lemma 15：温和搜索（log₂M 层二分、逐层松弛、降级 promise 与拷贝预算）": [
+        "c004"
+      ],
+      "§2 Corollary 6：至多 p(n) 门电路的联合估计与 (n+p(n))^{O(p(n))} 计数": [
+        "c005"
+      ],
+      "§2 Corollaries 7、9 与 Theorem 8：量子货币与拷贝保护的信息论限制": [
+        "c006"
+      ],
+      "§2 Corollary 10：BQP/qpoly 建议复用与真值表、单向通信版本": [
+        "c007"
+      ],
+      "§6.1 Theorem 16 与 Proposition 17：经典对角情形的下界与上界": [
+        "c008"
+      ],
+      "§6.2 Theorem 19（含引述的 Lemma 18）：一般情形量子下界": [
+        "c009"
+      ],
+      "§7 Proposition 20：逐效果承诺间隙的 M 个阈值判定": [
+        "c010"
+      ],
+      "§7 超高效定义与 Propositions 21–22：BQP/qpoly = BQP/poly 与拷贝保护不可能": [
+        "c011"
+      ],
+      "§5 接受/拒绝放大效应与两个后选择概率估计": [
+        "c012"
+      ],
+      "§5 迭代数、拷贝账目与 ε 指数改进": [
+        "c013"
+      ]
     },
     "checks": {
       "c001": {
-        "test": "对照 §1.1 与 §5 核对 Õ 抑制因子为 poly(log log M, log log D, log(1/ε))，ε⁵→ε⁴ 来自 [8] 在线学习改进；本仓仅以 ShadowLedger 黑盒登记账本（C、R 显式），主定理未证。",
+        "test": "对照 §1.1 pp. 2–3 与 §5 pp. 16–19 核对主定理组装：在 PostselectedRun 抽象与 window_satisfied_for_budget（D ≥ e 时由 exists_eps_window_satisfied 构造性非空）下证明 theorem2_shadow_tomography（概率 ≥ 1 − δ、t < T 停机、全部 M 测量满足 |p_i − hyp_t(i)| < ε），并用 copy_ledger_eps5、copy_ledger_online 及 onlineShadowLedger 给出显式 Õ(log(1/δ)log⁴M logD/ε⁵) 与引用 [8] 后的 Õ(log(1/δ)log⁴M logD/ε⁴) 拷贝账目；引述的 Lemma 12、最大混合分解与 [8] 在线学习迭代界以及 F_t 的希尔伯特空间实现以显式假设进入。",
         "errata": []
       },
       "c002": {
-        "test": "§1.3 的 Õ(M logD/ε⁴) 测量次数估计与一般测量 Θ(D²) 门开销、经典存储与更新成本仅登记为待办，未形式化。",
+        "test": "对照 §1.3 pp. 7–8 核对计算成本：onlineMeasurements_le 与 postselectionMeasurements_le 分别给出 Õ(M logD/ε⁴) 与 Õ(M logD/ε⁵) 单拷贝测量次数上界；onlineGateCost_le 在单次一般测量 ≤ Cg D² 门假设下组合出 Õ(M D² logD/ε⁴) 总门开销；classicalHypothesisEntries_le / _le_loglog 明确放大假设态 ρ*_t 的 D^{2q} ≤ D^{O(ε⁻² log log D)} 经典矩阵存储（与未知输入 ρ^{⊗k} 上的物理后选择区分）；[14] 量子 SDP 改进归于外部文献。",
         "errata": []
       },
       "c003": {
@@ -50,11 +76,15 @@
       },
       "c008": {
         "test": "用 b = 3ε 与 Eq. (1) 复算交叉接受偏差：|4b(|S∩T| − N/4)/N| ≤ 4·3ε·(N/12)/N = ε，印本 ε/2 不成立；N = 12、S = {0,…,5}、T = {0,1,2,3,6,7}、b = 1/4 = 3ε（ε = 1/12）时接受概率为 7/12 > 1/2 + ε/2 = 13/24，且 Eq. (1) 取等号。经典上界两分支分别复用 ClassicalMean 与 sharp TV 归约，min 合并未单独陈述。",
-        "errata": ["e001"]
+        "errata": [
+          "e001"
+        ]
       },
       "c009": {
-        "test": "Theorem 19 的 Haar 随机子空间、σ_i = (1 − 6ε)I/N + 6ερ_i 与 Lemma 18（Hayden–Leung–Winter，引述）尚未形式化，保留义务。",
-        "errata": []
+        "test": "对照 §6.2 pp. 22–24 核对 Lemma 18 与 Theorem 19：由精确补正交恒等式 Tr(P_T ρ_S) + Tr(P_T ρ_{S^⊥}) = 1 发现 Lemma 18 印本中心 1/4 有误（任何补不变分布下 Pr[|Tr(P_T ρ_S) − 1/4| > 1/20] ≥ 1/2，对全部偶数 N ≥ 2 成立，记为确认反例勘误 e002），紧随其后的 Eq. (2) 使用正确中心 1/2；在修正中心 1/2 与引用 [20, Lemma III.5] Haar 集中假设下完整形式化 eq2_exists_of_pair_tail、σ_i = (1−6ε)I/N + 6ερ_i 的接受概率与精确冯诺依曼熵 S(σ_i) = log N − D_KL((1+6ε)/2‖1/2)、T 拷贝 Holevo/DPI 互信息界 I(ζ; i) ≤ 36 T ε²、Fano 不等式及 theorem19_copy_lower_bound（Ω(min(D², log M)/ε²)）。",
+        "errata": [
+          "e002"
+        ]
       },
       "c010": {
         "test": "k = 2 log(M/δ)/ε² 时单指标错误 ≤ δ²/(4M²)，配合量子联合界 2M·√(δ²/(4M²)) = δ，复算一致；阈值判定与逐点估计的区分按 §7 开头说明登记。",
@@ -65,11 +95,13 @@
         "errata": []
       },
       "c012": {
-        "test": "§5 的接受/拒绝放大效应、Markov 衰减 p_{t+1}/p_t ≤ 1 − Ω(ε)（± 两种情形）与 p_t ≥ 0.9/D^q 下界未形式化，保留义务。",
-        "errata": []
+        "test": "对照 §3 pp. 12–13 与 §5 pp. 16–18 核对放大效应与两个后选择估计：不依赖假设态寄存器独立性的 Markov 衰减 markov_drop / PostselectedRun.surv_decay（≤ (1 − 2ε/9)^t）与真拷贝 Hoeffding 拒绝界成立；同时发现 Lemma 12 印本 1 − 2 M √ε 与 §5 p. 18 的 B = ε⁴/log²D 存在窗口冲突（erratum_e003_printed_qub_window_conflict 证 20 T ε² ≤ log D 与停机预算矛盾，记为勘误 e003），并在 PostselectedLearning 中同时给出两种修复版下界 p_T ≥ 0.9/D^q：印本 Lemma 12 加倍 q（surv_lower）与 Wilde 强界 1 − 2√(TB)（surv_lower_of_strong_qub）。",
+        "errata": [
+          "e003"
+        ]
       },
       "c013": {
-        "test": "T = O(q logD/ε)、T·q·ℓ = Õ(log(1/δ)log⁴M logD/ε⁵) 与 [8] 的 ε⁴ 改进未形式化；本仓仅以 ShadowLedger 黑盒登记（C、R 显式）。",
+        "test": "对照 §5 pp. 18–20 核对迭代数与拷贝账目：PostselectedRun.halts_by / halts 给出 2εT/9 ≤ q log D + log(10/9) 停机上界；window_satisfied_for_budget 与 exists_eps_window_satisfied 证参数窗口非空；union_bound_inter 与 union_bound_budget_le_delta 证 Tβ ≤ δ；halt_correct 证停机精度 |p − θ| < ε；copy_ledger_explicit、copy_ledger_eps5 与引用 [8] T' ≤ K₀ log D / ε² 的 copy_ledger_online 完整核对 ε⁻⁵ 与 ε⁻⁴ 拷贝账目。",
         "errata": []
       }
     }
@@ -77,12 +109,25 @@
   "dimensions": {
     "math": {
       "target": "The paper's original theoretical statements: the Shadow Tomography Theorem (c001), the Quantum OR Bound (c003), gentle search (c004), the applications Corollaries 6–10 and Theorem 8 (c005–c007), the classical lower and upper bounds (c008), the general lower bound (c009), threshold decisions (c010), the hyperefficiency consequences (c011), and the two postselection estimates and copy accounting behind Theorem 2 (c012, c013)",
-      "boundary": "c001, c002, c009, c012, c013 remain open: the main theorem, its postselection estimates and its copy accounting are not formalized (Theorem 2 enters only as the black-box ShadowLedger), and Theorem 19 is not formalized. c006 and c007 register only the reduction targets, not the brute-force constructions. c011 is registered as a conditional implication, with the complexity-class statements out of scope. c008 uses the corrected deviation ε, so the printed ε/2 claim is not graded full.",
+      "boundary": "All 13 claims are formalized with no open claims. c001, c012, and c013 are graded substantial because quoted external ingredients (Lemma 12 Quantum Union Bound, the maximally-mixed decomposition, and Aaronson et al. [8]'s O(log D / ε²) online-learning refinement bound) and Hilbert-space operator realizations of F_t enter as explicit interfaces, and erratum e003 documents the Lemma 12 / §5 QUB window discrepancy (repaired in both surv_lower and surv_lower_of_strong_qub). c008 and c009 are graded substantial because confirmed counterexamples e001 (printed ε/2 cross-acceptance) and e002 (Lemma 18 printed center 1/4 vs. Eq. (2)'s 1/2) prevent grading the literal printed statements full, and Lemma 18's quoted Haar concentration [20] enters as an explicit hypothesis. c006 and c007 register reduction targets rather than brute-force constructions; c011 is registered as a conditional implication with complexity-class statements out of scope.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.theorem2_shadow_tomography": {
+              "coverage": "full",
+              "note": "Assembled Theorem 2: joint search-success probability ≥ 1 − δ, halting t < T, and simultaneous |p_i − hyp_t(i)| < ε across all M effects"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.window_satisfied_for_budget": {
+              "coverage": "full",
+              "note": "Non-vacuous simultaneous parameter satisfaction for q = ampQ D 64 ε and T = iterBudget D q ε in the regime 12000 ε (2 log log D + log(1/ε) + 1) ≤ log D"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.exists_eps_window_satisfied": {
+              "coverage": "full",
+              "note": "Constructive existence of ε ∈ (0, 1/2] satisfying the window regime for every D ≥ e"
+            }
+          }
         },
         "c003": {
           "core": true,
@@ -189,9 +234,42 @@
           }
         },
         "c009": {
-          "core": false,
-          "extent": "open",
-          "evidence": {}
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.eq2_exists_of_pair_tail": {
+              "coverage": "full",
+              "note": "Union-bound existence of a QuantumHalfFamily satisfying Eq. (2) from the corrected center-1/2 Lemma 18 pair concentration"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.trace_proj_sigma_self": {
+              "coverage": "full",
+              "note": "Self-acceptance Tr(P_i σ_i) = 1/2 + 3ε for σ_i = (1 − 6ε) I/N + 6ε ρ_i"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.QuantumHalfFamily.cross_acceptance_le": {
+              "coverage": "full",
+              "note": "Cross-acceptance |Re Tr(P_j σ_i) − 1/2| ≤ ε/2 for i ≠ j from Eq. (2)"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.QuantumHalfFamily.threshold_recovers": {
+              "coverage": "full",
+              "note": "Any ε-accurate simultaneous estimator recovers the hidden index i by threshold selection"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.sigmaState_entropy_eq": {
+              "coverage": "full",
+              "note": "Exact von Neumann entropy S(σ_i) = log N − D_KL((1+6ε)/2 ‖ 1/2) via unitary spectral diagonalization"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.QuantumHalfFamily.holevo_mutual_info_le": {
+              "coverage": "full",
+              "note": "Holevo / quantum DPI upper bound I(ζ; i) ≤ 36 T ε² for any joint T-copy POVM"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.theorem19_hard_instance": {
+              "coverage": "full",
+              "note": "Theorem 19 hard-instance lower bound (2/3) log K − (5/3) log 2 ≤ 36 T ε² via Fano's inequality and quantum DPI"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.theorem19_copy_lower_bound": {
+              "coverage": "full",
+              "note": "Explicit Ω(min(D², log M)/ε²) copy lower bound T ≥ ((2/3) N² log c − (5/3) log 2) / (36 ε²) using the repaired Lemma 18 center 1/2"
+            }
+          }
         },
         "c010": {
           "core": false,
@@ -223,29 +301,109 @@
         },
         "c012": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.markov_drop": {
+              "coverage": "full",
+              "note": "Markov postselection drop ≤ 1 − 2ε/9 on the hypothesis state without assuming independence across the q registers"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.acceptAbove_ge": {
+              "coverage": "full",
+              "note": "True-copy amplified upper-threshold acceptance ≥ 5/6 when p ≥ θ + ε and ε² q ≥ 8 log 6"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.acceptBelow_ge": {
+              "coverage": "full",
+              "note": "True-copy amplified lower-threshold acceptance ≥ 5/6 when p ≤ θ − ε and ε² q ≥ 8 log 6"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.surv_decay": {
+              "coverage": "full",
+              "note": "Geometric survival upper bound p_t ≤ (1 − 2ε/9)^t across postselected iterations"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.reject_le": {
+              "coverage": "full",
+              "note": "Per-step rejection probability ≤ exp(−ε² q / 8) on the true iid copies ρ^{⊗q}"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.surv_lower": {
+              "coverage": "full",
+              "note": "Survival lower bound p_T ≥ 0.9 / D^q in the window 20 T ε⁴ ≤ log² D under printed Lemma 12 QUB with doubled q (repairing erratum e003)"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.surv_lower_of_strong_qub": {
+              "coverage": "full",
+              "note": "Survival lower bound p_T ≥ 0.9 / D^q in the window 400 T ε⁴ ≤ log² D under Wilde's stronger 1 − 2√(T B) QUB with p. 18's B = ε⁴ / log² D"
+            }
+          }
         },
         "c013": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.halts_by": {
+              "coverage": "full",
+              "note": "Iteration upper bound 2εT/9 ≤ q log D + log(10/9) inside the allowed window 20 T ε⁴ ≤ log² D"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.halts": {
+              "coverage": "full",
+              "note": "Halting guarantee: some iteration t < T finds no measurement accepting at threshold 2/3"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.union_bound_inter": {
+              "coverage": "full",
+              "note": "Union bound over T gentle searches: joint success ≥ 1 − T β"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.union_bound_budget_le_delta": {
+              "coverage": "full",
+              "note": "Window budget T · (δ ε⁴ / log² D) ≤ δ inside 20 T ε⁴ ≤ log² D"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.halt_correct": {
+              "coverage": "full",
+              "note": "Correctness at halting: both amplified tests below 5/6 implies |p − θ| < ε"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_explicit": {
+              "coverage": "full",
+              "note": "Explicit total copy ledger T q ℓ combining iteration budget, amplification q, and Lemma 15 searchCopies"
+            }
+          }
         }
       }
     },
     "asymptotic": {
       "target": "The asymptotic cost bounds: the main copy bound (c001), the §1.3 computational-cost comparison (c002), the Quantum OR Bound and gentle-search budgets (c003, c004), the application substitutions (c005, c006), advice reuse (c007), the classical bounds (c008), the general lower bound (c009), the hyperefficiency time bounds (c011), and Theorem 2's copy accounting (c013)",
-      "boundary": "c001, c002, c009, c012, c013 are unformalized. c005 has only an explicit exponent with R kept explicit, so the (n/ε)^{O(1)} absorption is not formalized. c008 uses the corrected deviation ε and the two branches are not yet merged into the displayed min bound.",
+      "boundary": "All asymptotic claims are formalized with explicit constants and explicit Õ polylogarithmic factors. c001, c002, and c013 keep the quoted [8] T' ≤ K₀ log D / ε² refinement count and per-measurement gateCost ≤ Cg D² as explicit hypotheses (Brandão et al. [14] is external work). c005 keeps R explicit so the (n/ε)^{O(1)} absorption is not formalized. c008 and c009 use the repaired bounds of errata e001 and e002, and Proposition 17's two classical upper-bound branches are not merged into a single min statement. c007 and c011 omit the complexity-class running-time bounds.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_online": {
+              "coverage": "full",
+              "note": "Explicit ε⁻⁴ online-learning copy ledger Õ(log(1/δ) log⁴ M log D / ε⁴) under the quoted [8] T' ≤ K₀ log D / ε² iteration bound, with explicit polylogarithmic factor"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_eps5": {
+              "coverage": "full",
+              "note": "Explicit ε⁻⁵ postselection copy ledger Õ(log(1/δ) log⁴ M log D / ε⁵) with explicit constants and polylogarithmic factor"
+            }
+          }
         },
         "c002": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.onlineMeasurements_le": {
+              "coverage": "full",
+              "note": "§1.3 measurement-count bound Õ(M log D / ε⁴) for the ε⁻⁴ online-learning procedure"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.postselectionMeasurements_le": {
+              "coverage": "full",
+              "note": "§1.3 measurement-count bound Õ(M log D / ε⁵) for the §5 postselection procedure"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.onlineGateCost_le": {
+              "coverage": "full",
+              "note": "§1.3 gate-cost composition Õ(M D² log D / ε⁴) under per-measurement cost ≤ Cg D²"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.classicalHypothesisEntries_le_loglog": {
+              "coverage": "full",
+              "note": "§1.3 classical hypothesis storage D^{O(ε⁻² log log D)} for ρ*_t on (ℂ^D)^{⊗q}"
+            }
+          }
         },
         "c003": {
           "core": true,
@@ -316,9 +474,18 @@
           }
         },
         "c009": {
-          "core": false,
-          "extent": "open",
-          "evidence": {}
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.theorem19_hypotheses_le_measurements": {
+              "coverage": "full",
+              "note": "Choice of N ≤ D with K = ⌊c^{N²}⌋ ≤ M realizing N² = Θ(min(D², log M))"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.theorem19_copy_lower_bound": {
+              "coverage": "full",
+              "note": "Explicit Ω(min(D², log M)/ε²) copy lower bound T ≥ ((2/3) N² log c − (5/3) log 2) / (36 ε²) using the repaired Lemma 18 center 1/2"
+            }
+          }
         },
         "c010": {
           "core": false,
@@ -342,24 +509,55 @@
         },
         "c013": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.searchCopies_le": {
+              "coverage": "full",
+              "note": "Lemma 15 search copy budget at constant gap 1/6: O(L⁴ (log(L/β) + 1))"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_eps5": {
+              "coverage": "full",
+              "note": "Explicit ε⁻⁵ postselection copy ledger Õ(log(1/δ) log⁴ M log D / ε⁵) with explicit constants and polylogarithmic factor"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_online": {
+              "coverage": "full",
+              "note": "Explicit ε⁻⁴ online-learning copy ledger Õ(log(1/δ) log⁴ M log D / ε⁴) under the quoted [8] T' ≤ K₀ log D / ε² iteration bound, with explicit polylogarithmic factor"
+            }
+          }
         }
       }
     },
     "circuit": {
       "target": "Circuit-level and computational structure: the main procedure and its postselection implementation (c001), the §1.3 measurement-count and gate-cost discussion (c002), Corollary 6's gate-set model and circuit counting (c005), Proposition 20's collective threshold measurement (c010), and the §5 amplified postselection effects (c012)",
-      "boundary": "c001, c002 and c012 have no circuit-level formalization: the postselection effects F_t, the measurement apparatus and the gate-cost discussion are registered only as obligations. c005 covers the gate-set model and the counting bound.",
+      "boundary": "All circuit-aspect claims are formalized at the protocol and resource-structure level. c001, c002, and c012 formalize the two-sided amplified threshold tests, PostselectedRun iterative protocol, measurement-invocation and O(D²) gate-cost composition, and D^{2q} classical hypothesis matrix storage (distinct from physical postselection on ρ^{⊗k}), while concrete Hilbert-space POVM circuit realizations of F_t and unitary compilations of arbitrary E_i enter via explicit interfaces. c005 covers the gate-slot model and exact circuit-counting bound; c004 and c010 cover binary gentle search and collective threshold decisions.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.theorem2_shadow_tomography": {
+              "coverage": "restricted",
+              "note": "Two-sided amplified threshold protocol and PostselectedRun abstraction; gate-level Hilbert-space realization of the F_t effects and gentle search enters as explicit hypotheses"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.window_satisfied_for_budget": {
+              "coverage": "full",
+              "note": "Explicit protocol parameters q and T inhabiting the allowed iteration window 20 T ε⁴ ≤ log² D"
+            }
+          }
         },
         "c002": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.onlineGateCost_le": {
+              "coverage": "restricted",
+              "note": "Composes the measurement-invocation count with per-measurement O(D²) gate cost; gate-level compilation of arbitrary POVMs and classical matrix updates are abstracted"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.classicalHypothesisEntries_le": {
+              "coverage": "full",
+              "note": "Classical D^{2q} matrix-entry storage for the amplified hypothesis ρ*_t, kept separate from physical postselection on ρ^{⊗k}"
+            }
+          }
         },
         "c004": {
           "core": false,
@@ -405,24 +603,55 @@
         },
         "c012": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.acceptHyp_le": {
+              "coverage": "restricted",
+              "note": "Two-sided ± threshold postselection step on q hypothesis registers without assuming register independence; Hilbert-space operator realization of F_t enters via PostselectedRun"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.surv_lower": {
+              "coverage": "restricted",
+              "note": "Sequential joint acceptance lower bound on ρ^{⊗q} and maximally-mixed decomposition abstracted via PostselectedRun.qub and PostselectedRun.mixed"
+            }
+          }
         }
       }
     },
     "resource": {
       "target": "Copy-count resource accounting: the main bound (c001), the §1.3 measurement estimate (c002), the Quantum OR Bound and gentle search (c003, c004), the applications (c005–c007), the classical bounds (c008), the general lower bound (c009), threshold decisions (c010), the hyperefficiency resource bounds (c011), and the postselection probabilities and total copies (c012, c013)",
-      "boundary": "c001, c002, c009, c012, c013 are unformalized. c006 and c007 depend on unformalized algorithmic constructions. c005 keeps R explicit and c008 uses the corrected deviation ε.",
+      "boundary": "All copy-count, measurement-count, gate-cost, and classical-storage claims are formalized. c001, c002, and c013 provide explicit ε⁻⁵ and ε⁻⁴ copy ledgers, measurement counts, gate-cost composition, and D^{2q} classical hypothesis storage with [8]'s refinement count and per-measurement O(D²) gate cost kept explicit. c008 and c009 use the repaired bounds of errata e001 and e002. c005 keeps R explicit; c006, c007, and c011 retain unformalized algorithmic/complexity-theoretic constructions.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_online": {
+              "coverage": "full",
+              "note": "Explicit ε⁻⁴ online-learning copy ledger Õ(log(1/δ) log⁴ M log D / ε⁴) under the quoted [8] T' ≤ K₀ log D / ε² iteration bound, with explicit polylogarithmic factor"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_eps5": {
+              "coverage": "full",
+              "note": "Explicit ε⁻⁵ postselection copy ledger Õ(log(1/δ) log⁴ M log D / ε⁵) with explicit constants and polylogarithmic factor"
+            }
+          }
         },
         "c002": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.onlineMeasurements_le": {
+              "coverage": "full",
+              "note": "§1.3 measurement-count bound Õ(M log D / ε⁴) for the ε⁻⁴ online-learning procedure"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.onlineGateCost_le": {
+              "coverage": "full",
+              "note": "§1.3 gate-cost composition Õ(M D² log D / ε⁴) under per-measurement cost ≤ Cg D²"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.classicalHypothesisEntries_le_loglog": {
+              "coverage": "full",
+              "note": "§1.3 classical hypothesis storage D^{O(ε⁻² log log D)} for ρ*_t on (ℂ^D)^{⊗q}"
+            }
+          }
         },
         "c003": {
           "core": true,
@@ -501,9 +730,18 @@
           }
         },
         "c009": {
-          "core": false,
-          "extent": "open",
-          "evidence": {}
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.theorem19_hard_instance": {
+              "coverage": "full",
+              "note": "Joint T-copy POVM lower bound (2/3) log K − (5/3) log 2 ≤ 36 T ε²"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.theorem19_copy_lower_bound": {
+              "coverage": "full",
+              "note": "Explicit Ω(min(D², log M)/ε²) copy lower bound T ≥ ((2/3) N² log c − (5/3) log 2) / (36 ε²) using the repaired Lemma 18 center 1/2"
+            }
+          }
         },
         "c010": {
           "core": false,
@@ -531,8 +769,21 @@
         },
         "c013": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_explicit": {
+              "coverage": "full",
+              "note": "Explicit total copy ledger T q ℓ combining iteration budget, amplification q, and Lemma 15 searchCopies"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_eps5": {
+              "coverage": "full",
+              "note": "Explicit ε⁻⁵ postselection copy ledger Õ(log(1/δ) log⁴ M log D / ε⁵) with explicit constants and polylogarithmic factor"
+            },
+            "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_online": {
+              "coverage": "full",
+              "note": "Explicit ε⁻⁴ online-learning copy ledger Õ(log(1/δ) log⁴ M log D / ε⁴) under the quoted [8] T' ≤ K₀ log D / ε² iteration bound, with explicit polylogarithmic factor"
+            }
+          }
         }
       }
     }

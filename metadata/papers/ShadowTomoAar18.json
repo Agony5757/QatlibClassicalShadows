@@ -141,9 +141,9 @@
   ],
   "coverage_claims": {
     "math": {
-      "rank": "C",
+      "rank": "B",
       "target": "The paper's original theoretical statements: the Shadow Tomography Theorem (c001), the Quantum OR Bound (c003), gentle search (c004), the applications Corollaries 6–10 and Theorem 8 (c005–c007), the classical lower and upper bounds (c008), the general lower bound (c009), threshold decisions (c010), the hyperefficiency consequences (c011), and the two postselection estimates and copy accounting behind Theorem 2 (c012, c013)",
-      "boundary": "c001, c002, c009, c012, c013 remain open: the main theorem, its postselection estimates and its copy accounting are not formalized (Theorem 2 enters only as the black-box ShadowLedger), and Theorem 19 is not formalized. c006 and c007 register only the reduction targets, not the brute-force constructions. c011 is registered as a conditional implication, with the complexity-class statements out of scope. c008 uses the corrected deviation ε, so the printed ε/2 claim is not graded full.",
+      "boundary": "All 13 claims are formalized with no open claims. c001, c012, and c013 are graded substantial because quoted external ingredients (Lemma 12 Quantum Union Bound, the maximally-mixed decomposition, and Aaronson et al. [8]'s O(log D / ε²) online-learning refinement bound) and Hilbert-space operator realizations of F_t enter as explicit interfaces, and erratum e003 documents the Lemma 12 / §5 QUB window discrepancy (repaired in both surv_lower and surv_lower_of_strong_qub). c008 and c009 are graded substantial because confirmed counterexamples e001 (printed ε/2 cross-acceptance) and e002 (Lemma 18 printed center 1/4 vs. Eq. (2)'s 1/2) prevent grading the literal printed statements full, and Lemma 18's quoted Haar concentration [20] enters as an explicit hypothesis. c006 and c007 register reduction targets rather than brute-force constructions; c011 is registered as a conditional implication with complexity-class statements out of scope.",
       "covered_by": [
         {
           "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.ampAccept_case_i",
@@ -249,13 +249,133 @@
           "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.GentleSearch.lemma15_gentle_search_eps",
           "coverage": "full",
           "note": "Slack c − kα per level with α = ε/log₂M, β = δ/log₂M and union bound 1 − δ"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.halts",
+          "coverage": "full",
+          "note": "Halting guarantee: some iteration t < T finds no measurement accepting at threshold 2/3"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.halts_by",
+          "coverage": "full",
+          "note": "Iteration upper bound 2εT/9 ≤ q log D + log(10/9) inside the allowed window 20 T ε⁴ ≤ log² D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.reject_le",
+          "coverage": "full",
+          "note": "Per-step rejection probability ≤ exp(−ε² q / 8) on the true iid copies ρ^{⊗q}"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.surv_decay",
+          "coverage": "full",
+          "note": "Geometric survival upper bound p_t ≤ (1 − 2ε/9)^t across postselected iterations"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.surv_lower",
+          "coverage": "full",
+          "note": "Survival lower bound p_T ≥ 0.9 / D^q in the window 20 T ε⁴ ≤ log² D under printed Lemma 12 QUB with doubled q (repairing erratum e003)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.surv_lower_of_strong_qub",
+          "coverage": "full",
+          "note": "Survival lower bound p_T ≥ 0.9 / D^q in the window 400 T ε⁴ ≤ log² D under Wilde's stronger 1 − 2√(T B) QUB with p. 18's B = ε⁴ / log² D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.acceptAbove_ge",
+          "coverage": "full",
+          "note": "True-copy amplified upper-threshold acceptance ≥ 5/6 when p ≥ θ + ε and ε² q ≥ 8 log 6"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.acceptBelow_ge",
+          "coverage": "full",
+          "note": "True-copy amplified lower-threshold acceptance ≥ 5/6 when p ≤ θ − ε and ε² q ≥ 8 log 6"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_explicit",
+          "coverage": "full",
+          "note": "Explicit total copy ledger T q ℓ combining iteration budget, amplification q, and Lemma 15 searchCopies"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.exists_eps_window_satisfied",
+          "coverage": "full",
+          "note": "Constructive existence of ε ∈ (0, 1/2] satisfying the window regime for every D ≥ e"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.halt_correct",
+          "coverage": "full",
+          "note": "Correctness at halting: both amplified tests below 5/6 implies |p − θ| < ε"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.markov_drop",
+          "coverage": "full",
+          "note": "Markov postselection drop ≤ 1 − 2ε/9 on the hypothesis state without assuming independence across the q registers"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.theorem2_shadow_tomography",
+          "coverage": "full",
+          "note": "Assembled Theorem 2: joint search-success probability ≥ 1 − δ, halting t < T, and simultaneous |p_i − hyp_t(i)| < ε across all M effects"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.union_bound_budget_le_delta",
+          "coverage": "full",
+          "note": "Window budget T · (δ ε⁴ / log² D) ≤ δ inside 20 T ε⁴ ≤ log² D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.union_bound_inter",
+          "coverage": "full",
+          "note": "Union bound over T gentle searches: joint success ≥ 1 − T β"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.window_satisfied_for_budget",
+          "coverage": "full",
+          "note": "Non-vacuous simultaneous parameter satisfaction for q = ampQ D 64 ε and T = iterBudget D q ε in the regime 12000 ε (2 log log D + log(1/ε) + 1) ≤ log D"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.QuantumHalfFamily.cross_acceptance_le",
+          "coverage": "full",
+          "note": "Cross-acceptance |Re Tr(P_j σ_i) − 1/2| ≤ ε/2 for i ≠ j from Eq. (2)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.QuantumHalfFamily.holevo_mutual_info_le",
+          "coverage": "full",
+          "note": "Holevo / quantum DPI upper bound I(ζ; i) ≤ 36 T ε² for any joint T-copy POVM"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.QuantumHalfFamily.threshold_recovers",
+          "coverage": "full",
+          "note": "Any ε-accurate simultaneous estimator recovers the hidden index i by threshold selection"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.eq2_exists_of_pair_tail",
+          "coverage": "full",
+          "note": "Union-bound existence of a QuantumHalfFamily satisfying Eq. (2) from the corrected center-1/2 Lemma 18 pair concentration"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.sigmaState_entropy_eq",
+          "coverage": "full",
+          "note": "Exact von Neumann entropy S(σ_i) = log N − D_KL((1+6ε)/2 ‖ 1/2) via unitary spectral diagonalization"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.theorem19_copy_lower_bound",
+          "coverage": "full",
+          "note": "Explicit Ω(min(D², log M)/ε²) copy lower bound T ≥ ((2/3) N² log c − (5/3) log 2) / (36 ε²) using the repaired Lemma 18 center 1/2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.theorem19_hard_instance",
+          "coverage": "full",
+          "note": "Theorem 19 hard-instance lower bound (2/3) log K − (5/3) log 2 ≤ 36 T ε² via Fano's inequality and quantum DPI"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.trace_proj_sigma_self",
+          "coverage": "full",
+          "note": "Self-acceptance Tr(P_i σ_i) = 1/2 + 3ε for σ_i = (1 − 6ε) I/N + 6ε ρ_i"
         }
       ]
     },
     "asymptotic": {
       "rank": "C",
       "target": "The asymptotic cost bounds: the main copy bound (c001), the §1.3 computational-cost comparison (c002), the Quantum OR Bound and gentle-search budgets (c003, c004), the application substitutions (c005, c006), advice reuse (c007), the classical bounds (c008), the general lower bound (c009), the hyperefficiency time bounds (c011), and Theorem 2's copy accounting (c013)",
-      "boundary": "c001, c002, c009, c012, c013 are unformalized. c005 has only an explicit exponent with R kept explicit, so the (n/ε)^{O(1)} absorption is not formalized. c008 uses the corrected deviation ε and the two branches are not yet merged into the displayed min bound.",
+      "boundary": "All asymptotic claims are formalized with explicit constants and explicit Õ polylogarithmic factors. c001, c002, and c013 keep the quoted [8] T' ≤ K₀ log D / ε² refinement count and per-measurement gateCost ≤ Cg D² as explicit hypotheses (Brandão et al. [14] is external work). c005 keeps R explicit so the (n/ε)^{O(1)} absorption is not formalized. c008 and c009 use the repaired bounds of errata e001 and e002, and Proposition 17's two classical upper-bound branches are not merged into a single min statement. c007 and c011 omit the complexity-class running-time bounds.",
       "covered_by": [
         {
           "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.lemma14_copy_budget",
@@ -306,13 +426,58 @@
           "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.GentleSearch.lemma15_copy_budget",
           "coverage": "full",
           "note": "Copy budget O(log⁴M (log log M + log(1/δ))/ε²)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.classicalHypothesisEntries_le_loglog",
+          "coverage": "full",
+          "note": "§1.3 classical hypothesis storage D^{O(ε⁻² log log D)} for ρ*_t on (ℂ^D)^{⊗q}"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_eps5",
+          "coverage": "full",
+          "note": "Explicit ε⁻⁵ postselection copy ledger Õ(log(1/δ) log⁴ M log D / ε⁵) with explicit constants and polylogarithmic factor"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_online",
+          "coverage": "full",
+          "note": "Explicit ε⁻⁴ online-learning copy ledger Õ(log(1/δ) log⁴ M log D / ε⁴) under the quoted [8] T' ≤ K₀ log D / ε² iteration bound, with explicit polylogarithmic factor"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.onlineGateCost_le",
+          "coverage": "full",
+          "note": "§1.3 gate-cost composition Õ(M D² log D / ε⁴) under per-measurement cost ≤ Cg D²"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.onlineMeasurements_le",
+          "coverage": "full",
+          "note": "§1.3 measurement-count bound Õ(M log D / ε⁴) for the ε⁻⁴ online-learning procedure"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.postselectionMeasurements_le",
+          "coverage": "full",
+          "note": "§1.3 measurement-count bound Õ(M log D / ε⁵) for the §5 postselection procedure"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.searchCopies_le",
+          "coverage": "full",
+          "note": "Lemma 15 search copy budget at constant gap 1/6: O(L⁴ (log(L/β) + 1))"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.theorem19_copy_lower_bound",
+          "coverage": "full",
+          "note": "Explicit Ω(min(D², log M)/ε²) copy lower bound T ≥ ((2/3) N² log c − (5/3) log 2) / (36 ε²) using the repaired Lemma 18 center 1/2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.theorem19_hypotheses_le_measurements",
+          "coverage": "full",
+          "note": "Choice of N ≤ D with K = ⌊c^{N²}⌋ ≤ M realizing N² = Θ(min(D², log M))"
         }
       ]
     },
     "circuit": {
-      "rank": "C",
+      "rank": "B",
       "target": "Circuit-level and computational structure: the main procedure and its postselection implementation (c001), the §1.3 measurement-count and gate-cost discussion (c002), Corollary 6's gate-set model and circuit counting (c005), Proposition 20's collective threshold measurement (c010), and the §5 amplified postselection effects (c012)",
-      "boundary": "c001, c002 and c012 have no circuit-level formalization: the postselection effects F_t, the measurement apparatus and the gate-cost discussion are registered only as obligations. c005 covers the gate-set model and the counting bound.",
+      "boundary": "All circuit-aspect claims are formalized at the protocol and resource-structure level. c001, c002, and c012 formalize the two-sided amplified threshold tests, PostselectedRun iterative protocol, measurement-invocation and O(D²) gate-cost composition, and D^{2q} classical hypothesis matrix storage (distinct from physical postselection on ρ^{⊗k}), while concrete Hilbert-space POVM circuit realizations of F_t and unitary compilations of arbitrary E_i enter via explicit interfaces. c005 covers the gate-slot model and exact circuit-counting bound; c004 and c010 cover binary gentle search and collective threshold decisions.",
       "covered_by": [
         {
           "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.prop20_index_bound",
@@ -343,13 +508,43 @@
           "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.GentleSearch.lemma15_copy_budget",
           "coverage": "full",
           "note": "The log⁴M (log log M + log(1/δ))/ε² copy budget"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.acceptHyp_le",
+          "coverage": "restricted",
+          "note": "Two-sided ± threshold postselection step on q hypothesis registers without assuming register independence; Hilbert-space operator realization of F_t enters via PostselectedRun"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.surv_lower",
+          "coverage": "restricted",
+          "note": "Sequential joint acceptance lower bound on ρ^{⊗q} and maximally-mixed decomposition abstracted via PostselectedRun.qub and PostselectedRun.mixed"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.classicalHypothesisEntries_le",
+          "coverage": "full",
+          "note": "Classical D^{2q} matrix-entry storage for the amplified hypothesis ρ*_t, kept separate from physical postselection on ρ^{⊗k}"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.onlineGateCost_le",
+          "coverage": "restricted",
+          "note": "Composes the measurement-invocation count with per-measurement O(D²) gate cost; gate-level compilation of arbitrary POVMs and classical matrix updates are abstracted"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.theorem2_shadow_tomography",
+          "coverage": "restricted",
+          "note": "Two-sided amplified threshold protocol and PostselectedRun abstraction; gate-level Hilbert-space realization of the F_t effects and gentle search enters as explicit hypotheses"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.window_satisfied_for_budget",
+          "coverage": "full",
+          "note": "Explicit protocol parameters q and T inhabiting the allowed iteration window 20 T ε⁴ ≤ log² D"
         }
       ]
     },
     "resource": {
-      "rank": "C",
+      "rank": "B",
       "target": "Copy-count resource accounting: the main bound (c001), the §1.3 measurement estimate (c002), the Quantum OR Bound and gentle search (c003, c004), the applications (c005–c007), the classical bounds (c008), the general lower bound (c009), threshold decisions (c010), the hyperefficiency resource bounds (c011), and the postselection probabilities and total copies (c012, c013)",
-      "boundary": "c001, c002, c009, c012, c013 are unformalized. c006 and c007 depend on unformalized algorithmic constructions. c005 keeps R explicit and c008 uses the corrected deviation ε.",
+      "boundary": "All copy-count, measurement-count, gate-cost, and classical-storage claims are formalized. c001, c002, and c013 provide explicit ε⁻⁵ and ε⁻⁴ copy ledgers, measurement counts, gate-cost composition, and D^{2q} classical hypothesis storage with [8]'s refinement count and per-measurement O(D²) gate cost kept explicit. c008 and c009 use the repaired bounds of errata e001 and e002. c005 keeps R explicit; c006, c007, and c011 retain unformalized algorithmic/complexity-theoretic constructions.",
       "covered_by": [
         {
           "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.AmplifiedTests.lemma14_copy_budget",
@@ -415,13 +610,53 @@
           "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.GentleSearch.lemma15_copy_budget",
           "coverage": "full",
           "note": "Copy budget O(log⁴M (log log M + log(1/δ))/ε²)"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.classicalHypothesisEntries_le_loglog",
+          "coverage": "full",
+          "note": "§1.3 classical hypothesis storage D^{O(ε⁻² log log D)} for ρ*_t on (ℂ^D)^{⊗q}"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_eps5",
+          "coverage": "full",
+          "note": "Explicit ε⁻⁵ postselection copy ledger Õ(log(1/δ) log⁴ M log D / ε⁵) with explicit constants and polylogarithmic factor"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_explicit",
+          "coverage": "full",
+          "note": "Explicit total copy ledger T q ℓ combining iteration budget, amplification q, and Lemma 15 searchCopies"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_online",
+          "coverage": "full",
+          "note": "Explicit ε⁻⁴ online-learning copy ledger Õ(log(1/δ) log⁴ M log D / ε⁴) under the quoted [8] T' ≤ K₀ log D / ε² iteration bound, with explicit polylogarithmic factor"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.onlineGateCost_le",
+          "coverage": "full",
+          "note": "§1.3 gate-cost composition Õ(M D² log D / ε⁴) under per-measurement cost ≤ Cg D²"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.onlineMeasurements_le",
+          "coverage": "full",
+          "note": "§1.3 measurement-count bound Õ(M log D / ε⁴) for the ε⁻⁴ online-learning procedure"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.theorem19_copy_lower_bound",
+          "coverage": "full",
+          "note": "Explicit Ω(min(D², log M)/ε²) copy lower bound T ≥ ((2/3) N² log c − (5/3) log 2) / (36 ε²) using the repaired Lemma 18 center 1/2"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.theorem19_hard_instance",
+          "coverage": "full",
+          "note": "Joint T-copy POVM lower bound (2/3) log K − (5/3) log 2 ≤ 36 T ε²"
         }
       ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "00c084dbb69fbc588d4c13fbed4564c851724b7f"
+    "library_commit": "1dc948098eca7a16420fff3c5a935e46988e4d65"
   },
   "doi": "10.1137/18m120275x",
   "errata": [
@@ -451,6 +686,62 @@
         {
           "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.ClassicalShadowBounds.erratum_e001_counterexample",
           "file": "QatlibClassicalShadows/Papers/ShadowTomoAar18/ClassicalShadowBounds.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c009"
+      ],
+      "classification": "counterexample",
+      "summary": "Lemma 18 (Section 6.2, pp. 22-23, quoted from Hayden-Leung-Winter [20, Lemma III.5]) prints the concentration center as 1/4: Pr_S[|Tr(P_T rho_S) - 1/4| > 1/20] <= exp(-Omega(N^2)) for rho_S = (2/N) P_S and half-dimensional subspaces S, T of C^N. Because P_S + P_{S^perp} = I_N and Tr(P_T) = N/2, the exact complement identity Tr(P_T rho_S) + Tr(P_T rho_{S^perp}) = 1 holds for every pair of half-dimensional projectors, so the expectation is 1/2 rather than 1/4. Under any orthogonal-complement-invariant probability distribution on half-dimensional projectors (including Haar measure on Gr(N/2, C^N)), at least one of Tr(P_T rho_S) and Tr(P_T rho_{S^perp}) is at least 1/2, forcing Pr_S[|Tr(P_T rho_S) - 1/4| > 1/20] >= 1/2 for every even N >= 2 (explicitly verified for N = 2 using P_0 = |0><0| and P_1 = |1><1|). Immediately below Lemma 18, Eq. (2) on p. 23 uses the intended center 1/2 (|Tr(P_i rho_j) - 1/2| <= 1/12), which is the repaired concentration statement used to formalize Theorem 19.",
+      "source": {
+        "locator": "arXiv:1711.01053v2 PDF pp. 22-23, Section 6.2, Lemma 18 and Eq. (2).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1711.01053v2",
+          "https://arxiv.org/pdf/1711.01053v2#page=22",
+          "https://arxiv.org/pdf/1711.01053v2#page=23"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 1711.01053v2: trace_stateMat_add_compl proves Tr(P_T rho_S) + Tr(P_T rho_{S^perp}) = 1; erratum_e002_lemma18_refutation proves Pr_S[|Tr(P_T rho_S) - 1/4| > 1/20] >= 1/2 for every even N >= 2 under any complement-invariant probability measure; and erratum_e002_qubit_witness gives the explicit N = 2 counterexample with P_0 = |0><0| and P_1 = |1><1|. Theorem 19 is formalized using Eq. (2)'s intended center 1/2."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.erratum_e002_lemma18_refutation",
+          "file": "QatlibClassicalShadows/Papers/ShadowTomoAar18/QuantumLowerBound.lean"
+        },
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.erratum_e002_qubit_witness",
+          "file": "QatlibClassicalShadows/Papers/ShadowTomoAar18/QuantumLowerBound.lean"
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c012"
+      ],
+      "classification": "typo",
+      "summary": "Lemma 12 (Section 3, p. 13) literally prints the Quantum Union Bound joint acceptance probability as 1 - 2 M sqrt(epsilon), whereas p. 12 announces Wilde's stronger sqrt(M epsilon) dependence, Lemma 12's second clause prints O(sqrt(M epsilon)), and Section 5 (p. 18) applies the bound to T measurements with per-step rejection B = epsilon^4 / log^2 D to claim total rejection O(sqrt(T epsilon^4 / log^2 D)). Plugging B = epsilon^4 / log^2 D into the literally printed 1 - 2 T sqrt(B) requires 2 T epsilon^2 / log D <= 1/10 (20 T epsilon^2 <= log D), which is inconsistent with the Hoeffding condition 8 log 3 <= epsilon^2 q and the halting budget q log D + log(10/9) < 2 epsilon T / 9 for every epsilon in (0, 1/2] and D > 1. Both intended repairs recover the paper's exact non-vacuous window T = o(log^2 D / epsilon^4): either use Wilde's 1 - 2 sqrt(T B) directly with B = epsilon^4 / log^2 D (surv_lower_of_strong_qub), or double the constant C in q so B = epsilon^8 / log^4 D under printed 1 - 2 T sqrt(B) (surv_lower).",
+      "source": {
+        "locator": "arXiv:1711.01053v2 PDF pp. 12-13 (Lemma 12) and p. 18 (Section 5, survival lower bound).",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1711.01053v2",
+          "https://arxiv.org/pdf/1711.01053v2#page=13",
+          "https://arxiv.org/pdf/1711.01053v2#page=18"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked in Lean 4 against 1711.01053v2: erratum_e003_printed_qub_window_conflict derives False from 0 < epsilon <= 1/2, D > 1, 8 log 3 <= epsilon^2 q, q log D + log(10/9) < 2 epsilon T / 9, and 20 T epsilon^2 <= log D. Both repaired survival lower bounds (surv_lower with doubled q, and surv_lower_of_strong_qub with Wilde's 1 - 2 sqrt(T B)) are formalized alongside window_satisfied_for_budget and exists_eps_window_satisfied proving non-vacuity for every D >= e."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.erratum_e003_printed_qub_window_conflict",
+          "file": "QatlibClassicalShadows/Papers/ShadowTomoAar18/PostselectedLearning.lean"
         }
       ]
     }
@@ -1152,6 +1443,742 @@
         "c011"
       ],
       "note": "Proposition 22: the same freely copyable classical description reproduces the software's input/output behaviour."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.markov_le",
+      "claims": [
+        "c012"
+      ],
+      "note": "Markov's inequality for nonnegative integrable random variables on a probability space."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.ratio_le_drop",
+      "claims": [
+        "c012"
+      ],
+      "note": "Algebraic bound (u + epsilon/2) / (u + 3 epsilon/4) <= 1 - 2 epsilon / 9 for u in [0, 1] and 0 < epsilon <= 1/2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.markov_drop",
+      "claims": [
+        "c012"
+      ],
+      "note": "Markov postselection drop Pr[S >= (theta + 3 epsilon/4) q] <= 1 - 2 epsilon / 9 for arbitrary correlated [0, q]-valued counts."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.markov_drop_plus",
+      "claims": [
+        "c012"
+      ],
+      "note": "Plus-branch Markov postselection drop on the hypothesis state."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.markov_drop_minus",
+      "claims": [
+        "c012"
+      ],
+      "note": "Minus-branch Markov postselection drop on the hypothesis state via complement counts q - S."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.exp_tail_le",
+      "claims": [
+        "c012"
+      ],
+      "note": "Hoeffding exponential tail bound exp(-epsilon^2 q / 8) <= 1 / c when 8 log c <= epsilon^2 q."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.mulq_le_mulq_left",
+      "claims": [
+        "c012"
+      ],
+      "note": "Auxiliary scaling inequality for q-register threshold sums."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.mulq_le_mulq_right",
+      "claims": [
+        "c012"
+      ],
+      "note": "Auxiliary scaling inequality for q-register threshold sums."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.acceptAbove_eq_one_sub",
+      "claims": [
+        "c012"
+      ],
+      "note": "Complement identity for the upper-threshold amplified acceptance probability."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.acceptBelow_eq_one_sub",
+      "claims": [
+        "c012"
+      ],
+      "note": "Complement identity for the lower-threshold amplified acceptance probability."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.acceptAbove_le_of_mean_le",
+      "claims": [
+        "c012"
+      ],
+      "note": "Hoeffding upper tail for acceptAbove when true mean p <= theta + epsilon/2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.acceptBelow_le_of_mean_ge",
+      "claims": [
+        "c012"
+      ],
+      "note": "Hoeffding upper tail for acceptBelow when true mean p >= theta - epsilon/2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.acceptAbove_ge",
+      "claims": [
+        "c012"
+      ],
+      "note": "Amplified upper-threshold acceptance is at least 5/6 when p >= theta + epsilon and epsilon^2 q >= 8 log 6."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.acceptBelow_ge",
+      "claims": [
+        "c012"
+      ],
+      "note": "Amplified lower-threshold acceptance is at least 5/6 when p <= theta - epsilon and epsilon^2 q >= 8 log 6."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.acceptAbove_le_small",
+      "claims": [
+        "c012"
+      ],
+      "note": "Amplified upper-threshold acceptance is at most 1/3 when p <= theta + epsilon/2 and epsilon^2 q >= 8 log 3."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.acceptBelow_le_small",
+      "claims": [
+        "c012"
+      ],
+      "note": "Amplified lower-threshold acceptance is at most 1/3 when p >= theta - epsilon/2 and epsilon^2 q >= 8 log 3."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.mean_separated_plus",
+      "claims": [
+        "c012"
+      ],
+      "note": "A successful plus-branch search (>= 2/3 acceptance) implies p > theta + epsilon/2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.mean_separated_minus",
+      "claims": [
+        "c012"
+      ],
+      "note": "A successful minus-branch search (>= 2/3 acceptance) implies p < theta - epsilon/2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.rejectTrue_plus_le",
+      "claims": [
+        "c012"
+      ],
+      "note": "Plus-branch rejection on true copies is at most exp(-epsilon^2 q / 8) once p > theta + epsilon/2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.rejectTrue_minus_le",
+      "claims": [
+        "c012"
+      ],
+      "note": "Minus-branch rejection on true copies is at most exp(-epsilon^2 q / 8) once p < theta - epsilon/2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.count_meas",
+      "claims": [
+        "c012"
+      ],
+      "note": "PostselectedRun interface: measurability of the q-register hypothesis count at step t."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.count_bound",
+      "claims": [
+        "c012"
+      ],
+      "note": "PostselectedRun interface: hypothesis count lies in [0, q] without assuming register independence."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.count_mean",
+      "claims": [
+        "c012"
+      ],
+      "note": "PostselectedRun interface: hypothesis count expectation equals q * theta_t."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.draw_indep",
+      "claims": [
+        "c012"
+      ],
+      "note": "PostselectedRun interface: the q true-copy measurement outcomes at step t are independent."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.draw_bound",
+      "claims": [
+        "c012"
+      ],
+      "note": "PostselectedRun interface: each true-copy measurement outcome lies in [0, 1]."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.draw_mean",
+      "claims": [
+        "c012"
+      ],
+      "note": "PostselectedRun interface: each true-copy measurement has mean pmean_t."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.draw_meas",
+      "claims": [
+        "c012"
+      ],
+      "note": "PostselectedRun interface: measurability of each true-copy measurement outcome."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.surv_zero",
+      "claims": [
+        "c012"
+      ],
+      "note": "PostselectedRun interface: initial survival probability p_0 = 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.surv_chain",
+      "claims": [
+        "c012"
+      ],
+      "note": "PostselectedRun interface: multiplicative postselection survival chain p_{t+1} = p_t * a_t."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.qub",
+      "claims": [
+        "c012"
+      ],
+      "note": "PostselectedRun interface: quoted Lemma 12 Quantum Union Bound 1 - 2 T sqrt(B) <= jointAcceptTrue."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.mixed",
+      "claims": [
+        "c012"
+      ],
+      "note": "PostselectedRun interface: maximally-mixed state decomposition bound (1 / D^q) * jointAcceptTrue <= p_T."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.survival_decay",
+      "claims": [
+        "c012"
+      ],
+      "note": "Geometric survival decay p_t <= (1 - 2 epsilon / 9)^t from per-step drop <= 1 - 2 epsilon / 9."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.theta_mem_Icc",
+      "claims": [
+        "c012"
+      ],
+      "note": "Hypothesis values theta_t lie in [0, 1]."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.acceptHyp_le",
+      "claims": [
+        "c012"
+      ],
+      "note": "Per-step postselection acceptance on the hypothesis state is at most 1 - 2 epsilon / 9 (both +/- branches)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.surv_nonneg",
+      "claims": [
+        "c012"
+      ],
+      "note": "Survival probabilities p_t are nonnegative."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.surv_decay",
+      "claims": [
+        "c012"
+      ],
+      "note": "Survival probability upper bound p_t <= (1 - 2 epsilon / 9)^t along any PostselectedRun."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.mean_separated",
+      "claims": [
+        "c012"
+      ],
+      "note": "Every successful search step separates true mean from hypothesis mean by more than epsilon / 2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.reject_le",
+      "claims": [
+        "c012"
+      ],
+      "note": "Every successful search step has true-copy rejection probability at most exp(-epsilon^2 q / 8)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.exp_tail_le_of_neg_log_le",
+      "claims": [
+        "c012"
+      ],
+      "note": "Auxiliary exponential-logarithm bound exp(-epsilon^2 q / 8) <= B when -log B <= epsilon^2 q / 8."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.surv_lower",
+      "claims": [
+        "c012"
+      ],
+      "note": "Survival lower bound p_T >= 0.9 / D^q in the window 20 T epsilon^4 <= log^2 D under printed Lemma 12 QUB with doubled q."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.surv_lower_of_strong_qub",
+      "claims": [
+        "c012"
+      ],
+      "note": "Survival lower bound p_T >= 0.9 / D^q in the window 400 T epsilon^4 <= log^2 D under Wilde's stronger 1 - 2 sqrt(T B) QUB."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.erratum_e003_printed_qub_window_conflict",
+      "claims": [
+        "c012"
+      ],
+      "note": "Erratum e003: applying literally printed 1 - 2 T sqrt(B) to p. 18's B = epsilon^4 / log^2 D forces 20 T epsilon^2 <= log D, contradicting halting for all epsilon in (0, 1/2] and D > 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.one_sub_pow_le_exp_neg",
+      "claims": [
+        "c013"
+      ],
+      "note": "Elementary bound (1 - x)^t <= exp(-x t) for x in [0, 1]."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.halts_by",
+      "claims": [
+        "c013"
+      ],
+      "note": "Iteration upper bound 2 epsilon T / 9 <= q log D + log(10/9) inside the window 20 T epsilon^4 <= log^2 D."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.termination",
+      "claims": [
+        "c013"
+      ],
+      "note": "Dichotomy: once 2 epsilon T / 9 > q log D + log(10/9), either some search fails to reach 2/3 or T exceeds the window."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.PostselectedRun.halts",
+      "claims": [
+        "c013"
+      ],
+      "note": "Halting guarantee: inside 20 T epsilon^4 <= log^2 D with budget exceeding (9 / (2 epsilon))(q log D + log(10/9)), some search before T returns < 2/3."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.iterations_gt",
+      "claims": [
+        "c013"
+      ],
+      "note": "The explicit iteration budget iterBudget D q epsilon strictly exceeds (9 / (2 epsilon))(q log D + log(10/9))."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.iterations_cast",
+      "claims": [
+        "c013"
+      ],
+      "note": "Upper bound on iterBudget D q epsilon in terms of (9 / (2 epsilon))(q log D + log(10/9)) + 2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.ampQ_le",
+      "claims": [
+        "c013"
+      ],
+      "note": "Upper bound on the amplification parameter ampQ D C epsilon."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.ampQ_ge",
+      "claims": [
+        "c013"
+      ],
+      "note": "Lower bound on epsilon^2 * ampQ D C epsilon."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.window_satisfied_for_budget",
+      "claims": [
+        "c001",
+        "c013"
+      ],
+      "note": "Simultaneous satisfaction of all five Theorem 2 parameter inequalities for q = ampQ D 64 epsilon and T = iterBudget D q epsilon."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.exists_eps_window_satisfied",
+      "claims": [
+        "c001",
+        "c013"
+      ],
+      "note": "Constructive non-vacuity: for every D >= e there exists epsilon in (0, 1/2] satisfying the window regime."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.union_bound_inter",
+      "claims": [
+        "c001",
+        "c013"
+      ],
+      "note": "Union bound over T search-success events: joint probability >= 1 - T beta."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.union_bound_budget_le_delta",
+      "claims": [
+        "c001",
+        "c013"
+      ],
+      "note": "Inside 20 T epsilon^4 <= log^2 D, setting beta = delta epsilon^4 / log^2 D ensures T beta <= delta."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.halt_correct",
+      "claims": [
+        "c001",
+        "c013"
+      ],
+      "note": "Correctness at halting: if both amplified tests accept with probability < 5/6, then |p - theta| < epsilon."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.theorem2_shadow_tomography",
+      "claims": [
+        "c001"
+      ],
+      "note": "Assembled Theorem 2: joint success >= 1 - delta, halting t < T, and simultaneous |p_i - hyp_t(i)| < epsilon across all M measurements."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.searchCopies_le",
+      "claims": [
+        "c013"
+      ],
+      "note": "Lemma 15 copy budget specialized to constant gap 1/6."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_explicit",
+      "claims": [
+        "c001",
+        "c013"
+      ],
+      "note": "Explicit total copy ledger T q l combining iteration budget, amplification q, and Lemma 15 searchCopies."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_eps5",
+      "claims": [
+        "c001",
+        "c013"
+      ],
+      "note": "Section 5 epsilon^-5 copy ledger O-tilde(log(1/delta) log^4 M log D / epsilon^5) with explicit constants and polylog factor."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.searchCopiesAt_le",
+      "claims": [
+        "c013"
+      ],
+      "note": "Lemma 15 copy budget at general gap for the online-learning variant."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.copy_ledger_online",
+      "claims": [
+        "c001",
+        "c013"
+      ],
+      "note": "Section 5 epsilon^-4 copy ledger O-tilde(log(1/delta) log^4 M log D / epsilon^4) under the quoted [8] T' <= K_0 log D / epsilon^2 refinement bound."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.onlineMeasurements_le",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section 1.3 loose measurement-count bound O-tilde(M log D / epsilon^4) for the epsilon^-4 online-learning procedure."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.postselectionMeasurements_le",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section 1.3 loose measurement-count bound O-tilde(M log D / epsilon^5) for the Section 5 postselection procedure."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.onlineGateCost_le",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section 1.3 gate-cost composition O-tilde(M D^2 log D / epsilon^4) when each general measurement costs at most Cg D^2 gates."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.classicalHypothesisEntries_eq_pow",
+      "claims": [
+        "c002"
+      ],
+      "note": "Classical storage of the D^q x D^q amplified hypothesis state equals D^(2q) complex entries."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.classicalHypothesisEntries_le",
+      "claims": [
+        "c002"
+      ],
+      "note": "Classical hypothesis storage bound D^(2 (C (2 log log D + log(1/epsilon)) + 1) / epsilon^2) for q = ampQ D C epsilon."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.PostselectedLearning.classicalHypothesisEntries_le_loglog",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section 1.3 classical hypothesis storage bound D^(O(epsilon^-2 log log D)) when log(1/epsilon) <= log log D."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.HalfProjector.herm",
+      "claims": [
+        "c009"
+      ],
+      "note": "HalfProjector interface: P is Hermitian."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.HalfProjector.idem",
+      "claims": [
+        "c009"
+      ],
+      "note": "HalfProjector interface: P * P = P."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.HalfProjector.trace_eq",
+      "claims": [
+        "c009"
+      ],
+      "note": "HalfProjector interface: Tr(P) = N / 2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.HalfProjector.posSemidef",
+      "claims": [
+        "c009"
+      ],
+      "note": "Every HalfProjector is positive semidefinite."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.HalfProjector.stateMat_posSemidef",
+      "claims": [
+        "c009"
+      ],
+      "note": "Maximally mixed subspace state rho_P = (2 / N) P is positive semidefinite."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.HalfProjector.stateMat_trace",
+      "claims": [
+        "c009"
+      ],
+      "note": "Maximally mixed subspace state rho_P = (2 / N) P has trace 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.HalfProjector.trace_stateMat_add_compl",
+      "claims": [
+        "c009"
+      ],
+      "note": "Exact complement identity Tr(P_T rho_P) + Tr(P_T rho_{P^perp}) = 1 for all half-dimensional projectors."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.HalfProjector.trace_stateMat_re_add_compl",
+      "claims": [
+        "c009"
+      ],
+      "note": "Real-part complement identity Re Tr(P_T rho_P) + Re Tr(P_T rho_{P^perp}) = 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.erratum_e002_lemma18_refutation",
+      "claims": [
+        "c009"
+      ],
+      "note": "Erratum e002: under any complement-invariant probability distribution on half-dimensional projectors, Pr[|Tr(P_T rho_S) - 1/4| > 1/20] >= 1/2 for every even N >= 2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.erratum_e002_qubit_witness",
+      "claims": [
+        "c009"
+      ],
+      "note": "Erratum e002: explicit N = 2 counterexample with P_0 = |0><0| and P_1 = |1><1|."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.eq2_exists_of_pair_tail",
+      "claims": [
+        "c009"
+      ],
+      "note": "Union-bound existence of a QuantumHalfFamily satisfying Eq. (2) from the corrected center-1/2 Lemma 18 pair concentration."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.QuantumHalfFamily.N_pos",
+      "claims": [
+        "c009"
+      ],
+      "note": "QuantumHalfFamily interface: ambient dimension N > 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.QuantumHalfFamily.overlap_le",
+      "claims": [
+        "c009"
+      ],
+      "note": "QuantumHalfFamily interface: Eq. (2) pairwise overlap bound |Re Tr(P_j rho_i) - 1/2| <= 1/12 for i != j."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.sigmaMat_isHermitian",
+      "claims": [
+        "c009"
+      ],
+      "note": "Hard-instance matrix sigma_P = (1 - 6 epsilon) I / N + 6 epsilon rho_P is Hermitian."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.sigmaMat_posSemidef",
+      "claims": [
+        "c009"
+      ],
+      "note": "Hard-instance matrix sigma_P is positive semidefinite for 0 <= epsilon <= 1/6."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.sigmaMat_trace",
+      "claims": [
+        "c009"
+      ],
+      "note": "Hard-instance matrix sigma_P has trace 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.trace_proj_sigma_self",
+      "claims": [
+        "c009"
+      ],
+      "note": "Self-acceptance probability Tr(P_i sigma_i) = 1/2 + 3 epsilon."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.trace_proj_sigma_self_re",
+      "claims": [
+        "c009"
+      ],
+      "note": "Real self-acceptance probability Re Tr(P_i sigma_i) = 1/2 + 3 epsilon."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.trace_proj_sigma_cross_eq",
+      "claims": [
+        "c009"
+      ],
+      "note": "Exact cross-acceptance formula Re Tr(P_j sigma_i) - 1/2 = 6 epsilon (Re Tr(P_j rho_i) - 1/2)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.QuantumHalfFamily.cross_acceptance_le",
+      "claims": [
+        "c009"
+      ],
+      "note": "Cross-acceptance bound |Re Tr(P_j sigma_i) - 1/2| <= epsilon / 2 for i != j under Eq. (2)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.QuantumHalfFamily.threshold_recovers",
+      "claims": [
+        "c009"
+      ],
+      "note": "Any epsilon-accurate simultaneous shadow estimator uniquely recovers the hidden index i via threshold selection."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.HalfProjector.eigenvalues_zero_or_one",
+      "claims": [
+        "c009"
+      ],
+      "note": "Every eigenvalue of a HalfProjector is 0 or 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.HalfProjector.card_eigenvalues_one",
+      "claims": [
+        "c009"
+      ],
+      "note": "A HalfProjector in C^N has exactly N / 2 eigenvalues equal to 1 and N / 2 equal to 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.sigmaState_entropy_eq",
+      "claims": [
+        "c009"
+      ],
+      "note": "Exact von Neumann entropy S(sigma_P) = log N - D_KL((1 + 6 epsilon)/2 || 1/2) via unitary spectral diagonalization."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.binary_kl_le_sq",
+      "claims": [
+        "c009"
+      ],
+      "note": "Elementary binary KL bound ((1 + x)/2) log(1 + x) + ((1 - x)/2) log(1 - x) <= x^2 for 0 <= x < 1."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.sigmaState_entropy_deficit_le",
+      "claims": [
+        "c009"
+      ],
+      "note": "Entropy deficit bound log N - S(sigma_P) <= 36 epsilon^2 for 0 <= epsilon < 1/6."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.qRelativeEnt_uniform",
+      "claims": [
+        "c009"
+      ],
+      "note": "Quantum relative entropy to the maximally mixed state equals log N - S(rho)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.sigmaState_qRelativeEnt_uniform_le",
+      "claims": [
+        "c009"
+      ],
+      "note": "Quantum relative entropy bound D(sigma_P || I / N) <= 36 epsilon^2."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.copySpaceNonempty",
+      "claims": [
+        "c009"
+      ],
+      "note": "Nonemptiness of the T-copy Hilbert-space index type copySpace N T for N > 0."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.card_copySpace",
+      "claims": [
+        "c009"
+      ],
+      "note": "Cardinality of the T-copy index type is N^T."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.Sᵥₙ_copyPow",
+      "claims": [
+        "c009"
+      ],
+      "note": "Additivity of von Neumann entropy across T independent copies: S(rho^{otimes T}) = T S(rho)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.qRelativeEnt_copyPow",
+      "claims": [
+        "c009"
+      ],
+      "note": "Additivity of quantum relative entropy across T independent copies: D(rho^{otimes T} || sigma^{otimes T}) = T D(rho || sigma)."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.QuantumHalfFamily.holevo_mutual_info_le",
+      "claims": [
+        "c009"
+      ],
+      "note": "Holevo / quantum DPI upper bound I(zeta; i) <= 36 T epsilon^2 for any joint T-copy POVM."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.fano_kl_reference",
+      "claims": [
+        "c009"
+      ],
+      "note": "Fano's inequality relative to an arbitrary reference distribution Q requiring only absolute continuity."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.theorem19_hard_instance",
+      "claims": [
+        "c009"
+      ],
+      "note": "Theorem 19 hard-instance lower bound (2/3) log K - (5/3) log 2 <= 36 T epsilon^2 for any joint T-copy POVM achieving constant success 2/3."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.theorem19_hypotheses_le_measurements",
+      "claims": [
+        "c009"
+      ],
+      "note": "Dimension-matching step choosing N <= D with K = floor(c^(N^2)) <= M."
+    },
+    {
+      "fqn": "QatlibClassicalShadows.Papers.ShadowTomoAar18.QuantumLowerBound.theorem19_copy_lower_bound",
+      "claims": [
+        "c009"
+      ],
+      "note": "Theorem 19 general quantum shadow tomography lower bound T >= ((2/3) N^2 log c - (5/3) log 2) / (36 epsilon^2) = Omega(min(D^2, log M) / epsilon^2)."
     }
   ],
   "title": "Shadow Tomography of Quantum States",
