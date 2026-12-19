@@ -403,7 +403,14 @@
     "module": "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator",
     "note": "For positive sample length and `ε > 0`, the probability that the sample average deviates\nfrom its expectation by more than `ε` is at most `variance p f / (L * ε ^ 2)`.",
     "note_source": "docstring",
-    "paper_links": [],
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
     "statement": "theorem chebyshev_avg : ∀ {X : Type u_1} [inst : Fintype X] [DecidableEq X] {L : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ),\n  0 < L →\n    ∀ (ε : ℝ),\n      0 < ε →\n        (p.probEvent fun ω => ε < |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg f ω - p.expect f|) ≤\n          p.variance f / (↑L * ε ^ 2)",
     "statement_sha256": "6dc1d9ea512b905c43682675eb92160364e71963cfa592ca78a738be4258521c"
   },
@@ -14815,6 +14822,134 @@
     "statement": "theorem zero_contrast : Qatlib.Papers.GenMeasShad22.OctahedronNoise.noisyGram 0 Qatlib.Concepts.ChannelTheory.Stinespring.pauliX =\n    Qatlib.Papers.GenMeasShad22.OctahedronNoise.noisyGram 0 0 ∧\n  Qatlib.Concepts.ChannelTheory.Stinespring.pauliX ≠ 0",
     "statement_sha256": "372153149faa3f642a1adb46142dc37a672e3520cdbb274c1f45f666d9a126c2"
   },
+  "Qatlib.Papers.HadfieldShad20.MainResults.BiasedEnergyBudget.biased_energy_chebyshev": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/BiasedEnergyBudget.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.BiasedEnergyBudget",
+    "note": "Independent complete records achieve the paper's `Var / (S ε²)` confidence bound.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem biased_energy_chebyshev : ∀ {n m S : ℕ} (beta : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3))\n  (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (w : Fin m → Fin n → Option (Fin 3)) (c : Fin m → ℝ),\n  (∀ (j : Fin m) (i : Fin n) (q : Fin 3), w j i = some q → 0 < (beta i).prob q) →\n    0 < S →\n      ∀ (ε : ℝ),\n        0 < ε →\n          ((Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedRecordLaw beta ρ hρ).probEvent fun ω =>\n              ε <\n                |Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.avg\n                      (fun z =>\n                        Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedEnergyValue beta w c z)\n                      ω -\n                    ((∑ j, ↑(c j) • Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n (w j)) *\n                          ρ).trace.re|) ≤\n            (∑ j,\n                  ∑ l,\n                    c j * c l *\n                        Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.pairWeight beta (w j) (w l) *\n                      (3 ^ Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.unionWeight (w j) (w l) *\n                        Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliMoment ρ (w j) (w l)) -\n                ((∑ j, ↑(c j) • Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n (w j)) * ρ).trace.re ^ 2) /\n              (↑S * ε ^ 2)",
+    "statement_sha256": "841f83cc16882da401f4d2fd07c6176a13e3a0cbd9f735dd80ce44735b307b4f"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.colorable_maxDegree_add_one": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ComparisonAlgorithms.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms",
+    "note": "The greedy bound expressed using the actual maximum degree.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem colorable_maxDegree_add_one : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)\n  [inst_2 : (v : V) → Fintype ↑(G.neighborSet v)],\n  G.Colorable (Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.maxDegree G + 1)",
+    "statement_sha256": "e0aef941cdf166441b79e9580f6a1f9801429875c8e29076873c03b228fd7e04"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.greedy_colorable": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ComparisonAlgorithms.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms",
+    "note": "Every finite graph has a proper coloring with at most `Δ(G) + 1` colors.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem greedy_colorable : ∀ {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst : (v : V) → Fintype ↑(G.neighborSet v)] (d : ℕ),\n  (∀ (v : V), G.degree v ≤ d) → G.Colorable (d + 1)",
+    "statement_sha256": "b3f2d8d7e88e967140fe738ad61317d0a673bf30f313443d7e2b9929d628f658"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1_identity_only": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ComparisonAlgorithms.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms",
+    "note": "The identity-only limiting case has a deterministic offset and zero coefficient norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem l1_identity_only : ∀ {ι : Type} [inst : Fintype ι] [DecidableEq ι] (c : ι → ℝ),\n  Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Norm c = 0 → ∀ (mu : ι → ℝ), ∑ j, c j * mu j = 0",
+    "statement_sha256": "4150e0e97e557cb8b0c8e944f73173c15b26f6d8ed7d1c8615a43738270e20be"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1_mean": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ComparisonAlgorithms.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms",
+    "note": "Appendix A.1, Eq. (27): the finite-support `ℓ1` score is unbiased.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem l1_mean : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (c : ι → ℝ)\n  (hc : Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Norm c ≠ 0) (y mu : ι → ℝ),\n  (∀ (j : ι), (Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Law c hc).prob j ≠ 0 → y j = mu j) →\n    (Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Law c hc).expect\n        (Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Score c y) =\n      ∑ j, c j * mu j",
+    "statement_sha256": "ec627a28f75dc723738284aec6a4c4f36ecce6ab5e45f78e2e111cd299879a16"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1_mean_and_variance": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ComparisonAlgorithms.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms",
+    "note": "The exact mean and variance of the traceless `ℓ1` estimator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem l1_mean_and_variance : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (c : ι → ℝ)\n  (hc : Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Norm c ≠ 0) (y mu : ι → ℝ),\n  (∀ (j : ι), (Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Law c hc).prob j ≠ 0 → y j = mu j) →\n    (∀ (j : ι), y j ^ 2 = 1) →\n      (Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Law c hc).expect\n            (Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Score c y) =\n          ∑ j, c j * mu j ∧\n        (Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Law c hc).variance\n            (Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Score c y) =\n          Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Norm c ^ 2 - (∑ j, c j * mu j) ^ 2",
+    "statement_sha256": "5a47559fcb90b2c37d7aa3a99fe8c30140b2407ecd1d8a50d3a88696ae1cb3e7"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1_second_moment": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ComparisonAlgorithms.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms",
+    "note": "Appendix A.1, Eq. (28): each squared physical readout is one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem l1_second_moment : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (c : ι → ℝ)\n  (hc : Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Norm c ≠ 0) (y : ι → ℝ),\n  (∀ (j : ι), y j ^ 2 = 1) →\n    ((Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Law c hc).expect fun j =>\n        Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Score c y j ^ 2) =\n      Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Norm c ^ 2",
+    "statement_sha256": "e7adf405589f2dd04cfbd5836bcd34a161bd7a45a9e6d326676d170c8fccc857"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ComparisonEnergy.l1_energy_mean_and_variance": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ComparisonEnergy.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ComparisonEnergy",
+    "note": "Adding the identity coefficient preserves the physical mean and leaves variance unchanged.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem l1_energy_mean_and_variance : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (c0 : ℝ) (c : ι → ℝ)\n  (hc : Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Norm c ≠ 0) (y mu : ι → ℝ),\n  (∀ (j : ι), (Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Law c hc).prob j ≠ 0 → y j = mu j) →\n    (∀ (j : ι), y j ^ 2 = 1) →\n      ((Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Law c hc).expect fun j =>\n            c0 + Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Score c y j) =\n          c0 + ∑ j, c j * mu j ∧\n        ((Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Law c hc).variance fun j =>\n            c0 + Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Score c y j) =\n          Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1Norm c ^ 2 - (∑ j, c j * mu j) ^ 2",
+    "statement_sha256": "6664b1652cc4cc5b1ea5c7c4c410ea5a7a273fa44905a7dd70edf8674e92b692"
+  },
   "Qatlib.Papers.HadfieldShad20.MainResults.ConditionalGroups.group_expect": {
     "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ConditionalGroups.lean",
     "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ConditionalGroups",
@@ -14903,6 +15038,7 @@
     "paper_links": [
       {
         "claims": [
+          "c004",
           "c008"
         ],
         "paper_id": "HadfieldShad20"
@@ -14910,6 +15046,86 @@
     ],
     "statement": "theorem distinct_minimizers : Qatlib.Papers.HadfieldShad20.MainResults.DiagonalCost.diagonal (1 / 2) (1 / 2) 1 = 100 ∧\n  Qatlib.Papers.HadfieldShad20.MainResults.DiagonalCost.recordMean (1 / 2) id = 5 ∧\n    Qatlib.Papers.HadfieldShad20.MainResults.DiagonalCost.recordMean (7 / 12) id = 5 ∧\n      (Qatlib.Papers.HadfieldShad20.MainResults.DiagonalCost.recordMean (1 / 2) fun y => y ^ 2) = 148 ∧\n        (Qatlib.Papers.HadfieldShad20.MainResults.DiagonalCost.recordMean (7 / 12) fun y => y ^ 2) = 144 ∧\n          (Qatlib.Papers.HadfieldShad20.MainResults.DiagonalCost.recordMean (7 / 12) fun y => y ^ 2) / 3 <\n            (Qatlib.Papers.HadfieldShad20.MainResults.DiagonalCost.recordMean (1 / 2) fun y => y ^ 2) / 3",
     "statement_sha256": "c3c32b8ea87261dd5909eecf527f2e7d683dbb92160c97d221035e16449400b5"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.convexOn_diagonalObjective": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/DiagonalOptimization.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.DiagonalOptimization",
+    "note": "Eq. (16) is convex on the strictly positive product simplex.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem convexOn_diagonalObjective : ∀ {ι : Type u_1} [inst : DecidableEq ι] {n : ℕ} (terms : Finset ι) (c : ι → ℝ) (support : ι → Finset (Fin n × Fin 3)),\n  ConvexOn ℝ (Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.PositiveSimplex n)\n    (Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.diagonalObjective terms c support)",
+    "statement_sha256": "73e7174c37ea59fdfed476266c7738b2dc659921d98323641fed6c75c2eacef0"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.convexOn_reciprocalMonomial": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/DiagonalOptimization.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.DiagonalOptimization",
+    "note": "Products of reciprocal coordinate monomials are convex on the positive simplex.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem convexOn_reciprocalMonomial : ∀ {n : ℕ} (s : Finset (Fin n × Fin 3)),\n  ConvexOn ℝ (Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.PositiveSimplex n)\n    (Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.reciprocalMonomial s)",
+    "statement_sha256": "9614569ed00af41529e3d6aa9201394972dd946b7bac428009cd240e013644fe"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.convex_positiveSimplex": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/DiagonalOptimization.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.DiagonalOptimization",
+    "note": "The strictly positive product simplex is convex.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem convex_positiveSimplex : ∀ (n : ℕ), Convex ℝ (Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.PositiveSimplex n)",
+    "statement_sha256": "7838c1a96fe4ecce28fc8c5219ded8aa76ca95c3e107cec9550a9aea3f7ea32c"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.gamma_le_average": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/DiagonalOptimization.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.DiagonalOptimization",
+    "note": "Eq. (17): each off-diagonal Γ term is bounded by the diagonal average.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem gamma_le_average : ∀ {ι : Type u_1} [inst : DecidableEq ι] {n : ℕ} (c : ι → ℝ) (support : ι → Finset (Fin n × Fin 3))\n  {b : Fin n → Fin 3 → ℝ},\n  b ∈ Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.PositiveSimplex n →\n    ∀ (p q : ι),\n      Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.gamma c support b p q ≤\n        (Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.gamma c support b p p +\n            Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.gamma c support b q q) /\n          2",
+    "statement_sha256": "687a27dd57b5843aa2c2ebf042da12a37a27e084a7a90a4ad3d412ddca7c3a8d"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.gamma_sum_le_card_diagonal": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/DiagonalOptimization.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.DiagonalOptimization",
+    "note": "Eq. (18): the full Γ sum is at most the number of terms times the diagonal sum.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem gamma_sum_le_card_diagonal : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {n : ℕ} (c : ι → ℝ) (support : ι → Finset (Fin n × Fin 3))\n  {b : Fin n → Fin 3 → ℝ},\n  b ∈ Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.PositiveSimplex n →\n    ∑ p, ∑ q, Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.gamma c support b p q ≤\n      ↑(Fintype.card ι) * ∑ q, Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.gamma c support b q q",
+    "statement_sha256": "c1c120135b10ad9e438a115ada70a1e5e405d283d509a65bf4b21813bb08e699"
   },
   "Qatlib.Papers.HadfieldShad20.MainResults.DiagonalUpdate.admitted": {
     "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/DiagonalUpdate.lean",
@@ -15007,6 +15223,540 @@
     "statement": "theorem repeated_trace_counterexample : Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.prob01 false true = 1 ∧\n  Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.diagonalTerm false false true +\n        Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.diagonalTerm true false true =\n      0 ∧\n    Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.pairTrace true false = -1 ∧\n      (Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.sumPairs fun p q =>\n            Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.pairTrace p q ^\n              Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.supportSize p q) =\n          4 ∧\n        Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.sumPairs\n            Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.pairTrace =\n          0",
     "statement_sha256": "88d91f6c27e850231b6f086ad0400ed62445d88fa12096ddded77de5093c7ce1"
   },
+  "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.axisProductLaw_expect_prod": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/LocallyBiasedMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments",
+    "note": "Expectation of a product of coordinate scores factorizes over the independent axes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem axisProductLaw_expect_prod : ∀ {n : ℕ} (beta : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (g : Fin n → Fin 3 → ℝ),\n  ∑ a, (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.axisProductLaw beta).prob a * ∏ i, g i (a i) =\n    ∏ i, ∑ x, (beta i).prob x * g i x",
+    "statement_sha256": "516a28dc5352d07afa63ca63c9ce11f8dca0c31038b616298494a6c8927a1299"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.axisProductLaw_prob": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/LocallyBiasedMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments",
+    "note": "The independent-axis record probability factors over coordinate laws.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem axisProductLaw_prob : ∀ {n : ℕ} (beta : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (a : Fin n → Fin 3),\n  (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.axisProductLaw beta).prob a = ∏ i, (beta i).prob (a i)",
+    "statement_sha256": "61fcd80e4e5817cd4d130d45657e8ee2da9e15ce8ad9921d380f2e280d71affa"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedLocalFactor_cross_mean": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/LocallyBiasedMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments",
+    "note": "The local second-moment identity, including disjoint supports on unequal axes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem biasedLocalFactor_cross_mean : ∀ (beta : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (u v : Option (Fin 3)),\n  (∀ (q : Fin 3), u = some q → 0 < beta.prob q) →\n    (∀ (q : Fin 3), v = some q → 0 < beta.prob q) →\n      ∑ a,\n          beta.prob a *\n            (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedLocalFactor beta u a *\n              Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedLocalFactor beta v a) =\n        Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.pairLocalFactor beta u v",
+    "statement_sha256": "34e6a592e723e519ec1edec4085bd171207d09125bffb3fc1ec9da8c14a83c6b"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedLocalFactor_mean": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/LocallyBiasedMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments",
+    "note": "The normalized local first moment, with positive probability on the active axis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem biasedLocalFactor_mean : ∀ (beta : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (u : Option (Fin 3)),\n  (∀ (q : Fin 3), u = some q → 0 < beta.prob q) →\n    ∑ a, beta.prob a * Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedLocalFactor beta u a =\n      (3 ^ if u.isSome = true then 1 else 0)⁻¹",
+    "statement_sha256": "cc6b5e22fc15feb5a07b257d68de8afe8d5d9233de24ecf9171be38e38aeb7d1"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedPauliValue_cross_moment": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/LocallyBiasedMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments",
+    "note": "Full second moment of two Pauli words under the actual locally-biased record law.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem biasedPauliValue_cross_moment : ∀ {n : ℕ} (beta : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3))\n  (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (u v : Fin n → Option (Fin 3)),\n  (∀ (i : Fin n) (q : Fin 3), u i = some q → 0 < (beta i).prob q) →\n    (∀ (i : Fin n) (q : Fin 3), v i = some q → 0 < (beta i).prob q) →\n      ((Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedRecordLaw beta ρ hρ).expect fun z =>\n          Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedPauliValue beta u z *\n            Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedPauliValue beta v z) =\n        Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.pairWeight beta u v *\n          (3 ^ Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.unionWeight u v *\n            Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliMoment ρ u v)",
+    "statement_sha256": "0172e33a88db79204f2cfefd9025352e19b8fe8d1f9be1f5a5671e6a1317de66"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedPauliValue_mean": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/LocallyBiasedMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments",
+    "note": "Full first moment of a Pauli word under the actual locally-biased record law.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem biasedPauliValue_mean : ∀ {n : ℕ} (beta : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3))\n  (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (w : Fin n → Option (Fin 3)),\n  (∀ (i : Fin n) (q : Fin 3), w i = some q → 0 < (beta i).prob q) →\n    (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedRecordLaw beta ρ hρ).expect\n        (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedPauliValue beta w) =\n      (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n w * ρ).trace.re",
+    "statement_sha256": "e6d9694eee668668694856b4ce98ff8789dc4660d913f99b68dfcaf55bbd4b1a"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedWeight_cross_mean": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/LocallyBiasedMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments",
+    "note": "Eq. (8): the product of two reciprocal-bias factors gives the second-moment kernel.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem biasedWeight_cross_mean : ∀ {n : ℕ} (beta : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (u v : Fin n → Option (Fin 3)),\n  (∀ (i : Fin n) (q : Fin 3), u i = some q → 0 < (beta i).prob q) →\n    (∀ (i : Fin n) (q : Fin 3), v i = some q → 0 < (beta i).prob q) →\n      ∑ a,\n          (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.axisProductLaw beta).prob a *\n            (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedWeight beta u a *\n              Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedWeight beta v a) =\n        Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.pairWeight beta u v",
+    "statement_sha256": "79d73aea72f97d5ae30fa51b9feb78bae052f4fefb265e7bea38b4cbeec05d26"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedWeight_mean": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/LocallyBiasedMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments",
+    "note": "The product reciprocal-bias factor has mean `3 ^ (-weight)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem biasedWeight_mean : ∀ {n : ℕ} (beta : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (w : Fin n → Option (Fin 3)),\n  (∀ (i : Fin n) (q : Fin 3), w i = some q → 0 < (beta i).prob q) →\n    ∑ a,\n        (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.axisProductLaw beta).prob a *\n          Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedWeight beta w a =\n      (3 ^ Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWeight w)⁻¹",
+    "statement_sha256": "5ba31e2c6ca2601ac0a5ead9ee228f8f4784b3f03d4af2d372796e90632c3d38"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biased_energy_mean_and_variance": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/LocallyBiasedMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments",
+    "note": "Lemma 1 and Eq. (11) for a finite Pauli observable, including its exact variance.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem biased_energy_mean_and_variance : ∀ {n m : ℕ} (beta : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3))\n  (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n)) (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (w : Fin m → Fin n → Option (Fin 3)) (c : Fin m → ℝ),\n  (∀ (j : Fin m) (i : Fin n) (q : Fin 3), w j i = some q → 0 < (beta i).prob q) →\n    (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedRecordLaw beta ρ hρ).expect\n          (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedEnergyValue beta w c) =\n        ((∑ j, ↑(c j) • Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n (w j)) * ρ).trace.re ∧\n      (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedRecordLaw beta ρ hρ).variance\n          (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedEnergyValue beta w c) =\n        ∑ j,\n            ∑ l,\n              c j * c l * Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.pairWeight beta (w j) (w l) *\n                (3 ^ Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.unionWeight (w j) (w l) *\n                  Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliMoment ρ (w j) (w l)) -\n          ((∑ j, ↑(c j) • Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n (w j)) * ρ).trace.re ^ 2",
+    "statement_sha256": "4acd615b864ac4363197af7a4d3af98d2fe15a26acb84d00da90d7d970f97475"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.conditionalSignLaw_cross_moment": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/LocallyBiasedMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments",
+    "note": "Conditional Born outcomes recover the compatible cross moment when both words are covered.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem conditionalSignLaw_cross_moment : ∀ (n : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (a : Fin n → Fin 3) (u v : Fin n → Option (Fin 3)),\n  Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.CoveredByAxes u a →\n    Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.CoveredByAxes v a →\n      ((Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.conditionalSignLaw n ρ hρ a).expect fun b =>\n          Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue u\n              (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.recordAx a b) *\n            Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue v\n              (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.recordAx a b)) =\n        3 ^ Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.unionWeight u v *\n          Qatlib.Concepts.ShadowModels.ShadowVariance.sparsePauliMoment ρ u v",
+    "statement_sha256": "2c6dbc32daaaa29c24cec552259fe33469aef9af511a40bbde5c13fe21567234"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.conditionalSignLaw_value_mean": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/LocallyBiasedMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments",
+    "note": "Conditional Born outcomes recover a covered Pauli word's real expectation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem conditionalSignLaw_value_mean : ∀ (n : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ) (a : Fin n → Fin 3) (w : Fin n → Option (Fin 3)),\n  Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.CoveredByAxes w a →\n    ((Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.conditionalSignLaw n ρ hρ a).expect fun b =>\n        Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliValue w\n          (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.recordAx a b)) =\n      3 ^ Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWeight w *\n        (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n w * ρ).trace.re",
+    "statement_sha256": "20e3f023a3f9869925ab7e937613427f0a076e014fe35ca7591e4169614a0116"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.momentWeight_eq": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/LocallyBiasedMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments",
+    "note": "The fixed-axis moment exponent is the union support plus the overlap.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem momentWeight_eq : ∀ {n : ℕ} (u v : Fin n → Option (Fin 3)),\n  Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.momentWeight u v =\n    Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.unionWeight u v +\n      Qatlib.Concepts.ShadowModels.ShadowVariance.pauliWordOverlap u v",
+    "statement_sha256": "7f5c098308bbfd44ba9772d6515ce2d422a59df844c11b53c5d7d880789fba5b"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.recordAx_fst": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/LocallyBiasedMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments",
+    "note": "The axis component of a record is unchanged by pairing.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem recordAx_fst : ∀ {n : ℕ} (a : Fin n → Fin 3) (b : Qatlib.Foundations.PureStateMath.Reg n) (i : Fin n),\n  (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.recordAx a b i).1 = a i",
+    "statement_sha256": "429af32e8951f45183edf1a8f234e09dd68e5d60803077607a23a7df7420b363"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.recordAx_snd": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/LocallyBiasedMoments.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments",
+    "note": "The outcome component of a record is unchanged by pairing.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem recordAx_snd : ∀ {n : ℕ} (a : Fin n → Fin 3) (b : Qatlib.Foundations.PureStateMath.Reg n) (i : Fin n),\n  (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.recordAx a b i).2 = b i",
+    "statement_sha256": "c75c1a701fb9d30bf21d8eed4f7d51737d92ae89e66b89f1b7b13c49cb8ffb14"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.MultiReferenceCosts.basisTransition_density": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/MultiReferenceCosts.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.MultiReferenceCosts",
+    "note": "A computational-basis transition with equal endpoints is a density operator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem basisTransition_density : ∀ (b : Bool),\n  Qatlib.Foundations.PureStateMath.IsDensityOperator\n    (Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.basisTransition b b)",
+    "statement_sha256": "333b3e57c7dd3f0dbac9fc0651265231ed95f7efa2c1c2436b4ea634645a1e44"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.MultiReferenceCosts.computationalReference_density": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/MultiReferenceCosts.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.MultiReferenceCosts",
+    "note": "Every computational product reference is a density operator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c010"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem computationalReference_density : ∀ {n : ℕ} (b : Fin n → Bool),\n  Qatlib.Foundations.PureStateMath.IsDensityOperator\n    (Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.computationalReference b)",
+    "statement_sha256": "c3cd54b0842fc6ef2a433bf2c343753f248148f59345cdc6786fa1b05653bb1f"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.MultiReferenceCosts.multiReferenceCost_eq": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/MultiReferenceCosts.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.MultiReferenceCosts",
+    "note": "Eq. (24) rewritten entirely as local `g/h` products.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem multiReferenceCost_eq : ∀ {K n : ℕ} (beta : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (lambda : Fin K → ℂ)\n  (bits : Fin K → Fin n → Bool) (c : (Fin n → Option (Fin 3)) → ℝ),\n  Qatlib.Papers.HadfieldShad20.MainResults.MultiReferenceCosts.multiReferenceCost beta lambda bits c =\n    ∑ k,\n      ∑ l,\n        lambda k * star (lambda l) *\n          ∑ u,\n            ∑ v,\n              if (∃ i, (u i).isSome = true) ∧ ∃ i, (v i).isSome = true then\n                ↑(c u * c v) *\n                  ∏ i,\n                    Qatlib.Papers.HadfieldShad20.MainResults.MultiReferenceCosts.multiReferenceWeightedLocal (beta i)\n                      (bits k i) (bits l i) (u i) (v i)\n              else 0",
+    "statement_sha256": "272e3367c0826d87b85effd0c12ce3f4649b5c7678bbc616c7ff5cc728cb1416"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.MultiReferenceCosts.multiReferenceWeightedLocal_eq": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/MultiReferenceCosts.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.MultiReferenceCosts",
+    "note": "Equal bits give `g`; unequal bits give `h`, including the `±iY` phase.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem multiReferenceWeightedLocal_eq : ∀ (beta : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (b c : Bool) (u v : Option (Fin 3)),\n  Qatlib.Papers.HadfieldShad20.MainResults.MultiReferenceCosts.multiReferenceWeightedLocal beta b c u v =\n    if b = c then ↑(Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.singleReferenceLocal beta b u v)\n    else Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.multiReferenceH b u v",
+    "statement_sha256": "b27057d7efecd22dff55135a33c7545b89fd6e16095706317a08c3824ead22ba"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.MultiReferenceCosts.multiReferenceWeightedMoment_eq": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/MultiReferenceCosts.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.MultiReferenceCosts",
+    "note": "The global weighted trace is the product of the local `g/h` factors.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem multiReferenceWeightedMoment_eq : ∀ {n : ℕ} (beta : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (b c : Fin n → Bool)\n  (u v : Fin n → Option (Fin 3)),\n  Qatlib.Papers.HadfieldShad20.MainResults.MultiReferenceCosts.multiReferenceWeightedMoment beta b c u v =\n    ∏ i,\n      Qatlib.Papers.HadfieldShad20.MainResults.MultiReferenceCosts.multiReferenceWeightedLocal (beta i) (b i) (c i)\n        (u i) (v i)",
+    "statement_sha256": "3713ac82d6d2e58c027e86acc4120cc98e6d4b4baa9efc32d9c46913d1b906bc"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.basisTransition_ne": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ReferenceCosts.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ReferenceCosts",
+    "note": "Unequal basis transitions have the phase used in Eq. (23).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem basisTransition_ne : ∀ (b c : Bool),\n  b ≠ c →\n    Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.basisTransition b c =\n      (1 / 2) •\n        (Qatlib.Concepts.ChannelTheory.Stinespring.pauliX +\n          (↑(Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.referenceSign b) * Complex.I) •\n            Qatlib.Concepts.ChannelTheory.Stinespring.pauliY)",
+    "statement_sha256": "5a7892630f833abbd1f1c44e1b3ae671756892347dbe8e9ea6ac18b570a7bece"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.basisTransition_self": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ReferenceCosts.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ReferenceCosts",
+    "note": "A computational-basis pure state is the positive/negative `Z` projector.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c010"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem basisTransition_self : ∀ (b : Bool),\n  Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.basisTransition b b =\n    Qatlib.Concepts.ChannelTheory.Stinespring.PauliProjector 2 b",
+    "statement_sha256": "28ec519a6bfa87aa11c1b09466a45f12c763eeeebded04e88b9f002e33662336"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.computationalReference_pairTrace": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ReferenceCosts.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ReferenceCosts",
+    "note": "Traces of ordered Pauli products factor into the single-reference local moments.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem computationalReference_pairTrace : ∀ {n : ℕ} (b : Fin n → Bool) (u v : Fin n → Option (Fin 3)),\n  Qatlib.Concepts.ShadowModels.ShadowVariance.pauliWordsCompatible u v →\n    (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n u *\n              Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n v *\n            Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.computationalReference b).trace.re =\n      ∏ i, Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.referenceLocalMoment (b i) (u i) (v i)",
+    "statement_sha256": "1aaf7cf1e3813bf828bb78cff4c93d0615835897a98f5fb2bb59b85349681264"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.multiReferenceH_trace": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ReferenceCosts.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ReferenceCosts",
+    "note": "On unequal bits, `h` is the weighted transition trace from Eq. (23).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem multiReferenceH_trace : ∀ (beta : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (b c : Bool),\n  b ≠ c →\n    ∀ (u v : Option (Fin 3)),\n      Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.multiReferenceH b u v =\n        (↑(Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.pairLocalFactor beta u v) *\n            3 ^ if (u.isSome && v.isSome) = true then 2 else if (u.isSome || v.isSome) = true then 1 else 0) *\n          (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWordFactor u *\n                Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWordFactor v *\n              Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.basisTransition b c).trace",
+    "statement_sha256": "f5d702b2874f791280c3122c08fb76e154ccd83977d809e845afad8bb5364b15"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.referenceLocalMoment_im": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ReferenceCosts.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ReferenceCosts",
+    "note": "Compatible Pauli factors have a real trace in a computational basis state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem referenceLocalMoment_im : ∀ (b : Bool) (u v : Option (Fin 3)),\n  (∀ (q r : Fin 3), u = some q → v = some r → q = r) →\n    (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWordFactor u *\n              Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWordFactor v *\n            Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.basisTransition b b).trace.im =\n      0",
+    "statement_sha256": "39e35f607fced8750fdac78c696fe7942d239ee25558743182a292a0ff881c1c"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.referenceLocalMoment_trace": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ReferenceCosts.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ReferenceCosts",
+    "note": "The real local moment is the trace of the two Pauli factors in either order.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem referenceLocalMoment_trace : ∀ (b : Bool) (u v : Option (Fin 3)),\n  Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.referenceLocalMoment b u v =\n    (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWordFactor u *\n            Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWordFactor v *\n          Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.basisTransition b b).trace.re",
+    "statement_sha256": "39c473e98445b6c5ceadcab468665de228fadb37e9c9f6e2336329e6e9c92dd2"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.singleReferenceLocal_influential": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ReferenceCosts.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ReferenceCosts",
+    "note": "Every nonzero single-reference local factor satisfies the influential-pair condition.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem singleReferenceLocal_influential : ∀ (beta : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (b : Bool) (u v : Option (Fin 3)),\n  Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.singleReferenceLocal beta b u v ≠ 0 →\n    Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.LocalInfluential u v",
+    "statement_sha256": "ebb327d2448007b040c1708eecb10e5a733e5f4fa7313425fd1652c5377723a0"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.singleReferenceLocal_normalized": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ReferenceCosts.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ReferenceCosts",
+    "note": "The normalized biased local moment is exactly the printed single-reference factor.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem singleReferenceLocal_normalized : ∀ (beta : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (b : Bool) (u v : Option (Fin 3)),\n  ((Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.pairLocalFactor beta u v *\n          3 ^ if (u.isSome || v.isSome) = true then 1 else 0) *\n        3 ^ if (u.isSome && v.isSome) = true then 1 else 0) *\n      Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.referenceLocalMoment b\n        (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.cancelLocal u v) none =\n    Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.singleReferenceLocal beta b u v",
+    "statement_sha256": "d959b761debf1ae365d27779aae2171d01b103043665ddfec981cba81c28054d"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.singleReferenceLocal_trace": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ReferenceCosts.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ReferenceCosts",
+    "note": "On equal bits, the same `g` as Proposition 1 is the actual transition trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem singleReferenceLocal_trace : ∀ (beta : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (b : Bool) (u v : Option (Fin 3)),\n  ↑(Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.singleReferenceLocal beta b u v) =\n    (↑(Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.pairLocalFactor beta u v) *\n        3 ^ if (u.isSome && v.isSome) = true then 2 else if (u.isSome || v.isSome) = true then 1 else 0) *\n      (Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWordFactor u *\n            Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWordFactor v *\n          Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.basisTransition b b).trace",
+    "statement_sha256": "97c0597f21c2fd56ab28c2aad3a52966b8d96f321a3765faf0928f719ae45174"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.singleReference_product_influential": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ReferenceCosts.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ReferenceCosts",
+    "note": "A nonzero local product forces the pair to be influential.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem singleReference_product_influential : ∀ {n : ℕ} (beta : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (b : Fin n → Bool)\n  (u v : Fin n → Option (Fin 3)),\n  ∏ i, Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.singleReferenceLocal (beta i) (b i) (u i) (v i) ≠ 0 →\n    Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.InfluentialPair u v",
+    "statement_sha256": "1d4d9d18475d54ab34cda27a23452dae35eadd76a33a8d0d735d878750bcd985"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceMomentConnection.biased_reference_cross_moment": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ReferenceMomentConnection.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ReferenceMomentConnection",
+    "note": "The actual biased cross moment on a computational reference is the global weighted trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem biased_reference_cross_moment : ∀ {n : ℕ} (beta : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (b : Fin n → Bool)\n  (hρ :\n    Qatlib.Foundations.PureStateMath.IsDensityOperator\n      (Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.computationalReference b))\n  (u v : Fin n → Option (Fin 3)),\n  (∀ (i : Fin n) (q : Fin 3), u i = some q → 0 < (beta i).prob q) →\n    (∀ (i : Fin n) (q : Fin 3), v i = some q → 0 < (beta i).prob q) →\n      ((Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedRecordLaw beta\n              (Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.computationalReference b) hρ).expect\n          fun z =>\n          Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedPauliValue beta u z *\n            Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedPauliValue beta v z) =\n        (Qatlib.Papers.HadfieldShad20.MainResults.MultiReferenceCosts.multiReferenceWeightedMoment beta b b u v).re",
+    "statement_sha256": "34da2ed790f8d188f7614bad3fe3ed0961edd69cb1ad9f807a8063a633fc0768"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceMomentConnection.biased_reference_cross_moment_eq_local": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ReferenceMomentConnection.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ReferenceMomentConnection",
+    "note": "Proposition 1's local factors are the actual biased second-moment kernel.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem biased_reference_cross_moment_eq_local : ∀ {n : ℕ} (beta : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (b : Fin n → Bool)\n  (hρ :\n    Qatlib.Foundations.PureStateMath.IsDensityOperator\n      (Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.computationalReference b))\n  (u v : Fin n → Option (Fin 3)),\n  (∀ (i : Fin n) (q : Fin 3), u i = some q → 0 < (beta i).prob q) →\n    (∀ (i : Fin n) (q : Fin 3), v i = some q → 0 < (beta i).prob q) →\n      ((Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedRecordLaw beta\n              (Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.computationalReference b) hρ).expect\n          fun z =>\n          Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedPauliValue beta u z *\n            Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedPauliValue beta v z) =\n        ∏ i, Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.singleReferenceLocal (beta i) (b i) (u i) (v i)",
+    "statement_sha256": "ff3a97801544859cc659b234daa045892ffaa30e8066e792caa5cbeb21561bc3"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceMomentConnection.singleReferenceCost_eq_secondMoment": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ReferenceMomentConnection.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ReferenceMomentConnection",
+    "note": "The β-dependent second-moment sum over nonidentity pairs is the influential-pair cost.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem singleReferenceCost_eq_secondMoment : ∀ {n : ℕ} (beta : Fin n → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin 3)) (b : Fin n → Bool)\n  (hρ :\n    Qatlib.Foundations.PureStateMath.IsDensityOperator\n      (Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.computationalReference b))\n  (c : (Fin n → Option (Fin 3)) → ℝ),\n  (∀ (i : Fin n) (q : Fin 3), (∃ v, v i = some q) → 0 < (beta i).prob q) →\n    (∀ (i : Fin n) (q : Fin 3), (∃ v, v i = some q) → 0 < (beta i).prob q) →\n      Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.singleReferenceCost beta b c =\n        ∑ u,\n          ∑ v,\n            if (∃ i, (u i).isSome = true) ∧ ∃ i, (v i).isSome = true then\n              c u * c v *\n                (Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedRecordLaw beta\n                      (Qatlib.Papers.HadfieldShad20.MainResults.ReferenceCosts.computationalReference b) hρ).expect\n                  fun z =>\n                  Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedPauliValue beta u z *\n                    Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedPauliValue beta v z\n            else 0",
+    "statement_sha256": "cb62b225e77ff33b3c03e75f1940ecf43b9d44154daf49d572787b36bc3727ec"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceMomentConnection.tensorPauliWord_mul_compatible": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/ReferenceMomentConnection.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.ReferenceMomentConnection",
+    "note": "Compatible Pauli words multiply to their cancellation word.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem tensorPauliWord_mul_compatible : ∀ {n : ℕ} (u v : Fin n → Option (Fin 3)),\n  Qatlib.Concepts.ShadowModels.ShadowVariance.pauliWordsCompatible u v →\n    Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n u *\n        Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n v =\n      Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliWord n\n        (Qatlib.Concepts.ShadowModels.ShadowVariance.pauliWordCancel u v)",
+    "statement_sha256": "90517ddb58f4aa6f9bff1d75e01975edfe97c0cbe69a0e4872a619b6c5fc0094"
+  },
   "Qatlib.Papers.HadfieldShad20.MainResults.SupportBoundary.missing_axis_mean": {
     "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/SupportBoundary.lean",
     "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.SupportBoundary",
@@ -15023,6 +15773,54 @@
     ],
     "statement": "theorem missing_axis_mean : Qatlib.Papers.HadfieldShad20.MainResults.SupportBoundary.beta\n          Qatlib.Papers.HadfieldShad20.MainResults.SupportBoundary.Axis.x +\n        Qatlib.Papers.HadfieldShad20.MainResults.SupportBoundary.beta\n          Qatlib.Papers.HadfieldShad20.MainResults.SupportBoundary.Axis.y +\n      Qatlib.Papers.HadfieldShad20.MainResults.SupportBoundary.beta\n        Qatlib.Papers.HadfieldShad20.MainResults.SupportBoundary.Axis.z =\n    1 ∧\n  Qatlib.Papers.HadfieldShad20.MainResults.SupportBoundary.beta\n        Qatlib.Papers.HadfieldShad20.MainResults.SupportBoundary.Axis.z =\n      0 ∧\n    Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.tr\n          (Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.mul\n            Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.rho\n            (Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.effect false false)) =\n        1 / 2 ∧\n      Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.tr\n            (Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.mul\n              Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.rho\n              (Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.effect false true)) =\n          1 / 2 ∧\n        Qatlib.Papers.HadfieldShad20.MainResults.SupportBoundary.shotMean = 0 ∧\n          Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.tr\n              (Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.mul\n                Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.rho\n                (Qatlib.Papers.HadfieldShad20.MainResults.GroupedExamples.pauli true)) =\n            1",
     "statement_sha256": "ad4c82c2261ab018fca137ac0d5dec2e4de2c92e5c6e5eba7fdbb8cb83f3900f"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.UpdateFeasibility.dampedUpdate_mem": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/UpdateFeasibility.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.UpdateFeasibility",
+    "note": "Strictly interior damping preserves the positive product simplex.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem dampedUpdate_mem : ∀ {n : ℕ} {delta : ℝ},\n  0 < delta →\n    delta < 1 →\n      ∀ {x y : Fin n → Fin 3 → ℝ},\n        x ∈ Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.PositiveSimplex n →\n          y ∈ Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.PositiveSimplex n →\n            Qatlib.Papers.HadfieldShad20.MainResults.UpdateFeasibility.dampedUpdate delta x y ∈\n              Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.PositiveSimplex n",
+    "statement_sha256": "05078d620a5a3bb293ed457636218ca74a3ce7f9c942d1ea0b31983fa91a29ef"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.UpdateFeasibility.diagonalClosed_sum": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/UpdateFeasibility.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.UpdateFeasibility",
+    "note": "The closed local update is normalized whenever its denominator is positive.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem diagonalClosed_sum : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {n : ℕ} (w : ι → Fin n → Option (Fin 3)) (a : ι → ℝ)\n  (i : Fin n),\n  0 < Qatlib.Papers.HadfieldShad20.MainResults.UpdateFeasibility.diagonalDenominator w a i →\n    ∑ q, Qatlib.Papers.HadfieldShad20.MainResults.UpdateFeasibility.diagonalClosed w a i q = 1",
+    "statement_sha256": "0187b0a6c378f47c0e4ce0aad20a037aa43deeff04e35f6ab4de46de6a215643"
+  },
+  "Qatlib.Papers.HadfieldShad20.MainResults.UpdateFeasibility.diagonalClosed_zero": {
+    "file": "QatlibClassicalShadows/Papers/HadfieldShad20/MainResults/UpdateFeasibility.lean",
+    "module": "QatlibClassicalShadows.Papers.HadfieldShad20.MainResults.UpdateFeasibility",
+    "note": "A zero denominator gives the explicitly separated zero branch of the closed formula.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "HadfieldShad20"
+      }
+    ],
+    "statement": "theorem diagonalClosed_zero : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {n : ℕ} (w : ι → Fin n → Option (Fin 3)) (a : ι → ℝ)\n  (i : Fin n) (q : Fin 3),\n  Qatlib.Papers.HadfieldShad20.MainResults.UpdateFeasibility.diagonalDenominator w a i = 0 →\n    Qatlib.Papers.HadfieldShad20.MainResults.UpdateFeasibility.diagonalClosed w a i q = 0",
+    "statement_sha256": "ffde8fa1ba546f3054ffe7de76abd838bbd51297cf792aef5b1725f90ef74785"
   },
   "Qatlib.Papers.HolographShad24.LearningRate.recur_contracts_nonnegative": {
     "file": "QatlibClassicalShadows/Papers/HolographShad24/LearningRate.lean",

@@ -1,0 +1,327 @@
+{
+  "paper_id": "HadfieldShad20",
+  "source_sha256": "87888a62c60590a10037478098969d6c537f57f82182c21b17fe94899df883f8",
+  "library_commit": "e1f5a5658e10a88e99a0a071063076735b37774a",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§§2–3 Eqs. (1)–(5), Algorithms 1–2: locally-biased product measurement and full eigenvalue records": [
+        "c001"
+      ],
+      "§3 Lemma 1 and Eqs. (6)–(10): Pauli first and second moments under the actual biased record law": [
+        "c002"
+      ],
+      "§3 Eq. (11): independent-record confidence budget; Remark 1's 4^k bound is separately attributed to [17]": [
+        "c003"
+      ],
+      "§4 Eqs. (12)–(15), Proposition 1: computational-product-reference influential-pair cost": [
+        "c004"
+      ],
+      "Appendix A.1 Eqs. (25)–(28), Algorithm 3: ell-1 importance sampling and the identity offset": [
+        "c006"
+      ],
+      "Appendix A.2 Eqs. (29)–(31), Algorithm 4: randomized grouped estimation and its variance": [
+        "c007"
+      ],
+      "§4 Remarks 2–3 and Eqs. (16)–(18): diagonal convex surrogate and pairwise Gamma bound": [
+        "c008"
+      ],
+      "§4 Remark 4 and Eqs. (19)–(21): closed and damped diagonal updates": [
+        "c009"
+      ],
+      "§4.2 Eqs. (22)–(24): multi-reference g/h factors and cost multisum": [
+        "c010"
+      ],
+      "Appendix A.2 and §6: largest-degree-first coloring and algorithmic resource comparison": [
+        "c011"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Checked fresh-copy record semantics, independent axes, conditional Born outcomes and the uniform special case. The development proves the joint finite law and general reciprocal scores, while the executable circuit theorem remains the fixed-axis product program. The missing-axis example e001 is retained.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c002": {
+        "test": "Recomputed the local weights as beta^-1/3, one-active-pair weight 1/3 and same-axis pair weight beta^-1/9. Proved the full mean, cross moment and support-cancellation formulas with positive active-axis probabilities; e001 records the failure of the unrestricted printed statement.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "Checked Eq. (11) as second moment minus squared mean and instantiated Chebyshev for S independent complete records. The cited uniform 4^k operator-norm result is not presented as a new theorem of this paper or inferred from the single-word 3^k calculation.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Evaluated every local g branch, including equal axes, I/Z factors and the reference signs. Proved equality with the actual biased second-moment sum and restricted raw trace factorization to compatible words. The separate per-Pauli minimization inference is refuted by e004.",
+        "errata": [
+          "e004"
+        ]
+      },
+      "c006": {
+        "test": "Recomputed the ell-1 law, signed score and squared readout, including zero coefficients and the zero-norm identity-only branch. Proved unbiasedness, exact variance and invariance under the identity energy offset.",
+        "errata": []
+      },
+      "c007": {
+        "test": "Recomputed the grouped mean and total variance. Confirmed the repeated-global-trace defect e002 and omitted conditional-mean variance e003; Lean proves the corrected two-stage identities and the concrete counterexamples.",
+        "errata": [
+          "e002",
+          "e003"
+        ]
+      },
+      "c008": {
+        "test": "Checked log-convexity of reciprocal coordinate monomials and used M(s intersection t)^2 <= M(s)M(t), following from coordinate probabilities at most one, to prove the Gamma bound. e004 distinguishes the two minimizers; no solver runtime or explicit geometric-program compilation theorem is claimed.",
+        "errata": [
+          "e004"
+        ]
+      },
+      "c009": {
+        "test": "Checked positive and zero denominator branches and interior damping. Proved normalization and simplex feasibility; the exact interior two-cycle confirms e005 and blocks the universal synchronous-convergence assertion.",
+        "errata": [
+          "e005"
+        ]
+      },
+      "c010": {
+        "test": "Expanded all equal/unequal-bit local transitions and checked the plus/minus iY phases. Proved the global weighted trace factorization and Eq. (24). Incompatible active axes vanish through pairLocalFactor; their unweighted matrix traces need not vanish.",
+        "errata": []
+      },
+      "c011": {
+        "test": "Checked the finite greedy first-available-color argument and the Delta+1 bound. Lean proves it for an arbitrary finite simple graph; the Pauli noncommutation-graph instantiation, degree-sorted execution and quadratic runtime comparison remain outside the proved result.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Locally-biased first/second moments, exact variance, single- and multi-reference costs, diagonal optimization, comparison estimators and graph coloring.",
+      "boundary": "The general finite biased moment and variance formulas, the computational-reference g cost, multi-reference g/h multisum, ell-1 estimator, diagonal convexity and Gamma bound are proved. Original claims affected by confirmed counterexamples remain substantial or restricted. The explicit geometric-program formulation, full grouped printed formulas, synchronous convergence, Pauli-graph instantiation and degree-sorted algorithm are not claimed as proved.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedPauliValue_mean": {
+              "coverage": "full",
+              "note": "General finite Pauli first moment with positive probability on every active axis."
+            },
+            "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedPauliValue_cross_moment": {
+              "coverage": "full",
+              "note": "Exact biased cross moment with pair weight, union support and sparse Pauli moment."
+            },
+            "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceMomentConnection.tensorPauliWord_mul_compatible": {
+              "coverage": "full",
+              "note": "Compatible matrix products reduce to the support-cancellation word without an extra normalization factor."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biased_energy_mean_and_variance": {
+              "coverage": "full",
+              "note": "Exact mean and variance for a finite real Pauli Hamiltonian under the actual biased law."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceMomentConnection.biased_reference_cross_moment_eq_local": {
+              "coverage": "full",
+              "note": "Actual biased cross moments factor into the printed single-reference local g values."
+            },
+            "Qatlib.Papers.HadfieldShad20.MainResults.ReferenceMomentConnection.singleReferenceCost_eq_secondMoment": {
+              "coverage": "equivalent",
+              "note": "The influential-pair sum is exactly the nonidentity biased second-moment sum."
+            }
+          }
+        },
+        "c006": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.HadfieldShad20.MainResults.ComparisonEnergy.l1_energy_mean_and_variance": {
+              "coverage": "full",
+              "note": "Identity-offset ell-1 energy estimator has the claimed mean and exact variance."
+            },
+            "Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.l1_identity_only": {
+              "coverage": "full",
+              "note": "Zero ell-1 norm gives the deterministic identity-only limiting case."
+            }
+          }
+        },
+        "c007": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "Qatlib.Papers.HadfieldShad20.MainResults.ConditionalGroups.group_expect": {
+              "coverage": "restricted",
+              "note": "General two-stage conditional expectation identity used by the grouped estimator."
+            },
+            "Qatlib.Papers.HadfieldShad20.MainResults.ConditionalGroups.group_variance": {
+              "coverage": "restricted",
+              "note": "General law of total variance, including conditional-mean fluctuations."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.convexOn_diagonalObjective": {
+              "coverage": "restricted",
+              "note": "Convexity is proved on the strictly positive product simplex; an explicit geometric-program compilation is not constructed."
+            },
+            "Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.gamma_sum_le_card_diagonal": {
+              "coverage": "full",
+              "note": "The complete Gamma sum is bounded by term count times the diagonal sum."
+            }
+          }
+        },
+        "c009": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "Qatlib.Papers.HadfieldShad20.MainResults.UpdateFeasibility.diagonalClosed_sum": {
+              "coverage": "restricted",
+              "note": "Normalization for the diagonal closed update with a positive denominator, plus a separate zero-denominator theorem."
+            },
+            "Qatlib.Papers.HadfieldShad20.MainResults.UpdateFeasibility.dampedUpdate_mem": {
+              "coverage": "full",
+              "note": "Interior damping preserves the positive product simplex."
+            }
+          }
+        },
+        "c010": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.HadfieldShad20.MainResults.MultiReferenceCosts.multiReferenceWeightedLocal_eq": {
+              "coverage": "full",
+              "note": "Equal bits give g and unequal bits give the phased h in every local case."
+            },
+            "Qatlib.Papers.HadfieldShad20.MainResults.MultiReferenceCosts.multiReferenceWeightedMoment_eq": {
+              "coverage": "full",
+              "note": "The global weighted trace is exactly the product of local g/h factors."
+            },
+            "Qatlib.Papers.HadfieldShad20.MainResults.MultiReferenceCosts.multiReferenceCost_eq": {
+              "coverage": "full",
+              "note": "Complete finite Eq. (24) multisum in local form."
+            }
+          }
+        },
+        "c011": {
+          "core": false,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.greedy_colorable": {
+              "coverage": "restricted",
+              "note": "Constructive finite greedy coloring for any degree bound, without the Pauli-graph bridge."
+            },
+            "Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.colorable_maxDegree_add_one": {
+              "coverage": "restricted",
+              "note": "Exact Delta+1 abstract graph bound; the degree-sorted Pauli implementation is not constructed."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Independent-record precision scaling and the asymptotic cost of comparison coloring.",
+      "boundary": "The exact Var/(S epsilon^2) Chebyshev bound for general locally-biased finite Pauli energies is proved, yielding the stated O(Var epsilon^-2) budget at fixed confidence. Remark 1's 4^k bound is a cited result and is not counted as an original proved theorem here. The quadratic-in-term-count runtime comparison is not proved.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.HadfieldShad20.MainResults.BiasedEnergyBudget.biased_energy_chebyshev": {
+              "coverage": "full",
+              "note": "Exact independent-record failure bound with the paper's variance, S and epsilon dependence."
+            }
+          }
+        },
+        "c011": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.colorable_maxDegree_add_one": {
+              "coverage": "partial_support",
+              "note": "Finite color-count guarantee only; no quadratic runtime or benchmark claim is formalized."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "Fresh-copy independent local-axis selection, product Pauli measurement and complete outcome strings without entangling measurement gates.",
+      "boundary": "The finite independent-axis and conditional Born record law is formalized and connected to general biased scores. Existing circuit theorems cover fixed-axis local programs, full records and the uniform Born law; a single executable nonuniform axis-sampling circuit ensemble and its uniform specialization are not packaged as one theorem.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.axisProductLaw_expect_prod": {
+              "coverage": "restricted",
+              "note": "Independent finite axis law and coordinate-product factorization, without a circuit-level nonuniform sampler."
+            },
+            "Qatlib.Papers.HadfieldShad20.MainResults.LocallyBiasedMoments.biasedPauliValue_mean": {
+              "coverage": "restricted",
+              "note": "Physical reciprocal-score semantics on complete axis/outcome records."
+            },
+            "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_actual_local_program": {
+              "coverage": "restricted",
+              "note": "Existing fixed-axis product circuit with local gates and complete measurement readout."
+            },
+            "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_born_record_law": {
+              "coverage": "restricted",
+              "note": "Uniform fixed-axis Born record law used by the biased conditional construction."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Preparation budget for independent biased records and the resource claims for diagonal optimization and comparison coloring.",
+      "boundary": "The general independent-record preparation bound is proved exactly. Convexity and finite graph-color cardinality provide mathematical support for optimization and comparison costs, but geometric-program solver runtime, the degree-sorted Pauli implementation and quadratic-in-term-count runtime are not proved.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.HadfieldShad20.MainResults.BiasedEnergyBudget.biased_energy_chebyshev": {
+              "coverage": "full",
+              "note": "S independent fresh records have failure probability at most Var/(S epsilon^2)."
+            }
+          }
+        },
+        "c008": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.convexOn_diagonalObjective": {
+              "coverage": "partial_support",
+              "note": "Mathematical convexity supporting geometric optimization, without a solver complexity bound."
+            },
+            "Qatlib.Papers.HadfieldShad20.MainResults.DiagonalOptimization.gamma_sum_le_card_diagonal": {
+              "coverage": "partial_support",
+              "note": "Exact cost comparison, without a runtime model for computing the minimizers."
+            }
+          }
+        },
+        "c011": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "Qatlib.Papers.HadfieldShad20.MainResults.ComparisonAlgorithms.colorable_maxDegree_add_one": {
+              "coverage": "partial_support",
+              "note": "Finite color-count guarantee only; no quadratic runtime or benchmark claim is formalized."
+            }
+          }
+        }
+      }
+    }
+  }
+}
