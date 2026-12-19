@@ -5150,6 +5150,182 @@
     "statement": "theorem walkRemainder_sum_zero : ∀ (N : ℕ) (i j : Fin N) (t : ℕ),\n  ∑ μ, ∑ ν, Qatlib.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit.walkRemainder N i j t μ ν = 0",
     "statement_sha256": "3d6af9a540930fb9cca70a160a0a48f2fc33df28a8062b6e372fb49717e3e3fb"
   },
+  "Qatlib.Papers.AllPairsShad23.OperatorBasis.letterInner_eq": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/OperatorBasis.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.OperatorBasis",
+    "note": "The local alphabet is orthogonal under `Tr(X†Y)/2`.  The ladder letters have\nweight `1/2`, while identity and `Z` have weight one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem letterInner_eq : ∀ (x y : Qatlib.Papers.AllPairsShad23.OperatorBasis.NcLetter),\n  Qatlib.Papers.AllPairsShad23.OperatorBasis.letterInner x y =\n    if x = y then Qatlib.Papers.AllPairsShad23.OperatorBasis.letterWeight x else 0",
+    "statement_sha256": "04438fa2fa0d393323ce9ea001a61dc74ba8f842bec13d4c554702f43f189ae8"
+  },
+  "Qatlib.Papers.AllPairsShad23.OperatorBasis.number_sector_dimension_choose": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/OperatorBasis.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.OperatorBasis",
+    "note": "Equivalently, the total number-conserving operator dimension is `choose (2V) V`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem number_sector_dimension_choose : ∀ (V : ℕ), ∑ N ∈ Finset.range (V + 1), V.choose N ^ 2 = (2 * V).choose V",
+    "statement_sha256": "286ebb17fd30288115e96594c3abf7b941efbb0bf6fe9c0f2de1f386e67a9faa"
+  },
+  "Qatlib.Papers.AllPairsShad23.OperatorBasis.number_sector_dimension_sum": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/OperatorBasis.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.OperatorBasis",
+    "note": "The sum of squared number-sector dimensions is the central binomial coefficient.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem number_sector_dimension_sum : ∀ (V : ℕ), ∑ N ∈ Finset.range (V + 1), V.choose N ^ 2 = V.centralBinom",
+    "statement_sha256": "2432f43538c915f4734ea1c6294754780979d20f5f76ab7b14fa83a99d4db829"
+  },
+  "Qatlib.Papers.AllPairsShad23.OperatorBasis.stringInner_eq": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/OperatorBasis.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.OperatorBasis",
+    "note": "Every pair of distinct finite tensor strings is orthogonal; a string paired with\nitself returns its explicit nonzero weight.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem stringInner_eq : ∀ {V : ℕ} (S T : Fin V → Qatlib.Papers.AllPairsShad23.OperatorBasis.NcLetter),\n  Qatlib.Papers.AllPairsShad23.OperatorBasis.stringInner S T =\n    if S = T then Qatlib.Papers.AllPairsShad23.OperatorBasis.stringWeight S else 0",
+    "statement_sha256": "eff343fba66d5ca981fcc4361c961dabc87c1429e5da486c3418c4df5de0a00f"
+  },
+  "Qatlib.Papers.AllPairsShad23.OperatorBasis.stringWeight_ne_zero": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/OperatorBasis.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.OperatorBasis",
+    "note": "Every tensor string has nonzero norm, so orthogonality also certifies linear\nindependence of the string family.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem stringWeight_ne_zero : ∀ {V : ℕ} (S : Fin V → Qatlib.Papers.AllPairsShad23.OperatorBasis.NcLetter),\n  Qatlib.Papers.AllPairsShad23.OperatorBasis.stringWeight S ≠ 0",
+    "statement_sha256": "cdb98f00e715efde7a7b89c8b70a0843f908c1632cb23bd33c56db578776f95f"
+  },
+  "Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.activePinch_gate": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/PairGatesAndNorm.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.PairGatesAndNorm",
+    "note": "Exact gate-by-gate identification of the three measurement pinches with the X/Y/Z\nPauli pinches.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem activePinch_gate : ∀ (g : Fin 3) (ρ : Matrix (Fin 2) (Fin 2) ℂ),\n  Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.activePinch (Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.activeU g)\n      ρ =\n    Qatlib.Papers.AllPairsShad23.PairSector.pinch (Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.gateBasis g) ρ",
+    "statement_sha256": "6abf446c0e50685681ffe5584400d742c4fee5b8aaa7156d027b460faf096515"
+  },
+  "Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.activeU_unitary": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/PairGatesAndNorm.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.PairGatesAndNorm",
+    "note": "Each explicit gate is unitary on the occupation-one block.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem activeU_unitary : ∀ (g : Fin 3),\n  (Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.activeU g).conjTranspose *\n      Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.activeU g =\n    1",
+    "statement_sha256": "d7975ede92f6bbde3463922bd6eeeafa3ce6001ae8d0c0c085668896846c8ae0"
+  },
+  "Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.erratum_e001_eq47_extra_pairing_fraction": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/PairGatesAndNorm.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.PairGatesAndNorm",
+    "note": "**Erratum `e001` (supplement Eq. (47), PDF p. 13)**: at four sites with one\ncreation--annihilation pair, the realized pairing fraction is `f = 1/3`.  The\nfull-pairing transition moment is `9/2`, whereas the printed `1/f²` scaling gives\n`27/2`.  The `1/f` scaling used in Eq. (48) is the correct one; the final bound is\nunaffected by this intermediate normalization defect.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem erratum_e001_eq47_extra_pairing_fraction : have ρ := !![1, 0; 0, 0];\nhave f := Qatlib.Papers.AllPairsShad23.SwapSpectra.pairingFraction 4 1;\nf = 1 / 3 ∧\n  1 / f * Qatlib.Papers.AllPairsShad23.PairSector.transitionMoment ρ = 9 / 2 ∧\n    1 / f ^ 2 * Qatlib.Papers.AllPairsShad23.PairSector.transitionMoment ρ = 27 / 2 ∧\n      1 / f * Qatlib.Papers.AllPairsShad23.PairSector.transitionMoment ρ ≠\n        1 / f ^ 2 * Qatlib.Papers.AllPairsShad23.PairSector.transitionMoment ρ",
+    "statement_sha256": "68191c32c87140fab8bd4d06c264fba7d5786b8acb0b33f9ebecfee586e6673f"
+  },
+  "Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.simpleChannel_eq_channel": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/PairGatesAndNorm.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.PairGatesAndNorm",
+    "note": "Eq. (15): the three explicit gates realize the same occupation-one channel as the\nfull number-conserving unitary ensemble.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem simpleChannel_eq_channel : ∀ (ρ : Matrix (Fin 2) (Fin 2) ℂ),\n  Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.simpleChannel ρ = Qatlib.Papers.AllPairsShad23.PairSector.channel ρ",
+    "statement_sha256": "e274f04917e66e12e651750e479412b50f98266a4e814a7cdfad25f176661368"
+  },
+  "Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.simpleSectors_eq_sectors": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/PairGatesAndNorm.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.PairGatesAndNorm",
+    "note": "Eq. (15) in the complete `m = 0, 1, 2` sector decomposition.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem simpleSectors_eq_sectors : ∀ (vacuum : ℂ) (active : Matrix (Fin 2) (Fin 2) ℂ) (filled : ℂ),\n  Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.simpleSectors vacuum active filled =\n    Qatlib.Papers.AllPairsShad23.PairSector.sectors vacuum active filled",
+    "statement_sha256": "43ad9b7865589573493f6c4b3066410a036e6b799992fcae14aabef02bbc6b63"
+  },
+  "Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.transitionMoment_occupation": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/PairGatesAndNorm.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.PairGatesAndNorm",
+    "note": "The occupation witness used in Eq. (49) has transition moment `3/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem transitionMoment_occupation : have ρ := !![1, 0; 0, 0];\nQatlib.Papers.AllPairsShad23.PairSector.transitionMoment ρ = 3 / 2",
+    "statement_sha256": "079af151531b84760797dddcd2628ea7e64fea982a147b1a3f6a24d5400a1e23"
+  },
   "Qatlib.Papers.AllPairsShad23.PairSector.channel_eq": {
     "file": "QatlibClassicalShadows/Papers/AllPairsShad23/PairSector.lean",
     "module": "QatlibClassicalShadows.Papers.AllPairsShad23.PairSector",
@@ -5229,6 +5405,333 @@
     ],
     "statement": "theorem transitionSquare_eq : ∀ (a : Fin 3) (b : Bool), Qatlib.Papers.AllPairsShad23.PairSector.transitionSquare a b = if a = 2 then 0 else 9 / 4",
     "statement_sha256": "4faaa7a97e8ee4345b3f47469a54b75f5b349fb6bebe40fefbdfa885f9e8de37"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.activeRegionCount_eq_padded": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "Padding the second sum by zeros expresses the active-region count over a rectangle.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem activeRegionCount_eq_padded : ∀ (n : ℕ),\n  Qatlib.Papers.AllPairsShad23.SwapSpectra.activeRegionCount n =\n    ∑ d ∈ Finset.range (n + 1), ∑ k ∈ Finset.range (n + 1), if k ≤ d then n.choose d * n.choose k else 0",
+    "statement_sha256": "64d1084c4b4e6c113ca494bafb236f41c41d85a43e9d40c345ed6a369ade7c2c"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.activeRegionCount_lt": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "Eq. (41), with its necessary nonempty-sector hypothesis: the active-region count is\nstrictly below `4^n_z`.  At `n_z = 0` both sides are one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem activeRegionCount_lt : ∀ (n : ℕ), 0 < n → Qatlib.Papers.AllPairsShad23.SwapSpectra.activeRegionCount n < 4 ^ n",
+    "statement_sha256": "ed8be8a990b9079511b2d7b3a3bd46bd7fd9375ea008463235e82474de66fdb5"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.irrepCoefficient_zero": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "The fully symmetric irrep has unit channel eigenvalue.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c005"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem irrepCoefficient_zero : ∀ (V : ℕ), Qatlib.Papers.AllPairsShad23.SwapSpectra.irrepCoefficient V 0 = 1",
+    "statement_sha256": "7e95ba60152357091417ce40c3d96260451f6c194b636ee6c5173d92da28fae3"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.pairCount_eq_prod": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "Exact descending product form of the pairing count.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem pairCount_eq_prod : ∀ (V p : ℕ),\n  2 * p ≤ V →\n    Qatlib.Papers.AllPairsShad23.SwapSpectra.pairCount V =\n      (∏ j ∈ Finset.range p, Qatlib.Papers.AllPairsShad23.SwapSpectra.pairingStep (V - 2 * j)) *\n        Qatlib.Papers.AllPairsShad23.SwapSpectra.pairCount (V - 2 * p)",
+    "statement_sha256": "9f2ea6739d728be8eafc0776eb71ca9fbf32dde0ae9db45cdaf6a36c0f1c111a"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.pairCount_le_volume_pow": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "Removing two sites reduces the pairing-count ratio by at most one factor of `V`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem pairCount_le_volume_pow : ∀ (V p : ℕ),\n  2 * p ≤ V →\n    Qatlib.Papers.AllPairsShad23.SwapSpectra.pairCount V ≤\n      V ^ p * Qatlib.Papers.AllPairsShad23.SwapSpectra.pairCount (V - 2 * p)",
+    "statement_sha256": "0fd8321fd78dd63d7747d8e4b99fae74ebde0f626d98d40469f8f18284cb1a55"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.pairCount_pos": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "Pairing counts are positive at both parities.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003",
+          "c005"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem pairCount_pos : ∀ (V : ℕ), 0 < Qatlib.Papers.AllPairsShad23.SwapSpectra.pairCount V",
+    "statement_sha256": "319ef90c3b0389cc2b2062a29ab080b7be4ec812a54738828790095d082c4061"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.pairCount_step": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "Two-step pairing recurrence in the form used for a volume ratio.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem pairCount_step : ∀ (n : ℕ),\n  Qatlib.Papers.AllPairsShad23.SwapSpectra.pairCount (n + 2) ≤\n    (n + 2) * Qatlib.Papers.AllPairsShad23.SwapSpectra.pairCount n",
+    "statement_sha256": "0057bebb0f997cfaa426c60d8125f76869e0cc97368d142edd187a28b848685f"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.pairingFraction_inv_isBigO": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "At fixed creation--annihilation pair count, the inverse pairing fraction has the\npaper's polynomial asymptotic growth, without an unproved optimality assertion.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem pairingFraction_inv_isBigO : ∀ (p : ℕ), (fun V => (Qatlib.Papers.AllPairsShad23.SwapSpectra.pairingFraction V p)⁻¹) =O[Filter.atTop] fun V => ↑V ^ p",
+    "statement_sha256": "1382aa5fa35897849ed1e8f26d169a22a5e974f2c496252a51ad63af3ac68b95"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.pairingFraction_inv_le": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "Inverse pairing fraction is bounded by the explicit polynomial factor `V^p/p!`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem pairingFraction_inv_le : ∀ (V p : ℕ), 2 * p ≤ V → (Qatlib.Papers.AllPairsShad23.SwapSpectra.pairingFraction V p)⁻¹ ≤ ↑V ^ p / ↑p.factorial",
+    "statement_sha256": "9aa206985ab56a3194698895a657456eee64d7796dafacd85b5ae3e5be533587"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.pairingFraction_pos": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "The physical pairing fraction is strictly positive.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem pairingFraction_pos : ∀ (V p : ℕ), 0 < Qatlib.Papers.AllPairsShad23.SwapSpectra.pairingFraction V p",
+    "statement_sha256": "5c73a122ade4a7b34961109b4cd877a83f6745bcb78b854641a959a10da92035"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.prod_range_sub_eq_descFactorial": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "The elementary descending product is `Nat.descFactorial`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem prod_range_sub_eq_descFactorial : ∀ (n p : ℕ), p ≤ n → ∏ j ∈ Finset.range p, (n - j) = n.descFactorial p",
+    "statement_sha256": "dd9b6348cce300b24085b2d04af724051721bc55ac0dfc2b2b006e120735db3a"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.sampleBudget_le_polynomial": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "Substituting the pairing-count bound gives the explicit `V^p` sample-budget upper\nbound at fixed `p` and `z`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem sampleBudget_le_polynomial : ∀ (epsilon : ℝ) (V p z : ℕ) (operatorNorm : ℝ),\n  2 * p ≤ V →\n    Qatlib.Papers.AllPairsShad23.SwapSpectra.sampleBudget epsilon\n        (Qatlib.Papers.AllPairsShad23.SwapSpectra.pairingFraction V p) p z operatorNorm ≤\n      ↑V ^ p / ↑p.factorial * (1 / epsilon ^ 2 * (3 / 2) ^ (p + 2 * z) * operatorNorm ^ 2)",
+    "statement_sha256": "84c224566f89a48072b3352ade3fa44d63c26add33dd781a5243cc74bccd8073"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.swapTransform_one": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "Eq. (22) at distance one: `G_{λ1} = (n_z-λ₂)(V-n_z-λ₂)-λ₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c005"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem swapTransform_one : ∀ (V n lambda2 : ℕ),\n  Qatlib.Papers.AllPairsShad23.SwapSpectra.swapTransform V n lambda2 1 = ↑(n - lambda2) * ↑(V - n - lambda2) - ↑lambda2",
+    "statement_sha256": "5f8702d07ee91d4e9054a6cb5df6e437701259e1648e8813dbd404c9f27a9516"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.swapTransform_zero": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "The zero-swap column of `G` is identically one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c005"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem swapTransform_zero : ∀ (V n lambda2 : ℕ), Qatlib.Papers.AllPairsShad23.SwapSpectra.swapTransform V n lambda2 0 = 1",
+    "statement_sha256": "921b20b5907e850c5d71bdd7df6bb46dcb7d51bcb8029f2616e47ff9e57f449f"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.tendsto_nat_sub_div_nat_sub": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "A shifted natural-number ratio tends to one, including all small-`V` values through\ntruncated subtraction.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem tendsto_nat_sub_div_nat_sub : ∀ (a b : ℕ), Filter.Tendsto (fun V => ↑(V - a) / ↑(V - b)) Filter.atTop (nhds 1)",
+    "statement_sha256": "0c6eeb6ca83d9a7919f23503a40c62a6cfdf72bc5e45764b5fd7b6257cb71643"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.zeroSwapAmplitude_vacuum": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "On the all-identity sector the zero-swap amplitude is exactly one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c005"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem zeroSwapAmplitude_vacuum : ∀ (V : ℕ), Qatlib.Papers.AllPairsShad23.SwapSpectra.zeroSwapAmplitude V 0 = 1",
+    "statement_sha256": "20e06286c12d2223d98848ffafb4d1d0688580b81a9099b02f72bc675e485e28"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.zeroSwapLeadingTerm_tendsto": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "Leading term in Eq. (25): the `d=0, m=λ₂` contribution tends to `(2/3)^λ₂`.\nThis theorem does not assert a bound for the remaining swap distances.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem zeroSwapLeadingTerm_tendsto : ∀ (lambda2 : ℕ),\n  Filter.Tendsto (fun x => Qatlib.Papers.AllPairsShad23.SwapSpectra.zeroSwapLeadingTerm x lambda2) Filter.atTop\n    (nhds ((2 / 3) ^ lambda2))",
+    "statement_sha256": "bfa094260ddccb76511256abcb8fd4d9b5533ce5e128c33407f93f785ed040dd"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.zeroSwapVolumeFactor_eq_prod": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "Explicit finite-product representation of the dominant zero-swap volume factor.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem zeroSwapVolumeFactor_eq_prod : ∀ (V p : ℕ),\n  2 * p ≤ V →\n    Qatlib.Papers.AllPairsShad23.SwapSpectra.zeroSwapVolumeFactor V p =\n      ∏ j ∈ Finset.range p, ↑(V - p - j) / ↑(Qatlib.Papers.AllPairsShad23.SwapSpectra.pairingStep (V - 2 * j))",
+    "statement_sha256": "67d72ebb5277fa58271adc69692d5a315602ead2e6c0cfcab4f3e723259170d7"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.zeroSwapVolumeFactor_tendsto": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "Every factor in the zero-swap product tends to one, uniformly over its finite index\nset; the two parity cases are enclosed by consecutive shifted denominators.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem zeroSwapVolumeFactor_tendsto : ∀ (p : ℕ),\n  Filter.Tendsto\n    (fun V => ∏ j ∈ Finset.range p, ↑(V - p - j) / ↑(Qatlib.Papers.AllPairsShad23.SwapSpectra.pairingStep (V - 2 * j)))\n    Filter.atTop (nhds 1)",
+    "statement_sha256": "f21692e8eb27ca0c45d96b7d369893648f827f553f9f75f3f08c0d1c932b1005"
+  },
+  "Qatlib.Papers.AllPairsShad23.SwapSpectra.zeroSwapVolumeFactor_tendsto_one": {
+    "file": "QatlibClassicalShadows/Papers/AllPairsShad23/SwapSpectra.lean",
+    "module": "QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra",
+    "note": "The zero-swap volume factor tends to one at every fixed `λ₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "AllPairsShad23"
+      }
+    ],
+    "statement": "theorem zeroSwapVolumeFactor_tendsto_one : ∀ (lambda2 : ℕ),\n  Filter.Tendsto (fun x => Qatlib.Papers.AllPairsShad23.SwapSpectra.zeroSwapVolumeFactor x lambda2) Filter.atTop\n    (nhds 1)",
+    "statement_sha256": "0ea1f675d18ada037d0ed5c70a0fd1f2bb5e66af5e4b063baf744a5f27334027"
   },
   "Qatlib.Papers.AnalogShadows23.analog_first_moment_law": {
     "file": "QatlibClassicalShadows/Papers/AnalogShadows23/SourceTargets.lean",

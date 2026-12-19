@@ -1,0 +1,298 @@
+{
+  "paper_id": "AllPairsShad23",
+  "source_sha256": "82505ae98f51c16a9784550cd96178b77a2a4767c30f1bc59e052e4d7dbe64f4",
+  "library_commit": "d637d9c83a08a008a8e15df67833d94363c61f42",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Main text Eqs. (1)–(7), Figs. 1–2 and supplement §II.F: the number-conserving All-Pairs protocol, pair channel and tomographic completeness": [
+        "c001"
+      ],
+      "Main text Eqs. (8)–(13), Table I and supplement §II.A–F: swap/irrep inversion, reconstruction and its classical resource bounds": [
+        "c002"
+      ],
+      "Main text Eq. (14), Table I and supplement §III Eqs. (44)–(54): factorized shadow norm, pairing fraction and sample budget": [
+        "c003"
+      ],
+      "Supplement §I Eqs. (1)–(5), PDF p. 7: orthogonal number-conserving operator strings and their central-binomial dimension": [
+        "c004"
+      ],
+      "Main text Eq. (12) and supplement §II.B–C Eqs. (14)–(25): swap amplitudes, G, irrep coefficients and large-volume spectrum": [
+        "c005"
+      ],
+      "Main text Eq. (15), PDF p. 4: the explicit three-gate realization of the pair measurement channel": [
+        "c006"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Rechecked the vacuum, occupation-one and filled sectors, the number-conserving gate action, and the arbitrary-string filtering argument for completeness. The Lean development proves the exact pair channel and sector formulas, but does not construct the global random-pairing ensemble or the full filtered inverse.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Recomputed G at d=0,1, the vacuum amplitude, the symmetric coefficient, and the Eq. (41) double sum. The strict printed Eq. (41) fails at n_z=0 because both sides are one; e002 records the missing positive-sector hypothesis. Lean proves the corrected bound and transform identities, while the general finite-matrix inverse, n_z independence, fermion-sign algorithm and timing proofs remain open.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c003": {
+        "test": "Recomputed the full-pairing normalization in Eqs. (47)–(50) and the volume dependence of the pairing fraction. Confirmed e001: Eq. (47) has an extra 1/f. At V=4, n₊=1, f=1/3 is realized and the two scalings give 9/2 versus 27/2. Lean proves the local moment, f⁻¹ ≤ V^p/p!, its big-O consequence, and substitution into the Eq. (54) budget; the global shadow-norm maximization and median-of-means theorem are not rebuilt.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c004": {
+        "test": "Expanded every local dagger/product in the I,Z,a†,a alphabet. The normalized self-weight is 1 for I,Z and 1/2 for the ladder letters, so the original proportional orthogonality is correct but an orthonormal version would be false. Proved weighted tensor orthogonality and the central-binomial dimension identity; the balanced-string enumeration, spanning identification and generating-function Eq. (5) remain outside the delivered bridge.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Checked Eq. (22) at d=0,1, the symmetric eigenvalue, and Eq. (23) at d=0,m=λ₂ against the rendered PDF. Proved the finite pairing-product formula and the leading-term limit (2/3)^λ₂, including odd volumes. The full closed-form spectrum, n_z independence and uniform O(V⁻¹) remainder over all swap distances are not claimed.",
+        "errata": []
+      },
+      "c006": {
+        "test": "Multiplied the three matrices in the |01⟩,|10⟩ basis, including S acting only on |10⟩ in √iSWAP(S⊗I). Proved unitarity, gate-wise X/Y/Z pinching, equality with the averaged pair channel, and equality in all three occupation sectors. No theoretical defect was found in Eq. (15).",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Number-conserving pair protocol and completeness, swap/irrep inversion, shadow-norm factorization, operator basis, spectral formulas and the three-gate channel.",
+      "boundary": "c001, c002, c003 and c005 have restricted mathematical support. c004 is substantial: weighted orthogonality and the dimension identity are proved, but not the complete string-basis enumeration or Eq. (5). c006 is full. Global completeness, finite-matrix inversion, global shadow-norm maximization, n_z-independent full spectra and the full spectral derivation remain open.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "Qatlib.Papers.AllPairsShad23.PairSector.channel_eq": {
+              "coverage": "restricted",
+              "note": "Exact occupation-one pair channel only."
+            },
+            "Qatlib.Papers.AllPairsShad23.PairSector.sectors_eq": {
+              "coverage": "restricted",
+              "note": "All three local occupation sectors, without the global pairing/completeness construction."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.swapTransform_zero": {
+              "coverage": "partial_support",
+              "note": "Exact zero-distance transform column."
+            },
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.swapTransform_one": {
+              "coverage": "partial_support",
+              "note": "Exact distance-one integer transform, without general inversion or full spectral derivation."
+            },
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.irrepCoefficient_zero": {
+              "coverage": "partial_support",
+              "note": "Unit coefficient in the fully symmetric sector."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "Qatlib.Papers.AllPairsShad23.PairSector.transitionMoment_eq": {
+              "coverage": "partial_support",
+              "note": "Local transition moment with its exact 3/2 trace factor."
+            },
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.sampleBudget_le_polynomial": {
+              "coverage": "partial_support",
+              "note": "Algebraic Eq. (54) substitution, without deriving the global shadow norm."
+            }
+          }
+        },
+        "c004": {
+          "core": false,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AllPairsShad23.OperatorBasis.stringInner_eq": {
+              "coverage": "partial_support",
+              "note": "Weighted Hilbert–Schmidt orthogonality of arbitrary finite strings."
+            },
+            "Qatlib.Papers.AllPairsShad23.OperatorBasis.stringWeight_ne_zero": {
+              "coverage": "partial_support",
+              "note": "Nonzero self-weight, supporting linear independence."
+            },
+            "Qatlib.Papers.AllPairsShad23.OperatorBasis.number_sector_dimension_sum": {
+              "coverage": "full",
+              "note": "Full central-binomial dimension identity, separate from the missing basis-enumeration bridge."
+            },
+            "Qatlib.Papers.AllPairsShad23.OperatorBasis.number_sector_dimension_choose": {
+              "coverage": "full",
+              "note": "Equivalent choose(2V,V) form."
+            }
+          }
+        },
+        "c005": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.swapTransform_one": {
+              "coverage": "partial_support",
+              "note": "Exact distance-one integer transform, without general inversion or full spectral derivation."
+            },
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.zeroSwapVolumeFactor_eq_prod": {
+              "coverage": "partial_support",
+              "note": "Exact finite product for the leading zero-swap term."
+            }
+          }
+        },
+        "c006": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.activeU_unitary": {
+              "coverage": "full",
+              "note": "All three explicit gates are unitary on the active block."
+            },
+            "Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.activePinch_gate": {
+              "coverage": "full",
+              "note": "Exact gate-wise Pauli measurement identification."
+            },
+            "Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.simpleChannel_eq_channel": {
+              "coverage": "full",
+              "note": "Full Eq. (15) active-block channel equality."
+            },
+            "Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.simpleSectors_eq_sectors": {
+              "coverage": "full",
+              "note": "Channel equality including both scalar sectors."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Classical reconstruction scaling and polynomial-volume shadow/sample factors, including the large-volume irrep spectrum.",
+      "boundary": "c003 and c005 are substantial: the inverse-pairing big-O bound, explicit sample-budget substitution and leading spectral limit are proved. c002 is restricted to its active-region counting bound. The O(V+n_z 4^n_z) runtime with one-time O(n_z³) inversion, complete sample-complexity derivation and uniform O(V⁻¹) spectral remainder remain open.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.activeRegionCount_eq_padded": {
+              "coverage": "partial_support",
+              "note": "Exact rectangular padding identity used in the count."
+            },
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.activeRegionCount_lt": {
+              "coverage": "partial_support",
+              "note": "Strict Eq. (41) count for n_z>0; no full runtime analysis."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.pairingFraction_inv_le": {
+              "coverage": "partial_support",
+              "note": "Exact finite-volume inverse-fraction upper bound."
+            },
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.pairingFraction_inv_isBigO": {
+              "coverage": "full",
+              "note": "Full O(V^p) statement for the inverse pairing fraction at fixed p."
+            },
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.sampleBudget_le_polynomial": {
+              "coverage": "partial_support",
+              "note": "Polynomial upper bound after substitution into the declared Eq. (54) budget."
+            }
+          }
+        },
+        "c005": {
+          "core": false,
+          "extent": "substantial",
+          "evidence": {
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.zeroSwapVolumeFactor_tendsto_one": {
+              "coverage": "full",
+              "note": "The leading volume factor tends to one for every fixed λ₂."
+            },
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.zeroSwapLeadingTerm_tendsto": {
+              "coverage": "partial_support",
+              "note": "Leading d=0,m=λ₂ limit; the full O(V⁻¹) remainder is not included."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "Random number-conserving pair gates and occupation measurement, with the explicit three-gate alternative.",
+      "boundary": "The local pair circuit and all sectors of the three-gate channel are proved. The global random-pairing circuit ensemble and its tomographic completeness remain restricted; c006 itself is full.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "Qatlib.Papers.AllPairsShad23.PairSector.channel_eq": {
+              "coverage": "restricted",
+              "note": "Local occupation-one measurement circuit only."
+            },
+            "Qatlib.Papers.AllPairsShad23.PairSector.sectors_eq": {
+              "coverage": "restricted",
+              "note": "Local three-sector channel without a global circuit model."
+            }
+          }
+        },
+        "c006": {
+          "core": false,
+          "extent": "full",
+          "evidence": {
+            "Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.activeU_unitary": {
+              "coverage": "full",
+              "note": "Unitary active-block implementations of all three gates."
+            },
+            "Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.activePinch_gate": {
+              "coverage": "full",
+              "note": "Gate-by-gate measurement equivalence."
+            },
+            "Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.simpleChannel_eq_channel": {
+              "coverage": "full",
+              "note": "Exact three-gate average channel."
+            },
+            "Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.simpleSectors_eq_sectors": {
+              "coverage": "full",
+              "note": "Full three-sector realization."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "One-time G inversion, O(V+n_z 4^n_z) reconstruction, pair gate counts and the Eq. (54) copy budget.",
+      "boundary": "The positive-sector active-string count and polynomial Eq. (54) budget substitution are proved. Gate-count accounting remains local to the explicit gates. The matrix-inversion preprocessing bound, end-to-end per-shot runtime, full variance-to-copy argument and median-of-means repetitions remain open.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.activeRegionCount_lt": {
+              "coverage": "partial_support",
+              "note": "Exact combinatorial input to the 4^n_z reconstruction cost, not a runtime proof."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.pairingFraction_inv_le": {
+              "coverage": "partial_support",
+              "note": "Polynomial control of the inverse pairing fraction."
+            },
+            "Qatlib.Papers.AllPairsShad23.SwapSpectra.sampleBudget_le_polynomial": {
+              "coverage": "partial_support",
+              "note": "Eq. (54) algebraic volume bound, without a complete estimator guarantee."
+            },
+            "Qatlib.Papers.AllPairsShad23.PairGatesAndNorm.transitionMoment_occupation": {
+              "coverage": "partial_support",
+              "note": "Physical occupation witness for the local sample factor."
+            }
+          }
+        }
+      }
+    }
+  }
+}
