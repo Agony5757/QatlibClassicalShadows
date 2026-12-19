@@ -16,7 +16,7 @@ pair channel of Eq. (7) in [HearthFlynnChandranLaumann2024]. The two other
 occupation sectors remain one-dimensional. This file treats one matched pair.
 -/
 
-public section
+@[expose] public section
 
 open scoped BigOperators
 open Qatlib.Concepts.ChannelTheory.Stinespring

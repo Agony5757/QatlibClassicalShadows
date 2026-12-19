@@ -5,7 +5,10 @@ public import QatlibClassicalShadows.Papers.AdaptiveFCS25.ShadowChannelAndTwirl
 public import QatlibClassicalShadows.Papers.AdaptiveFCS25.SlrwSpectrum
 public import QatlibClassicalShadows.Papers.AdaptiveFCS25.SourceStatements
 public import QatlibClassicalShadows.Papers.AdaptiveFCS25.WalkRemainderAndAdaptiveCircuit
+public import QatlibClassicalShadows.Papers.AllPairsShad23.OperatorBasis
+public import QatlibClassicalShadows.Papers.AllPairsShad23.PairGatesAndNorm
 public import QatlibClassicalShadows.Papers.AllPairsShad23.PairSector
+public import QatlibClassicalShadows.Papers.AllPairsShad23.SwapSpectra
 public import QatlibClassicalShadows.Papers.AnalogShadows23.AncillaReadout
 public import QatlibClassicalShadows.Papers.AnalogShadows23.EmergentStateDesigns
 public import QatlibClassicalShadows.Papers.AnalogShadows23.FirstMoment
