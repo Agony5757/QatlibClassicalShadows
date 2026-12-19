@@ -128,6 +128,7 @@ def momentWeight {n : ℕ} (u v : Fin n → Option (Fin 3)) : ℕ :=
   ∑ i, if (u i).isSome && (v i).isSome then 2
     else if (u i).isSome || (v i).isSome then 1 else 0
 
+/-- The fixed-axis moment exponent is the union support plus the overlap. -/
 theorem momentWeight_eq {n : ℕ} (u v : Fin n → Option (Fin 3)) :
     momentWeight u v = unionWeight u v + pauliWordOverlap u v := by
   simp only [momentWeight, unionWeight, pauliWordOverlap, ← Finset.sum_add_distrib]
