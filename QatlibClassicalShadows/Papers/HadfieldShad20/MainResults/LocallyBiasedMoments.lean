@@ -42,9 +42,11 @@ open Qatlib.Concepts.ChannelTheory.Stinespring
 def recordAx {n : ℕ} (a : Fin n → Fin 3) (b : Reg n) : Fin n → Fin 3 × Bool :=
   fun i => (a i, b i)
 
+/-- The axis component of a record is unchanged by pairing. -/
 @[simp] theorem recordAx_fst {n : ℕ} (a : Fin n → Fin 3) (b : Reg n) (i : Fin n) :
     (recordAx a b i).1 = a i := rfl
 
+/-- The outcome component of a record is unchanged by pairing. -/
 @[simp] theorem recordAx_snd {n : ℕ} (a : Fin n → Fin 3) (b : Reg n) (i : Fin n) :
     (recordAx a b i).2 = b i := rfl
 
@@ -60,6 +62,7 @@ noncomputable def axisProductLaw {n : ℕ} (beta : Fin n → FinDist (Fin 3)) :
     rw [hswap, ← Finset.prod_univ_sum]
     exact Finset.prod_eq_one fun i _ => (beta i).sum_one
 
+/-- The independent-axis record probability factors over coordinate laws. -/
 @[simp] theorem axisProductLaw_prob {n : ℕ} (beta : Fin n → FinDist (Fin 3))
     (a : Fin n → Fin 3) : (axisProductLaw beta).prob a = ∏ i, (beta i).prob (a i) := rfl
 
