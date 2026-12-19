@@ -83,43 +83,124 @@
       "id": "c010",
       "locator": "p. 2 Fig. 1(a), p. 4 step 1 and p. 8 Eq. (17)",
       "statement": "On each of S fresh copies, choose one of X, Y, Z uniformly and independently on each qubit. The joint measurement is the tensor product of the local six effects, each a signed Pauli eigenprojector divided by three. The resulting classical records are the input to the local reconstruction."
+    },
+    {
+      "aspects": [
+        "asymptotic",
+        "resource"
+      ],
+      "id": "c011",
+      "locator": "§II.C p. 3; Appendix A Eq. (A4) p. 13",
+      "statement": "An operator on n qubits is a 2^n × 2^n matrix, so the frame operator is an exponentially large 4^n × 4^n matrix in n. Partitioning the qubits into groups of at most k qubits, each local dual operator of a group has side at most 2^k and at most 4^k entries; with d outcomes per qubit the k-local dual list has at most n·(4d)^k entries against (4d)^n for the global list."
     }
   ],
   "coverage_claims": {
     "asymptotic": {
-      "boundary": "固定对偶样本均值的总体方差按 1/S 缩放属于统计性质。未证局部分组表示的空间规模及其对全局表示的节省。",
-      "rank": "D",
-      "target": "全局框架存储随 n 指数增长，局部方案以至多 k 个量子位为一组表示对偶，单块矩阵边长至多 2^k。只考察原文明确给出的表示规模。"
+      "boundary": "Proved exactly in ℕ: an n-qubit operator has 4^n entries, the global frame operator 16^n, each local dual operator of a group of at most k qubits has side at most 2^k and 4^k entries, and a partition into nonempty groups of size at most k yields at most n·(4d)^k entries against (4d)^n globally for d ≥ 1. Appendix A's statement that k-LO is not universally better than the canonical dual is a boundary remark, not an asymptotic target.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.card_sum_eq_card",
+          "note": "Disjoint groups covering all qubits have total size n."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.entries_pow",
+          "note": "Entry count for an arbitrary exponent."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.frame_operator_entries",
+          "note": "The frame operator has 16^n entries."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.global_entries",
+          "note": "The global dual list has (4d)^n entries."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.global_entries_pow",
+          "note": "Growth of the global list in the number of groups."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.localEntries_le",
+          "note": "The k-local dual list has at most n·(4d)^k entries for d ≥ 1."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.local_entries_le",
+          "note": "Each local dual operator has at most 4^k entries."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.local_side_le",
+          "note": "A group of at most k qubits carries operators of side at most 2^k, Eq. (A4)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.operator_entries",
+          "note": "An n-qubit operator has 4^n entries."
+        }
+      ],
+      "rank": "A",
+      "target": "Exponential growth of the global frame representation and the linear-in-n bound for k-local dual lists at fixed locality k."
     },
     "circuit": {
-      "boundary": "共享程序对任意 n 和选定轴给出叶与符号记录的双射及 Kraus 语义。轴边缘为 3^(−n)，效果为各单比特投影乘 1/3 的张量积，吻合式 (17)。缺将这些记录接至实际分组重建并证明后处理不再调用量子过程。",
+      "boundary": "Existing circuit theorems cover the local programs of the uniform product Pauli measurement, the product effects of Eq. (17), the uniform axis law, the Born law and the cost on fresh copies. Feeding these records into the grouped reconstruction and proving that the post-processing makes no further quantum calls are not formalized.",
       "covered_by": [
         {
           "coverage": "partial_support",
-          "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_actual_local_program",
-          "note": "按轴的局部门程序、叶与 Kraus 语义。"
+          "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliFreshResourceCounts_spec",
+          "note": "Leaf, gate, measurement and query counts."
         },
         {
           "coverage": "partial_support",
           "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliKraus_effect",
-          "note": "式 (17) 的张量乘积效果。"
+          "note": "Product of the six signed eigenprojectors divided by three, Eq. (17)."
         },
         {
           "coverage": "partial_support",
           "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw_axis_mass",
-          "note": "对所有符号求和，轴向量均匀。"
+          "note": "Uniform axis law after summing the signs."
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_actual_local_program",
+          "note": "Local programs of the uniform product Pauli measurement."
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_fresh_born_and_cost",
+          "note": "Born law and cost on fresh copies."
         }
       ],
       "rank": "C",
-      "target": "以独立均匀随机单比特 Pauli 读出取得乘积 POVM 记录，状态依赖的对偶构造在经典后处理中完成。"
+      "target": "Uniform product Pauli measurement records on fresh copies as the input of the local reconstruction."
     },
     "math": {
-      "boundary": "已证固定对偶单次均值与方差、独立训练后的均值、正概率且信息完备时的总体方差最优性。独立同分布平均的方差为单次方差除以 S。未证分区边缘乘积态的 MSE 分解 (A8)、实际局部拟合与同数据复用行为。",
+      "boundary": "Proved for any faithful effect frame with strictly positive Born weights: the probability-weighted frame inverse, the inverse weighted dual as the unique common variance minimizer, the state-MSE identity over an orthonormal observable basis and its minimality. For two groups: the product-frame Kronecker factorization, k-LO optimality on the product of marginals, norm factorization and the equality criterion. On the single-qubit Pauli measurement the printed Eqs. (7) and (9) are shown not to be duals (e002) and the corrected duals are identified with the classical shadows. The general L-group partition, reduced-state construction, true-joint-state objective, mutual-information estimation, SDP tomography, empirical-frequency fitting and the numerical comparisons are not formalized.",
       "covered_by": [
         {
           "coverage": "full",
+          "fqn": "Qatlib.Concepts.KrausCompile.BornMoments.iid_average_variance",
+          "note": "Population variance of the independent-copy average with a fixed dual."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.FrameMeans.born_score_mean",
+          "note": "Trace-pairing score of a fixed dual operator has the Born mean."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.FrameMeans.born_snapshot_mean",
+          "note": "Snapshot form of the same mean."
+        },
+        {
+          "coverage": "full",
           "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.FrameMeans.fixed_dual_mean",
-          "note": "Fixed dual reconstruction gives the Born mean for Hermitian observables."
+          "note": "Fixed dual reconstruction gives the Born mean for every Hermitian observable."
         },
         {
           "coverage": "full",
@@ -128,8 +209,328 @@
         },
         {
           "coverage": "full",
-          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.frame_form",
-          "note": "Weighted frame inverse quadratic form with inverse-probability weights."
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.FrameMeans.independent_fit_mean",
+          "note": "Any training distribution over valid duals, independent of the scored shot, keeps the Born mean."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.coveredBy_run",
+          "note": "Coverage is monotone along a run."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.coveredBy_step",
+          "note": "A greedy move never unassigns a qubit."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.empty_grouping",
+          "note": "The empty state is a valid grouping."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.finalize_covers",
+          "note": "Every qubit is assigned after the singleton pass."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.finalize_grouping",
+          "note": "The singleton pass keeps the invariant for k ≥ 1."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.greedy_partition",
+          "note": "The greedy procedure outputs a partition into blocks of size at most k; mutual-information estimation and SDP tomography are not formalized."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.run_cons",
+          "note": "Unfolding of a run of moves."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.run_grouping",
+          "note": "A run preserves the grouping invariant for any priority order."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.run_uncovered_unique",
+          "note": "After every pair has been offered as a seed and k ≥ 2, at most one qubit is unassigned."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.step_grouping",
+          "note": "Every feasible move preserves nonempty disjoint groups of size at most k."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.born_inverseWeightedDual_variance",
+          "note": "With Born weights the inverse weighted dual attains the minimum Born variance of Eqs. (9)–(10)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.dual_born_mean",
+          "note": "Born mean of any dual's coefficients."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.eq_inverseWeightedDual",
+          "note": "Uniqueness: any dual with the common variance minimum is the inverse weighted dual."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.inverseWeightedDual_minimize",
+          "note": "Its coefficients minimize the weighted squared norm among all coefficient vectors of a fixed observable."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.inverseWeightedDual_optimal",
+          "note": "Reconstruction and per-observable variance optimality."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.inverseWeightedDual_reconstruct",
+          "note": "The corrected optimal dual F⁻¹(Π_m)/w_m reconstructs every observable."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.weighted_optimal_dual",
+          "note": "Existence of the common variance minimizer for arbitrary strictly positive outcome weights; any such fitted weights give a valid dual."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.corrected_canonical_div",
+          "note": "Corrected formula: dividing by the weight gives 9Π_m − I."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.corrected_eq_shadow",
+          "note": "Corrected formula: 9Π_m − I is the classical shadow 3P_m − I (e002)."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.corrected_optimal_div",
+          "note": "Corrected formula: dividing the printed optimal operator by its weight gives 9Π_m − I."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.frame_const",
+          "note": "Constant weights rescale the frame map."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.frame_injective_pauli",
+          "note": "Injectivity of the weighted frame map for positive weights."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.hermitian_two_pauli",
+          "note": "Pauli expansion of a Hermitian qubit operator."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.matrix_two_pauli_expansion",
+          "note": "Entrywise Pauli expansion of a 2×2 matrix."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliEffect_complete",
+          "note": "The six Pauli effects form a complete frame."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliEffect_difference",
+          "note": "Opposite outcomes differ by a third of the Pauli matrix."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliEffect_inner",
+          "note": "Pairing of a Pauli effect with a Hermitian operator."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliEffect_sum",
+          "note": "The six effects sum to the identity."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.printedCanonical_preimage",
+          "note": "The printed canonical operator P_m − I/3 is the preimage under the weight-3 frame map; it is not a dual (e002)."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.printedOptimal_preimage",
+          "note": "The printed optimal operator P_m/2 − I/6 for ρ = I/2 is the preimage under the weight-6 frame map; it is not a dual (e002)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.unweighted_frame",
+          "note": "Explicit frame map X ↦ (X + tr(X)·1)/9 of the six Pauli effects."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.unweighted_frame_one",
+          "note": "Frame map on the identity."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.unweighted_frame_pauli",
+          "note": "Frame map on the Pauli operators."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.HermitianMat.kronecker_inner",
+          "note": "Trace pairing of Hermitian Kronecker products factorizes."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.HermitianMat.kronecker_smul",
+          "note": "Scalars leave the left Kronecker factor."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.HermitianMat.smul_kronecker",
+          "note": "Scalars leave the right Kronecker factor."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.eq_zero_of_orthogonal_kronecker",
+          "note": "Hermitian Kronecker products span the paired operator space."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.frame_kronecker",
+          "note": "Two-group product frame: the weighted frame map factorizes as a Kronecker product."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.inverseWeightedDual_kronecker",
+          "note": "The inverse weighted dual of the product frame is the Kronecker product of the local duals."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.linearMap_eq_zero_of_span",
+          "note": "A linear functional vanishing on a spanning family vanishes everywhere."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.matrix_eq_hermitian_part",
+          "note": "Every square matrix is a Hermitian part plus i times a Hermitian matrix."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.mul_eq_of_le_of_le",
+          "note": "A product attaining the minimum has both factors locally minimal."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.product_coefficient",
+          "note": "Coefficients of product duals on product observables factorize."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.product_complete",
+          "note": "Completeness of a product frame from completeness of both factors."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.product_complete'",
+          "note": "Pair-indexed form of the completeness statement."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.product_mse_eq",
+          "note": "Two-group identity E₁E₂ + E₁c₂ + E₂c₁ = S₁S₂ − c₁c₂ of Eq. (A8)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.product_norm_sq",
+          "note": "Weighted squared norm of a product dual factorizes (two groups)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.product_norm_sq_min",
+          "note": "Product of local inverse weighted duals minimizes the product norm among products of local duals."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.product_optimal",
+          "note": "Two groups: the product of the local optimal duals reconstructs every observable and minimizes the product-law variance (k-LO optimality on the product of marginals, exact probabilities)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.span_eq_top_of_orthogonal_eq_zero",
+          "note": "A complete family spans a finite-dimensional inner product space."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.sum_kronecker_sum",
+          "note": "Sums of Kronecker products over a product index set factorize."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.trace_kronecker_mul_kronecker",
+          "note": "Born weights of product effects on a product state factorize."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.SampleMoments.empiricalVariance_eq",
+          "note": "Empirical variance as the mean squared deviation from the sample mean."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.SampleMoments.empiricalVariance_mean",
+          "note": "Eq. (6): the empirical variance has expectation (1 − 1/S)·Var."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.SampleMoments.fixed_dual_sample_mean",
+          "note": "Sample mean over S independent shots is unbiased for S > 0 and its variance is the one-shot variance divided by S."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.SampleMoments.fixed_dual_sample_variance",
+          "note": "Variance of the sample mean is the one-shot variance divided by S."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.SampleMoments.sum_sq_sub_eq",
+          "note": "Sum of squared deviations identity."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.StateMSE.born_inverseWeightedDual_min_mse",
+          "note": "Eq. (A3): the inverse weighted dual minimizes the state estimation MSE."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.StateMSE.born_inverseWeightedDual_variance_eq",
+          "note": "Eq. (10) for the Born law."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.StateMSE.inverseWeightedDual_min_norm",
+          "note": "Least weighted squared norm among all duals."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.StateMSE.inverseWeightedDual_second_moment",
+          "note": "Eq. (10): second moment equals the frame quadratic form."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.StateMSE.stateMSE_eq_sum_variance",
+          "note": "Eq. (A2): state MSE is the total one-shot Born variance over an orthonormal observable basis."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.StateMSE.weighted_norm_sq_eq_sum",
+          "note": "Parseval identity for weighted squared norms."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.born_variance_optimum",
+          "note": "Born variance optimum across observables for strictly positive probabilities."
         },
         {
           "coverage": "full",
@@ -137,63 +538,174 @@
           "note": "Weighted frame coefficients minimize the weighted squared coefficient norm."
         },
         {
-          "coverage": "restricted",
-          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.physical_optimal_dual",
-          "note": "Existence of the variance-optimal dual under strictly positive probabilities and a faithful effect frame."
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.frame_form",
+          "note": "Quadratic form of the probability-weighted frame operator with inverse-probability weights."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.WeightedFrame.reconstruction_mean",
+          "note": "Born expectation of the reconstruction by any dual equals tr(ρA)."
         },
         {
           "coverage": "restricted",
           "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.optimal_dual_variance",
-          "note": "Optimal population variance statement under the same positivity and faithfulness hypotheses."
-        },
-        {
-          "coverage": "partial_support",
-          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.FrameMeans.independent_fit_mean",
-          "note": "训练分布与一次评价记录独立时的均值。"
-        },
-        {
-          "coverage": "partial_support",
-          "fqn": "Qatlib.Concepts.KrausCompile.BornMoments.iid_average_variance",
-          "note": "取 p 为固定 POVM 的 Born 律、f 为固定对偶系数，S>0。只给总体方差，不给经验估计。"
+          "note": "Population variance optimum under strictly positive probabilities and a faithful effect frame."
         }
       ],
       "rank": "C",
-      "target": "固定及独立拟合对偶的 Born 均值和方差，已知态的方差最优性，分组边缘乘积态的 k-LO 最优性及有限数据拟合边界。"
+      "target": "Fixed-dual Born mean and variance, empirical moments, canonical and probability-weighted optimal duals, state-MSE optimality, two-group product-frame optimality and norm factorization, independent-fit unbiasedness, greedy grouping validity and the normalization of the printed duals."
     },
     "resource": {
-      "boundary": "令 K=1、L=S，共享采集程序使用 S 条记录、nS 次局部测量，其模型计 2nS 个门、零查询。固定对偶独立平均有精确方差缩放。缺从原始记录至 k-LO 估计的完整费用、同数据拟合误差与数值比较。",
+      "boundary": "The representation bounds and the exact variance of the independent-copy average with a fixed dual are proved. Independent training is proved to preserve unbiasedness for any training distribution over valid duals; the same-shot coupling is demonstrated only by the supplemental counterexample s001, and no general statement about fitting and scoring on one record is proved. The grouping costs, SDP runtimes and molecular shot budgets of Appendices B and C are not formalized.",
       "covered_by": [
         {
           "coverage": "partial_support",
-          "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_fresh_born_and_cost",
-          "note": "新鲜副本的分组 Born 律、门和测量计数。"
+          "fqn": "Qatlib.Concepts.KrausCompile.BornMoments.iid_average_variance",
+          "note": "Exact variance of the independent-copy average with a fixed dual."
         },
         {
           "coverage": "partial_support",
           "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliFreshResourceCounts_spec",
-          "note": "叶、门、测量、查询分别为 K·L、2nKL、nKL、0。"
+          "note": "K·L leaves, 2nKL gates, nKL measurements and zero queries."
+        },
+        {
+          "coverage": "partial_support",
+          "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_fresh_born_and_cost",
+          "note": "Born law, gate and measurement counts on fresh copies."
         },
         {
           "coverage": "partial_support",
           "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.FrameMeans.fixed_dual_variance",
-          "note": "固定对偶下的真实 Born 方差。"
+          "note": "One-shot variance of a fixed dual."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.FrameMeans.independent_fit_mean",
+          "note": "A dual fitted from a record independent of the scored shot keeps the Born mean for any training distribution over valid duals; the same-shot coupling is the supplemental counterexample s001."
         },
         {
           "coverage": "partial_support",
-          "fqn": "Qatlib.Concepts.KrausCompile.BornMoments.iid_average_variance",
-          "note": "仅独立复本上的固定分数。"
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.greedy_partition",
+          "note": "Valid partition for any priority order and any number of candidate moves; mutual-information estimation cost and reported grouping runtimes are not formalized."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.card_sum_eq_card",
+          "note": "Disjoint groups covering all qubits have total size n."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.entries_pow",
+          "note": "Entry count for an arbitrary exponent."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.frame_operator_entries",
+          "note": "The frame operator has 16^n entries."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.global_entries",
+          "note": "The global dual list has (4d)^n entries."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.global_entries_pow",
+          "note": "Growth of the global list in the number of groups."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.localEntries_le",
+          "note": "The k-local dual list has at most n·(4d)^k entries for d ≥ 1."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.local_entries_le",
+          "note": "Each local dual operator has at most 4^k entries."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.local_side_le",
+          "note": "A group of at most k qubits carries operators of side at most 2^k, Eq. (A4)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.operator_entries",
+          "note": "An n-qubit operator has 4^n entries."
         }
       ],
       "rank": "C",
-      "target": "分别核算随机 Pauli 采集的独立副本、训练与评价数据复用、同预算误差及分子基准中的独立训练样本。"
+      "target": "Representation size of global versus k-local duals, the independent-copy budget of the fixed-dual estimator and the training/evaluation data separation."
     }
   },
   "coverage_review": {
-    "library_commit": "0ae9afdef24c4066f776192bf2fecfd6312feefd",
+    "library_commit": "e394f81cd23f7970e825bb6e7971e6c46ec9fb35",
     "status": "reviewed"
   },
   "doi": "10.1103/md4g-kjy3",
-  "errata": [],
+  "errata": [
+    {
+      "assessment": {
+        "basis": "Table III lists the naive k=2 groups as (0,1),(2,3),… and the k=4 groups as (0,1,2,3),(4,5,6,7),…, i.e. consecutive blocks of exactly k qubits starting at 0, so the printed index set {0,…,k} has one element too many; the formulas for the k-LO duals are unaffected.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c007"
+      ],
+      "classification": "typo",
+      "id": "e001",
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2511.02555v2",
+          "https://arxiv.org/pdf/2511.02555v2#page=16"
+        ],
+        "locator": "Appendix B p. 16, naive grouping; Table III p. 17"
+      },
+      "summary": "The naive grouping of Appendix B prints its first group as {0,1,…,k}, which has k+1 qubits and violates the cap k; the k=2 and k=4 rows of Table III show groups {0,…,k−1} and {k,…,2k−1}."
+    },
+    {
+      "assessment": {
+        "basis": "On the six Pauli effects Π_m = P_m/3 the printed canonical operators are P_m − I/3 and reconstruct σ_z as σ_z/3. With ρ = I/2 the printed optimal operators are P_m/2 − I/6 and reconstruct every observable O as O/6; with ρ = diag(0.8, 0.2) they reconstruct I as diag(0.2, 0.1333) and σ_z as diag(0.2267, −0.0267) (direct 2×2 recomputation). Dividing by the weight gives 9Π_m − I = 3P_m − I, the classical shadow, which reconstructs every observable exactly. The minimization statements of Eqs. (7) and (9) hold for the corrected duals; only the printed formulas are wrong.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c002",
+        "c003",
+        "c009"
+      ],
+      "classification": "counterexample",
+      "id": "e002",
+      "lean_evidence": [
+        {
+          "file": "QatlibClassicalShadows/Papers/LocalDualKor26/MainResults/NormalizationWitness.lean",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.printedCanonical_fails"
+        },
+        {
+          "file": "QatlibClassicalShadows/Papers/LocalDualKor26/MainResults/NormalizationWitness.lean",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.printedOptimal_fails"
+        },
+        {
+          "file": "QatlibClassicalShadows/Papers/LocalDualKor26/MainResults/NormalizationWitness.lean",
+          "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.corrected_reconstructs"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2511.02555v2",
+          "https://arxiv.org/pdf/2511.02555v2#page=3"
+        ],
+        "locator": "§II.A–B p. 3, Eqs. (7) and (9); §IV.C–D Eqs. (15)–(16) reuse them"
+      },
+      "summary": "Eqs. (7) and (9) print the duals as D_m = F⁻¹(Π_m) with F carrying the weights 1/Tr[Π_m] and 1/Tr[Π_mρ]; the inverse of a weighted frame map rescales every vector by that weight, so the printed operators are not duals and reconstruct every observable scaled by the weight. The correct formulas are D_m = F⁻¹(Π_m)/w_m with w_m = 1/Tr[Π_m] and w_m = 1/Tr[Π_mρ] respectively."
+    }
+  ],
   "id": "LocalDualKor26",
   "relations": [
     {
@@ -240,13 +752,58 @@
   "theorem_bindings": [
     {
       "claims": [
-        "c001"
+        "c004",
+        "c006"
+      ],
+      "fqn": "Qatlib.Concepts.KrausCompile.BornMoments.iid_average_variance",
+      "note": "Variance of the average with a fixed dual and independent records. The empirical variance estimator in Eq. (6) is separate."
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliFreshResourceCounts_spec",
+      "note": "Uniform product Pauli measurements on fresh copies. The gate counts refer to this implementation only."
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliKraus_effect",
+      "note": "Uniform product Pauli measurements on fresh copies. The gate counts refer to this implementation only."
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw_axis_mass",
+      "note": "Uniform product Pauli measurements on fresh copies. The gate counts refer to this implementation only."
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_actual_local_program",
+      "note": "Uniform product Pauli measurements on fresh copies. The gate counts refer to this implementation only."
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_fresh_born_and_cost",
+      "note": "Uniform product Pauli measurements on fresh copies. The gate counts refer to this implementation only."
+    },
+    {
+      "claims": [
+        "c001",
+        "c006"
       ],
       "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.FrameMeans.born_score_mean"
     },
     {
       "claims": [
-        "c001"
+        "c001",
+        "c006"
       ],
       "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.FrameMeans.born_snapshot_mean"
     },
@@ -258,6 +815,7 @@
     },
     {
       "claims": [
+        "c004",
         "c006"
       ],
       "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.FrameMeans.fixed_dual_variance"
@@ -267,6 +825,606 @@
         "c004"
       ],
       "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.FrameMeans.independent_fit_mean"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.Grouping.cap"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.Grouping.disjoint"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.Grouping.nonempty"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.coveredBy_run"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.coveredBy_step"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.empty_grouping"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.finalize_covers"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.finalize_grouping"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.greedy_partition"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.run_cons"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.run_grouping"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.run_uncovered_unique"
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.GreedyGrouping.step_grouping"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.born_inverseWeightedDual_variance"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.dual_born_mean"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.eq_inverseWeightedDual"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.frameInverse_apply"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.frame_frameInverse_symm"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.frame_injective"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.inverseWeightedDual_inner"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.inverseWeightedDual_minimize"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.inverseWeightedDual_optimal"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.inverseWeightedDual_reconstruct"
+    },
+    {
+      "claims": [
+        "c002",
+        "c004",
+        "c009"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.InverseWeightedDual.weighted_optimal_dual",
+      "note": "Common variance minimizer for arbitrary strictly positive outcome weights."
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.card_sum_eq_card"
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.entries_pow"
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.frame_operator_entries"
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.global_entries"
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.global_entries_pow"
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.localEntries_le"
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.local_entries_le"
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.local_side_le"
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.LocalRepresentation.operator_entries"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.corrected_canonical_div",
+      "note": "Corrected formula D_m = F⁻¹(Π_m)/w_m = 9Π_m − I."
+    },
+    {
+      "claims": [
+        "c002",
+        "c009"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.corrected_eq_shadow",
+      "note": "Corrected formula: 9Π_m − I is the classical shadow 3P_m − I."
+    },
+    {
+      "claims": [
+        "c002",
+        "c009"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.corrected_optimal_div",
+      "note": "Corrected formula for the optimal dual."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.corrected_reconstructs",
+      "note": "Erratum e002: the corrected dual 9Π_m − I reconstructs σ_z exactly."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.frame_const"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.frame_injective_pauli"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.half_isSelfAdjoint"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.hermitian_two_pauli"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.matrix_two_pauli_expansion"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.neg_one_isSelfAdjoint"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.one_isSelfAdjoint"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.one_third_isSelfAdjoint"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliEffect_born_maximally_mixed",
+      "note": "Born weight 1/6 of every Pauli effect on the maximally mixed state."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliEffect_complete"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliEffect_difference"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliEffect_inner"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliEffect_inner_z"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliEffect_mat"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliEffect_sum"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliEffect_trace"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliHermitian_inner"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliHermitian_mat"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliHermitian_trace"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliMatrix_isHermitian"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliProjector_isHermitian"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliProjector_trace"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.pauliShadow_isHermitian"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.printedCanonical_fails",
+      "note": "Erratum e002, Eq. (7): every family satisfying the printed canonical formula reconstructs σ_z as σ_z/3."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.printedCanonical_preimage",
+      "note": "The printed operator of Eq. (7) as the preimage under the weight-3 frame map; see e002."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.printedCanonical_trace"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.printedOptimal_fails",
+      "note": "Erratum e002, Eq. (9): on the maximally mixed state every family satisfying the printed optimal formula reconstructs σ_z as σ_z/6."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.printedOptimal_preimage",
+      "note": "The printed operator of Eq. (9) for ρ = I/2 as the preimage under the weight-6 frame map; see e002."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.printedOptimal_trace"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.real_scalar_isSelfAdjoint"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.real_smul_matrix"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.reconstruction_z",
+      "note": "Duals c₁Π_m − c₂ reconstruct σ_z scaled by c₁/9; the identity shift drops out."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.unweighted_frame"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.unweighted_frame_one"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.NormalizationWitness.unweighted_frame_pauli"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.HermitianMat.kronecker_inner"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.HermitianMat.kronecker_smul"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.HermitianMat.smul_kronecker"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.eq_zero_of_orthogonal_kronecker"
+    },
+    {
+      "claims": [
+        "c003",
+        "c009"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.frame_kronecker"
+    },
+    {
+      "claims": [
+        "c003",
+        "c008",
+        "c009"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.inverseWeightedDual_kronecker"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.linearMap_eq_zero_of_span"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.matrix_eq_hermitian_part"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.mul_eq_of_le_of_le"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.product_coefficient"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.product_complete"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.product_complete'"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.product_mse_eq"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.product_norm_sq"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.product_norm_sq_min"
+    },
+    {
+      "claims": [
+        "c003",
+        "c008",
+        "c009"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.product_optimal",
+      "note": "Two groups: product of local optimal duals is optimal on the product law."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.span_eq_top_of_orthogonal_eq_zero"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.sum_kronecker_sum"
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.ProductFrame.trace_kronecker_mul_kronecker"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.SampleMoments.empiricalVariance_eq"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.SampleMoments.empiricalVariance_mean",
+      "note": "Eq. (6): expectation (1 − 1/S)·Var of the empirical variance; no Bessel correction."
+    },
+    {
+      "claims": [
+        "c001",
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.SampleMoments.fixed_dual_sample_mean"
+    },
+    {
+      "claims": [
+        "c001",
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.SampleMoments.fixed_dual_sample_variance"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.SampleMoments.sum_sq_sub_eq"
     },
     {
       "claims": [],
@@ -287,6 +1445,55 @@
       "claims": [],
       "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.SelectionLaw.same_shot_identity",
       "supplemental": "s001"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.StateMSE.born_inverseWeightedDual_min_mse"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.StateMSE.born_inverseWeightedDual_variance_eq"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.StateMSE.exists_orthonormalBasis"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.StateMSE.inverseWeightedDual_min_norm"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.StateMSE.inverseWeightedDual_second_moment"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.StateMSE.stateHermitian_mat"
+    },
+    {
+      "claims": [
+        "c002",
+        "c006"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.StateMSE.stateMSE_eq_sum_variance"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.StateMSE.weighted_norm_sq_eq_sum"
     },
     {
       "claims": [
@@ -341,48 +1548,6 @@
         "c002"
       ],
       "fqn": "Qatlib.Papers.LocalDualKor26.MainResults.optimal_dual_variance"
-    },
-    {
-      "claims": [
-        "c006"
-      ],
-      "fqn": "Qatlib.Concepts.KrausCompile.BornMoments.iid_average_variance",
-      "note": "Variance of the average with a fixed dual and independent records. The empirical variance estimator in Eq. (6) is separate."
-    },
-    {
-      "claims": [
-        "c010"
-      ],
-      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_actual_local_program",
-      "note": "Uniform product Pauli measurements on fresh copies. The gate counts refer to this implementation only."
-    },
-    {
-      "claims": [
-        "c010"
-      ],
-      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliKraus_effect",
-      "note": "Uniform product Pauli measurements on fresh copies. The gate counts refer to this implementation only."
-    },
-    {
-      "claims": [
-        "c010"
-      ],
-      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw_axis_mass",
-      "note": "Uniform product Pauli measurements on fresh copies. The gate counts refer to this implementation only."
-    },
-    {
-      "claims": [
-        "c010"
-      ],
-      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_fresh_born_and_cost",
-      "note": "Uniform product Pauli measurements on fresh copies. The gate counts refer to this implementation only."
-    },
-    {
-      "claims": [
-        "c010"
-      ],
-      "fqn": "Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliFreshResourceCounts_spec",
-      "note": "Uniform product Pauli measurements on fresh copies. The gate counts refer to this implementation only."
     }
   ],
   "title": "Improving shadow estimation with locally-optimal dual frames",
